@@ -89,7 +89,7 @@ public class Analyser {
         if (cpp.is_if && !cpp.looks_like_an_include_guard) {
           after_cpp_if = true;
           after_cpp_else = false;
-        } else if (cpp.is_else && !cpp.looks_like_an_include_guard) {
+        } else if (after_cpp_if && cpp.is_else) {
           after_cpp_if = false;
           after_cpp_else = true;
         } else if (cpp.is_endif) {
