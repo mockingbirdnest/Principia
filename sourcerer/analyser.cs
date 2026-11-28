@@ -86,18 +86,21 @@ public class Analyser {
       if (child == stop) {
         break;
       } else if (child is PreprocessorDirective cpp) {
-        after_cpp_if = cpp.is_if;
-        after_cpp_else = cpp.is_else;
+        if (cpp.is_if) {
+          after_cpp_if = true;
+          after_cpp_else = false;
+        } else if (cpp.is_else) {
+          after_cpp_if = false;
+          after_cpp_else = true;
+        } else if (cpp.is_endif) {
+          after_cpp_if = false;
+          after_cpp_else = false;
+        }
       } else if (child is Include inc) {
         includes.Add(inc);
         // Mark the includes that occur immediately after a preprocessor #if or
         // #else as conditional.
         inc.is_conditional = after_cpp_if || after_cpp_else;
-        after_cpp_if = false;
-        after_cpp_else = false;
-      } else {
-        after_cpp_if = false;
-        after_cpp_else = false;
       }
     }
     return includes;

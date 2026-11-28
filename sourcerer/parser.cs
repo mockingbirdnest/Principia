@@ -506,9 +506,8 @@ public class Parser {
   }
 
   public class PreprocessorDirective : Node {
-    public PreprocessorDirective(string text, Node parent) : base(
-        text,
-        parent) {
+    public PreprocessorDirective(string text, Node parent) :
+        base(text, parent) {
       if (text == null) {
         throw new ArgumentNullException();
       }
@@ -520,8 +519,9 @@ public class Parser {
 
     public bool is_if => text?.StartsWith("#if") == true;
     public bool is_else => text?.StartsWith("#else") == true;
+    public bool is_endif => text?.StartsWith("#endif") == true;
     public bool is_pragma_once => text?.StartsWith("#pragma once") == true;
-      }
+  }
 
   public abstract class Scope : Declaration {
     protected Scope(Node? parent, string name) :
