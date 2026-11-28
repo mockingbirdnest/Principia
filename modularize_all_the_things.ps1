@@ -1,4 +1,4 @@
-﻿.\sourcerer\bin\Debug\net9.0\sourcerer.exe `
+﻿.\sourcerer\bin\Release\net9.0\sourcerer.exe `
     modularizer `
     --project:astronomy `
     --project:base `
@@ -20,6 +20,7 @@
     --exclude:macros.hpp `
     --exclude:matchers.hpp `
     --exclude:stoppable_thread.hpp `
+    --exclude:stoppable_thread_body.hpp `
     --exclude:astronomy.pb.h `
     --exclude:base.pb.h `
     --exclude:geometry.pb.h `
