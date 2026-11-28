@@ -520,6 +520,9 @@ public class Parser {
     public bool is_else => text?.StartsWith("#else") == true;
     public bool is_endif => text?.StartsWith("#endif") == true;
     public bool is_pragma_once => text?.StartsWith("#pragma once") == true;
+
+    public bool looks_like_an_include_guard =>
+        text?.Contains(" PRINCIPIA_") == true;
   }
 
   public abstract class Scope : Declaration {
