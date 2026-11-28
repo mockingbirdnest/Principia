@@ -592,15 +592,14 @@ class Modularizer {
             includes.FindAll(inc => inc.is_system && !inc.is_conditional),
             new IncludeComparer());
     third_party_includes =
-        new SortedSet<Include>(includes.FindAll(inc =>
-                                                    (!inc.is_principia &&
-                                                        !inc.is_system &&
-                                                        !inc.is_conditional) ||
-                                                    excluded.Contains(
-                                                        inc.path[^1] +
-                                                        "." +
-                                                        inc.extension)),
-                               new IncludeComparer());
+        new SortedSet<Include>(
+            includes.FindAll(inc =>
+                                 !inc.is_system &&
+                                 !inc.is_conditional &&
+                                 (!inc.is_principia  ||
+                                  excluded.Contains(
+                                      inc.path[^1] + "." + inc.extension))),
+            new IncludeComparer());
     conditional_includes =
         new SortedSet<Include>(includes.FindAll(inc => inc.is_conditional),
                                new IncludeComparer());

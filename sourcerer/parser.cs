@@ -364,8 +364,7 @@ public class Parser {
                    FileInfo file_info) : base(text, parent) {
       if (text != null) {
         raw_path =
-            Regex.Replace(Regex.Replace(text, @"^#include ([""<])", "$1"),
-                          @"(["">]).*$", "$1");
+            Regex.Replace(text, @"^#include ([""<])(.*)(["">])", "$1$2$3");
         comment = Regex.Replace(text, @"^.*  //", "  //");
         if (comment == text) {
           // The substitution changed nothing, so there is no comment after all.
