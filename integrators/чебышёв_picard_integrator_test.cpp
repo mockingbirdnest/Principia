@@ -1,5 +1,3 @@
-#if !_DEBUG
-
 #include "integrators/чебышёв_picard_integrator.hpp"
 
 #include <algorithm>
@@ -247,6 +245,8 @@ SolvedInitialValueProblem<FirstOrderODE> PerturbedSinusoidProblem(
                 World::origin);
       }};
 }
+
+#if !_DEBUG
 
 TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
   // Set up the initial value problem.
@@ -666,9 +666,9 @@ INSTANTIATE_TYPED_TEST_SUITE_P(PerturbedSinusoid,
                                ЧебышёвPicardIntegratorParameterizedTest,
                                PerturbedSinusoid);
 
+#endif
+
 }  // namespace
 
 }  // namespace integrators
 }  // namespace principia
-
-#endif
