@@ -2,8 +2,6 @@ export module principia.base.unique_ptr_logging;
 
 import std;
 
-import principia.base.unique_ptr_logging_body;
-
 // We need to pollute the `::` namespace in order for lookup to work, like
 // glog/stl_logging.h.  The following caveat from glog/stl_logging.h applies
 // here too.
@@ -18,7 +16,8 @@ import principia.base.unique_ptr_logging_body;
 // to fix these errors.
 
 // Logs the pointer.  No transfer of ownership.
-template<typename T, typename U>
+export template<typename T, typename U>
 std::ostream& operator<<(std::ostream& out,
                          std::unique_ptr<T, U> const& pointer);
 
+#include "base/unique_ptr_logging_body.hpp"

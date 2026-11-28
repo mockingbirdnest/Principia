@@ -2,6 +2,7 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.10.12224.181 stable
+VisualStudioVersion = 18.12.12405.243
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "quantities", "quantities\quantities.vcxproj", "{273987F9-5E73-43E6-868E-E9D3C137F01A}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -208,6 +209,8 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphics", "graphics\graphics.vcxproj", "{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "version.generated", "shared\version.generated.vcxitems", "{36291755-D6D8-42AE-B40C-C97EE6412A73}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "quantities", "shared\quantities.vcxitems", "{E0412DAE-8B0C-4F86-A338-D029549ABAD2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -623,6 +626,7 @@ Global
 		{2E39517A-4713-455F-8C78-610DDFD8EA99} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{680F2F63-5CE1-4F32-8332-83F2E3D7B920} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{36291755-D6D8-42AE-B40C-C97EE6412A73} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{E0412DAE-8B0C-4F86-A338-D029549ABAD2} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {332981CB-A6C7-4BD0-9EE0-8E8C6FB4E01A}
@@ -658,7 +662,9 @@ Global
 		shared\testing_utilities.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
 		shared\base.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\geometry.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
 		shared\base.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
@@ -688,5 +694,6 @@ Global
 		shared\numerics.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\version.generated.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{c59f84da-2f82-43dd-bba4-5a469b32557c}*SharedItemsImports = 9
+		shared\quantities.vcxitems*{e0412dae-8b0c-4f86-a338-d029549abad2}*SharedItemsImports = 9
 	EndGlobalSection
 EndGlobal

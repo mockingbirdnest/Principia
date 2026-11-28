@@ -4,6 +4,7 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_USE_SSE3_INTRINSICS.
 
 import principia.base.algebra;
 import principia.base.multiprecision;

@@ -5,6 +5,8 @@
     <RootNamespace>base</RootNamespace>
   </PropertyGroup>
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
+  <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
+  <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="algebra.ixx" />
@@ -18,7 +20,12 @@
     <ClCompile Include="bits.ixx" />
     <ClInclude Include="bits_body.hpp" />
     <ClCompile Include="bundle.ixx" />
-    <ClCompile Include="concepts.ixx" />
+    <ClCompile Include="concepts.ixx">
+      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)base\</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="constant_function.ixx" />
     <ClCompile Include="cpuid.ixx" />
     <ClCompile Include="disjoint_sets.ixx" />
@@ -63,7 +70,12 @@
     <ClInclude Include="reanimator_body.hpp" />
     <ClCompile Include="recurring_thread.ixx" />
     <ClInclude Include="recurring_thread_body.hpp" />
-    <ClCompile Include="serialization.ixx" />
+    <ClCompile Include="serialization.ixx" >
+      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)base\</ObjectFileName>
+    </ClCompile>
     <ClInclude Include="serialization_body.hpp" />
     <ClCompile Include="sink_source.ixx" />
     <ClInclude Include="sink_source_body.hpp" />

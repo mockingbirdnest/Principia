@@ -2,6 +2,8 @@ export module principia.numerics.wide;
 
 import std;
 
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_USE_AVX.
+
 import principia.base.algebra;
 import principia.base.traits;
 import principia.geometry.grassmann;

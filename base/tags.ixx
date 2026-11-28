@@ -1,5 +1,7 @@
 export module principia.base.tags;
 
+import std;
+
 namespace principia {
 namespace base {
 namespace _tags {

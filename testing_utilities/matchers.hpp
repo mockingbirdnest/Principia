@@ -1,16 +1,17 @@
 #pragma once
 
-#include <immintrin.h>
+import <immintrin.h>;
 
-#include <string>
+import std;
 
-#include "absl/status/status.h"
-#include "absl/status/statusor.h"
-#include "gmock/gmock.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/util/message_differencer.h"
-#include "quantities/quantities.hpp"  // 🧙 For the clients.
-#include "serialization/ksp_plugin.pb.h"
+import "absl/status/status.h";
+import "absl/status/statusor.h"
+import "gmock/gmock.h"
+import "google/protobuf/message.h"
+import "google/protobuf/util/message_differencer.h";
+import "serialization/ksp_plugin.pb.h";
+
+import principia.quantities.quantities;
 
 namespace principia {
 namespace testing_utilities {

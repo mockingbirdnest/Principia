@@ -3,6 +3,7 @@ export module principia.base.pull_serializer;
 import std;
 
 import "absl/base/thread_annotations.h";
+import "absl/log/check.h";
 import "absl/synchronization/mutex.h";
 import "gipfeli/compression.h";
 import "google/protobuf/io/zero_copy_stream.h";

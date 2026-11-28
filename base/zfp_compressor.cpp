@@ -4,6 +4,7 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "zfp/zfp.h";
 
 import principia.base.array;
 

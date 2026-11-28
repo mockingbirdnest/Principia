@@ -14,9 +14,59 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\angle_reduction.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\apodization.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\approximation.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\cbrt.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\cbrt.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\combinatorics.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\concepts.ixx">
+      <AssemblerListingLocation>$(IntDir)numerics\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)numerics\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)numerics\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)numerics\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\davenport_q_method.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\double_precision.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\elementary_functions.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\elliptic_functions.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\elliptic_functions.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\elliptic_integrals.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\elliptic_integrals.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\fast_fourier_transform.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\finite_difference.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\fixed_arrays.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\fma.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\frequency_analysis.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\global_optimization.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\gradient_descent.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\hermite2.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\hermite3.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\lattices.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\legendre.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\log_b.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\m128d.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\matrix_computations.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\matrix_views.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\nearest_neighbour.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\newhall.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\next.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\piecewise_poisson_series.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\poisson_series.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\poisson_series_basis.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\polynomial.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\polynomial_evaluators.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\polynomial_in_monomial_basis.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\polynomial_in_чебышёв_basis.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\quadrature.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\root_finders.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\scale_b.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\sin_cos.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\sin_cos.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\transposed_view.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\ulp_distance.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\unbounded_arrays.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\wide.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\чебышёв_lobatto.ixx" />
   </ItemGroup>
 </Project>
