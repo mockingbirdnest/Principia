@@ -19,6 +19,7 @@
     --project:tools `
     --exclude:macros.hpp `
     --exclude:matchers.hpp `
+    --exclude:stoppable_thread.hpp `
     --exclude:astronomy.pb.h `
     --exclude:base.pb.h `
     --exclude:geometry.pb.h `
