@@ -8,7 +8,7 @@
 
 #include "absl/strings/str_replace.h"
 #include "astronomy/orbital_elements.hpp"
-#include "base/macros.hpp"  //  🧙 For CLANG_VERSION_LE.
+#include "base/macros.hpp"  // 🧙 For CLANG_VERSION_LE.
 #include "base/multiprecision.hpp"
 #include "geometry/direct_sum.hpp"
 #include "geometry/frame.hpp"
