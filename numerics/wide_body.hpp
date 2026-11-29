@@ -47,7 +47,7 @@ using namespace principia::quantities::_quantities;
   Wide<type>(MM_PD(intrinsic)(a.value_, b.value_, c.value_));
 #endif
 
-inline UnderlyingType wide_sign_bit = MM_PD(set1)(-0.0);
+static UnderlyingType const wide_sign_bit = MM_PD(set1)(-0.0);
 
 #if PRINCIPIA_USE_AVX()
 template<real_affine_space Scalar>
