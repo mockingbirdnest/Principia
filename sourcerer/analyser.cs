@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using static principia.sourcerer.Parser;
 
 namespace principia {
@@ -86,13 +87,19 @@ public class Analyser {
       if (child == stop) {
         break;
       } else if (child is PreprocessorDirective cpp) {
-        if (cpp.is_if && !cpp.looks_like_an_include_guard) {
+        if (cpp.is_if) {
           after_cpp_if = true;
           after_cpp_else = false;
-        } else if (after_cpp_if && cpp.is_else) {
+        } else if (cpp.is_else) {
           after_cpp_if = false;
           after_cpp_else = true;
         } else if (cpp.is_endif) {
+          after_cpp_if = false;
+          after_cpp_else = false;
+        } else if (cpp.is_define &&
+                   Regex.IsMatch(cpp.defined_symbol, "PRINCIPIA_.*_HPP_")) {
+          // The #define of the include guard effectively ends the list of
+          // conditional includes.
           after_cpp_if = false;
           after_cpp_else = false;
         }
