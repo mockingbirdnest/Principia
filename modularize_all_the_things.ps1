@@ -1,4 +1,6 @@
-﻿.\sourcerer\bin\Release\net9.0\sourcerer.exe `
+﻿$location = Get-Location
+Push-Location ..\Principia
+&"$location\sourcerer\bin\Release\net9.0\sourcerer.exe" `
     modularizer `
     --project:astronomy `
     --project:base `
@@ -39,3 +41,4 @@
     --extra_header:oblate_body.hpp `
     --extra_header:rotating_body.hpp `
     --dry_run:false
+Pop-Location
