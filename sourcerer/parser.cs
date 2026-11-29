@@ -523,7 +523,7 @@ public class Parser {
     public bool is_define => text?.StartsWith("#define") == true;
 
     public string defined_symbol =>
-        Regex.Replace(text!, @"^#define +([A-Z_]+).*$", "$1");
+        Regex.Replace(text!, @"^#define +(\w+).*$", "$1");
   }
 
   public abstract class Scope : Declaration {
