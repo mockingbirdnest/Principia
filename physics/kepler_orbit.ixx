@@ -6,7 +6,7 @@ import principia.base.not_null;
 import principia.base.optional_serialization;  // 🧙 For optional serialization.
 import principia.geometry.grassmann;
 import principia.geometry.instant;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.sign;
 import principia.geometry.space;
 import principia.numerics.angle_reduction;

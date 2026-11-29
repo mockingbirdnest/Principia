@@ -24,7 +24,7 @@ import principia.mathematica.logger;
 import principia.mathematica.mathematica;
 import principia.numerics.angle_reduction;
 import principia.numerics.elementary_functions;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.physics.body_centred_non_rotating_reference_frame;
 import principia.physics.body_surface_reference_frame;
 import principia.physics.discrete_trajectory;

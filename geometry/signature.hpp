@@ -1,18 +1,3 @@
-export module principia.geometry.signature;
-
-import principia.base.concepts;
-import principia.base.not_null;
-import principia.base.traits;
-import principia.geometry.grassmann;
-import principia.geometry.linear_map;
-import principia.geometry.orthogonal_map;
-import principia.geometry.quaternion;
-import principia.geometry.r3_element;
-import principia.geometry.rotation;
-import principia.geometry.sign;
-import principia.quantities.concepts;
-import principia.quantities.quantities;
-
 namespace principia {
 namespace geometry {
 

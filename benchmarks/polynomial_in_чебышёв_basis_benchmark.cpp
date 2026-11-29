@@ -7,7 +7,7 @@ import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.r3_element;
 import principia.geometry.space;
-import principia.numerics.polynomial_in_чебышёв_basis;
+import principia.numerics.polynomial;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

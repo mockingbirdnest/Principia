@@ -21,7 +21,7 @@ import principia.geometry.instant;
 import principia.geometry.space;
 import principia.numerics.polynomial;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.quantities.constants;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

@@ -2,6 +2,9 @@ export module principia.numerics.matrix_views;
 
 import std;
 
+import "absl/log/check.h";
+import "base/macros.hpp";  // 🧙 For CONSTEXPR_DCHECK.
+
 import principia.base.algebra;
 import principia.base.tags;
 import principia.numerics.concepts;

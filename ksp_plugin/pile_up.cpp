@@ -10,7 +10,7 @@ import principia.base.map_util;
 import principia.geometry.identity;
 import principia.geometry.orthogonal_map;
 import principia.geometry.quaternion;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.signature;
 import principia.geometry.space;
 import principia.ksp_plugin.integrators;

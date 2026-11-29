@@ -16,7 +16,6 @@ import principia.geometry.instant;
 import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.numerics.polynomial;
-import principia.numerics.polynomial_in_monomial_basis;
 import principia.physics.continuous_trajectory;
 import principia.physics.degrees_of_freedom;
 import principia.quantities.astronomy;

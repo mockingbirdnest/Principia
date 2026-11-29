@@ -18,7 +18,7 @@ import principia.geometry.permutation;
 import principia.geometry.quaternion;
 import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.rp2_point;
 import principia.geometry.sign;
 import principia.geometry.space;

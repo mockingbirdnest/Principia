@@ -17,7 +17,7 @@
     <ClCompile Include="grassmann.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="rotation.ixx">
+    <ClCompile Include="rotation.hpp">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClCompile Include="sign.ixx">
@@ -134,7 +134,7 @@
     <ClInclude Include="interval_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="signature.ixx">
+    <ClCompile Include="signature.hpp">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="signature_body.hpp">

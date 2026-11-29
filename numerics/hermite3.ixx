@@ -2,13 +2,15 @@ export module principia.numerics.hermite3;
 
 import std;
 
+import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
+
 import principia.base.algebra;
 import principia.base.array;
 import principia.geometry.grassmann;
 import principia.geometry.hilbert;
 import principia.geometry.r3_element;
 import principia.numerics.elementary_functions;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.numerics.root_finders;
 import principia.quantities.concepts;
 

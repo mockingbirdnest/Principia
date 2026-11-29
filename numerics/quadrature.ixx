@@ -2,6 +2,8 @@ export module principia.numerics.quadrature;
 
 import std;
 
+import "absl/log/log.h";
+
 import principia.base.algebra;
 import principia.base.bits;
 import principia.geometry.hilbert;
@@ -10,6 +12,7 @@ import principia.numerics.gauss_legendre_weights;
 import principia.numerics.legendre_roots;
 import principia.numerics.чебышёв_lobatto;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

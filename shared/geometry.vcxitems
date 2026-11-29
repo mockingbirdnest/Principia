@@ -37,16 +37,14 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\quaternion.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\r3x3_matrix.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\r3_element.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\rotation.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\rp2_point.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\serialization.ixx" >
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\serialization.ixx">
       <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
       <ModuleOutputFile>$(IntDir)geometry\</ModuleOutputFile>
       <ModuleDependenciesFile>$(IntDir)geometry\</ModuleDependenciesFile>
       <ObjectFileName>$(IntDir)geometry\</ObjectFileName>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\sign.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\signature.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\space.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\space_transformations.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\sphere.ixx" />

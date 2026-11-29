@@ -6,7 +6,7 @@ import principia.geometry.grassmann;
 import principia.geometry.quaternion;
 import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.numerics.fixed_arrays;
 import principia.numerics.matrix_computations;
 import principia.quantities.concepts;

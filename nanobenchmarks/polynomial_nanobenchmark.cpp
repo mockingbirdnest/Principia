@@ -5,7 +5,7 @@ import principia.geometry.instant;
 import principia.geometry.space;
 import principia.nanobenchmarks.dependencies;
 import principia.nanobenchmarks.nanobenchmark;  // 🧙 For NANOBENCHMARK_*.
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.physics.degrees_of_freedom;
 import principia.quantities.named_quantities;
 import principia.quantities.si;

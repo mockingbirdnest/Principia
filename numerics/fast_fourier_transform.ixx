@@ -2,6 +2,8 @@ export module principia.numerics.fast_fourier_transform;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.algebra;
 import principia.base.bits;
 import principia.geometry.complexification;
@@ -9,6 +11,7 @@ import principia.geometry.hilbert;
 import principia.geometry.interval;
 import principia.numerics.elementary_functions;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

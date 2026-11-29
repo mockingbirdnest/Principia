@@ -212,6 +212,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "version.generated", "shared
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "quantities", "shared\quantities.vcxitems", "{E0412DAE-8B0C-4F86-A338-D029549ABAD2}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "limited_astronomy", "shared\limited_astronomy.vcxitems", "{BA973C02-2E2E-43F7-AC53-C3D277A6BBED}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -627,6 +629,7 @@ Global
 		{680F2F63-5CE1-4F32-8332-83F2E3D7B920} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{36291755-D6D8-42AE-B40C-C97EE6412A73} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{E0412DAE-8B0C-4F86-A338-D029549ABAD2} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{BA973C02-2E2E-43F7-AC53-C3D277A6BBED} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {332981CB-A6C7-4BD0-9EE0-8E8C6FB4E01A}
@@ -663,6 +666,7 @@ Global
 		shared\base.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
 		shared\quantities.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
 		shared\base.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
@@ -693,6 +697,7 @@ Global
 		shared\journal.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\version.generated.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{ba973c02-2e2e-43f7-ac53-c3d277a6bbed}*SharedItemsImports = 9
 		shared\numerics.vcxitems*{c59f84da-2f82-43dd-bba4-5a469b32557c}*SharedItemsImports = 9
 		shared\quantities.vcxitems*{e0412dae-8b0c-4f86-a338-d029549abad2}*SharedItemsImports = 9
 	EndGlobalSection

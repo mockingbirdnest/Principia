@@ -1,24 +1,3 @@
-export module principia.geometry.rotation;
-
-import std;
-
-import "serialization/geometry.pb.h";
-
-import principia.base.concepts;
-import principia.base.mappable;
-import principia.base.not_null;
-import principia.base.traits;
-import principia.geometry.grassmann;
-import principia.geometry.linear_map;
-import principia.geometry.orthogonal_map;
-import principia.geometry.quaternion;
-import principia.geometry.r3_element;
-import principia.geometry.r3x3_matrix;
-import principia.geometry.sign;
-import principia.numerics.elementary_functions;
-import principia.quantities.concepts;
-import principia.quantities.quantities;
-
 namespace principia {
 namespace geometry {
 

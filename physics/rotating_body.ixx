@@ -5,7 +5,7 @@ import principia.base.not_null;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.r3_element;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.physics.oblate_body;
 import principia.quantities.named_quantities;

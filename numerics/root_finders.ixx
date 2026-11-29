@@ -5,6 +5,7 @@ import std;
 import "absl/container/btree_set.h";
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
 
 import principia.base.algebra;
 import principia.base.array;
@@ -14,6 +15,7 @@ import principia.numerics.double_precision;
 import principia.numerics.elementary_functions;
 import principia.numerics.fma;
 import principia.numerics.scale_b;
+import principia.quantities.numbers;
 import principia.quantities.si;
 
 namespace principia {

@@ -2,7 +2,7 @@ export module principia.physics.frame_field;
 
 import std;
 
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 
 namespace principia {

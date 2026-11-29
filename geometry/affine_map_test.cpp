@@ -11,7 +11,7 @@ import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.orthogonal_map;
 import principia.geometry.permutation;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.quantities;

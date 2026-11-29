@@ -7,7 +7,7 @@ import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.numerics.elementary_functions;

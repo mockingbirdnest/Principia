@@ -87,8 +87,8 @@ export using internal::Norm;
 export using internal::Normalize;
 export using internal::NormalizedType;
 export using internal::NormType;
-using internal::Norm²;
-using internal::Norm²Type;
+export using internal::Norm²;
+export using internal::Norm²Type;
 
 }  // namespace _hilbert
 }  // namespace geometry

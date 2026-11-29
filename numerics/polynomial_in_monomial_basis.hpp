@@ -1,37 +1,3 @@
-import std;
-
-import "absl/strings/str_cat.h";
-import "absl/strings/str_join.h";
-import "base/macros.hpp";  // 🧙 For forward declarations.
-import "google/protobuf/util/message_differencer.h";
-import "serialization/numerics.pb.h";
-
-import principia.base.algebra;
-import principia.base.concepts;
-import principia.base.for_all_of;
-import principia.base.not_constructible;
-import principia.base.not_null;
-import principia.base.tags;
-import principia.base.traits;
-import principia.geometry.direct_sum;
-import principia.geometry.hilbert;
-import principia.geometry.point;
-import principia.geometry.serialization;
-import principia.numerics.combinatorics;
-import principia.numerics.elementary_functions;
-import principia.numerics.polynomial_evaluators;
-import principia.numerics.quadrature;
-import principia.quantities.quantities;
-import principia.quantities.tuples;
-
-// The files containing the tree of child classes of `Polynomial` must be
-// included in the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-import "numerics/polynomial.hpp";
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_
-#define PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_
-
 // The presence of an operator+ below causes a bizarre compilation error in
 // seemingly unrelated code in PolynomialTestInMonomialBasis.VectorSpace.
 // In recent versions of Visual Studio, this problem has been resolved; however,
@@ -541,5 +507,3 @@ export using internal::PolynomialInMonomialBasis;
 }  // namespace principia
 
 #include "numerics/polynomial_in_monomial_basis_body.hpp"
-
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_

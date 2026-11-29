@@ -4,6 +4,7 @@
     <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
     <HasSharedItems>true</HasSharedItems>
     <ItemsProjectGuid>{C59F84DA-2F82-43DD-BBA4-5A469B32557C}</ItemsProjectGuid>
+    <ItemsProjectName>numerics_no_newhall</ItemsProjectName>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -14,6 +15,7 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\accurate_tables.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\angle_reduction.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\apodization.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\approximation.ixx" />
@@ -39,26 +41,26 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\fixed_arrays.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\fma.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\frequency_analysis.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\gauss_legendre_weights.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\global_optimization.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\gradient_descent.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\hermite2.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\hermite3.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\lattices.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\legendre.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\legendre_roots.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\log_b.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\m128d.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\matrix_computations.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\matrix_views.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\nearest_neighbour.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\newhall.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\next.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\payne_hanek.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\piecewise_poisson_series.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\poisson_series.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\poisson_series_basis.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\polynomial.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\polynomial_evaluators.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\polynomial_in_monomial_basis.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\polynomial_in_чебышёв_basis.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\quadrature.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\root_finders.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\scale_b.ixx" />

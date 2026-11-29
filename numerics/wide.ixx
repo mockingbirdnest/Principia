@@ -2,6 +2,9 @@ export module principia.numerics.wide;
 
 import std;
 
+import <immintrin.h>;
+
+import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_USE_AVX.
 
 import principia.base.algebra;

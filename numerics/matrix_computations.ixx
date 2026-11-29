@@ -3,6 +3,8 @@ export module principia.numerics.matrix_computations;
 import std;
 
 import "absl/container/btree_set.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
 
 import principia.base.algebra;
 import principia.base.multiprecision;

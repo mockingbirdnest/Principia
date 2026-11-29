@@ -5,7 +5,7 @@ import "gtest/gtest.h";
 
 import principia.numerics.approximation;
 import principia.numerics.elementary_functions;
-import principia.numerics.polynomial_in_чебышёв_basis;
+import principia.numerics.polynomial;
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;
 import principia.testing_utilities.approximate_quantity;

@@ -2,6 +2,8 @@ export module principia.numerics.double_precision;
 
 import std;
 
+import "absl/log/check.h";
+import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
 import "serialization/numerics.pb.h";
 
 import principia.base.algebra;

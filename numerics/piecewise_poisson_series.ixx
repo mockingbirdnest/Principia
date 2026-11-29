@@ -2,6 +2,7 @@ export module principia.numerics.piecewise_poisson_series;
 
 import std;
 
+import "absl/log/check.h";
 import "base/macros.hpp";  // 🧙 For forward declarations.
 import "serialization/numerics.pb.h";
 
@@ -13,6 +14,7 @@ import principia.geometry.instant;
 import principia.geometry.interval;
 import principia.numerics.elementary_functions;
 import principia.numerics.poisson_series;
+import principia.numerics.quadrature;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 

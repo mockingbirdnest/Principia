@@ -2,6 +2,8 @@ export module principia.numerics.gradient_descent;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/status.h";
 import "absl/status/statusor.h";
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.

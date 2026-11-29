@@ -7,6 +7,7 @@
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
   <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+  <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="algebra.ixx" />
@@ -70,7 +71,7 @@
     <ClInclude Include="reanimator_body.hpp" />
     <ClCompile Include="recurring_thread.ixx" />
     <ClInclude Include="recurring_thread_body.hpp" />
-    <ClCompile Include="serialization.ixx" >
+    <ClCompile Include="serialization.ixx">
       <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
       <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
       <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>

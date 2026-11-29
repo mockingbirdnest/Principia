@@ -2,6 +2,9 @@ export module principia.quantities.parser;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
+
 import principia.quantities.astronomy;
 import principia.quantities.bipm;
 import principia.quantities.dimensions;

@@ -37,7 +37,7 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="accurate_tables.mathematica.h" />
+    <ClCompile Include="accurate_tables.mathematica.ixx" />
     <ClCompile Include="angle_reduction.ixx" />
     <ClInclude Include="angle_reduction_body.hpp" />
     <ClCompile Include="approximation.ixx" />
@@ -76,13 +76,13 @@
     <ClInclude Include="double_precision_body.hpp" />
     <ClCompile Include="frequency_analysis.ixx" />
     <ClInclude Include="frequency_analysis_body.hpp" />
-    <ClInclude Include="gauss_legendre_weights.mathematica.h" />
+    <ClCompile Include="gauss_legendre_weights.mathematica.ixx" />
     <ClCompile Include="hermite3.ixx" />
     <ClInclude Include="hermite3_body.hpp" />
     <ClCompile Include="legendre.ixx" />
     <ClInclude Include="legendre_body.hpp" />
     <ClInclude Include="legendre_normalization_factor.mathematica.h" />
-    <ClInclude Include="legendre_roots.mathematica.h" />
+    <ClCompile Include="legendre_roots.mathematica.ixx" />
     <ClCompile Include="log_b.ixx" />
     <ClInclude Include="log_b_body.hpp" />
     <ClCompile Include="matrix_views.ixx" />
@@ -96,7 +96,7 @@
     <ClCompile Include="next.ixx" />
     <ClInclude Include="next_body.hpp" />
     <ClInclude Include="osaca.hpp" />
-    <ClInclude Include="payne_hanek.mathematica.h" />
+    <ClCompile Include="payne_hanek.mathematica.ixx" />
     <ClCompile Include="piecewise_poisson_series.ixx" />
     <ClInclude Include="piecewise_poisson_series_body.hpp" />
     <ClCompile Include="poisson_series.ixx" />
@@ -107,9 +107,9 @@
     <ClInclude Include="polynomial_body.hpp" />
     <ClCompile Include="polynomial_evaluators.ixx" />
     <ClInclude Include="polynomial_evaluators_body.hpp" />
-    <ClCompile Include="polynomial_in_monomial_basis.ixx" />
+    <ClInclude Include="polynomial_in_monomial_basis.hpp" />
     <ClInclude Include="polynomial_in_monomial_basis_body.hpp" />
-    <ClCompile Include="polynomial_in_чебышёв_basis.ixx" />
+    <ClInclude Include="polynomial_in_чебышёв_basis.hpp" />
     <ClInclude Include="polynomial_in_чебышёв_basis_body.hpp" />
     <ClCompile Include="quadrature.ixx" />
     <ClInclude Include="quadrature_body.hpp" />

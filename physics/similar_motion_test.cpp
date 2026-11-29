@@ -6,7 +6,7 @@ import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.homothecy;
 import principia.geometry.orthogonal_map;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.sign;
 import principia.geometry.signature;
 import principia.geometry.space;

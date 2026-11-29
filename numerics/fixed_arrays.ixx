@@ -4,6 +4,7 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For CONSTEXPR_DCHECK.
 
 import principia.base.algebra;
 import principia.base.not_null;

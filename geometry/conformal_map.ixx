@@ -1,5 +1,8 @@
 export module principia.geometry.conformal_map;
 
+import "absl/log/check.h";
+import "base/macros.hpp";  // 🧙 For FORWARD_DECLARE.
+
 import principia.base.algebra;
 import principia.base.concepts;
 import principia.base.mappable;
@@ -9,8 +12,7 @@ import principia.geometry.grassmann;
 import principia.geometry.homothecy;
 import principia.geometry.linear_map;
 import principia.geometry.quaternion;
-import principia.geometry.rotation;
-import principia.geometry.signature;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.quantities.concepts;

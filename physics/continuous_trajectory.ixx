@@ -19,8 +19,6 @@ import principia.numerics.piecewise_poisson_series;
 import principia.numerics.poisson_series;
 import principia.numerics.polynomial;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
-import principia.numerics.polynomial_in_чебышёв_basis;
 import principia.numerics.ulp_distance;
 import principia.physics.checkpointer;
 import principia.physics.degrees_of_freedom;

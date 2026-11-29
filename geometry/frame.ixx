@@ -2,6 +2,8 @@ export module principia.geometry.frame;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "google/protobuf/descriptor.h";
 import "serialization/geometry.pb.h";
 

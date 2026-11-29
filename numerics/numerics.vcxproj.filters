@@ -224,13 +224,13 @@
     <ClInclude Include="approximation_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="polynomial_in_monomial_basis.ixx">
+    <ClCompile Include="polynomial_in_monomial_basis.hpp">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="polynomial_in_monomial_basis_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="polynomial_in_чебышёв_basis.ixx">
+    <ClCompile Include="polynomial_in_чебышёв_basis.hpp">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="polynomial_in_чебышёв_basis_body.hpp">
@@ -281,7 +281,7 @@
     <ClInclude Include="m128d_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="payne_hanek.mathematica.h">
+    <ClInclude Include="payne_hanek.mathematica.ixx">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClCompile Include="wide.ixx">

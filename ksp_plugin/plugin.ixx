@@ -17,7 +17,7 @@ import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
 import principia.geometry.perspective;
 import principia.geometry.point;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.integrators.integrators;
 import principia.ksp_plugin.celestial;

@@ -7,7 +7,7 @@ import principia.geometry.affine_map;
 import principia.geometry.conformal_map;
 import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.ksp_plugin.celestial;

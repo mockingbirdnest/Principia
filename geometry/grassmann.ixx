@@ -2,6 +2,7 @@ export module principia.geometry.grassmann;
 
 import std;
 
+import "absl/log/check.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.algebra;

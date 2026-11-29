@@ -2,6 +2,7 @@ export module principia.geometry.permutation;
 
 import std;
 
+import "absl/log/check.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.concepts;
@@ -13,7 +14,7 @@ import principia.geometry.linear_map;
 import principia.geometry.orthogonal_map;
 import principia.geometry.quaternion;
 import principia.geometry.r3_element;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.sign;
 import principia.numerics.elementary_functions;
 import principia.quantities.concepts;
@@ -35,15 +36,15 @@ using namespace principia::quantities::_concepts;
 export {
 
 // Declare shorter names for the protocol buffer enums.
-static constexpr int EVEN = serialization::Permutation::EVEN;
-static constexpr int ODD = serialization::Permutation::ODD;
-static constexpr int X = serialization::Permutation::X;
-static constexpr int Y = serialization::Permutation::Y;
-static constexpr int Z = serialization::Permutation::Z;
-static constexpr int INDEX = serialization::Permutation::INDEX;
+constexpr int EVEN = serialization::Permutation::EVEN;
+constexpr int ODD = serialization::Permutation::ODD;
+constexpr int X = serialization::Permutation::X;
+constexpr int Y = serialization::Permutation::Y;
+constexpr int Z = serialization::Permutation::Z;
+constexpr int INDEX = serialization::Permutation::INDEX;
 
-static constexpr std::uint8_t COORDINATE_MASK = (1 << 2) - 1;
-static constexpr std::uint8_t INDEX_MASK = (1 << 3) - 1;
+constexpr std::uint8_t COORDINATE_MASK = (1 << 2) - 1;
+constexpr std::uint8_t INDEX_MASK = (1 << 3) - 1;
 
 static_assert((X & COORDINATE_MASK) == X);
 static_assert((Y & COORDINATE_MASK) == Y);

@@ -1,33 +1,3 @@
-import std;
-
-import "absl/container/btree_set.h";
-import "base/macros.hpp";  // 🧙 For forward declarations.
-import "serialization/numerics.pb.h";
-
-import principia.base.algebra;
-import principia.base.not_constructible;
-import principia.base.not_null;
-import principia.base.tags;
-import principia.base.traits;
-import principia.geometry.barycentre_calculator;
-import principia.geometry.grassmann;
-import principia.geometry.r3_element;
-import principia.geometry.serialization;
-import principia.numerics.combinatorics;
-import principia.numerics.elementary_functions;
-import principia.numerics.fixed_arrays;
-import principia.numerics.matrix_computations;
-import principia.quantities.concepts;
-import principia.quantities.si;
-
-// The files containing the tree of child classes of `Polynomial` must be
-// included in the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-import "numerics/polynomial.hpp";
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_HPP_
-#define PRINCIPIA_NUMERICS_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_HPP_
-
 namespace principia {
 namespace numerics {
 FORWARD_DECLARE(
@@ -213,5 +183,3 @@ export using internal::PolynomialInЧебышёвBasis;
 }  // namespace principia
 
 #include "numerics/polynomial_in_чебышёв_basis_body.hpp"
-
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_HPP_

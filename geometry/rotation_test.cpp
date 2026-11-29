@@ -7,7 +7,7 @@ import "serialization/geometry.pb.h";
 import principia.geometry.frame;
 import principia.geometry.identity;
 import principia.geometry.permutation;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.symmetric_bilinear_form;
 import principia.numerics.elementary_functions;

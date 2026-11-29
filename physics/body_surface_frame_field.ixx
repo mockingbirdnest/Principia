@@ -3,7 +3,7 @@ export module principia.physics.body_surface_frame_field;
 import principia.base.not_null;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.physics.ephemeris;

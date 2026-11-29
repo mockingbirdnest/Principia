@@ -52,12 +52,12 @@
     <ClInclude Include="space_body.hpp" />
     <ClCompile Include="space_transformations.ixx" />
     <ClInclude Include="rotation_body.hpp" />
-    <ClCompile Include="rotation.ixx" />
+    <ClCompile Include="rotation.hpp" />
     <ClCompile Include="rp2_point.ixx" />
     <ClInclude Include="rp2_point_body.hpp" />
     <ClCompile Include="serialization.ixx" />
     <ClInclude Include="serialization_body.hpp" />
-    <ClCompile Include="signature.ixx" />
+    <ClCompile Include="signature.hpp" />
     <ClInclude Include="signature_body.hpp" />
     <ClInclude Include="sign_body.hpp" />
     <ClCompile Include="sign.ixx" />
