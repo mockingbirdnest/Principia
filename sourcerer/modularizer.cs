@@ -266,7 +266,8 @@ class Modularizer {
   }
 
   private static void FixExportedUsingDeclarations(Parser.File file) {
-    var using_declarations = FindUsingDeclarations(file, internal_only: false);
+    var using_declarations =
+        FindUsingDeclarations(file, internal_only: false, external_only: true);
     foreach (UsingDeclaration using_declaration in using_declarations) {
       Node parent = using_declaration.parent!;
       int position_in_parent = using_declaration.position_in_parent;

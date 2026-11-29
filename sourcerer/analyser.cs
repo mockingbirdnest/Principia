@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text.RegularExpressions;
 using static principia.sourcerer.Parser;
 
@@ -163,11 +164,14 @@ public class Analyser {
   // are returned.
   public static List<UsingDeclaration> FindUsingDeclarations(
       Node node,
-      bool internal_only) {
+      bool internal_only,
+      bool external_only = false) {
+    Debug.Assert(!(internal_only && external_only));
     var internal_using_declarations = new List<UsingDeclaration>();
     foreach (Node child in node.children) {
       if (child is Namespace ns) {
-        if (ns.is_internal || !internal_only) {
+        if ((!ns.is_internal && !internal_only) ||
+            (ns.is_internal && !external_only)) {
           foreach (Node grandchild in child.children) {
             if (grandchild is UsingDeclaration ud) {
               internal_using_declarations.Add(ud);
@@ -175,7 +179,7 @@ public class Analyser {
           }
         }
         internal_using_declarations.AddRange(
-            FindUsingDeclarations(child, internal_only));
+            FindUsingDeclarations(child, internal_only, external_only));
       }
     }
     return internal_using_declarations;
