@@ -131,12 +131,6 @@
     <ClInclude Include="poisson_series_basis_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="gauss_legendre_weights.mathematica.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="legendre_roots.mathematica.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="quadrature.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -209,7 +203,7 @@
     <ClInclude Include="global_optimization_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="newhall_matrices.mathematica.h">
+    <ClInclude Include="newhall_matrices.mathematica.ixx">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClCompile Include="angle_reduction.ixx">
@@ -224,15 +218,9 @@
     <ClInclude Include="approximation_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="polynomial_in_monomial_basis.hpp">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="polynomial_in_monomial_basis_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="polynomial_in_чебышёв_basis.hpp">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="polynomial_in_чебышёв_basis_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -266,9 +254,6 @@
     <ClInclude Include="osaca.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="accurate_tables.mathematica.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="elementary_functions.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -281,9 +266,6 @@
     <ClInclude Include="m128d_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="payne_hanek.mathematica.ixx">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="wide.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -293,6 +275,10 @@
     <ClCompile Include="finite_difference_coefficients.mathematica.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
+    <ClCompile Include="accurate_tables.mathematica.ixx" />
+    <ClCompile Include="gauss_legendre_weights.mathematica.ixx" />
+    <ClCompile Include="legendre_roots.mathematica.ixx" />
+    <ClCompile Include="payne_hanek.mathematica.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="fixed_arrays_test.cpp">
@@ -450,5 +436,13 @@
     <Text Include="trivariate_elliptic_integrals.proto.txt">
       <Filter>Resource Files</Filter>
     </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="polynomial_in_monomial_basis.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="polynomial_in_чебышёв_basis.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

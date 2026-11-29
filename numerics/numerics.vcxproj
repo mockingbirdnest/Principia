@@ -92,7 +92,7 @@
     <ClInclude Include="nearest_neighbour_body.hpp" />
     <ClCompile Include="newhall.ixx" />
     <ClInclude Include="newhall_body.hpp" />
-    <ClInclude Include="newhall_matrices.mathematica.h" />
+    <ClInclude Include="newhall_matrices.mathematica.ixx" />
     <ClCompile Include="next.ixx" />
     <ClInclude Include="next_body.hpp" />
     <ClInclude Include="osaca.hpp" />

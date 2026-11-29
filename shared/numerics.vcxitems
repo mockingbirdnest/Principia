@@ -4,7 +4,7 @@
     <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
     <HasSharedItems>true</HasSharedItems>
     <ItemsProjectGuid>{C59F84DA-2F82-43DD-BBA4-5A469B32557C}</ItemsProjectGuid>
-    <ItemsProjectName>numerics_no_newhall</ItemsProjectName>
+    <ItemsProjectName>numerics</ItemsProjectName>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -54,6 +54,8 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\matrix_computations.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\matrix_views.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\nearest_neighbour.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\newhall.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\newhall_matrices.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\next.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\payne_hanek.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\piecewise_poisson_series.ixx" />
