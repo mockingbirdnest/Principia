@@ -196,7 +196,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "geometry", "shared\geometry
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "journal", "shared\journal.vcxitems", "{388CBEA7-7BC1-4146-8813-66B951E63A96}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "numerics", "shared\numerics.vcxitems", "{C59F84DA-2F82-43DD-BBA4-5A469B32557C}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "numerics_no_newhall", "shared\numerics.vcxitems", "{C59F84DA-2F82-43DD-BBA4-5A469B32557C}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "testing_utilities", "shared\testing_utilities.vcxitems", "{2E39517A-4713-455F-8C78-610DDFD8EA99}"
 EndProject
@@ -637,6 +637,7 @@ Global
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
 		shared\base.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
 		shared\base.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
 		shared\base.vcxitems*{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}*SharedItemsImports = 4

@@ -14,11 +14,62 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\algebra.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\array.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\base32768.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\base64.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\bits.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\bundle.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\bundle.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\concepts.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\constant_function.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\cpuid.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\cpuid.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\disjoint_sets.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\encoder.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\file.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\file_log_sink.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\file_log_sink.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\fingerprint2011.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\flags.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\flags.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\for_all_of.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\function.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\get_line.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\graveyard.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\hexadecimal.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\macos_allocator_replacement.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\malloc_allocator.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\mappable.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\map_util.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\mod.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\monostable.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\multiprecision.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\not_constructible.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\not_null.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\optional_serialization.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\pull_serializer.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\push_deserializer.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\push_pull_callback.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\ranges.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\reanimator.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\recurring_thread.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\serialization.ixx" >
+      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)base\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\sink_source.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\status_utilities.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\string_log_sink.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\string_log_sink.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\tags.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\thread_pool.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\traits.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\unique_ptr_logging.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\version.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\zfp_compressor.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\zfp_compressor.ixx" />
   </ItemGroup>
 </Project>

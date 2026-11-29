@@ -6,6 +6,7 @@
   </PropertyGroup>
   <Import Project="..\shared\base.vcxitems" Label="Shared" />
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
+  <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="affine_map.ixx" />
@@ -52,12 +53,12 @@
     <ClInclude Include="space_body.hpp" />
     <ClCompile Include="space_transformations.ixx" />
     <ClInclude Include="rotation_body.hpp" />
-    <ClCompile Include="rotation.hpp" />
+    <ClInclude Include="rotation.hpp" />
     <ClCompile Include="rp2_point.ixx" />
     <ClInclude Include="rp2_point_body.hpp" />
     <ClCompile Include="serialization.ixx" />
     <ClInclude Include="serialization_body.hpp" />
-    <ClCompile Include="signature.hpp" />
+    <ClInclude Include="signature.hpp" />
     <ClInclude Include="signature_body.hpp" />
     <ClInclude Include="sign_body.hpp" />
     <ClCompile Include="sign.ixx" />
@@ -72,7 +73,7 @@
     <ClCompile Include="barycentre_calculator_test.cpp" />
     <ClCompile Include="complexification_test.cpp" />
     <ClCompile Include="conformal_map_test.cpp" />
-    <ClCompile Include="differential_geometry_body.hpp" />
+    <ClInclude Include="differential_geometry_body.hpp" />
     <ClCompile Include="direct_sum_test.cpp" />
     <ClCompile Include="frame_test.cpp" />
     <ClCompile Include="grassmann_test.cpp" />
