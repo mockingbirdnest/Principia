@@ -19,6 +19,7 @@
     --project:tools `
     --exclude:macros.hpp `
     --exclude:matchers.hpp `
+    --exclude:osaca.hpp `
     --exclude:stoppable_thread.hpp `
     --exclude:stoppable_thread_body.hpp `
     --exclude:astronomy.pb.h `
