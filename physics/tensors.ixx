@@ -2,7 +2,7 @@ export module principia.physics.tensors;
 
 import principia.base.algebra;
 import principia.geometry.grassmann;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 

@@ -12,7 +12,7 @@ import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.numerics.elementary_functions;
 import principia.quantities.quantities;
 import principia.quantities.si;

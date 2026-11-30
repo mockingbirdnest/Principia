@@ -2,6 +2,7 @@ export module principia.testing_utilities.almost_equals;
 
 import std;
 
+import "absl/log/check.h";
 import "gmock/gmock.h";
 
 import principia.geometry.complexification;

@@ -99,7 +99,7 @@ export using internal::Stone;
 export using internal::Thou;
 export using internal::Ton;
 export using internal::Yard;
-namespace admiralty = internal::admiralty;
+export namespace admiralty = internal::admiralty;
 
 }  // namespace _uk
 }  // namespace quantities

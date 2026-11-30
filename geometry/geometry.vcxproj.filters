@@ -119,7 +119,7 @@
     <ClInclude Include="sphere_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="symmetric_bilinear_form.ixx">
+    <ClCompile Include="symmetric_bilinear_form.hpp">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="symmetric_bilinear_form_body.hpp">

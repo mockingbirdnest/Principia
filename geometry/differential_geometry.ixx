@@ -4,7 +4,7 @@ import principia.base.algebra;
 import principia.geometry.grassmann;
 import principia.geometry.hilbert;
 import principia.geometry.point;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.numerics.fixed_arrays;
 import principia.quantities.concepts;
 

@@ -2,6 +2,7 @@ export module principia.testing_utilities.vanishes_before;
 
 import std;
 
+import "absl/log/check.h";
 import "gmock/gmock.h";
 
 import principia.numerics.ulp_distance;

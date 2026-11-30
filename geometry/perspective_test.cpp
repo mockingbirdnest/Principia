@@ -4,6 +4,7 @@ import std;
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
 
 import principia.geometry.frame;
 import principia.geometry.orthogonal_map;

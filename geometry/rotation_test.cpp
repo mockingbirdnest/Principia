@@ -5,11 +5,14 @@ import "gtest/gtest.h";
 import "serialization/geometry.pb.h";
 
 import principia.geometry.frame;
+import principia.geometry.grassmann;
 import principia.geometry.identity;
 import principia.geometry.permutation;
+import principia.geometry.r3_element;
+import principia.geometry.r3x3_matrix;
 import principia.geometry.orthogonal_map;
 import principia.geometry.space;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.numerics.elementary_functions;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.quantities;
@@ -27,8 +30,12 @@ using ::testing::Eq;
 using ::testing::Gt;
 using ::testing::Lt;
 using namespace principia::geometry::_frame;
+using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_identity;
+using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_permutation;
+using namespace principia::geometry::_r3_element;
+using namespace principia::geometry::_r3x3_matrix;
 using namespace principia::geometry::_space;
 using namespace principia::geometry::_symmetric_bilinear_form;
 using namespace principia::numerics::_elementary_functions;

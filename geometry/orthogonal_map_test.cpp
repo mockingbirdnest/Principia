@@ -12,7 +12,6 @@ import principia.geometry.identity;
 import principia.geometry.orthogonal_map;
 import principia.geometry.r3_element;
 import principia.geometry.orthogonal_map;
-import principia.geometry.signature;
 import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;

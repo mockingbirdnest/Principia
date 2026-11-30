@@ -3,6 +3,7 @@
 import std;
 
 import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
 
 import principia.base.algebra;
 import principia.base.tags;

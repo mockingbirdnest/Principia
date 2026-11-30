@@ -2,6 +2,7 @@
 
 import std;
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 
 import principia.geometry.r3_element;

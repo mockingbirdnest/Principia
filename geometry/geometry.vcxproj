@@ -68,7 +68,7 @@
     <ClCompile Include="space.ixx" />
     <ClCompile Include="sphere.ixx" />
     <ClInclude Include="sphere_body.hpp" />
-    <ClCompile Include="symmetric_bilinear_form.ixx" />
+    <ClInclude Include="symmetric_bilinear_form.hpp" />
     <ClInclude Include="symmetric_bilinear_form_body.hpp" />
     <ClInclude Include="homothecy_body.hpp" />
   </ItemGroup>

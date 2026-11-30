@@ -9,7 +9,7 @@ import principia.geometry.orthogonal_map;
 import principia.geometry.r3x3_matrix;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.numerics.elementary_functions;
 import principia.physics.degrees_of_freedom;
 import principia.physics.mechanical_system;

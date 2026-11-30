@@ -3,6 +3,7 @@
 import std;
 
 import "gtest/gtest.h";
+import "gmock/gmock.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.algebra;

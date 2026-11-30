@@ -43,6 +43,23 @@ import principia.geometry.sign;
 import principia.quantities.concepts;
 import principia.quantities.quantities;
 
+import std;
+
+import "absl/log/log.h";
+import "serialization/geometry.pb.h";
+
+import principia.base.algebra;
+import principia.base.concepts;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.r3x3_matrix;
+import principia.numerics.elementary_functions;
+import principia.quantities.concepts;
+import principia.quantities.quantities;
+
+
 namespace principia {
 namespace geometry {
 
@@ -215,3 +232,5 @@ export using internal::OrthogonalMap;
 #include "geometry/rotation.hpp"
 #include "geometry/signature.hpp"
 #include "geometry/orthogonal_map_body.hpp"
+
+#include "geometry/symmetric_bilinear_form.hpp"

@@ -19,7 +19,7 @@ import principia.geometry.quaternion;
 import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
 import principia.geometry.space;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.mathematica.mathematica;
 import principia.numerics.double_precision;
 import principia.numerics.elementary_functions;
