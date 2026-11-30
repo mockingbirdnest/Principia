@@ -1,11 +1,4 @@
-#pragma once
-
-#include "testing_utilities/algebra.hpp"
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "gtest/gtest.h"
-#include "testing_utilities/almost_equals.hpp"
+// Body of link:testing_utilities/algebra.ixx
 
 namespace principia {
 namespace testing_utilities {

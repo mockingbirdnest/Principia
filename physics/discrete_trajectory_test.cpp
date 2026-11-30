@@ -1,36 +1,34 @@
-#include "physics/discrete_trajectory.hpp"
+// Test for link:physics/discrete_trajectory.ixx
 
-#include <iterator>
-#include <optional>
-#include <ranges>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/log/scoped_mock_log.h"
-#include "astronomy/time_scales.hpp"
-#include "base/serialization.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory_segment.hpp"
-#include "physics/discrete_trajectory_segment_iterator.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/physics.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/discrete_trajectory_factories.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/serialization.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/log/scoped_mock_log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/physics.pb.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.astronomy.time_scales;
+import principia.base.serialization;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_segment;
+import principia.physics.discrete_trajectory_segment_iterator;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.discrete_trajectory_factories;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.serialization;
 
 namespace principia {
 namespace physics {

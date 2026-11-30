@@ -1,29 +1,31 @@
-#include "ksp_plugin/renderer.hpp"
+// Test for link:ksp_plugin/renderer.ixx
 
-#include <memory>
+import std;
 
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin_test/mock_celestial.hpp"
-#include "ksp_plugin_test/mock_vessel.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "physics/mock_continuous_trajectory.hpp"
-#include "physics/mock_ephemeris.hpp"
-#include "physics/mock_rigid_reference_frame.hpp"
-#include "physics/rigid_motion.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/discrete_trajectory_factories.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.rotation;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.renderer;
+import principia.ksp_plugin_test.mock_celestial;
+import principia.ksp_plugin_test.mock_vessel;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.mock_continuous_trajectory;
+import principia.physics.mock_ephemeris;
+import principia.physics.mock_rigid_reference_frame;
+import principia.physics.rigid_motion;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.discrete_trajectory_factories;
 
 namespace principia {
 namespace ksp_plugin {

@@ -1,10 +1,4 @@
-#pragma once
-
-#include "integrators/symplectic_partitioned_runge_kutta_integrator.hpp"
-
-#include <memory>
-
-#include "base/mod.hpp"
+// Body of link:integrators/symplectic_partitioned_runge_kutta_integrator.ixx
 
 namespace principia {
 namespace integrators {

@@ -1,24 +1,4 @@
-#pragma once
-
-#include "mathematica/mathematica.hpp"
-
-#include <cmath>
-#include <limits>
-#include <map>
-#include <sstream>
-#include <string>
-#include <tuple>
-#include <utility>
-#include <vector>
-
-#include "absl/strings/str_cat.h"
-#include "absl/strings/str_replace.h"
-#include "astronomy/epoch.hpp"
-#include "base/for_all_of.hpp"
-#include "base/mod.hpp"
-#include "base/not_constructible.hpp"
-#include "base/not_null.hpp"
-#include "geometry/barycentre_calculator.hpp"
+// Body of link:mathematica/mathematica.ixx
 
 namespace principia {
 namespace mathematica {

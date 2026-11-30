@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{972E4E09-3B2C-4A23-9338-74D97D589207}</ProjectGuid>
@@ -11,16 +11,16 @@
     <Import Project="..\shared\version.generated.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
-    <ClInclude Include="concepts.hpp" />
-    <ClInclude Include="method.hpp" />
+    <ClCompile Include="concepts.ixx" />
+    <ClCompile Include="method.ixx" />
     <ClInclude Include="method_body.hpp" />
-    <ClInclude Include="player.hpp" />
+    <ClCompile Include="player.ixx" />
     <ClInclude Include="player_body.hpp" />
     <ClInclude Include="profiles.generated.h">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="profiles.hpp" />
-    <ClInclude Include="recorder.hpp" />
+    <ClCompile Include="profiles.ixx" />
+    <ClCompile Include="recorder.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="player.cpp" />

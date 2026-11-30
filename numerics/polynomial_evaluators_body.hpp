@@ -1,13 +1,4 @@
-#pragma once
-
-#include "numerics/polynomial_evaluators.hpp"
-
-#include <cstddef>
-#include <tuple>
-
-#include "base/bits.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/wide.hpp"
+// Body of link:numerics/polynomial_evaluators.ixx
 
 namespace principia {
 namespace numerics {

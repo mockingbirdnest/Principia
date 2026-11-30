@@ -1,20 +1,17 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.astronomy.frames;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.r3_element;
+import principia.geometry.space;
+import principia.numerics.polynomial_in_чебышёв_basis;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=EvaluatePolynomialInЧебышёвBasis  // NOLINT(whitespace/line_length)
-
-#include <array>
-#include <random>
-#include <sstream>
-#include <string>
-#include <vector>
-
-#include "astronomy/frames.hpp"
-#include "benchmark/benchmark.h"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/space.hpp"
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace numerics {

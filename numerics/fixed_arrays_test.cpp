@@ -1,17 +1,19 @@
-#include "numerics/fixed_arrays.hpp"
+// Test for link:numerics/fixed_arrays.ixx
 
-#include <utility>
+import std;
 
-#include "base/algebra.hpp"
-#include "geometry/complexification.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/hilbert.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/transposed_view.hpp"
-#include "quantities/quantities.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.algebra;
+import principia.geometry.complexification;
+import principia.geometry.frame;
+import principia.geometry.hilbert;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.transposed_view;
+import principia.quantities.quantities;
 
 namespace principia {
 namespace numerics {

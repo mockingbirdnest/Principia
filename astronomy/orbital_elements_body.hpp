@@ -1,26 +1,4 @@
-#pragma once
-
-#include "astronomy/orbital_elements.hpp"
-
-#include <algorithm>
-#include <thread>
-#include <utility>
-#include <vector>
-
-#include "absl/strings/str_cat.h"
-#include "base/algebra.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For RETURN_IF_ERROR.
-#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
-#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/angle_reduction.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/quadrature.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "quantities/si.hpp"
+// Body of link:astronomy/orbital_elements.ixx
 
 namespace principia {
 namespace astronomy {

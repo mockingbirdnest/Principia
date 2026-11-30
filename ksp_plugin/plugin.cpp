@@ -1,55 +1,42 @@
-#include "ksp_plugin/plugin.hpp"
+module principia.ksp_plugin.plugin;
 
-#include <algorithm>
-#include <cstdint>
-#include <functional>
-#include <ios>
-#include <iterator>
-#include <list>
-#include <map>
-#include <memory>
-#include <optional>
-#include <string>
-#include <string_view>
-#include <thread>
-#include <tuple>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/container/flat_hash_map.h"
-#include "absl/container/flat_hash_set.h"
-#include "absl/hash/internal/city.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "astronomy/solar_system_fingerprints.hpp"
-#include "astronomy/stabilize_ksp.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/flags.hpp"
-#include "base/hexadecimal.hpp"
-#include "base/macros.hpp"  // 🧙 For NAMED.
-#include "base/map_util.hpp"
-#include "base/serialization.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/identity.hpp"
-#include "geometry/permutation.hpp"
-#include "geometry/space_transformations.hpp"
-#include "google/protobuf/repeated_field.h"
-#include "ksp_plugin/equator_relevance_threshold.hpp"
-#include "ksp_plugin/integrators.hpp"
-#include "ksp_plugin/part.hpp"
-#include "ksp_plugin/part_subsets.hpp"  // 🧙 For Subset<Part>.
-#include "physics/barycentric_rotating_reference_frame.hpp"
-#include "physics/body_centred_body_direction_reference_frame.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/body_surface_frame_field.hpp"
-#include "physics/body_surface_reference_frame.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/reference_frame.hpp"
-#include "physics/rotating_pulsating_reference_frame.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/parser.hpp"
+import "absl/container/flat_hash_map.h";
+import "absl/container/flat_hash_set.h";
+import "absl/hash/internal/city.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "base/macros.hpp";  // 🧙 For NAMED.
+import "google/protobuf/repeated_field.h";
+
+import principia.astronomy.solar_system_fingerprints;
+import principia.astronomy.stabilize_ksp;
+import principia.astronomy.time_scales;
+import principia.base.flags;
+import principia.base.hexadecimal;
+import principia.base.map_util;
+import principia.base.serialization;
+import principia.geometry.frame;
+import principia.geometry.identity;
+import principia.geometry.permutation;
+import principia.geometry.space_transformations;
+import principia.ksp_plugin.equator_relevance_threshold;
+import principia.ksp_plugin.integrators;
+import principia.ksp_plugin.part;
+import principia.ksp_plugin.part_subsets;  // 🧙 For Subset<Part>.
+import principia.physics.barycentric_rotating_reference_frame;
+import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.body_surface_frame_field;
+import principia.physics.body_surface_reference_frame;
+import principia.physics.discrete_trajectory;
+import principia.physics.reference_frame;
+import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.solar_system;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.parser;
 
 namespace principia {
 namespace ksp_plugin {

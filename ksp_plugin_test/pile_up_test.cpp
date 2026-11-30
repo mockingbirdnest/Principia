@@ -1,46 +1,41 @@
-#include "ksp_plugin/pile_up.hpp"
+// Test for link:ksp_plugin/pile_up.ixx
 
-#include <algorithm>
-#include <cmath>
-#include <cstdint>
-#include <cstdlib>
-#include <limits>
-#include <memory>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "astronomy/epoch.hpp"
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/integrators.hpp"
-#include "ksp_plugin/part.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory_segment_iterator.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/mock_ephemeris.hpp"
-#include "physics/rigid_motion.hpp"
-#include "physics/tensors.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/matchers.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.astronomy.epoch;
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.quaternion;
+import principia.geometry.space;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.methods;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.integrators;
+import principia.ksp_plugin.part;
+import principia.ksp_plugin.pile_up;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.ephemeris;
+import principia.physics.massive_body;
+import principia.physics.mock_ephemeris;
+import principia.physics.rigid_motion;
+import principia.physics.tensors;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.componentwise;
 
 namespace principia {
 namespace ksp_plugin {

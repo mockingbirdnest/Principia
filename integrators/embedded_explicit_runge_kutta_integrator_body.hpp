@@ -1,21 +1,4 @@
-#pragma once
-
-#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
-
-#include <algorithm>
-#include <cmath>
-#include <ctime>
-#include <memory>
-#include <optional>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/for_all_of.hpp"
-#include "geometry/sign.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:integrators/embedded_explicit_runge_kutta_integrator.ixx
 
 namespace principia {
 namespace integrators {

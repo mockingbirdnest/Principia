@@ -1,37 +1,38 @@
-#include "physics/rotating_pulsating_reference_frame.hpp"
+// Test for link:physics/rotating_pulsating_reference_frame.ixx
 
-#include <memory>
-#include <utility>
+import std;
 
-#include "absl/hash/hash_testing.h"
-#include "absl/status/status.h"
-#include "astronomy/epoch.hpp"
-#include "astronomy/frames.hpp"
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/explicit_runge_kutta_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/reference_frame_key.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/solar_system_factory.hpp"
+import "absl/hash/hash_testing.h";
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.epoch;
+import principia.astronomy.frames;
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.explicit_runge_kutta_integrator;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.massive_body;
+import principia.physics.massless_body;
+import principia.physics.reference_frame_key;
+import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.solar_system;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.solar_system_factory;
 
 namespace principia {
 namespace physics {

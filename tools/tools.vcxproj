@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{873680B3-2406-4A30-9EE7-569E9B9DA661}</ProjectGuid>
@@ -25,9 +25,9 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generate_configuration.hpp" />
-    <ClInclude Include="generate_kopernicus.hpp" />
-    <ClInclude Include="generate_profiles.hpp" />
-    <ClInclude Include="journal_proto_processor.hpp" />
+    <ClCompile Include="generate_configuration.ixx" />
+    <ClCompile Include="generate_kopernicus.ixx" />
+    <ClCompile Include="generate_profiles.ixx" />
+    <ClCompile Include="journal_proto_processor.ixx" />
   </ItemGroup>
 </Project>

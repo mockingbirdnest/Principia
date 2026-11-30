@@ -1,8 +1,4 @@
-#pragma once
-
-#include "numerics/combinatorics.hpp"
-
-#include <cstdint>
+// Body of link:numerics/combinatorics.ixx
 
 namespace principia {
 namespace numerics {

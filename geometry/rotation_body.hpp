@@ -1,13 +1,4 @@
-#pragma once
-
-#include "geometry/rotation.hpp"
-
-#include <algorithm>
-
-#include "base/traits.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/rotation.ixx
 
 namespace principia {
 namespace geometry {

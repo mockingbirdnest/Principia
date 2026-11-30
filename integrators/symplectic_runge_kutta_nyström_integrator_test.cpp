@@ -1,34 +1,29 @@
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
+// Test for link:integrators/symplectic_runge_kutta_nyström_integrator.ixx
 
-#include <algorithm>
-#include <cmath>
-#include <cstddef>
-#include <functional>
-#include <ostream>
-#include <utility>
-#include <vector>
-#include <string>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/integration.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/statistics.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.geometry.instant;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.numerics.elementary_functions;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.integration;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.statistics;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace integrators {

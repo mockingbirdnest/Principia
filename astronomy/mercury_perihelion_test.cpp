@@ -1,28 +1,29 @@
-#include <memory>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "astronomy/frames.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.frames;
+import principia.astronomy.time_scales;
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.massive_body;
+import principia.physics.solar_system;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace astronomy {

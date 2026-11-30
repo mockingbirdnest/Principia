@@ -1,25 +1,4 @@
-#pragma once
-
-#include "physics/apsides.hpp"
-
-#include <algorithm>
-#include <list>
-#include <optional>
-#include <vector>
-
-#include "base/algebra.hpp"
-#include "base/array.hpp"
-#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/space.hpp"
-#include "numerics/approximation.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/hermite3.hpp"
-#include "numerics/root_finders.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/apsides.ixx
 
 namespace principia {
 namespace physics {

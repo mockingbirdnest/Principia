@@ -1,11 +1,4 @@
-#pragma once
-
-#include "testing_utilities/numerics_matchers.hpp"
-
-#include <ostream>
-#include <utility>
-
-#include "testing_utilities/numerics.hpp"
+// Body of link:testing_utilities/numerics_matchers.ixx
 
 namespace principia {
 namespace testing_utilities {

@@ -1,62 +1,55 @@
-#include "physics/ephemeris.hpp"
+// Test for link:physics/ephemeris.ixx
 
-#include <algorithm>
-#include <cmath>
-#include <limits>
-#include <memory>
-#include <optional>
-#include <random>
-#include <set>
-#include <string>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "astronomy/frames.hpp"
-#include "base/algebra.hpp"
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/space.hpp"
-#include "gipfeli/gipfeli.h"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "mathematica/logger.hpp"
-#include "mathematica/mathematica.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/apsides.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/oblate_body.hpp"
-#include "physics/rotating_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/physics.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "gipfeli/gipfeli.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/physics.pb.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.astronomy.frames;
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.geometry.barycentre_calculator;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.space;
+import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.mathematica.logger;
+import principia.mathematica.mathematica;
+import principia.numerics.elementary_functions;
+import principia.physics.apsides;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.massive_body;
+import principia.physics.massless_body;
+import principia.physics.oblate_body;
+import principia.physics.rotating_body;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace physics {

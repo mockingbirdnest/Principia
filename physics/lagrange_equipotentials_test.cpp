@@ -1,36 +1,36 @@
-#include "physics/lagrange_equipotentials.hpp"
+// Test for link:physics/lagrange_equipotentials.ixx
 
-#include <cstdint>
-#include <memory>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "mathematica/logger.hpp"
-#include "mathematica/mathematica.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/body_centred_body_direction_reference_frame.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/rotating_pulsating_reference_frame.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/solar_system_factory.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.not_null;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.mathematica.logger;
+import principia.mathematica.mathematica;
+import principia.numerics.elementary_functions;
+import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.lagrange_equipotentials;
+import principia.physics.massless_body;
+import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.solar_system;
+import principia.quantities.named_quantities;
+import principia.quantities.si;
+import principia.testing_utilities.solar_system_factory;
 
 namespace principia {
 namespace physics {

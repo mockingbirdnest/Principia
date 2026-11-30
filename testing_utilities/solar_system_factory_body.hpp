@@ -1,14 +1,4 @@
-#pragma once
-
-#include <cctype>
-#include <memory>
-#include <set>
-#include <string>
-#include <vector>
-
-#include "base/map_util.hpp"
-
-#include "testing_utilities/solar_system_factory.hpp"
+// Body of link:testing_utilities/solar_system_factory.ixx
 
 namespace principia {
 namespace testing_utilities {

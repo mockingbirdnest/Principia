@@ -1,26 +1,27 @@
-#include "numerics/double_precision.hpp"
+// Test for link:numerics/double_precision.ixx
 
-#include <limits>
-#include <random>
+import std;
 
-#include "base/algebra.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/point.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fma.hpp"
-#include "numerics/m128d.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.algebra;
+import principia.geometry.frame;
+import principia.geometry.point;
+import principia.geometry.r3_element;
+import principia.geometry.space;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fma;
+import principia.numerics.m128d;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 #define PRINCIPIA_USE_IACA 0
 #if PRINCIPIA_USE_IACA
-#include "intel/iacaMarks.h"
+import "intel/iacaMarks.h";
 #endif
 
 namespace principia {

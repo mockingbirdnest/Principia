@@ -1,18 +1,19 @@
-#include "ksp_plugin/equator_relevance_threshold.hpp"
+// Test for link:ksp_plugin/equator_relevance_threshold.ixx
 
-#include <memory>
-#include <string>
+import std;
 
-#include "base/not_null.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "ksp_plugin/frames.hpp"
-#include "physics/rotating_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/quantities.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.not_null;
+import principia.ksp_plugin.equator_relevance_threshold;
+import principia.ksp_plugin.frames;
+import principia.physics.rotating_body;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.quantities;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
 
 namespace principia {
 namespace ksp_plugin {

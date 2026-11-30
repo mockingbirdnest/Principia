@@ -1,20 +1,19 @@
-#include "tools/generate_kopernicus.hpp"
+module principia.tools.generate_kopernicus;
 
-#include <filesystem>
-#include <map>
-#include <string>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/frames.hpp"
-#include "base/map_util.hpp"
-#include "numerics/angle_reduction.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/parser.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.astronomy.frames;
+import principia.base.map_util;
+import principia.numerics.angle_reduction;
+import principia.physics.kepler_orbit;
+import principia.physics.solar_system;
+import principia.quantities.named_quantities;
+import principia.quantities.parser;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace tools {

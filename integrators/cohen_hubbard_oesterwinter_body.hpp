@@ -1,6 +1,4 @@
-#pragma once
-
-#include "integrators/cohen_hubbard_oesterwinter.hpp"
+// Body of link:integrators/cohen_hubbard_oesterwinter.ixx
 
 namespace principia {
 namespace integrators {

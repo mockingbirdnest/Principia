@@ -1,10 +1,11 @@
+import "benchmark/benchmark.h";
+
+import principia.benchmarks.quantities;
+import principia.quantities.named_quantities;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=DiscreteCosine  // NOLINT(whitespace/line_length)
 
 #include<vector>
-
-#include "benchmark/benchmark.h"
-#include "benchmarks/quantities.hpp"
-#include "quantities/named_quantities.hpp"
 
 namespace principia {
 namespace quantities {

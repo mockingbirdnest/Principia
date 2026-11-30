@@ -1,18 +1,4 @@
-#pragma once
-
-#include "mathematica/local_error_analysis.hpp"
-
-#include <filesystem>
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "astronomy/solar_system_fingerprints.hpp"
-#include "astronomy/stabilize_ksp.hpp"
-#include "base/file.hpp"
-#include "mathematica/mathematica.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/massive_body.hpp"
+// Body of link:mathematica/local_error_analysis.ixx
 
 namespace principia {
 namespace mathematica {

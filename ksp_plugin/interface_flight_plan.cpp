@@ -1,35 +1,35 @@
-#include "ksp_plugin/interface.hpp"
+module principia.ksp_plugin.interface_flight_plan;
 
-#include <iterator>
-#include <vector>
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/permutation.hpp"
-#include "geometry/r3_element.hpp"
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/flight_plan.hpp"
-#include "ksp_plugin/flight_plan_optimization_driver.hpp"
-#include "ksp_plugin/flight_plan_optimizer.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/iterators.hpp"
-#include "ksp_plugin/renderer.hpp"
-#include "ksp_plugin/vessel.hpp"
-#include "physics/apsides.hpp"
-#include "physics/barycentric_rotating_reference_frame.hpp"
-#include "physics/body_centred_body_direction_reference_frame.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/body_surface_reference_frame.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "physics/rigid_reference_frame.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.geometry.orthogonal_map;
+import principia.geometry.permutation;
+import principia.geometry.r3_element;
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.flight_plan;
+import principia.ksp_plugin.flight_plan_optimization_driver;
+import principia.ksp_plugin.flight_plan_optimizer;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.interface;
+import principia.ksp_plugin.iterators;
+import principia.ksp_plugin.renderer;
+import principia.ksp_plugin.vessel;
+import principia.physics.apsides;
+import principia.physics.barycentric_rotating_reference_frame;
+import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.body_surface_reference_frame;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.rigid_reference_frame;
+import principia.quantities.constants;
+import principia.quantities.si;
 
 namespace principia {
 namespace interface {

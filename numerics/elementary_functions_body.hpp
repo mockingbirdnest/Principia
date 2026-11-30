@@ -1,18 +1,4 @@
-#pragma once
-
-#include "numerics/elementary_functions.hpp"
-
-#include <immintrin.h>
-
-#include <cmath>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/traits.hpp"
-#include "numerics/cbrt.hpp"
-#include "numerics/fma.hpp"
-#include "numerics/next.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/elementary_functions.ixx
 
 namespace principia {
 namespace numerics {

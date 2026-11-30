@@ -28,15 +28,15 @@
     <MASM Include="reference_functions.asm" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="dependencies.hpp" />
+    <ClCompile Include="dependencies.ixx" />
     <ClInclude Include="dependencies_body.hpp" />
-    <ClInclude Include="flag_parsing.hpp" />
-    <ClInclude Include="latency_distribution_table.hpp" />
+    <ClCompile Include="flag_parsing.ixx" />
+    <ClCompile Include="latency_distribution_table.ixx" />
     <ClInclude Include="microarchitectures_body.hpp" />
-    <ClInclude Include="nanobenchmark.hpp" />
+    <ClCompile Include="nanobenchmark.ixx" />
     <ClInclude Include="nanobenchmark_body.hpp" />
-    <ClInclude Include="performance_settings_controller.hpp" />
-    <ClInclude Include="microarchitectures.hpp" />
+    <ClCompile Include="performance_settings_controller.ixx" />
+    <ClCompile Include="microarchitectures.ixx" />
   </ItemGroup>
   <ImportGroup Label="ExtensionTargets">
     <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />

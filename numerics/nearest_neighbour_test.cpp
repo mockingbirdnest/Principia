@@ -1,16 +1,17 @@
-#include "numerics/nearest_neighbour.hpp"
+// Test for link:numerics/nearest_neighbour.ixx
 
-#include <random>
-#include <vector>
+import std;
 
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.numerics.nearest_neighbour;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace numerics {

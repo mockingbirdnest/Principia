@@ -1,11 +1,9 @@
-#include "physics/protector.hpp"
+module principia.physics.protector;
 
-#include <optional>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
+import "absl/log/check.h";
+import "absl/log/log.h";
 
 namespace principia {
 namespace physics {

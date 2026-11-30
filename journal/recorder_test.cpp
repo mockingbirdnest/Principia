@@ -1,18 +1,17 @@
-#include "journal/recorder.hpp"
+// Test for link:journal/recorder.ixx
 
-#include <filesystem>
-#include <memory>
-#include <string>
-#include <vector>
+import std;
 
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_MSVC.
-#include "base/version.hpp"
-#include "gtest/gtest.h"
-#include "journal/method.hpp"
-#include "journal/player.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/plugin.hpp"
-#include "serialization/journal.pb.h"
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
+import "gtest/gtest.h";
+import "serialization/journal.pb.h";
+
+import principia.base.version;
+import principia.journal.method;
+import principia.journal.player;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.journal.recorder;
+import principia.ksp_plugin.plugin;
 
 namespace principia {
 namespace journal {

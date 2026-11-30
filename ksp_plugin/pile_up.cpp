@@ -1,28 +1,22 @@
-#include "ksp_plugin/pile_up.hpp"
+module principia.ksp_plugin.pile_up;
 
-#include <functional>
-#include <future>
-#include <iterator>
-#include <list>
-#include <optional>
-#include <memory>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/synchronization/mutex.h"
-#include "base/map_util.hpp"
-#include "geometry/identity.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/signature.hpp"
-#include "geometry/space.hpp"
-#include "ksp_plugin/integrators.hpp"
-#include "ksp_plugin/part.hpp"
-#include "numerics/davenport_q_method.hpp"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/synchronization/mutex.h";
+
+import principia.base.map_util;
+import principia.geometry.identity;
+import principia.geometry.orthogonal_map;
+import principia.geometry.quaternion;
+import principia.geometry.rotation;
+import principia.geometry.signature;
+import principia.geometry.space;
+import principia.ksp_plugin.integrators;
+import principia.ksp_plugin.part;
+import principia.numerics.davenport_q_method;
+import principia.quantities.si;
 
 namespace principia {
 namespace ksp_plugin {

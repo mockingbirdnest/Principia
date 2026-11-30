@@ -1,49 +1,42 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.astronomy.frames;
+import principia.astronomy.stabilize_ksp;
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.base.thread_pool;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.identity;
+import principia.geometry.instant;
+import principia.geometry.quaternion;
+import principia.geometry.rotation;
+import principia.geometry.space;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.ksp_plugin.frames;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.massless_body;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.bipm;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.solar_system_factory;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=Ephemeris                                                                     // NOLINT(whitespace/line_length)
-
-#include <cmath>
-#include <cstdint>
-#include <future>
-#include <limits>
-#include <list>
-#include <memory>
-#include <sstream>
-#include <string>
-#include <vector>
-
-#include "astronomy/frames.hpp"
-#include "astronomy/stabilize_ksp.hpp"
-#include "base/algebra.hpp"
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "base/thread_pool.hpp"
-#include "benchmark/benchmark.h"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/identity.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/bipm.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/solar_system_factory.hpp"
 
 namespace principia {
 namespace physics {

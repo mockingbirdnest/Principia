@@ -1,26 +1,24 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.numerics.elementary_functions;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.integration;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=5 --benchmark_filter=SymplecticRungeKuttaNyströmIntegratorSolveHarmonicOscillator                                                                                                                 // NOLINT(whitespace/line_length)
 
 #define GLOG_NO_ABBREVIATED_SEVERITIES
-
-#include <algorithm>
-#include <functional>
-#include <sstream>
-#include <vector>
-
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "benchmark/benchmark.h"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/integration.hpp"
 
 namespace principia {
 namespace integrators {

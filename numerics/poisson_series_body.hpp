@@ -1,17 +1,4 @@
-#pragma once
-
-#include "numerics/poisson_series.hpp"
-
-#include <algorithm>
-#include <functional>
-#include <map>
-#include <optional>
-#include <utility>
-#include <vector>
-
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/poisson_series.ixx
 
 namespace principia {
 namespace numerics {

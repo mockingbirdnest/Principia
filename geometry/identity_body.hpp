@@ -1,8 +1,4 @@
-#pragma once
-
-#include "geometry/identity.hpp"
-
-#include "geometry/orthogonal_map.hpp"
+// Body of link:geometry/identity.ixx
 
 namespace principia {
 namespace geometry {

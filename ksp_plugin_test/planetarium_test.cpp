@@ -1,3 +1,58 @@
+// Test for link:ksp_plugin/planetarium.ixx
+
+import std;
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.not_null;
+import principia.base.serialization;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.perspective;
+import principia.geometry.rotation;
+import principia.geometry.sign;
+import principia.geometry.signature;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.integrators.embedded_explicit_runge_kutta_integrator;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.planetarium;
+import principia.numerics.elementary_functions;
+import principia.numerics.quadrature;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.ephemeris;
+import principia.physics.equipotential;
+import principia.physics.lagrange_equipotentials;
+import principia.physics.massive_body;
+import principia.physics.mock_continuous_trajectory;
+import principia.physics.mock_ephemeris;
+import principia.physics.mock_rigid_reference_frame;
+import principia.physics.rigid_motion;
+import principia.physics.rigid_reference_frame;
+import principia.physics.rotating_body;
+import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.solar_system;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.discrete_trajectory_factories;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.serialization;
+import principia.testing_utilities.vanishes_before;
+
 // Referencing `SolarSystemFactory` in this code to obtain the names of the
 // celestials causes MSVC to fail with "error C1202: recursive type or function
 // dependency context too complex".
@@ -6,66 +61,8 @@
                                 _MSC_FULL_VER == 194'435'222 || \
                                 _MSC_FULL_VER == 194'435'224)
 
-#include "ksp_plugin/planetarium.hpp"
-
-#include <algorithm>
-#include <cstdint>
-#include <functional>
-#include <limits>
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_MSVC.
-#include "base/not_null.hpp"
-#include "base/serialization.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/perspective.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/signature.hpp"
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/quadrature.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/equipotential.hpp"
-#include "physics/lagrange_equipotentials.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/mock_continuous_trajectory.hpp"
-#include "physics/mock_ephemeris.hpp"
-#include "physics/mock_rigid_reference_frame.hpp"
-#include "physics/rigid_motion.hpp"
-#include "physics/rigid_reference_frame.hpp"
-#include "physics/rotating_body.hpp"
-#include "physics/rotating_pulsating_reference_frame.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/discrete_trajectory_factories.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/serialization.hpp"
-#include "testing_utilities/vanishes_before.hpp"
 #if PRINCIPIA_COMPILER_MSVC_HANDLES_SOLAR_SYSTEM_FACTORY
-#include "testing_utilities/solar_system_factory.hpp"
+import "testing_utilities/solar_system_factory.hpp";
 #endif
 
 namespace principia {

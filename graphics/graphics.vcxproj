@@ -5,9 +5,9 @@
     <RootNamespace>graphics</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <ClInclude Include="graph.hpp" />
+    <ClCompile Include="graph.ixx" />
     <ClInclude Include="graph_body.hpp" />
-    <ClInclude Include="colours.hpp" />
+    <ClCompile Include="colours.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="graph_test.cpp" />

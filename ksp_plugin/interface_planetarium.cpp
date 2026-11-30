@@ -1,27 +1,28 @@
-#include "ksp_plugin/interface.hpp"
+module principia.ksp_plugin.interface_planetarium;
 
-#include <algorithm>
-#include <limits>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/die_if_null.h"
-#include "absl/log/log.h"
-#include "geometry/affine_map.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/perspective.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space_transformations.hpp"
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/planetarium.hpp"
-#include "ksp_plugin/renderer.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "physics/trajectory_view.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/die_if_null.h";
+import "absl/log/log.h";
+
+import principia.geometry.affine_map;
+import principia.geometry.grassmann;
+import principia.geometry.orthogonal_map;
+import principia.geometry.perspective;
+import principia.geometry.rotation;
+import principia.geometry.space_transformations;
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.interface;
+import principia.ksp_plugin.planetarium;
+import principia.ksp_plugin.renderer;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.trajectory_view;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace interface {

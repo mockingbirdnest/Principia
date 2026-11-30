@@ -1,23 +1,25 @@
-#include "numerics/global_optimization.hpp"
+// Test for link:numerics/global_optimization.ixx
 
-#include <optional>
+import std;
 
-#include "base/algebra.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/optimization_test_functions.hpp"
+import "gtest/gtest.h";
+
+import principia.base.algebra;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.global_optimization;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.optimization_test_functions;
 
 namespace principia {
 namespace numerics {

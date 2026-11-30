@@ -1,8 +1,4 @@
-#pragma once
-
-#include "quantities/dimensions.hpp"
-
-#include "base/not_constructible.hpp"
+// Body of link:quantities/dimensions.ixx
 
 namespace principia {
 namespace quantities {

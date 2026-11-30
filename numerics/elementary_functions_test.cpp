@@ -1,21 +1,23 @@
-#include "numerics/elementary_functions.hpp"
+// Test for link:numerics/elementary_functions.ixx
 
-#include <cmath>
+import std;
 
-#include "base/cpuid.hpp"
-#include "gtest/gtest.h"
-#include "numerics/fma.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "quantities/uk.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gtest/gtest.h";
+
+import principia.base.cpuid;
+import principia.numerics.elementary_functions;
+import principia.numerics.fma;
+import principia.quantities.astronomy;
+import principia.quantities.constants;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.quantities.uk;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace numerics {

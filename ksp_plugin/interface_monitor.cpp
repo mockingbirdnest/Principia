@@ -1,15 +1,13 @@
-#include "ksp_plugin/interface.hpp"
+module principia.ksp_plugin.interface_monitor;
 
-#include <algorithm>
-#include <array>
-#include <chrono>
-#include <string>
-#include <type_traits>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.ksp_plugin.interface;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace interface {

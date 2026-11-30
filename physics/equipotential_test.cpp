@@ -1,42 +1,38 @@
-#include "physics/equipotential.hpp"
+// Test for link:physics/equipotential.ixx
 
-#include <array>
-#include <cstdint>
-#include <functional>
-#include <memory>
-#include <string>
-#include <string_view>
-#include <vector>
+import std;
 
-#include "absl/strings/str_cat.h"
-#include "astronomy/stabilize_ksp.hpp"
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/plane.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "mathematica/logger.hpp"
-#include "mathematica/mathematica.hpp"
-#include "physics/body_centred_body_direction_reference_frame.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/reference_frame.hpp"
-#include "physics/rotating_pulsating_reference_frame.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/solar_system_factory.hpp"
+import "absl/strings/str_cat.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.astronomy.stabilize_ksp;
+import principia.base.not_null;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.plane;
+import principia.geometry.rotation;
+import principia.geometry.space;
+import principia.integrators.embedded_explicit_runge_kutta_integrator;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.mathematica.logger;
+import principia.mathematica.mathematica;
+import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.ephemeris;
+import principia.physics.equipotential;
+import principia.physics.reference_frame;
+import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.solar_system;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.solar_system_factory;
 
 namespace principia {
 namespace physics {

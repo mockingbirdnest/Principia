@@ -1,29 +1,28 @@
-#include "physics/discrete_trajectory_segment.hpp"
+// Test for link:physics/discrete_trajectory_segment.ixx
 
-#include <algorithm>
-#include <iterator>
-#include <memory>
-#include <vector>
+import std;
 
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_USE_AVX.
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory_segment_iterator.hpp"
-#include "physics/discrete_trajectory_types.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/discrete_trajectory_factories.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics_matchers.hpp"
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_USE_AVX.
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory_segment;
+import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory_types;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.discrete_trajectory_factories;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace physics {

@@ -1,13 +1,12 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.base.multiprecision;
+import principia.numerics.fixed_arrays;
+import principia.numerics.lattices;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=LatticesBenchmark  // NOLINT(whitespace/line_length)
-
-#include <array>
-#include <cstdint>
-#include <random>
-
-#include "base/multiprecision.hpp"
-#include "benchmark/benchmark.h"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/lattices.hpp"
 
 namespace principia {
 namespace numerics {

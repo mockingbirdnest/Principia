@@ -1,10 +1,4 @@
-#pragma once
-
-#include "physics/reference_frame_key.hpp"
-
-#include <cstddef>
-#include <memory>
-#include <utility>
+// Body of link:physics/reference_frame_key.ixx
 
 namespace principia {
 namespace physics {

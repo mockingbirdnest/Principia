@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -14,207 +14,207 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="not_null.hpp">
+    <ClCompile Include="not_null.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="not_null_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="unique_ptr_logging.hpp">
+    <ClCompile Include="unique_ptr_logging.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="unique_ptr_logging_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="macros.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="mappable.hpp">
+    <ClCompile Include="mappable.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="fingerprint2011.hpp">
+    </ClCompile>
+    <ClCompile Include="fingerprint2011.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="hexadecimal.hpp">
+    </ClCompile>
+    <ClCompile Include="hexadecimal.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="hexadecimal_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="monostable.hpp">
+    <ClCompile Include="monostable.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="monostable_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="map_util.hpp">
+    <ClCompile Include="map_util.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="pull_serializer.hpp">
+    </ClCompile>
+    <ClCompile Include="pull_serializer.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="pull_serializer_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="push_deserializer.hpp">
+    <ClCompile Include="push_deserializer.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="push_deserializer_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="array.hpp">
+    <ClCompile Include="array.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="array_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="get_line.hpp">
+    <ClCompile Include="get_line.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="get_line_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="disjoint_sets.hpp">
+    <ClCompile Include="disjoint_sets.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="disjoint_sets_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="bundle.hpp">
+    <ClCompile Include="bundle.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mod.hpp">
+    </ClCompile>
+    <ClCompile Include="mod.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="not_constructible.hpp">
+    </ClCompile>
+    <ClCompile Include="not_constructible.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="function.hpp">
+    </ClCompile>
+    <ClCompile Include="function.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="function_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="file.hpp">
+    <ClCompile Include="file.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="file_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="optional_serialization.hpp">
+    <ClCompile Include="optional_serialization.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="version.hpp">
+    </ClCompile>
+    <ClCompile Include="version.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="thread_pool.hpp">
+    </ClCompile>
+    <ClCompile Include="thread_pool.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="thread_pool_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="ranges.hpp">
+    <ClCompile Include="ranges.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="ranges_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="sink_source.hpp">
+    <ClCompile Include="sink_source.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="sink_source_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="base32768.hpp">
+    <ClCompile Include="base32768.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="base32768_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="serialization.hpp">
+    <ClCompile Include="serialization.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="serialization_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="encoder.hpp">
+    <ClCompile Include="encoder.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="base64.hpp">
+    </ClCompile>
+    <ClCompile Include="base64.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="base64_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="graveyard.hpp">
+    <ClCompile Include="graveyard.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="graveyard_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="constant_function.hpp">
+    <ClCompile Include="constant_function.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="tags.hpp">
+    </ClCompile>
+    <ClCompile Include="tags.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="traits.hpp">
+    </ClCompile>
+    <ClCompile Include="traits.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="flags.hpp">
+    </ClCompile>
+    <ClCompile Include="flags.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="zfp_compressor.hpp">
+    </ClCompile>
+    <ClCompile Include="zfp_compressor.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="zfp_compressor_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="bits.hpp">
+    <ClCompile Include="bits.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="bits_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="malloc_allocator.hpp">
+    <ClCompile Include="malloc_allocator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="macos_allocator_replacement.hpp">
+    </ClCompile>
+    <ClCompile Include="macos_allocator_replacement.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="cpuid.hpp">
+    </ClCompile>
+    <ClCompile Include="cpuid.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="status_utilities.hpp">
+    </ClCompile>
+    <ClCompile Include="status_utilities.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="recurring_thread.hpp">
+    </ClCompile>
+    <ClCompile Include="recurring_thread.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="recurring_thread_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="for_all_of.hpp">
+    <ClCompile Include="for_all_of.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="for_all_of_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="push_pull_callback.hpp">
+    <ClCompile Include="push_pull_callback.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="push_pull_callback_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="concepts.hpp">
+    <ClCompile Include="concepts.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="multiprecision.hpp">
+    </ClCompile>
+    <ClCompile Include="multiprecision.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="algebra.hpp">
+    </ClCompile>
+    <ClCompile Include="algebra.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="algebra_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -224,15 +224,15 @@
     <ClInclude Include="stoppable_thread_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="file_log_sink.hpp">
+    <ClCompile Include="file_log_sink.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="string_log_sink.hpp">
+    </ClCompile>
+    <ClCompile Include="string_log_sink.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="reanimator.hpp">
+    </ClCompile>
+    <ClCompile Include="reanimator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="reanimator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>

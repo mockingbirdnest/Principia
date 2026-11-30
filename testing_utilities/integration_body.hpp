@@ -1,12 +1,4 @@
-#pragma once
-
-#include "testing_utilities/integration.hpp"
-
-#include <vector>
-
-#include "astronomy/epoch.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:testing_utilities/integration.ixx
 
 namespace principia {
 namespace testing_utilities {

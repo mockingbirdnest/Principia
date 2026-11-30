@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A3F94607-2666-408F-AF98-0E47D61C98BB}</ProjectGuid>
@@ -30,20 +30,20 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="celestial.hpp" />
-    <ClInclude Include="equator_relevance_threshold.hpp" />
-    <ClInclude Include="flight_plan_optimization_driver.hpp" />
-    <ClInclude Include="flight_plan_optimizer.hpp" />
-    <ClInclude Include="geometric_potential_plotter.hpp" />
-    <ClInclude Include="identification.hpp" />
-    <ClInclude Include="integrators.hpp" />
-    <ClInclude Include="iterators.hpp" />
+    <ClCompile Include="celestial.ixx" />
+    <ClCompile Include="equator_relevance_threshold.ixx" />
+    <ClCompile Include="flight_plan_optimization_driver.ixx" />
+    <ClCompile Include="flight_plan_optimizer.ixx" />
+    <ClCompile Include="geometric_potential_plotter.ixx" />
+    <ClCompile Include="identification.ixx" />
+    <ClCompile Include="integrators.ixx" />
+    <ClCompile Include="iterators.ixx" />
     <ClInclude Include="iterators_body.hpp" />
-    <ClInclude Include="orbit_analyser.hpp" />
-    <ClInclude Include="part_subsets.hpp" />
-    <ClInclude Include="pile_up.hpp" />
-    <ClInclude Include="flight_plan.hpp" />
-    <ClInclude Include="frames.hpp" />
+    <ClCompile Include="orbit_analyser.ixx" />
+    <ClCompile Include="part_subsets.ixx" />
+    <ClCompile Include="pile_up.ixx" />
+    <ClCompile Include="flight_plan.ixx" />
+    <ClCompile Include="frames.ixx" />
     <ClInclude Include="interface.generated.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
@@ -53,17 +53,17 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="interface_body.hpp" />
-    <ClInclude Include="manœuvre.hpp" />
+    <ClCompile Include="manœuvre.ixx" />
     <ClInclude Include="manœuvre_body.hpp" />
-    <ClInclude Include="part.hpp" />
-    <ClInclude Include="planetarium.hpp" />
+    <ClCompile Include="part.ixx" />
+    <ClCompile Include="planetarium.ixx" />
     <ClInclude Include="planetarium_body.hpp" />
-    <ClInclude Include="plugin.hpp" />
-    <ClInclude Include="interface.hpp" />
-    <ClInclude Include="plugin_reader.hpp" />
-    <ClInclude Include="renderer.hpp" />
+    <ClCompile Include="plugin.ixx" />
+    <ClCompile Include="interface.ixx" />
+    <ClCompile Include="plugin_reader.ixx" />
+    <ClCompile Include="renderer.ixx" />
     <ClInclude Include="resource.h" />
-    <ClInclude Include="vessel.hpp" />
+    <ClCompile Include="vessel.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="celestial.cpp" />

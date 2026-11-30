@@ -1,21 +1,12 @@
-#include "tools/journal_proto_processor.hpp"
+module principia.tools.journal_proto_processor;
 
-#include <algorithm>
-#include <cctype>
-#include <functional>
-#include <iostream>
-#include <map>
-#include <ranges>
-#include <set>
-#include <string>
-#include <string_view>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_MSVC.
-#include "google/protobuf/descriptor.pb.h"
-#include "serialization/journal.pb.h"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
+import "google/protobuf/descriptor.pb.h";
+import "serialization/journal.pb.h";
 
 namespace principia {
 namespace tools {

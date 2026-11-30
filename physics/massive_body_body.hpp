@@ -1,18 +1,4 @@
-#pragma once
-
-#include "physics/massive_body.hpp"
-
-#include <memory>
-#include <string>
-#include <utility>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "geometry/frame.hpp"
-#include "google/protobuf/descriptor.h"
-#include "physics/rotating_body.hpp"
-#include "quantities/constants.hpp"
-#include "serialization/geometry.pb.h"
+// Body of link:physics/massive_body.ixx
 
 namespace principia {
 namespace physics {

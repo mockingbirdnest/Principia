@@ -8,9 +8,9 @@
     <ClCompile />
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="accurate_table_generator.hpp" />
+    <ClCompile Include="accurate_table_generator.ixx" />
     <ClInclude Include="accurate_table_generator_body.hpp" />
-    <ClInclude Include="multiprecision.hpp" />
+    <ClCompile Include="multiprecision.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="accurate_table_generator_test.cpp" />

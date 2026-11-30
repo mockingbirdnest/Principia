@@ -1,10 +1,4 @@
-#pragma once
-
-#include "numerics/hermite2.hpp"
-
-#include <algorithm>
-#include <utility>
-#include <vector>
+// Body of link:numerics/hermite2.ixx
 
 namespace principia {
 namespace numerics {

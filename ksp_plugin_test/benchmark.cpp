@@ -1,23 +1,23 @@
-#include "ksp_plugin/plugin.hpp"
+module principia.ksp_plugin_test.benchmark;
 
-#include <cstdint>
-#include <cstring>
-#include <vector>
+import std;
 
-#include "base/pull_serializer.hpp"
-#include "base/serialization.hpp"
-#include "benchmark/benchmark.h"
-#include "gtest/gtest.h"
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/interface.hpp"  // 🧙 For interfacing functions.
-#include "ksp_plugin/iterators.hpp"
-#include "ksp_plugin/pile_up.hpp"
-#include "ksp_plugin_test/plugin_io.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/ksp_plugin.pb.h"
-#include "testing_utilities/serialization.hpp"
+import "benchmark/benchmark.h";
+import "gtest/gtest.h";
+import "serialization/ksp_plugin.pb.h";
+
+import principia.base.pull_serializer;
+import principia.base.serialization;
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.interface;  // 🧙 For interfacing functions.
+import principia.ksp_plugin.iterators;
+import principia.ksp_plugin.pile_up;
+import principia.ksp_plugin.plugin;
+import principia.ksp_plugin_test.plugin_io;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.serialization;
 
 namespace principia {
 namespace ksp_plugin {

@@ -1,11 +1,4 @@
-#pragma once
-
-#include "numerics/next.hpp"
-
-#include <limits>
-
-#include "numerics/log_b.hpp"
-#include "numerics/scale_b.hpp"
+// Body of link:numerics/next.ixx
 
 namespace principia {
 namespace numerics {

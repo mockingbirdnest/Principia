@@ -1,18 +1,15 @@
-#include "numerics/cbrt.hpp"
+// Test for link:numerics/cbrt.ixx
 
-#include <cfenv>
-#include <cmath>
-#include <immintrin.h>
-#include <random>
+import std;
 
-#include <limits>
+import "gmock/gmock.h";
+import "gtest/gtest.h";
 
-#include "base/cpuid.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/double_precision.hpp"
-#include "numerics/fma.hpp"
-#include "numerics/next.hpp"
+import principia.base.cpuid;
+import principia.numerics.cbrt;
+import principia.numerics.double_precision;
+import principia.numerics.fma;
+import principia.numerics.next;
 
 namespace principia {
 namespace numerics {

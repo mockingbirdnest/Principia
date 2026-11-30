@@ -1,20 +1,22 @@
-#include "geometry/rotation.hpp"
+// Test for link:geometry/rotation.ixx
 
-#include "geometry/frame.hpp"
-#include "geometry/identity.hpp"
-#include "geometry/permutation.hpp"
-#include "geometry/space.hpp"
-#include "geometry/symmetric_bilinear_form.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.frame;
+import principia.geometry.identity;
+import principia.geometry.permutation;
+import principia.geometry.rotation;
+import principia.geometry.space;
+import principia.geometry.symmetric_bilinear_form;
+import principia.numerics.elementary_functions;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace geometry {

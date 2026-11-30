@@ -1,22 +1,24 @@
-#include "geometry/point.hpp"
+// Test for link:geometry/point.ixx
 
-#include "astronomy/epoch.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/cpuid.hpp"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/fma.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/check_well_formedness.hpp"  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+import "testing_utilities/check_well_formedness.hpp";  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
+
+import principia.astronomy.epoch;
+import principia.astronomy.time_scales;
+import principia.base.cpuid;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.point;
+import principia.geometry.space;
+import principia.numerics.fma;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace geometry {

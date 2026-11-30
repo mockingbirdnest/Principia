@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/grassmann.hpp"
-
-#include <string>
-
-#include "base/not_constructible.hpp"
-#include "geometry/sign.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/grassmann.ixx
 
 namespace principia {
 namespace geometry {

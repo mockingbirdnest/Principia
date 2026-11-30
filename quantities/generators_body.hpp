@@ -1,11 +1,4 @@
-#pragma once
-
-#include "quantities/generators.hpp"
-
-#include <tuple>
-
-#include "base/not_constructible.hpp"
-#include "quantities/dimensions.hpp"
+// Body of link:quantities/generators.ixx
 
 namespace principia {
 namespace quantities {

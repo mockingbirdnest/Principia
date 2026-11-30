@@ -1,30 +1,27 @@
-#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
+// Test for link:integrators/embedded_explicit_runge_kutta_integrator.ixx
 
-#include <algorithm>
-#include <cstdint>
-#include <functional>
-#include <limits>
-#include <ostream>
-#include <vector>
+import std;
 
-#include "absl/status/status.h"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/integration.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.geometry.instant;
+import principia.integrators.embedded_explicit_runge_kutta_integrator;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.elementary_functions;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.integration;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace integrators {

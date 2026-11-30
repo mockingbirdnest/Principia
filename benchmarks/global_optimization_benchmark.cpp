@@ -1,42 +1,39 @@
+import std;
+
+import "absl/log/globals.h";
+import "absl/log/initialize.h";
+import "absl/strings/str_cat.h";
+import "benchmark/benchmark.h";
+
+import principia.astronomy.frames;
+import principia.astronomy.standard_product_3;
+import principia.base.algebra;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.numerics.elementary_functions;
+import principia.numerics.global_optimization;
+import principia.physics.body_surface_reference_frame;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.ephemeris;
+import principia.physics.oblate_body;
+import principia.physics.solar_system;
+import principia.physics.trajectory;
+import principia.quantities.astronomy;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.optimization_test_functions;
+
 // .\Release\x64\benchmarks.exe --benchmark_filter=MLSL --benchmark_repetitions=1  // NOLINT(whitespace/line_length)
-
-#include <algorithm>
-#include <cstdint>
-#include <limits>
-#include <memory>
-#include <vector>
-
-#include "absl/log/globals.h"
-#include "absl/log/initialize.h"
-#include "absl/strings/str_cat.h"
-#include "astronomy/frames.hpp"
-#include "astronomy/standard_product_3.hpp"
-#include "base/algebra.hpp"
-#include "benchmark/benchmark.h"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/global_optimization.hpp"
-#include "physics/body_surface_reference_frame.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/oblate_body.hpp"
-#include "physics/solar_system.hpp"
-#include "physics/trajectory.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/optimization_test_functions.hpp"
 
 namespace principia {
 namespace numerics {

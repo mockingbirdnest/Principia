@@ -1,21 +1,4 @@
-#pragma once
-
-#include "numerics/frequency_analysis.hpp"
-
-#include <algorithm>
-#include <functional>
-#include <utility>
-#include <vector>
-
-#include "absl/status/status.h"
-#include "base/tags.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/hilbert.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/matrix_computations.hpp"
-#include "numerics/poisson_series_basis.hpp"
-#include "numerics/root_finders.hpp"
-#include "numerics/unbounded_arrays.hpp"
+// Body of link:numerics/frequency_analysis.ixx
 
 namespace principia {
 namespace numerics {

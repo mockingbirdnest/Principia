@@ -1,11 +1,13 @@
-#include "physics/protector.hpp"
+// Test for link:physics/protector.ixx
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.instant;
+import principia.physics.protector;
+import principia.quantities.si;
 
 namespace principia {
 namespace physics {

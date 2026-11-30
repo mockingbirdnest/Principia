@@ -1,12 +1,14 @@
-#include "geometry/barycentre_calculator.hpp"
+// Test for link:geometry/barycentre_calculator.ixx
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gtest/gtest.h";
+
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.space;
+import principia.quantities.named_quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace geometry {

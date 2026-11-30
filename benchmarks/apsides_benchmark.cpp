@@ -1,32 +1,31 @@
+import std;
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "benchmark/benchmark.h";
+
+import principia.astronomy.frames;
+import principia.astronomy.standard_product_3;
+import principia.base.not_null;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.physics.apsides;
+import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.body_surface_reference_frame;
+import principia.physics.continuous_trajectory;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.ephemeris;
+import principia.physics.oblate_body;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=Apsides  // NOLINT(whitespace/line_length)
-
-#include <cstdint>
-#include <limits>
-#include <memory>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/frames.hpp"
-#include "astronomy/standard_product_3.hpp"
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "benchmark/benchmark.h"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "physics/apsides.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/body_surface_reference_frame.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/oblate_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace physics {

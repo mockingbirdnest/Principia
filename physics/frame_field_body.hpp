@@ -1,8 +1,4 @@
-#pragma once
-
-#include "physics/frame_field.hpp"
-
-#include <functional>
+// Body of link:physics/frame_field.ixx
 
 namespace principia {
 namespace physics {

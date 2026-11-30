@@ -1,18 +1,20 @@
-#include "geometry/identity.hpp"
+// Test for link:geometry/identity.ixx
 
-#include <iostream>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/symmetric_bilinear_form.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.identity;
+import principia.geometry.orthogonal_map;
+import principia.geometry.r3_element;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.symmetric_bilinear_form;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace geometry {

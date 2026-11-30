@@ -1,21 +1,4 @@
-#pragma once
-
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
-
-#include <memory>
-#include <utility>
-
-#include "base/not_constructible.hpp"
-#include "base/tags.hpp"
-#include "base/traits.hpp"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/serialization.hpp"
-#include "numerics/combinatorics.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/matrix_computations.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/polynomial_in_чебышёв_basis.ixx
 
 namespace principia {
 namespace numerics {

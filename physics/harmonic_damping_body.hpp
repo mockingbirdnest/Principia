@@ -1,8 +1,4 @@
-#pragma once
-
-#include "physics/harmonic_damping.hpp"
-
-#include "numerics/elementary_functions.hpp"
+// Body of link:physics/harmonic_damping.ixx
 
 namespace principia {
 namespace physics {

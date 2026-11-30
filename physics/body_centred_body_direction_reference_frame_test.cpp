@@ -1,38 +1,39 @@
-#include "physics/body_centred_body_direction_reference_frame.hpp"
+// Test for link:physics/body_centred_body_direction_reference_frame.ixx
 
-#include <memory>
-#include <utility>
+import std;
 
-#include "absl/hash/hash_testing.h"
-#include "astronomy/frames.hpp"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/barycentric_rotating_reference_frame.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/reference_frame_key.hpp"
-#include "physics/rigid_reference_frame.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "serialization/physics.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "absl/hash/hash_testing.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+import "serialization/physics.pb.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.frames;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.methods;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.numerics.elementary_functions;
+import principia.physics.barycentric_rotating_reference_frame;
+import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.massive_body;
+import principia.physics.reference_frame_key;
+import principia.physics.rigid_reference_frame;
+import principia.physics.solar_system;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace physics {

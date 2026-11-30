@@ -1,22 +1,16 @@
-#include "ksp_plugin_test/plugin_io.hpp"
+module principia.ksp_plugin_test.plugin_io;
 
-#include <cstdint>
-#include <cstring>
-#include <filesystem>
-#include <memory>
-#include <string>
-#include <string_view>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/file.hpp"
-#include "base/pull_serializer.hpp"
-#include "base/push_deserializer.hpp"
-#include "ksp_plugin/interface.hpp"  // 🧙 For interface functions.
-#include "ksp_plugin/plugin_reader.hpp"
-#include "testing_utilities/serialization.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.base.file;
+import principia.base.pull_serializer;
+import principia.base.push_deserializer;
+import principia.ksp_plugin.interface;  // 🧙 For interface functions.
+import principia.ksp_plugin.plugin_reader;
+import principia.testing_utilities.serialization;
 
 namespace principia {
 namespace ksp_plugin_test {

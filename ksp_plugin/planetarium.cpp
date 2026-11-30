@@ -1,17 +1,12 @@
-#include "ksp_plugin/planetarium.hpp"
+module principia.ksp_plugin.planetarium;
 
-#include <algorithm>
-#include <functional>
-#include <iterator>
-#include <optional>
-#include <utility>
-#include <vector>
+import std;
 
-#include "base/algebra.hpp"
-#include "geometry/sign.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/similar_motion.hpp"
+import principia.base.algebra;
+import principia.geometry.sign;
+import principia.numerics.elementary_functions;
+import principia.physics.massive_body;
+import principia.physics.similar_motion;
 
 namespace principia {
 namespace ksp_plugin {

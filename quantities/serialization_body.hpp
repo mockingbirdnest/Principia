@@ -1,9 +1,4 @@
-#pragma once
-
-#include "quantities/serialization.hpp"
-
-#include "base/not_null.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:quantities/serialization.ixx
 
 namespace principia {
 namespace quantities {

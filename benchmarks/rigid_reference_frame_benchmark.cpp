@@ -1,35 +1,35 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.base.not_null;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.methods;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.ksp_plugin.frames;
+import principia.physics.barycentric_rotating_reference_frame;
+import principia.physics.body;
+import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.ephemeris;
+import principia.physics.massive_body;
+import principia.physics.massless_body;
+import principia.physics.reference_frame;
+import principia.physics.rigid_reference_frame;
+import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.solar_system_factory;
+
 // .\Release\x64\benchmarks.exe --benchmark_filter=Rotating.*ReferenceFrame --benchmark_repetitions=5  // NOLINT(whitespace/line_length)
-
-#include <utility>
-#include <vector>
-
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "benchmark/benchmark.h"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "physics/barycentric_rotating_reference_frame.hpp"
-#include "physics/body.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/reference_frame.hpp"
-#include "physics/rigid_reference_frame.hpp"
-#include "physics/rotating_pulsating_reference_frame.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/solar_system_factory.hpp"
 
 namespace principia {
 namespace physics {

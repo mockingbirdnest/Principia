@@ -1,8 +1,4 @@
-#pragma once
-
-#include "physics/trajectory_view.hpp"
-
-#include <algorithm>
+// Body of link:physics/trajectory_view.ixx
 
 namespace principia {
 namespace physics {

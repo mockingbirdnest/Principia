@@ -1,19 +1,4 @@
-#pragma once
-
-#include "numerics/global_optimization.hpp"
-
-#include <algorithm>
-#include <cstdint>
-#include <map>
-#include <memory>
-#include <type_traits>
-#include <utility>
-#include <vector>
-
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/gradient_descent.hpp"
+// Body of link:numerics/global_optimization.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,24 +1,22 @@
-#include "geometry/direct_sum.hpp"
+// Test for link:geometry/direct_sum.ixx
 
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <chrono>
-#include <tuple>
+import std;
 
-#include "base/algebra.hpp"
-#include "base/tags.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/hilbert.hpp"
-#include "geometry/point.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "numerics/fixed_arrays.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/algebra.hpp"
+import "gtest/gtest.h";
+
+import principia.base.algebra;
+import principia.base.tags;
+import principia.geometry.direct_sum;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.hilbert;
+import principia.geometry.point;
+import principia.geometry.space;
+import principia.numerics.fixed_arrays;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.algebra;
 
 namespace principia {
 namespace geometry {

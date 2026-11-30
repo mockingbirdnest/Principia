@@ -1,4 +1,4 @@
-#include "astronomy/лидов.hpp"
+module principia.astronomy.лидов;
 
 namespace principia {
 namespace astronomy {

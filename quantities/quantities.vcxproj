@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{273987F9-5E73-43E6-868E-E9D3C137F01A}</ProjectGuid>
@@ -9,28 +9,28 @@
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
-    <ClInclude Include="astronomy.hpp" />
-    <ClInclude Include="bipm.hpp" />
-    <ClInclude Include="cgs.hpp" />
-    <ClInclude Include="concepts.hpp" />
-    <ClInclude Include="constants.hpp" />
-    <ClInclude Include="dimensions.hpp" />
+    <ClCompile Include="astronomy.ixx" />
+    <ClCompile Include="bipm.ixx" />
+    <ClCompile Include="cgs.ixx" />
+    <ClCompile Include="concepts.ixx" />
+    <ClCompile Include="constants.ixx" />
+    <ClCompile Include="dimensions.ixx" />
     <ClInclude Include="dimensions_body.hpp" />
-    <ClInclude Include="generators.hpp" />
+    <ClCompile Include="generators.ixx" />
     <ClInclude Include="generators_body.hpp" />
-    <ClInclude Include="named_quantities.hpp" />
-    <ClInclude Include="numbers.hpp" />
-    <ClInclude Include="parser.hpp" />
+    <ClCompile Include="named_quantities.ixx" />
+    <ClCompile Include="numbers.ixx" />
+    <ClCompile Include="parser.ixx" />
     <ClInclude Include="parser_body.hpp" />
-    <ClInclude Include="quantities.hpp" />
+    <ClCompile Include="quantities.ixx" />
     <ClInclude Include="quantities_body.hpp" />
-    <ClInclude Include="serialization.hpp" />
+    <ClCompile Include="serialization.ixx" />
     <ClInclude Include="serialization_body.hpp" />
-    <ClInclude Include="si.hpp" />
+    <ClCompile Include="si.ixx" />
     <ClInclude Include="si_body.hpp" />
-    <ClInclude Include="tuples.hpp" />
+    <ClCompile Include="tuples.ixx" />
     <ClInclude Include="tuples_body.hpp" />
-    <ClInclude Include="uk.hpp" />
+    <ClCompile Include="uk.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="parser_test.cpp" />

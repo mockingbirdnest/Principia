@@ -1,28 +1,26 @@
-#include "numerics/newhall.hpp"
+// Test for link:numerics/newhall.ixx
 
-#include <algorithm>
-#include <cmath>
-#include <functional>
-#include <optional>
-#include <vector>
+import std;
 
-#include "base/algebra.hpp"
-#include "geometry/direct_sum.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fma.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.algebra;
+import principia.geometry.direct_sum;
+import principia.geometry.instant;
+import principia.numerics.elementary_functions;
+import principia.numerics.fma;
+import principia.numerics.newhall;
+import principia.numerics.polynomial_evaluators;
+import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial_in_чебышёв_basis;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace numerics {

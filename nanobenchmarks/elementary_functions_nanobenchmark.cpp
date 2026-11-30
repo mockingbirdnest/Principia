@@ -1,16 +1,17 @@
-#include <immintrin.h>
+module principia.nanobenchmarks.elementary_functions_nanobenchmark;
 
-#include <cmath>
+import std;
 
-#include "core-math/cos.h"
-#include "core-math/sin.h"
-#include "nanobenchmarks/nanobenchmark.hpp"  // 🧙 For NANOBENCHMARK_*.
-#include "numerics/angle_reduction.hpp"
-#include "numerics/cbrt.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "core-math/cos.h";
+import "core-math/sin.h";
+
+import principia.nanobenchmarks.nanobenchmark;  // 🧙 For NANOBENCHMARK_*.
+import principia.numerics.angle_reduction;
+import principia.numerics.cbrt;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace nanobenchmarks {

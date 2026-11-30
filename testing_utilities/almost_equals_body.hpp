@@ -1,19 +1,4 @@
-#pragma once
-
-#include "testing_utilities/almost_equals.hpp"
-
-#include <algorithm>
-#include <cfloat>
-#include <cmath>
-#include <cstdint>
-#include <limits>
-#include <string>
-#include <utility>
-
-#include "gmock/gmock.h"
-#include "numerics/ulp_distance.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/numerics.hpp"
+// Body of link:testing_utilities/almost_equals.ixx
 
 namespace principia {
 namespace testing_utilities {

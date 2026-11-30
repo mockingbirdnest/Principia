@@ -1,13 +1,11 @@
-#include "testing_utilities/optimization_test_functions.hpp"
+module principia.testing_utilities.optimization_test_functions;
 
-#include <array>
-#include <cmath>
-#include <cstdint>
+import std;
 
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.si;
 
 namespace principia {
 namespace testing_utilities {

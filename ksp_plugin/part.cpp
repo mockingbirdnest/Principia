@@ -1,24 +1,18 @@
-#include "ksp_plugin/part.hpp"
+module principia.ksp_plugin.part;
 
-#include <algorithm>
-#include <cstdint>
-#include <functional>
-#include <iterator>
-#include <memory>
-#include <ostream>
-#include <string>
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/array.hpp"
-#include "base/hexadecimal.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/space_transformations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.base.array;
+import principia.base.hexadecimal;
+import principia.geometry.orthogonal_map;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.space_transformations;
+import principia.numerics.elementary_functions;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.si;
 
 namespace principia {
 namespace ksp_plugin {

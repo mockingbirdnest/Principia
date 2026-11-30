@@ -1,11 +1,4 @@
-#pragma once
-
-#include "mathematica/logger.hpp"
-
-#include <string>
-#include <utility>
-
-#include "mathematica/mathematica.hpp"
+// Body of link:mathematica/logger.ixx
 
 namespace principia {
 namespace mathematica {

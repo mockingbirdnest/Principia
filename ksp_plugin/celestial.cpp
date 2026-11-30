@@ -1,7 +1,7 @@
-#include "ksp_plugin/celestial.hpp"
+module principia.ksp_plugin.celestial;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
+import "absl/log/check.h";
+import "absl/log/log.h";
 
 namespace principia {
 namespace ksp_plugin {

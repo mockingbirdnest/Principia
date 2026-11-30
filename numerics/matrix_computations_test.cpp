@@ -1,19 +1,21 @@
-#include "numerics/matrix_computations.hpp"
+// Test for link:numerics/matrix_computations.ixx
 
-#include <tuple>
+import std;
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/matrix_views.hpp"
-#include "numerics/transposed_view.hpp"
-#include "numerics/unbounded_arrays.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.matrix_computations;
+import principia.numerics.matrix_views;
+import principia.numerics.transposed_view;
+import principia.numerics.unbounded_arrays;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace numerics {

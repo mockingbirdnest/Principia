@@ -1,28 +1,22 @@
-#include "ksp_plugin/flight_plan.hpp"
+module principia.ksp_plugin.flight_plan;
 
-#include <algorithm>
-#include <chrono>
-#include <cstdint>
-#include <iterator>
-#include <memory>
-#include <thread>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "absl/strings/str_cat.h"
-#include "base/algebra.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "base/stoppable_thread.hpp"
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "ksp_plugin/integrators.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/make_not_null.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "absl/strings/str_cat.h";
+import "base/stoppable_thread.hpp";
+
+import principia.base.algebra;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.methods;
+import principia.ksp_plugin.integrators;
+import principia.quantities.named_quantities;
+import principia.quantities.si;
+import principia.testing_utilities.make_not_null;
 
 namespace principia {
 namespace ksp_plugin {

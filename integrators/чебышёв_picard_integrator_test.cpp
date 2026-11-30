@@ -1,31 +1,28 @@
-#include "integrators/чебышёв_picard_integrator.hpp"
+// Test for link:integrators/чебышёв_picard_integrator.ixx
 
-#include <algorithm>
-#include <cmath>
-#include <concepts>
-#include <limits>
-#include <functional>
-#include <vector>
+import std;
 
-#include "absl/status/status.h"
-#include "base/algebra.hpp"
-#include "geometry/direct_sum.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/concepts.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.base.algebra;
+import principia.geometry.direct_sum;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.чебышёв_picard_integrator;
+import principia.numerics.elementary_functions;
+import principia.quantities.concepts;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace integrators {

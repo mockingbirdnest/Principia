@@ -1,8 +1,4 @@
-#pragma once
-
-#include "geometry/affine_map.hpp"
-
-#include <utility>
+// Body of link:geometry/affine_map.ixx
 
 namespace principia {
 namespace geometry {

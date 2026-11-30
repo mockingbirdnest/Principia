@@ -1,20 +1,22 @@
-#include "physics/similar_motion.hpp"
+// Test for link:physics/similar_motion.ixx
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/homothecy.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/signature.hpp"
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "physics/rigid_motion.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/componentwise.hpp"
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.homothecy;
+import principia.geometry.orthogonal_map;
+import principia.geometry.rotation;
+import principia.geometry.sign;
+import principia.geometry.signature;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.numerics.elementary_functions;
+import principia.physics.rigid_motion;
+import principia.physics.similar_motion;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.componentwise;
 
 namespace principia {
 namespace physics {

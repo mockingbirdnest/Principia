@@ -1,22 +1,4 @@
-#pragma once
-
-#include "numerics/lattices.hpp"
-
-#include <algorithm>
-#include <limits>
-#include <utility>
-#include <vector>
-
-#include "base/algebra.hpp"
-#include "base/multiprecision.hpp"
-#include "base/tags.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/matrix_computations.hpp"
-#include "numerics/matrix_views.hpp"
-#include "numerics/transposed_view.hpp"
-#include "numerics/unbounded_arrays.hpp"
-#include "quantities/concepts.hpp"
+// Body of link:numerics/lattices.ixx
 
 namespace principia {
 namespace numerics {

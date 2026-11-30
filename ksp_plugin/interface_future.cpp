@@ -1,13 +1,15 @@
-#include "ksp_plugin/interface.hpp"
+module principia.ksp_plugin.interface_future;
 
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/iterators.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.interface;
+import principia.ksp_plugin.iterators;
 
 namespace principia {
 namespace interface {

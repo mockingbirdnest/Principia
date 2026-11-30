@@ -1,20 +1,22 @@
-#include "geometry/signature.hpp"
+// Test for link:geometry/signature.ixx
 
-#include <array>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/symmetric_bilinear_form.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/componentwise.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.orthogonal_map;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.sign;
+import principia.geometry.signature;
+import principia.geometry.symmetric_bilinear_form;
+import principia.numerics.elementary_functions;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.componentwise;
 
 namespace principia {
 namespace geometry {

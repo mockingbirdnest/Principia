@@ -1,15 +1,17 @@
-#include <iostream>
-#include <string>
+module principia.tools.main;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/initialize.h"
-#include "absl/log/log.h"
-#include "absl/log/log_sink_registry.h"
-#include "base/file_log_sink.hpp"  // 🧙 For _file_log_sink.
-#include "tools/generate_configuration.hpp"  // 🧙 For _generate_configuration.
-#include "tools/generate_kopernicus.hpp"  // 🧙 for _generate_kopernicus.
-#include "tools/generate_profiles.hpp"  // 🧙 For _generate_profiles.
+import std;
+
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/initialize.h";
+import "absl/log/log.h";
+import "absl/log/log_sink_registry.h";
+
+import principia.base.file_log_sink;  // 🧙 For _file_log_sink.
+import principia.tools.generate_configuration;  // 🧙 For _generate_configuration.
+import principia.tools.generate_kopernicus;  // 🧙 for _generate_kopernicus.
+import principia.tools.generate_profiles;  // 🧙 For _generate_profiles.
 
 using namespace principia::base::_file_log_sink;
 using namespace principia::tools::_generate_configuration;

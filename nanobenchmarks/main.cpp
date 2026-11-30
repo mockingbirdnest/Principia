@@ -1,32 +1,26 @@
+module principia.nanobenchmarks.main;
 
-#include <algorithm>
-#include <cstdio>
-#include <format>
-#include <memory>
-#include <print>
-#include <ranges>
-#include <regex>
-#include <string>
-#include <vector>
+import std;
 
-#include "absl/container/flat_hash_map.h"
-#include "absl/container/flat_hash_set.h"
-#include "absl/flags/flag.h"
-#include "absl/flags/parse.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/cpuid.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "mathematica/logger.hpp"
-#include "nanobenchmarks/dependencies.hpp"
-#include "nanobenchmarks/flag_parsing.hpp"  // 🧙 For std::vector-valued flags.
-#include "nanobenchmarks/latency_distribution_table.hpp"
-#include "nanobenchmarks/microarchitectures.hpp"
-#include "nanobenchmarks/nanobenchmark.hpp"
-#include "nanobenchmarks/performance_settings_controller.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "testing_utilities/statistics.hpp"
+import "absl/container/flat_hash_map.h";
+import "absl/container/flat_hash_set.h";
+import "absl/flags/flag.h";
+import "absl/flags/parse.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.base.cpuid;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.mathematica.logger;
+import principia.nanobenchmarks.dependencies;
+import principia.nanobenchmarks.flag_parsing;  // 🧙 For std::vector-valued flags.
+import principia.nanobenchmarks.latency_distribution_table;
+import principia.nanobenchmarks.microarchitectures;
+import principia.nanobenchmarks.nanobenchmark;
+import principia.nanobenchmarks.performance_settings_controller;
+import principia.physics.degrees_of_freedom;
+import principia.testing_utilities.statistics;
 
 ABSL_FLAG(std::size_t,
           loop_iterations,

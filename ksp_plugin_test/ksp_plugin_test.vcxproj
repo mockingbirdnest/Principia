@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A942ADF0-62F4-435C-85B2-934D5B666DB8}</ProjectGuid>
@@ -69,17 +69,17 @@
     <ClCompile Include="vessel_test.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_celestial.hpp" />
-    <ClInclude Include="mock_flight_plan.hpp" />
-    <ClInclude Include="mock_manœuvre.hpp" />
-    <ClInclude Include="mock_planetarium.hpp" />
-    <ClInclude Include="mock_plugin.hpp" />
-    <ClInclude Include="fake_plugin.hpp" />
-    <ClInclude Include="plugin_io.hpp" />
+    <ClCompile Include="mock_celestial.ixx" />
+    <ClCompile Include="mock_flight_plan.ixx" />
+    <ClCompile Include="mock_manœuvre.ixx" />
+    <ClCompile Include="mock_planetarium.ixx" />
+    <ClCompile Include="mock_plugin.ixx" />
+    <ClCompile Include="fake_plugin.ixx" />
+    <ClCompile Include="plugin_io.ixx" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_renderer.hpp" />
-    <ClInclude Include="mock_vessel.hpp" />
+    <ClCompile Include="mock_renderer.ixx" />
+    <ClCompile Include="mock_vessel.ixx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="3 vessels.proto.bin" />
