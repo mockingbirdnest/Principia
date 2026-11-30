@@ -196,7 +196,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "geometry", "shared\geometry
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "journal", "shared\journal.vcxitems", "{388CBEA7-7BC1-4146-8813-66B951E63A96}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "numerics_no_newhall", "shared\numerics.vcxitems", "{C59F84DA-2F82-43DD-BBA4-5A469B32557C}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "numerics", "shared\numerics.vcxitems", "{C59F84DA-2F82-43DD-BBA4-5A469B32557C}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "testing_utilities", "shared\testing_utilities.vcxitems", "{2E39517A-4713-455F-8C78-610DDFD8EA99}"
 EndProject
@@ -213,6 +213,8 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "quantities", "shared\quantities.vcxitems", "{E0412DAE-8B0C-4F86-A338-D029549ABAD2}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "limited_astronomy", "shared\limited_astronomy.vcxitems", "{BA973C02-2E2E-43F7-AC53-C3D277A6BBED}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "physics", "shared\physics.vcxitems", "{CA792CA7-7F2F-4C9F-A697-EEC8F82269F2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -630,14 +632,18 @@ Global
 		{36291755-D6D8-42AE-B40C-C97EE6412A73} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{E0412DAE-8B0C-4F86-A338-D029549ABAD2} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{BA973C02-2E2E-43F7-AC53-C3D277A6BBED} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{CA792CA7-7F2F-4C9F-A697-EEC8F82269F2} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {332981CB-A6C7-4BD0-9EE0-8E8C6FB4E01A}
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
 		shared\base.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\physics.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
 		shared\quantities.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
 		shared\base.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
 		shared\base.vcxitems*{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}*SharedItemsImports = 4
@@ -700,6 +706,7 @@ Global
 		shared\version.generated.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\limited_astronomy.vcxitems*{ba973c02-2e2e-43f7-ac53-c3d277a6bbed}*SharedItemsImports = 9
 		shared\numerics.vcxitems*{c59f84da-2f82-43dd-bba4-5a469b32557c}*SharedItemsImports = 9
+		shared\physics.vcxitems*{ca792ca7-7f2f-4c9f-a697-eec8f82269f2}*SharedItemsImports = 9
 		shared\quantities.vcxitems*{e0412dae-8b0c-4f86-a338-d029549abad2}*SharedItemsImports = 9
 	EndGlobalSection
 EndGlobal

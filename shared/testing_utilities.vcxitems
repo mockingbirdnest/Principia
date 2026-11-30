@@ -14,6 +14,16 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\algebra.ixx" >
+      <AssemblerListingLocation>$(IntDir)testing_utilities\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)testing_utilities\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)testing_utilities\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)testing_utilities\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\almost_equals.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\approximate_quantity.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\componentwise.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\optimization_test_functions.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\optimization_test_functions.ixx" />
   </ItemGroup>
 </Project>
