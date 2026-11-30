@@ -1,5 +1,6 @@
 // Test for link:geometry/barycentre_calculator.ixx
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 
 import principia.geometry.barycentre_calculator;
