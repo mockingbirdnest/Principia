@@ -19,6 +19,9 @@ Push-Location ..\Principia
     --project:quantities `
     --project:testing_utilities `
     --project:tools `
+    --exclude:check_well_formedness.hpp `
+    --exclude:golden_graphs.hpp `
+    --exclude:golden_graphs_body.hpp `
     --exclude:macros.hpp `
     --exclude:matchers.hpp `
     --exclude:osaca.hpp `
