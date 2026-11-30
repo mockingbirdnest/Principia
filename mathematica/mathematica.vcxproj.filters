@@ -108,5 +108,11 @@
     <None Include="sin_cos.wl">
       <Filter>Scripts</Filter>
     </None>
+    <None Include="payne_hanek.wl">
+      <Filter>Scripts</Filter>
+    </None>
+    <None Include="gauss_legendre.wl">
+      <Filter>Scripts</Filter>
+    </None>
   </ItemGroup>
 </Project>

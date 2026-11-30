@@ -1,7 +1,7 @@
 
-#pragma once
+export module principia.numerics.legendre_normalization_factor;
 
-#include "numerics/fixed_arrays.hpp"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -9,6 +9,8 @@ namespace _legendre_normalization_factor {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 // Multiplying a normalized Cnm or Snm coefficient by this factor yields an
 // unnormalized coefficient.  Dividing an unnormalized Cnm or Snm coefficient by
@@ -1343,9 +1345,10 @@ LegendreNormalizationFactor{{{
     /*      m=50*/1.47120'72532'49331'68806'52294'34929'69239'73982'21805e-78,
 }}};
 
+}  // export
 }  // namespace internal
 
-using internal::LegendreNormalizationFactor;
+export using internal::LegendreNormalizationFactor;
 
 }  // namespace _legendre_normalization_factor
 }  // namespace numerics

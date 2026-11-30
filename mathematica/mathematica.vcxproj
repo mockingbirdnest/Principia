@@ -31,6 +31,7 @@
     <None Include="accurate_tables.wl" />
     <None Include="associated_legendre_function.wl" />
     <None Include="elliptic_integrals.wl" />
+    <None Include="gauss_legendre.wl" />
     <None Include="ieee754_floating_point.wl" />
     <None Include="fornberg.wl" />
     <None Include="fukushima_elliptic_bd.wl" />
@@ -41,6 +42,7 @@
     <None Include="navball.wl" />
     <None Include="integration.wl" />
     <None Include="newhall.wl" />
+    <None Include="payne_hanek.wl" />
     <None Include="phobos.nb" />
     <None Include="sin_cos.wl" />
     <None Include="solar_systems_convergence.wl" />
