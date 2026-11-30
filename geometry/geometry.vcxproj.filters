@@ -119,9 +119,6 @@
     <ClInclude Include="sphere_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="symmetric_bilinear_form.hpp">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="symmetric_bilinear_form_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -170,17 +167,11 @@
     <ClCompile Include="space_transformations.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClInclude Include="homothecy_body.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="direct_sum.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="direct_sum_body.hpp">
       <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="space_body.hpp">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClCompile Include="differential_geometry.ixx">
       <Filter>Header Files</Filter>
@@ -270,8 +261,17 @@
     <ClInclude Include="signature.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="differential_geometry_body.hpp">
+    <ClInclude Include="symmetric_bilinear_form.hpp">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="space_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="homothecy_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="differential_geometry_body.hpp">
+      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
