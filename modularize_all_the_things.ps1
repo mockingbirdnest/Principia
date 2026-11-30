@@ -1,0 +1,47 @@
+﻿$location = Get-Location
+Push-Location ..\Principia
+&"$location\sourcerer\bin\Release\net9.0\sourcerer.exe" `
+    modularizer `
+    --project:astronomy `
+    --project:base `
+    --project:benchmarks `
+    --project:functions `
+    --project:geometry `
+    --project:graphics `
+    --project:integrators `
+    --project:journal `
+    --project:ksp_plugin `
+    --project:ksp_plugin_test `
+    --project:mathematica `
+    --project:nanobenchmarks `
+    --project:numerics `
+    --project:physics `
+    --project:quantities `
+    --project:testing_utilities `
+    --project:tools `
+    --exclude:check_well_formedness.hpp `
+    --exclude:golden_graphs.hpp `
+    --exclude:golden_graphs_body.hpp `
+    --exclude:macros.hpp `
+    --exclude:matchers.hpp `
+    --exclude:osaca.hpp `
+    --exclude:stoppable_thread.hpp `
+    --exclude:stoppable_thread_body.hpp `
+    --exclude:astronomy.pb.h `
+    --exclude:base.pb.h `
+    --exclude:geometry.pb.h `
+    --exclude:integrators.pb.h `
+    --exclude:journal.pb.h `
+    --exclude:ksp_plugin.pb.h `
+    --exclude:numerics.pb.h `
+    --exclude:options.pb.h `
+    --exclude:physics.pb.h `
+    --exclude:quantities.pb.h `
+    --exclude:testing_utilities.pb.h `
+    --extra_header:body.hpp `
+    --extra_header:massive_body.hpp `
+    --extra_header:massless_body.hpp `
+    --extra_header:oblate_body.hpp `
+    --extra_header:rotating_body.hpp `
+    --dry_run:false
+Pop-Location
