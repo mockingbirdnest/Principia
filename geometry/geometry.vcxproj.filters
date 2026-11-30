@@ -149,9 +149,6 @@
     <ClInclude Include="plane_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="homothecy.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="conformal_map.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -272,6 +269,9 @@
     </ClInclude>
     <ClInclude Include="differential_geometry_body.hpp">
       <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="homothecy.hpp">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

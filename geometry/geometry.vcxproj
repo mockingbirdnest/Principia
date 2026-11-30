@@ -27,7 +27,7 @@
     <ClInclude Include="frame_body.hpp" />
     <ClCompile Include="hilbert.ixx" />
     <ClInclude Include="hilbert_body.hpp" />
-    <ClCompile Include="homothecy.ixx" />
+    <ClInclude Include="homothecy.hpp" />
     <ClCompile Include="identity.ixx" />
     <ClInclude Include="identity_body.hpp" />
     <ClCompile Include="instant.ixx" />

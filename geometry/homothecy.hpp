@@ -1,18 +1,3 @@
-export module principia.geometry.homothecy;
-
-import "absl/log/check.h";
-
-import principia.base.algebra;
-import principia.base.concepts;
-import principia.base.mappable;
-import principia.base.not_null;
-import principia.geometry.grassmann;
-import principia.geometry.linear_map;
-import principia.geometry.quaternion;
-import principia.geometry.space;
-import principia.numerics.elementary_functions;
-import principia.quantities.concepts;
-
 namespace principia {
 namespace geometry {
 namespace _homothecy {
