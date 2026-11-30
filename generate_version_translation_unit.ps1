@@ -8,7 +8,7 @@ $headerpath = (join-path $solutiondir "base/version.generated.cc")
 
 $versionheadertext = [string]::format(
     "`n"                                                                   +
-    "#include `"base/version.hpp`"`n"                                      +
+    "module principia.base.version;`n"                                     +
     "`n"                                                                   +
     "namespace principia {{`n"                                             +
     "namespace base {{`n"                                                  +
