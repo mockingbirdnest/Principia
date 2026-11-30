@@ -231,6 +231,6 @@ export using internal::OrthogonalMap;
 
 #include "geometry/rotation.hpp"
 #include "geometry/signature.hpp"
-#include "geometry/orthogonal_map_body.hpp"
-
 #include "geometry/symmetric_bilinear_form.hpp"
+
+#include "geometry/orthogonal_map_body.hpp"
