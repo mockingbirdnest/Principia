@@ -65,11 +65,11 @@ SetDirectory[NotebookDirectory[]]
 
 
 Export[
-"..\\numerics\\max_abs_normalized_associated_legendre_function.mathematica.h",
+"..\\numerics\\max_abs_normalized_associated_legendre_function.mathematica.ixx",
 "
-#pragma once
+export module principia.numerics.max_abs_normalized_associated_legendre_function;
 
-#include \"numerics/fixed_arrays.hpp\"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -77,6 +77,8 @@ namespace _max_abs_normalized_associated_legendre_function {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 // Global maxima over [-1, 1] of the absolute value of the normalized associated
 // Legendre functions.
@@ -88,9 +90,10 @@ With[
  "    /*"<>If[m==0,"n="<>StringPadLeft[ToString[n],2]<>", ","      "]<>"m="<>StringPadLeft[ToString[m],2]<>"*/"<>decimalFloatLiteral[z,1]<>",\n"]&,
 maxPnrm,{2}]<>"}}};
 
+}  // export
 }  // namespace internal
 
-using internal::MaxAbsNormalizedAssociatedLegendreFunction;
+export using internal::MaxAbsNormalizedAssociatedLegendreFunction;
 
 }  // namespace _max_abs_normalized_associated_legendre_function
 }  // namespace numerics
@@ -100,11 +103,11 @@ using internal::MaxAbsNormalizedAssociatedLegendreFunction;
 
 
 Export[
-"..\\numerics\\legendre_normalization_factor.mathematica.h",
+"..\\numerics\\legendre_normalization_factor.mathematica.ixx",
 "
-#pragma once
+export module principia.numerics.legendre_normalization_factor;
 
-#include \"numerics/fixed_arrays.hpp\"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -112,6 +115,8 @@ namespace _legendre_normalization_factor {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 // Multiplying a normalized Cnm or Snm coefficient by this factor yields an
 // unnormalized coefficient.  Dividing an unnormalized Cnm or Snm coefficient by
@@ -126,9 +131,10 @@ LegendreNormalizationFactor{{{
    {m,0,n}],
   {n,0,50}]]<>"}}};
 
+}  // export
 }  // namespace internal
 
-using internal::LegendreNormalizationFactor;
+export using internal::LegendreNormalizationFactor;
 
 }  // namespace _legendre_normalization_factor
 }  // namespace numerics
