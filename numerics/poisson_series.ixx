@@ -304,6 +304,11 @@ PointwiseInnerProduct(
     PoissonSeries<RValue,
                   aperiodic_rdegree, periodic_rdegree> const& right);
 
+template<typename L, typename R, int al, int pl, int ar, int pr, typename P>
+auto Multiply(PoissonSeries<L, al, pl> const& left,
+              PoissonSeries<R, ar, pr> const& right,
+              P const& product);
+
 // Output.
 
 template<typename Value,
