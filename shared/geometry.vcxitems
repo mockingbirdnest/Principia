@@ -23,7 +23,6 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\frame.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\grassmann.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\hilbert.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\homothecy.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\identity.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\instant.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\instant.ixx" />
@@ -48,6 +47,5 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\space.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\space_transformations.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\sphere.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\symmetric_bilinear_form.ixx" />
   </ItemGroup>
 </Project>
