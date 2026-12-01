@@ -160,7 +160,7 @@
     <ClCompile Include="m128d_test.cpp" />
     <ClCompile Include="matrix_computations_test.cpp" />
     <ClCompile Include="matrix_views_test.cpp" />
-    <ClCompile Include="max_abs_normalized_associated_legendre_functions_test.cc" />
+    <ClCompile Include="max_abs_normalized_associated_legendre_functions_test.cpp" />
     <ClCompile Include="nearest_neighbour_test.cpp" />
     <ClCompile Include="newhall_test.cpp" />
     <ClCompile Include="next_test.cpp" />

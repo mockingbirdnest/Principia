@@ -311,9 +311,6 @@
     <ClCompile Include="combinatorics_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="max_abs_normalized_associated_legendre_functions_test.cc">
-      <Filter>Test Files</Filter>
-    </ClCompile>
     <ClCompile Include="finite_difference_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
@@ -417,6 +414,9 @@
       <Filter>Test Files</Filter>
     </ClCompile>
     <ClCompile Include="wide_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="max_abs_normalized_associated_legendre_functions_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
   </ItemGroup>

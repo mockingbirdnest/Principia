@@ -1,11 +1,10 @@
+import "gmock/gmock.h";
+import "gtest/gtest.h";
 
-#include "numerics/max_abs_normalized_associated_legendre_function.mathematica.h"
-
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/combinatorics.hpp"
-#include "numerics/legendre_normalization_factor.mathematica.h"
-#include "testing_utilities/almost_equals.hpp"
+import principia.numerics.combinatorics;
+import principia.numerics.legendre_normalization_factor;
+import principia.numerics.max_abs_normalized_associated_legendre_function;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {
