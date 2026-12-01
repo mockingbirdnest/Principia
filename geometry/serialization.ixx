@@ -1,5 +1,7 @@
 export module principia.geometry.serialization;
 
+import "absl/log/check.h";
+
 import principia.base.not_constructible;
 import principia.base.not_null;
 import principia.geometry.grassmann;

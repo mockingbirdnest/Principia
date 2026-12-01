@@ -14,6 +14,7 @@ import principia.numerics.elementary_functions;
 import principia.numerics.fma;
 import principia.numerics.wide;
 import principia.physics.degrees_of_freedom;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;
