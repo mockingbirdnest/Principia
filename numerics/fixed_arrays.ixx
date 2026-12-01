@@ -117,9 +117,9 @@ class FixedVector final {
   template<affine S, std::int64_t s, bool luh, bool ruh>
   friend bool operator==(FixedVector<S, s, luh> const& left,
                          FixedVector<S, s, ruh> const& right);
-  template<typename L, affine R, std::int64_t s, bool ruh>
+  template<affine L, affine R, std::int64_t s, bool ruh>
   friend constexpr Product<L, R> operator*(
-      L* left,
+      L const* left,
       FixedVector<R, s, ruh> const& right);
   template<affine L, affine R, std::int64_t s, bool luh, bool ruh>
   friend constexpr Product<L, R> operator*(
