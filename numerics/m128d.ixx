@@ -2,6 +2,9 @@ export module principia.numerics.m128d;
 
 import std;
 
+import <immintrin.h>;
+
+import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
 
 import principia.numerics.fma;

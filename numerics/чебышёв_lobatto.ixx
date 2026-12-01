@@ -7,6 +7,7 @@ import "absl/log/log.h";
 
 import principia.numerics.fma;
 import principia.numerics.sin_cos;
+import principia.quantities.numbers;
 import principia.quantities.si;
 
 namespace principia {

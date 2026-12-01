@@ -15,6 +15,7 @@ import principia.numerics.next;
 import principia.numerics.sin_cos;
 import principia.quantities.concepts;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

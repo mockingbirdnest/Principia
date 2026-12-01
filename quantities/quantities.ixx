@@ -2,6 +2,7 @@ export module principia.quantities.quantities;
 
 import std;
 
+import "absl/log/check.h";
 import "base/macros.hpp";  // 🧙 For CONSTEXPR_NAN.
 import "serialization/quantities.pb.h";
 

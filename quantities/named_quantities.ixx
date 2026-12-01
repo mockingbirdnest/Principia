@@ -2,6 +2,7 @@ export module principia.quantities.named_quantities;
 
 import principia.base.algebra;
 import principia.base.not_constructible;
+import principia.quantities.generators;
 import principia.quantities.quantities;
 
 namespace principia {

@@ -2,9 +2,11 @@
 
 import std;
 
+import "absl/log/check.h";
 import "absl/status/status.h";
 import "absl/synchronization/mutex.h";
 import "absl/synchronization/notification.h";
+import "base/stoppable_thread.hpp";
 import "gmock/gmock.h";
 import "gtest/gtest.h";
 import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.

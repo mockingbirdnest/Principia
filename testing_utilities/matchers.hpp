@@ -5,9 +5,9 @@ import <immintrin.h>;
 import std;
 
 import "absl/status/status.h";
-import "absl/status/statusor.h"
-import "gmock/gmock.h"
-import "google/protobuf/message.h"
+import "absl/status/statusor.h";
+import "gmock/gmock.h";
+import "google/protobuf/message.h";
 import "google/protobuf/util/message_differencer.h";
 import "serialization/ksp_plugin.pb.h";
 

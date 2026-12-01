@@ -46,7 +46,7 @@
     <ClInclude Include="davenport_q_method_body.hpp" />
     <ClCompile Include="elementary_functions.ixx" />
     <ClInclude Include="elementary_functions_body.hpp" />
-    <ClInclude Include="finite_difference_coefficients.mathematica.h" />
+    <ClCompile Include="finite_difference_coefficients.mathematica.ixx" />
     <ClCompile Include="global_optimization.ixx" />
     <ClInclude Include="global_optimization_body.hpp" />
     <ClCompile Include="gradient_descent.ixx" />

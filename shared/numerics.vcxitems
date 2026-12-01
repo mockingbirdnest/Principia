@@ -35,6 +35,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\elliptic_integrals.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\fast_fourier_transform.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\finite_difference.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\finite_difference_coefficients.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\fixed_arrays.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\fma.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\frequency_analysis.ixx" />
