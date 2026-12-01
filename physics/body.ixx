@@ -94,7 +94,7 @@ export using internal::Body;
 
 #include "physics/massive_body.hpp"
 #include "physics/massless_body.hpp"
-#include "physics/oblate_body.hpp"
 #include "physics/rotating_body.hpp"
+#include "physics/oblate_body.hpp"
 
 #include "physics/body_body.hpp"

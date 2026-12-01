@@ -48,6 +48,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\hermite3.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\lattices.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\legendre.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\legendre_normalization_factor.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\legendre_roots.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\log_b.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\m128d.ixx" />

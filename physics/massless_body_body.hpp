@@ -1,4 +1,4 @@
-// Body of link:physics/massless_body.ixx
+// Body of link:physics/massless_body.hpp
 
 namespace principia {
 namespace physics {

@@ -1,4 +1,4 @@
-// Body of link:physics/rotating_body.ixx
+// Body of link:physics/rotating_body.hpp
 
 namespace principia {
 namespace physics {
