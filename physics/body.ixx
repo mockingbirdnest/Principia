@@ -1,15 +1,41 @@
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "google/protobuf/descriptor.h";
+import "serialization/geometry.pb.h";
+import "serialization/physics.pb.h";
 import "serialization/physics.pb.h";
 
 import principia.base.not_constructible;
 import principia.base.not_null;
-import principia.physics.massive_body;
-import principia.physics.massless_body;
-import principia.physics.oblate_body;
 
-#ifndef PRINCIPIA_PHYSICS_BODY_HPP_
-#define PRINCIPIA_PHYSICS_BODY_HPP_
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.quantities.constants;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+
+import principia.astronomy.epoch;
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.numerics.fixed_arrays;
+import principia.numerics.legendre_normalization_factor;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.r3_element;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace physics {
@@ -66,6 +92,9 @@ export using internal::Body;
 }  // namespace physics
 }  // namespace principia
 
-#include "physics/body_body.hpp"
+#include "physics/massive_body.hpp"
+#include "physics/massless_body.hpp"
+#include "physics/oblate_body.hpp"
+#include "physics/rotating_body.hpp"
 
-#endif  // PRINCIPIA_PHYSICS_BODY_HPP_
+#include "physics/body_body.hpp"

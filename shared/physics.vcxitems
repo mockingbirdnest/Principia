@@ -14,10 +14,13 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\body.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\degrees_of_freedom.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_segment.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_segment_iterator.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_types.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\ephemeris.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\trajectory.ixx" />
   </ItemGroup>
 </Project>

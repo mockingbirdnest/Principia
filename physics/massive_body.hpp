@@ -1,25 +1,3 @@
-import std;
-
-import "absl/log/check.h";
-import "absl/log/log.h";
-import "google/protobuf/descriptor.h";
-import "serialization/geometry.pb.h";
-
-import principia.base.not_null;
-import principia.geometry.frame;
-import principia.physics.rotating_body;
-import principia.quantities.constants;
-import principia.quantities.named_quantities;
-import principia.quantities.quantities;
-
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_BODY_HPP_
-import "physics/body.hpp";
-#endif  // PRINCIPIA_PHYSICS_BODY_HPP_
-#ifndef PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-#define PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-
 namespace principia {
 namespace physics {
 namespace _massive_body {
@@ -106,5 +84,3 @@ export using internal::MassiveBody;
 }  // namespace principia
 
 #include "physics/massive_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_

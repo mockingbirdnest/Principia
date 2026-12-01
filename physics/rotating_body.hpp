@@ -1,25 +1,3 @@
-import std;
-
-import principia.base.algebra;
-import principia.base.not_null;
-import principia.geometry.grassmann;
-import principia.geometry.instant;
-import principia.geometry.r3_element;
-import principia.geometry.orthogonal_map;
-import principia.geometry.space;
-import principia.physics.oblate_body;
-import principia.quantities.named_quantities;
-import principia.quantities.quantities;
-import principia.quantities.si;
-
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-import "physics/massive_body.hpp";
-#endif  // PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-#ifndef PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_
-#define PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_
-
 namespace principia {
 namespace physics {
 namespace _rotating_body {
@@ -210,5 +188,3 @@ export using internal::RotatingBody;
 }  // namespace principia
 
 #include "physics/rotating_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_

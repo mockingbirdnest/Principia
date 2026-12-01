@@ -1,17 +1,3 @@
-import std;
-
-import "serialization/physics.pb.h";
-
-import principia.base.not_null;
-
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_BODY_HPP_
-import "physics/body.hpp";
-#endif  // PRINCIPIA_PHYSICS_BODY_HPP
-#ifndef PRINCIPIA_PHYSICS_MASSLESS_BODY_HPP_
-#define PRINCIPIA_PHYSICS_MASSLESS_BODY_HPP_
-
 namespace principia {
 namespace physics {
 namespace _massless_body {
@@ -55,5 +41,3 @@ export using internal::MasslessBody;
 }  // namespace principia
 
 #include "physics/massless_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_MASSLESS_BODY_HPP_

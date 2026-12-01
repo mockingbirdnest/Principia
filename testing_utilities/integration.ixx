@@ -11,7 +11,7 @@ import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.numerics.elementary_functions;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 import principia.quantities.si;
