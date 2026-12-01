@@ -2,6 +2,8 @@ export module principia.numerics.davenport_q_method;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.geometry.grassmann;
 import principia.geometry.quaternion;
 import principia.geometry.r3_element;

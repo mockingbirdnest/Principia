@@ -1,5 +1,7 @@
 // Body of link:testing_utilities/is_near.ixx
 
+import "absl/log/check.h";
+
 namespace principia {
 namespace testing_utilities {
 namespace _is_near {

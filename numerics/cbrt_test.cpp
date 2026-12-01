@@ -2,6 +2,9 @@
 
 import std;
 
+import <cfenv>;
+
+import "absl/log/check.h";
 import "gmock/gmock.h";
 import "gtest/gtest.h";
 

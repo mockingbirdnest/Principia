@@ -7,6 +7,7 @@ import "gtest/gtest.h";
 
 import principia.numerics.angle_reduction;
 import principia.numerics.double_precision;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;

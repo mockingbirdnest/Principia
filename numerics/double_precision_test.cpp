@@ -2,6 +2,7 @@
 
 import std;
 
+import "absl/log/check.h";
 import "gmock/gmock.h";
 import "gtest/gtest.h";
 
@@ -15,6 +16,7 @@ import principia.numerics.elementary_functions;
 import principia.numerics.fma;
 import principia.numerics.m128d;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;
