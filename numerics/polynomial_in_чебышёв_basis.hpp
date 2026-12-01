@@ -20,8 +20,8 @@ FORWARD_DECLARE_FUNCTION(
 }  // namespace mathematica
 
 namespace serialization {
-using PolynomialInЧебышёвBasis = PolynomialInChebyshevBasis;
-using ЧебышёвSeries = ChebyshevSeries;
+export using PolynomialInЧебышёвBasis = PolynomialInChebyshevBasis;
+export using ЧебышёвSeries = ChebyshevSeries;
 }  // namespace serialization
 
 namespace numerics {
