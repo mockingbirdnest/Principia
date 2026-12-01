@@ -2,6 +2,7 @@ export module principia.numerics.frequency_analysis;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/status/status.h";
 
 import principia.base.tags;

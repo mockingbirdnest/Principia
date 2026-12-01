@@ -2,6 +2,7 @@ export module principia.testing_utilities.serialization;
 
 import std;
 
+import "absl/log/check.h";
 import "google/protobuf/io/zero_copy_stream_impl.h";
 import "google/protobuf/text_format.h";
 import "serialization/testing_utilities.pb.h";

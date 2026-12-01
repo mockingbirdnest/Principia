@@ -2,6 +2,7 @@ export module principia.numerics.hermite3;
 
 import std;
 
+import "absl/log/check.h";
 import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
 
 import principia.base.algebra;

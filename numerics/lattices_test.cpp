@@ -1,5 +1,6 @@
 // Test for link:numerics/lattices.ixx
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 
 import principia.base.multiprecision;
