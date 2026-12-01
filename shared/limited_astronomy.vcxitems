@@ -16,6 +16,7 @@
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\date_time.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\epoch.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\frames.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\time_scales.ixx" />
   </ItemGroup>
 </Project>
