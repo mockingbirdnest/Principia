@@ -1,12 +1,12 @@
-#pragma once
+export module principia.numerics.accurate_tables;
 
-#include <array>
-#include <limits>
+import std;
 
 namespace principia {
 namespace numerics {
 namespace _accurate_tables {
 namespace internal {
+export {
 
 struct SinCosAccurateValues {
   double x;
@@ -1226,9 +1226,10 @@ constexpr std::array<SinCosAccurateValues, 403> SinCosAccurateTable{{
             .sin_x = 0x0.b4f8'ef58'9793'dfff'ff89'77d5p0,
             .cos_x = 0x0.b510'f643'4125'07ff'ffc1'a4e7p0}}};
 
+}  // export
 }  // namespace internal
 
-using internal::SinCosAccurateTable;
+export using internal::SinCosAccurateTable;
 
 }  // namespace _accurate_tables
 }  // namespace numerics

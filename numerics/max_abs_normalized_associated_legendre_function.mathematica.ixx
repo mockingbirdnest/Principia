@@ -1,7 +1,7 @@
 
-#pragma once
+export module principia.numerics.max_abs_normalized_associated_legendre_function;
 
-#include "numerics/fixed_arrays.hpp"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -9,6 +9,8 @@ namespace _max_abs_normalized_associated_legendre_function {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 // Global maxima over [-1, 1] of the absolute value of the normalized associated
 // Legendre functions.
@@ -1342,9 +1344,10 @@ MaxAbsNormalizedAssociatedLegendreFunction{{{
     /*      m=50*/4.00961'66839'49989'47967'00675'21194'34798'99016'94610,
 }}};
 
+}  // export
 }  // namespace internal
 
-using internal::MaxAbsNormalizedAssociatedLegendreFunction;
+export using internal::MaxAbsNormalizedAssociatedLegendreFunction;
 
 }  // namespace _max_abs_normalized_associated_legendre_function
 }  // namespace numerics

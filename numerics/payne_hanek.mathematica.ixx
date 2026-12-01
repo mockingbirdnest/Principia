@@ -1,12 +1,12 @@
-#pragma once
+export module principia.numerics.payne_hanek;
 
-#include <array>
-#include <cstdint>
+import std;
 
 namespace principia {
 namespace numerics {
 namespace _payne_hanek {
 namespace internal {
+export {
 
 constexpr std::int64_t PayneHanekBitsPerChunk = 26;
 
@@ -55,10 +55,11 @@ constexpr std::array<double, 42> PayneHanekChunks{
     0x0e7'de29.0p-1065,
     0x129'2ea6.0p-1091};
 
+}  // export
 }  // namespace internal
 
-using internal::PayneHanekBitsPerChunk;
-using internal::PayneHanekChunks;
+export using internal::PayneHanekBitsPerChunk;
+export using internal::PayneHanekChunks;
 
 }  // namespace _payne_hanek
 }  // namespace numerics

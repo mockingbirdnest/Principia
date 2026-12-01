@@ -1,7 +1,6 @@
+export module principia.numerics.legendre_roots;
 
-#pragma once
-
-#include "numerics/fixed_arrays.hpp"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -9,6 +8,8 @@ namespace _legendre_roots {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 // Roots of the Legendre polynomials of degree up to 50.
 constexpr FixedStrictlyLowerTriangularMatrix<double, 51>
@@ -1290,9 +1291,10 @@ LegendreRoots{{{
     /*      k=49*/+9.98866'40442'00710'50185'45944'49742'18505'99624'35129e-1,
 }}};
 
+}  // export
 }  // namespace internal
 
-using internal::LegendreRoots;
+export using internal::LegendreRoots;
 
 }  // namespace _legendre_roots
 }  // namespace numerics

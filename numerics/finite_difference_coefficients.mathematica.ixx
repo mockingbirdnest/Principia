@@ -1,9 +1,8 @@
-#pragma once
+export module principia.numerics.finite_difference_coefficients;
 
-#include <array>
-#include <tuple>
+import std;
 
-#include "numerics/fixed_arrays.hpp"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -11,6 +10,8 @@ namespace _finite_difference_coefficients {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 constexpr auto Numerators = std::make_tuple(
     FixedMatrix<double, 1, 1>{{
@@ -89,10 +90,11 @@ constexpr std::array<double, 9> Denominators{
     840,
 };
 
+}  // export
 }  // namespace internal
 
-using internal::Denominators;
-using internal::Numerators;
+export using internal::Denominators;
+export using internal::Numerators;
 
 }  // namespace _finite_difference_coefficients
 }  // namespace numerics
