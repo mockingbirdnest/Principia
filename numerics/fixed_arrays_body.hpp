@@ -1407,7 +1407,7 @@ constexpr FixedMatrix<Quotient<LScalar, RScalar>, rows, columns, uh> operator/(
 
 template<typename LScalar, affine RScalar, std::int64_t size, bool ruh>
 constexpr Product<LScalar, RScalar> operator*(
-    LScalar* const left,
+    LScalar const* const left,
     FixedVector<RScalar, size, ruh> const& right) {
   return DotProduct<std::remove_cvref_t<LScalar>,
                     RScalar,

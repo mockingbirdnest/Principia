@@ -674,7 +674,7 @@ operator/(FixedMatrix<LScalar, rows, columns, luh> const& left,
 // TODO(phl): We should have a RowView.
 template<affine LScalar, affine RScalar, std::int64_t size, bool ruh>
 constexpr Product<LScalar, RScalar> operator*(
-    LScalar* left,
+    LScalar const* left,
     FixedVector<RScalar, size, ruh> const& right);
 
 template<affine LScalar, affine RScalar, std::int64_t size,
@@ -747,6 +747,7 @@ export using internal::FixedStrictlyLowerTriangularMatrix;
 export using internal::FixedStrictlyUpperTriangularMatrix;
 export using internal::FixedUpperTriangularMatrix;
 export using internal::FixedVector;
+export using internal::operator*;
 
 }  // namespace _fixed_arrays
 }  // namespace numerics
