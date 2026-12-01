@@ -21,7 +21,12 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\bits.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\bundle.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\bundle.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\concepts.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\concepts.ixx" >
+      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)base\</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\constant_function.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\cpuid.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\cpuid.ixx" />
@@ -44,7 +49,12 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\map_util.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\mod.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\monostable.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\multiprecision.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\multiprecision.ixx" >
+      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)base\</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\not_constructible.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\not_null.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\optional_serialization.ixx" />
