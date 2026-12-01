@@ -14,7 +14,12 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\algebra.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\algebra.ixx" >
+      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)base\</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\array.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\base32768.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\base64.ixx" />

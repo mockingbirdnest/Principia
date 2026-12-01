@@ -28,6 +28,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\numerics_matchers.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\optimization_test_functions.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\optimization_test_functions.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\serialization.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\vanishes_before.ixx" />
   </ItemGroup>
 </Project>
