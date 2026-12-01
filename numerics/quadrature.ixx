@@ -2,6 +2,7 @@ export module principia.numerics.quadrature;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/log/log.h";
 
 import principia.base.algebra;

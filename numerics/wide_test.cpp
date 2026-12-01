@@ -2,6 +2,7 @@
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
 
 import principia.astronomy.time_scales;
 import principia.base.algebra;
