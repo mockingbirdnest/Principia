@@ -80,12 +80,6 @@
     <ClInclude Include="combinatorics_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="max_abs_normalized_associated_legendre_function.mathematica.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="legendre_normalization_factor.mathematica.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="finite_difference.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -203,9 +197,6 @@
     <ClInclude Include="global_optimization_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="newhall_matrices.mathematica.ixx">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="angle_reduction.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -275,10 +266,27 @@
     <ClCompile Include="finite_difference_coefficients.mathematica.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="accurate_tables.mathematica.ixx" />
-    <ClCompile Include="gauss_legendre_weights.mathematica.ixx" />
-    <ClCompile Include="legendre_roots.mathematica.ixx" />
-    <ClCompile Include="payne_hanek.mathematica.ixx" />
+    <ClCompile Include="accurate_tables.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="gauss_legendre_weights.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="legendre_normalization_factor.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="legendre_roots.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="max_abs_normalized_associated_legendre_function.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="newhall_matrices.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="payne_hanek.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="fixed_arrays_test.cpp">
