@@ -227,5 +227,3 @@ export using internal::ЧебышёвPicardIterationParams;
 }  // namespace _чебышёв_picard_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/чебышёв_picard_integrator_body.hpp"

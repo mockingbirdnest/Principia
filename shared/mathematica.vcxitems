@@ -14,6 +14,7 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\mathematica\logger.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\mathematica\mathematica.ixx" />
   </ItemGroup>
 </Project>

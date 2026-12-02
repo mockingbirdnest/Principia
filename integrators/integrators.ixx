@@ -146,6 +146,7 @@ import principia.quantities.quantities;
 import principia.quantities.si;
 
 import principia.base.not_null;
+import principia.quantities.numbers;  // 🧙 For π.
 
 namespace principia {
 namespace integrators {
@@ -397,6 +398,7 @@ export using internal::ParseFixedStepSizeIntegrator;
 #include "integrators/symmetric_linear_multistep_integrator.hpp"
 #include "integrators/symplectic_partitioned_runge_kutta_integrator.hpp"
 #include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
+#include "integrators/чебышёв_picard_integrator.hpp"
 
 #include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp"
 #include "integrators/embedded_explicit_runge_kutta_integrator_body.hpp"
@@ -405,5 +407,6 @@ export using internal::ParseFixedStepSizeIntegrator;
 #include "integrators/symmetric_linear_multistep_integrator_body.hpp"
 #include "integrators/symplectic_partitioned_runge_kutta_integrator_body.hpp"
 #include "integrators/symplectic_runge_kutta_nyström_integrator_body.hpp"
+#include "integrators/чебышёв_picard_integrator_body.hpp"
 
 #include "integrators/integrators_body.hpp"

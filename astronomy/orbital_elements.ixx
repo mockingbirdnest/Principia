@@ -4,10 +4,10 @@ import std;
 
 import "absl/status/statusor.h";
 import "absl/strings/str_cat.h";
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
 
 import principia.base.algebra;
-import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
 import principia.geometry.instant;
 import principia.geometry.interval;
 import principia.graphics.graph;
