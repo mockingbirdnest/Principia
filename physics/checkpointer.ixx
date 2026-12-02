@@ -5,6 +5,7 @@ import std;
 import "absl/base/thread_annotations.h";
 import "absl/container/btree_map.h";
 import "absl/container/btree_set.h";
+import "absl/log/check.h";
 import "absl/status/status.h";
 import "absl/synchronization/mutex.h";
 import "google/protobuf/arena.h";

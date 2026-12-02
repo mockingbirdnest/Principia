@@ -54,6 +54,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\m128d.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\matrix_computations.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\matrix_views.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\max_abs_normalized_associated_legendre_function.mathematica.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\nearest_neighbour.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\newhall.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\numerics\newhall_matrices.mathematica.ixx" />

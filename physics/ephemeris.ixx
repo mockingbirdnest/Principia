@@ -5,10 +5,13 @@ import std;
 import "absl/base/thread_annotations.h";
 import "absl/container/btree_set.h";
 import "absl/container/flat_hash_map.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/status.h";
 import "absl/status/statusor.h";
 import "absl/strings/str_cat.h";
 import "absl/synchronization/mutex.h";
+import "base/macros.hpp"; // 🧙 For NAMED.
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
 import "google/protobuf/repeated_field.h";
 import "serialization/ksp_plugin.pb.h";
@@ -42,8 +45,7 @@ import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.geopotential;
 import principia.physics.integration_parameters;
-import principia.physics.massive_body;
-import principia.physics.oblate_body;
+import principia.physics.body;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

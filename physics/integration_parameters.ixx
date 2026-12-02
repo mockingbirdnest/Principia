@@ -2,6 +2,7 @@ export module principia.physics.integration_parameters;
 
 import std;
 
+import "absl/log/check.h";
 import "serialization/physics.pb.h";
 
 import principia.base.not_null;

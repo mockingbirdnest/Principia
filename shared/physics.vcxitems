@@ -16,11 +16,20 @@
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\apsides.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\body.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\checkpointer.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\continuous_trajectory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\degrees_of_freedom.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_types.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_view.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\ephemeris.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\geopotential.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\harmonic_damping.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\hierarchical_system.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\integration_parameters.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\kepler_orbit.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\solar_system.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\tensors.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\trajectory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\trajectory_view.ixx" />
   </ItemGroup>

@@ -2,8 +2,12 @@ export module principia.physics.kepler_orbit;
 
 import std;
 
+import "absl/log/log.h";
+import "serialization/physics.pb.h";
+
 import principia.base.not_null;
 import principia.base.optional_serialization;  // 🧙 For optional serialization.
+import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
@@ -14,8 +18,9 @@ import principia.numerics.elementary_functions;
 import principia.numerics.root_finders;
 import principia.physics.body;
 import principia.physics.degrees_of_freedom;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

@@ -3,6 +3,8 @@ export module principia.physics.continuous_trajectory;
 import std;
 
 import "absl/base/thread_annotations.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/log/internal/container.h";
 import "absl/status/status.h";
 import "absl/synchronization/mutex.h";
