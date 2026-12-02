@@ -82,5 +82,3 @@ export using internal::MassiveBody;
 }  // namespace _massive_body
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/massive_body_body.hpp"

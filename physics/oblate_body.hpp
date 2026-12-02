@@ -101,5 +101,3 @@ export using internal::OblateBody;
 }  // namespace _oblate_body
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/oblate_body_body.hpp"

@@ -39,5 +39,3 @@ export using internal::MasslessBody;
 }  // namespace _massless_body
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/massless_body_body.hpp"

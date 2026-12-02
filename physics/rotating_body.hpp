@@ -186,5 +186,3 @@ export using internal::RotatingBody;
 }  // namespace _rotating_body
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/rotating_body_body.hpp"

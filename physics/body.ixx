@@ -34,6 +34,7 @@ import principia.geometry.r3_element;
 import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 
@@ -96,5 +97,9 @@ export using internal::Body;
 #include "physics/massless_body.hpp"
 #include "physics/rotating_body.hpp"
 #include "physics/oblate_body.hpp"
+#include "physics/massive_body_body.hpp"
+#include "physics/massless_body_body.hpp"
+#include "physics/rotating_body_body.hpp"
+#include "physics/oblate_body_body.hpp"
 
 #include "physics/body_body.hpp"
