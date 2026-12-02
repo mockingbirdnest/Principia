@@ -26,6 +26,7 @@ Push-Location ..\Principia
     --exclude:matchers.hpp `
     --exclude:optional_serialization.hpp `
     --exclude:osaca.hpp `
+    --exclude:status_utilities.hpp `
     --exclude:stoppable_thread.hpp `
     --exclude:stoppable_thread_body.hpp `
     --exclude:astronomy.pb.h `
