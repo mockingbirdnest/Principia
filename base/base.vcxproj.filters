@@ -101,9 +101,6 @@
     <ClInclude Include="file_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="optional_serialization.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="version.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -334,5 +331,10 @@
     <ClCompile Include="reanimator_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="optional_serialization.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

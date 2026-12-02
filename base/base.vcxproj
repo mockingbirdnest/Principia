@@ -58,8 +58,8 @@
     <ClCompile Include="multiprecision.ixx" />
     <ClCompile Include="not_null.ixx" />
     <ClInclude Include="not_null_body.hpp" />
-    <ClCompile Include="optional_serialization.ixx" />
     <ClCompile Include="pull_serializer.ixx" />
+    <ClInclude Include="optional_serialization.hpp" />
     <ClInclude Include="pull_serializer_body.hpp" />
     <ClCompile Include="push_deserializer.ixx" />
     <ClInclude Include="push_deserializer_body.hpp" />

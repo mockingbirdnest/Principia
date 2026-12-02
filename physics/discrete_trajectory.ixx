@@ -21,6 +21,9 @@ import "serialization/physics.pb.h";
 import "absl/container/btree_map.h";
 import "base/macros.hpp";  // 🧙 For forward declarations.
 
+import "absl/container/btree_set.h";
+import "base/macros.hpp";  // 🧙 For forward declarations.
+
 import principia.base.concepts;
 import principia.base.not_null;
 import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
@@ -28,13 +31,11 @@ import principia.base.tags;
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_types;
 import principia.physics.trajectory;
 import principia.quantities.quantities;
 
 import principia.geometry.instant;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_types;
 
 import principia.base.concepts;
 import principia.base.not_null;
@@ -43,14 +44,20 @@ import principia.geometry.instant;
 import principia.geometry.space;
 import principia.numerics.hermite3;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_types;
 import principia.physics.trajectory;
 import principia.quantities.quantities;
 import principia.quantities.si;
 
 import principia.base.not_null;
-import principia.physics.discrete_trajectory_types;
 
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.hermite3;
+import principia.physics.degrees_of_freedom;
+import principia.quantities.quantities;
+
+#include "physics/discrete_trajectory_types.hpp"
 #include "physics/discrete_trajectory_segment_iterator.hpp"
 #include "physics/discrete_trajectory_iterator.hpp"
 #include "physics/discrete_trajectory_segment.hpp"

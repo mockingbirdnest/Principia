@@ -1,17 +1,3 @@
-export module principia.physics.discrete_trajectory_types;
-
-import std;
-
-import "absl/container/btree_set.h";
-import "base/macros.hpp";  // 🧙 For forward declarations.
-
-import principia.base.not_null;
-import principia.geometry.instant;
-import principia.geometry.space;
-import principia.numerics.hermite3;
-import principia.physics.degrees_of_freedom;
-import principia.quantities.quantities;
-
 // An internal header to avoid replicating data structures in multiple places.
 // Doesn't export anything outside of its internal namespace.
 namespace principia {

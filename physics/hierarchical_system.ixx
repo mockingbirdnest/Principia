@@ -3,15 +3,17 @@ export module principia.physics.hierarchical_system;
 import std;
 
 import "absl/container/flat_hash_map.h";
+import "absl/log/log.h";
 import "google/protobuf/repeated_field.h";
 import "serialization/physics.pb.h";
 
 import principia.base.not_null;
+import principia.geometry.frame;
 import principia.geometry.identity;
 import principia.physics.degrees_of_freedom;
 import principia.physics.jacobi_coordinates;
 import principia.physics.kepler_orbit;
-import principia.physics.massive_body;
+import principia.physics.body;
 
 namespace principia {
 namespace physics {

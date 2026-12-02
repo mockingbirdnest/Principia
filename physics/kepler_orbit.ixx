@@ -3,10 +3,10 @@ export module principia.physics.kepler_orbit;
 import std;
 
 import "absl/log/log.h";
+import "base/optional_serialization.hpp";  // 🧙 For optional serialization.
 import "serialization/physics.pb.h";
 
 import principia.base.not_null;
-import principia.base.optional_serialization;  // 🧙 For optional serialization.
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;

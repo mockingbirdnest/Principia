@@ -8,7 +8,6 @@ import principia.geometry.interval;
 import principia.geometry.space;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_types;
 import principia.physics.trajectory_view;
 
 namespace principia {

@@ -20,13 +20,13 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\continuous_trajectory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\degrees_of_freedom.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_types.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_view.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\ephemeris.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\geopotential.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\harmonic_damping.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\hierarchical_system.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\integration_parameters.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\jacobi_coordinates.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\kepler_orbit.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\solar_system.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\tensors.ixx" />
