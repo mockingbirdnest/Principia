@@ -1,6 +1,7 @@
-export module principia.base.optional_serialization;
+#pragma once
 
-import std;
+#include <functional>
+#include <type_traits>
 
 #define SET_OPTIONAL(message_expression, value_identifier)        \
   [&value = (value_identifier), message = (message_expression)] { \
