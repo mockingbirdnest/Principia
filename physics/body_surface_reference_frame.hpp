@@ -82,5 +82,3 @@ export using internal::BodySurfaceReferenceFrame;
 }  // namespace _body_surface_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/body_surface_reference_frame_body.hpp"

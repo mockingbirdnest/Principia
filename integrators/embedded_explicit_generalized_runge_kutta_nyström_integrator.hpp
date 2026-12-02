@@ -133,7 +133,7 @@ class EmbeddedExplicitGeneralizedRungeKuttaNyströmIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename ODE>
+export template<typename Method, typename ODE>
 internal::EmbeddedExplicitGeneralizedRungeKuttaNyströmIntegrator<Method,
                                                                  ODE> const&
 EmbeddedExplicitGeneralizedRungeKuttaNyströmIntegrator();

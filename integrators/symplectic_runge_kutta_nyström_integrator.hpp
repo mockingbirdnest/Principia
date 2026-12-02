@@ -117,13 +117,14 @@ class SymplecticRungeKuttaNyströmIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename ODE_>
+export template<typename Method, typename ODE_>
 internal::SymplecticRungeKuttaNyströmIntegrator<Method, ODE_> const&
 SymplecticRungeKuttaNyströmIntegrator();
 
-template<typename Method,
-         serialization::FixedStepSizeIntegrator::CompositionMethod composition,
-         typename ODE_>
+export template<
+    typename Method,
+    serialization::FixedStepSizeIntegrator::CompositionMethod composition,
+    typename ODE_>
 internal::SymplecticRungeKuttaNyströmIntegrator<
     typename _methods::AsSymplecticRungeKuttaNyström<Method,
                                                      composition>::Method,

@@ -106,5 +106,3 @@ export using internal::RotatingPulsatingReferenceFrame;
 }  // namespace _rotating_pulsating_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/rotating_pulsating_reference_frame_body.hpp"

@@ -99,7 +99,7 @@ class SymplecticPartitionedRungeKuttaIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename Position>
+export template<typename Method, typename Position>
 internal::SymplecticPartitionedRungeKuttaIntegrator<Method, Position> const&
 SymplecticPartitionedRungeKuttaIntegrator();
 

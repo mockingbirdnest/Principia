@@ -168,5 +168,3 @@ export using internal::BarycentricRotatingReferenceFrame;
 }  // namespace _barycentric_rotating_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/barycentric_rotating_reference_frame_body.hpp"

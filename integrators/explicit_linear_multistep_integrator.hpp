@@ -91,7 +91,7 @@ class ExplicitLinearMultistepIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename Position>
+export template<typename Method, typename Position>
 internal::ExplicitLinearMultistepIntegrator<Method, Position> const&
 ExplicitLinearMultistepIntegrator();
 

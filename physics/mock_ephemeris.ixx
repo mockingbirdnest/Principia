@@ -2,28 +2,39 @@ export module principia.physics.mock_ephemeris;
 
 import std;
 
+import "absl/status/status.h";
 import "gmock/gmock.h";
 import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
 
+import principia.base.not_null;
+import principia.geometry.grassmann;
 import principia.geometry.instant;
+import principia.geometry.space;
 import principia.integrators.integrators;
 import principia.integrators.mock_integrators;
+import principia.integrators.ordinary_differential_equations;
 import principia.physics.body;
 import principia.physics.continuous_trajectory;
 import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
+import principia.quantities.named_quantities;
 
 namespace principia {
 namespace physics {
 namespace _ephemeris {
 namespace internal {
 
+using namespace principia::base::_not_null;
+using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
+using namespace principia::geometry::_space;
 using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_mock_integrators;
+using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::physics::_continuous_trajectory;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_massive_body;
+using namespace principia::quantities::_named_quantities;
 
 export {
 

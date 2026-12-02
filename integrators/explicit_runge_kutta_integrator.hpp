@@ -87,7 +87,7 @@ class ExplicitRungeKuttaIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename ODE>
+export template<typename Method, typename ODE>
 internal::ExplicitRungeKuttaIntegrator<Method, ODE> const&
 ExplicitRungeKuttaIntegrator();
 

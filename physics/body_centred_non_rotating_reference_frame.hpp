@@ -96,5 +96,3 @@ export using internal::BodyCentredNonRotatingReferenceFrame;
 }  // namespace _body_centred_non_rotating_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/body_centred_non_rotating_reference_frame_body.hpp"

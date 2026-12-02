@@ -137,6 +137,7 @@ import principia.quantities.si;
 import principia.quantities.tuples;
 
 import principia.geometry.conformal_map;
+import principia.physics.body;
 
 namespace principia {
 namespace physics {
@@ -278,5 +279,12 @@ export using internal::ReferenceFrame;
 #include "physics/body_centred_non_rotating_reference_frame.hpp"
 #include "physics/body_surface_reference_frame.hpp"
 #include "physics/rotating_pulsating_reference_frame.hpp"
+
+#include "physics/rigid_reference_frame_body.hpp"
+#include "physics/barycentric_rotating_reference_frame_body.hpp"
+#include "physics/body_centred_body_direction_reference_frame_body.hpp"
+#include "physics/body_centred_non_rotating_reference_frame_body.hpp"
+#include "physics/body_surface_reference_frame_body.hpp"
+#include "physics/rotating_pulsating_reference_frame_body.hpp"
 
 #include "physics/reference_frame_body.hpp"

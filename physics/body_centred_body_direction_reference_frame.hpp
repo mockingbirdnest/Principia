@@ -115,5 +115,3 @@ export using internal::BodyCentredBodyDirectionReferenceFrame;
 }  // namespace _body_centred_body_direction_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/body_centred_body_direction_reference_frame_body.hpp"
