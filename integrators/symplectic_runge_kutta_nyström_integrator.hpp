@@ -133,5 +133,3 @@ SymplecticRungeKuttaNyströmIntegrator();
 }  // namespace _symplectic_runge_kutta_nyström_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/symplectic_runge_kutta_nyström_integrator_body.hpp"

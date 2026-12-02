@@ -94,5 +94,3 @@ ExplicitRungeKuttaIntegrator();
 }  // namespace _explicit_runge_kutta_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/explicit_runge_kutta_integrator_body.hpp"

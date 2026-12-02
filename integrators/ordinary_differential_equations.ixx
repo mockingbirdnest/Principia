@@ -234,7 +234,7 @@ export using internal::ExplicitFirstOrderOrdinaryDifferentialEquation;
 export using internal::ExplicitSecondOrderOrdinaryDifferentialEquation;
 export using internal::InitialValueProblem;
 export using internal::SpecialSecondOrderDifferentialEquation;
-namespace termination_condition = internal::termination_condition;
+export namespace termination_condition = internal::termination_condition;
 
 }  // namespace _ordinary_differential_equations
 }  // namespace integrators

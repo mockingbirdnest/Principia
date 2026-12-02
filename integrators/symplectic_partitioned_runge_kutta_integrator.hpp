@@ -106,5 +106,3 @@ SymplecticPartitionedRungeKuttaIntegrator();
 }  // namespace _symplectic_partitioned_runge_kutta_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/symplectic_partitioned_runge_kutta_integrator_body.hpp"

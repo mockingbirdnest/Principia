@@ -31,7 +31,7 @@
     <ClCompile Include="mock_integrators.ixx" />
     <ClCompile Include="ordinary_differential_equations.ixx" />
     <ClInclude Include="ordinary_differential_equations_body.hpp" />
-    <ClCompile Include="starter.ixx" />
+    <ClInclude Include="starter.hpp" />
     <ClInclude Include="starter_body.hpp" />
     <ClInclude Include="symmetric_linear_multistep_integrator.hpp" />
     <ClInclude Include="symmetric_linear_multistep_integrator_body.hpp" />

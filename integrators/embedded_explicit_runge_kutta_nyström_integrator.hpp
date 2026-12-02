@@ -131,5 +131,3 @@ EmbeddedExplicitRungeKuttaNyströmIntegrator();
 }  // namespace _embedded_explicit_runge_kutta_nyström_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator_body.hpp"

@@ -1,10 +1,3 @@
-export module principia.integrators.starter;
-
-import std;
-
-import principia.base.not_null;
-import principia.integrators.integrators;
-
 namespace principia {
 namespace integrators {
 namespace _starter {

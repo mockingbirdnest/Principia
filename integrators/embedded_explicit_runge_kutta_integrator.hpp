@@ -120,5 +120,3 @@ EmbeddedExplicitRungeKuttaIntegrator();
 }  // namespace _embedded_explicit_runge_kutta_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/embedded_explicit_runge_kutta_integrator_body.hpp"

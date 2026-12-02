@@ -85,7 +85,6 @@ import principia.base.not_null;
 import principia.base.traits;
 import principia.geometry.serialization;
 import principia.integrators.ordinary_differential_equations;
-import principia.integrators.starter;  // 🧙 For _starter.
 import principia.numerics.double_precision;
 import principia.numerics.fixed_arrays;
 
@@ -106,7 +105,6 @@ import principia.geometry.instant;
 import principia.geometry.serialization;
 import principia.integrators.cohen_hubbard_oesterwinter;
 import principia.integrators.ordinary_differential_equations;
-import principia.integrators.starter;  // 🧙 For _starter.
 import principia.numerics.double_precision;
 import principia.numerics.fixed_arrays;
 import principia.quantities.quantities;
@@ -146,6 +144,8 @@ import principia.numerics.matrix_views;
 import principia.numerics.unbounded_arrays;
 import principia.quantities.quantities;
 import principia.quantities.si;
+
+import principia.base.not_null;
 
 namespace principia {
 namespace integrators {
@@ -387,13 +387,23 @@ export using internal::ParseFixedStepSizeIntegrator;
 }  // namespace integrators
 }  // namespace principia
 
+// Must come first.
+#include "integrators/starter.hpp"
+
 #include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
 #include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
 #include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/explicit_linear_multistep_integrator.hpp"
 #include "integrators/explicit_runge_kutta_integrator.hpp"
 #include "integrators/symmetric_linear_multistep_integrator.hpp"
 #include "integrators/symplectic_partitioned_runge_kutta_integrator.hpp"
 #include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
+
+#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp"
+#include "integrators/embedded_explicit_runge_kutta_integrator_body.hpp"
+#include "integrators/embedded_explicit_runge_kutta_nyström_integrator_body.hpp"
+#include "integrators/explicit_runge_kutta_integrator_body.hpp"
+#include "integrators/symmetric_linear_multistep_integrator_body.hpp"
+#include "integrators/symplectic_partitioned_runge_kutta_integrator_body.hpp"
+#include "integrators/symplectic_runge_kutta_nyström_integrator_body.hpp"
 
 #include "integrators/integrators_body.hpp"

@@ -119,5 +119,3 @@ SymmetricLinearMultistepIntegrator();
 }  // namespace _symmetric_linear_multistep_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "symmetric_linear_multistep_integrator_body.hpp"
