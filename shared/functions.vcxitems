@@ -14,7 +14,7 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\functions\multiprecision.cpp" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\functions\multiprecision.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\functions\multiprecision.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\functions\multiprecision.ixx" />
   </ItemGroup>
 </Project>

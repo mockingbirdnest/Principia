@@ -12,6 +12,8 @@
     <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
     <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
     <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+    <Import Project="..\shared\functions.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
