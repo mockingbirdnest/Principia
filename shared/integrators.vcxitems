@@ -14,9 +14,9 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\integrators\cohen_hubbard_oesterwinter.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\integrators\integrators.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\integrators\methods.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\integrators\ordinary_differential_equations.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\integrators\starter.ixx" />
   </ItemGroup>
 </Project>

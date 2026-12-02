@@ -14,11 +14,14 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\apsides.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\body.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\degrees_of_freedom.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_types.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_view.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\ephemeris.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\trajectory.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\trajectory_view.ixx" />
   </ItemGroup>
 </Project>

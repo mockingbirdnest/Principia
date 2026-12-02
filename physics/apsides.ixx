@@ -2,6 +2,8 @@ export module principia.physics.apsides;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/container/btree_set.h";
 import "absl/status/status.h";
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
@@ -10,6 +12,7 @@ import principia.base.algebra;
 import principia.base.array;
 import principia.base.constant_function;
 import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.interval;
@@ -23,7 +26,7 @@ import principia.numerics.root_finders;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
-import principia.physics.rotating_body;
+import principia.physics.body;
 import principia.physics.trajectory;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
