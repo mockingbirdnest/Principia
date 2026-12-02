@@ -15,7 +15,7 @@ import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.r3_element;
 import principia.integrators.methods;
-import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.integrators;
 import principia.numerics.legendre_normalization_factor;
 import principia.numerics.root_finders;
 import principia.physics.body;

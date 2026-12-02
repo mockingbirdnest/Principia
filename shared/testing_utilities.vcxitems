@@ -23,12 +23,13 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\almost_equals.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\approximate_quantity.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\componentwise.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\discrete_trajectory_factories.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\is_near.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\numerics.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\numerics_matchers.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\optimization_test_functions.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\optimization_test_functions.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\serialization.ixx" >
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\serialization.ixx">
       <AssemblerListingLocation>$(IntDir)testing_utilities\</AssemblerListingLocation>
       <ModuleOutputFile>$(IntDir)testing_utilities\</ModuleOutputFile>
       <ModuleDependenciesFile>$(IntDir)testing_utilities\</ModuleDependenciesFile>

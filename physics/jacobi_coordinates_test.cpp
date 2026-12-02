@@ -9,7 +9,7 @@ import principia.geometry.frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.jacobi_coordinates;
 import principia.physics.kepler_orbit;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;

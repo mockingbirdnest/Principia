@@ -2,6 +2,7 @@ export module principia.physics.euler_solver;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/log/log.h";
 import "serialization/physics.pb.h";
 

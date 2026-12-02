@@ -5,16 +5,25 @@ import std;
 import "gmock/gmock.h";
 import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
 
+import principia.geometry.instant;
 import principia.integrators.integrators;
 import principia.integrators.mock_integrators;
+import principia.physics.body;
+import principia.physics.continuous_trajectory;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
 
 namespace principia {
 namespace physics {
 namespace _ephemeris {
 namespace internal {
 
+using namespace principia::geometry::_instant;
 using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_mock_integrators;
+using namespace principia::physics::_continuous_trajectory;
+using namespace principia::physics::_discrete_trajectory;
+using namespace principia::physics::_massive_body;
 
 export {
 

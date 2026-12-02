@@ -3,6 +3,7 @@ export module principia.physics.reference_frame;
 import std;
 
 import "absl/hash/hash.h";
+import "absl/log/log.h";
 import "serialization/geometry.pb.h";
 import "serialization/physics.pb.h";
 
@@ -134,6 +135,8 @@ import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.quantities.tuples;
+
+import principia.geometry.conformal_map;
 
 namespace principia {
 namespace physics {

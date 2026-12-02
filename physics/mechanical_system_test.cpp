@@ -1,5 +1,6 @@
 // Test for link:physics/mechanical_system.ixx
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 
 import principia.geometry.frame;

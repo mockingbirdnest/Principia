@@ -11,7 +11,7 @@ import principia.numerics.elementary_functions;
 import principia.physics.degrees_of_freedom;
 import principia.physics.hierarchical_system;
 import principia.physics.kepler_orbit;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.quantities.named_quantities;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.quantities;

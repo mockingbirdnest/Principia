@@ -1,5 +1,3 @@
-#pragma once
-
 import <immintrin.h>;
 
 import std;
