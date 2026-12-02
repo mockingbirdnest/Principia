@@ -1,15 +1,3 @@
-export module principia.physics.discrete_trajectory_iterator;
-
-import std;
-
-import "absl/container/btree_map.h";
-import "base/macros.hpp";  // 🧙 For forward declarations.
-
-import principia.geometry.instant;
-import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_segment_iterator;
-import principia.physics.discrete_trajectory_types;
-
 namespace principia {
 namespace physics {
 

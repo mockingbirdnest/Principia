@@ -1,28 +1,3 @@
-export module principia.physics.discrete_trajectory_segment;
-
-import std;
-
-import "absl/container/btree_set.h";
-import "absl/log/check.h";
-import "absl/log/log.h";
-import "absl/status/status.h";
-import "base/macros.hpp";  // 🧙 For forward declarations.
-import "serialization/physics.pb.h";
-
-import principia.base.concepts;
-import principia.base.not_null;
-import principia.base.zfp_compressor;
-import principia.geometry.instant;
-import principia.geometry.space;
-import principia.numerics.hermite3;
-import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_iterator;
-import principia.physics.discrete_trajectory_segment_iterator;
-import principia.physics.discrete_trajectory_types;
-import principia.physics.trajectory;
-import principia.quantities.quantities;
-import principia.quantities.si;
-
 namespace principia {
 
 namespace testing_utilities {

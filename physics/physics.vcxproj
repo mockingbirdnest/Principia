@@ -27,11 +27,11 @@
     <ClInclude Include="checkpointer_body.hpp" />
     <ClCompile Include="discrete_trajectory.ixx" />
     <ClInclude Include="discrete_trajectory_body.hpp" />
-    <ClCompile Include="discrete_trajectory_iterator.ixx" />
+    <ClInclude Include="discrete_trajectory_iterator.hpp" />
     <ClInclude Include="discrete_trajectory_iterator_body.hpp" />
-    <ClCompile Include="discrete_trajectory_segment.ixx" />
+    <ClInclude Include="discrete_trajectory_segment.hpp" />
     <ClInclude Include="discrete_trajectory_segment_body.hpp" />
-    <ClCompile Include="discrete_trajectory_segment_iterator.ixx" />
+    <ClInclude Include="discrete_trajectory_segment_iterator.hpp" />
     <ClInclude Include="discrete_trajectory_segment_iterator_body.hpp" />
     <ClCompile Include="discrete_trajectory_types.ixx" />
     <ClInclude Include="discrete_trajectory_types_body.hpp" />
