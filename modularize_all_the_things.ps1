@@ -24,6 +24,7 @@ Push-Location ..\Principia
     --exclude:golden_graphs_body.hpp `
     --exclude:macros.hpp `
     --exclude:matchers.hpp `
+    --exclude:optional_serialization.hpp `
     --exclude:osaca.hpp `
     --exclude:stoppable_thread.hpp `
     --exclude:stoppable_thread_body.hpp `
