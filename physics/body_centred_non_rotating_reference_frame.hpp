@@ -1,33 +1,3 @@
-import std;
-
-import "absl/hash/hash.h";
-
-import principia.base.not_null;
-import principia.geometry.grassmann;
-import principia.geometry.identity;
-import principia.geometry.instant;
-import principia.geometry.orthogonal_map;
-import principia.geometry.orthogonal_map;
-import principia.geometry.space;
-import principia.geometry.space_transformations;
-import principia.physics.continuous_trajectory;
-import principia.physics.degrees_of_freedom;
-import principia.physics.ephemeris;
-import principia.physics.massive_body;
-import principia.physics.rigid_motion;
-import principia.physics.rotating_body;
-import principia.quantities.named_quantities;
-
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-import "physics/rigid_reference_frame.hpp";
-#else
-#ifndef PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
-
 namespace principia {
 namespace physics {
 namespace _body_centred_non_rotating_reference_frame {
@@ -128,6 +98,3 @@ export using internal::BodyCentredNonRotatingReferenceFrame;
 }  // namespace principia
 
 #include "physics/body_centred_non_rotating_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_

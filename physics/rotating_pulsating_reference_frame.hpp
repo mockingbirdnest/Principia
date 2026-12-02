@@ -1,36 +1,3 @@
-import std;
-
-import "absl/container/btree_set.h";
-import "absl/hash/hash.h";
-
-import principia.base.not_null;
-import principia.geometry.frame;
-import principia.geometry.grassmann;
-import principia.geometry.homothecy;
-import principia.geometry.instant;
-import principia.geometry.space;
-import principia.numerics.elementary_functions;
-import principia.physics.barycentric_rotating_reference_frame;
-import principia.physics.body_centred_body_direction_reference_frame;
-import principia.physics.degrees_of_freedom;
-import principia.physics.ephemeris;
-import principia.physics.massive_body;
-import principia.physics.similar_motion;
-import principia.quantities.named_quantities;
-import principia.quantities.quantities;
-import principia.quantities.si;
-import principia.quantities.tuples;
-
-// The files containing the tree of child classes of `ReferenceFrame` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
-import "physics/reference_frame.hpp";
-#else
-#ifndef PRINCIPIA_PHYSICS_ROTATING_PULSATING_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_ROTATING_PULSATING_REFERENCE_FRAME_HPP_
-
 namespace principia {
 namespace physics {
 namespace _rotating_pulsating_reference_frame {
@@ -141,6 +108,3 @@ export using internal::RotatingPulsatingReferenceFrame;
 }  // namespace principia
 
 #include "physics/rotating_pulsating_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_ROTATING_PULSATING_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_

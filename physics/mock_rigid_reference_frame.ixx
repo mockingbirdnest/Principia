@@ -4,6 +4,7 @@ import "gmock/gmock.h";
 
 import principia.geometry.instant;
 import principia.geometry.space;
+import principia.physics.reference_frame;
 
 namespace principia {
 namespace physics {

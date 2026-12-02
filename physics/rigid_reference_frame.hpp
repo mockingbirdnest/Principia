@@ -1,40 +1,3 @@
-import std;
-
-import "serialization/geometry.pb.h";
-import "serialization/physics.pb.h";
-
-import principia.base.algebra;
-import principia.base.not_null;
-import principia.geometry.frame;
-import principia.geometry.grassmann;
-import principia.geometry.instant;
-import principia.geometry.r3x3_matrix;
-import principia.geometry.orthogonal_map;
-import principia.geometry.space;
-import principia.numerics.elementary_functions;
-import principia.physics.barycentric_rotating_reference_frame;
-import principia.physics.body_centred_body_direction_reference_frame;
-import principia.physics.body_centred_non_rotating_reference_frame;
-import principia.physics.body_surface_reference_frame;
-import principia.physics.degrees_of_freedom;
-import principia.physics.ephemeris;
-import principia.physics.rigid_motion;
-import principia.physics.similar_motion;
-import principia.quantities.concepts;
-import principia.quantities.named_quantities;
-import principia.quantities.quantities;
-import principia.quantities.si;
-
-// The files containing the tree of child classes of `ReferenceFrame` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
-import "physics/reference_frame.hpp";
-#else
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-
 namespace principia {
 namespace physics {
 namespace _rigid_reference_frame {
@@ -216,6 +179,3 @@ export using internal::RigidReferenceFrame;
 }  // namespace principia
 
 #include "physics/rigid_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_

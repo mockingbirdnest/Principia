@@ -1,8 +1,27 @@
+export module principia.physics.reference_frame;
+
 import std;
 
 import "absl/hash/hash.h";
 import "serialization/geometry.pb.h";
 import "serialization/physics.pb.h";
+
+import "absl/container/btree_set.h";
+import "absl/hash/hash.h";
+
+import "absl/hash/hash.h";
+
+import "absl/hash/hash.h";
+
+import "absl/hash/hash.h";
+
+import "serialization/geometry.pb.h";
+import "serialization/physics.pb.h";
+
+import "absl/container/btree_set.h";
+import "absl/hash/hash.h";
+
+import "absl/log/check.h";
 
 import principia.base.not_null;
 import principia.geometry.frame;
@@ -14,14 +33,107 @@ import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.physics.degrees_of_freedom;
 import principia.physics.ephemeris;
-import principia.physics.rigid_reference_frame;
-import principia.physics.rotating_pulsating_reference_frame;
 import principia.physics.similar_motion;
 import principia.quantities.named_quantities;
 import principia.quantities.si;
 
-#ifndef PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.numerics.elementary_functions;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.body;
+import principia.physics.rigid_motion;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.quantities.tuples;
+
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.numerics.elementary_functions;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.rigid_motion;
+import principia.physics.trajectory;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.geometry.identity;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.rigid_motion;
+import principia.quantities.named_quantities;
+
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.rigid_motion;
+import principia.quantities.named_quantities;
+
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.rigid_motion;
+import principia.physics.similar_motion;
+import principia.quantities.concepts;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.similar_motion;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.quantities.tuples;
 
 namespace principia {
 namespace physics {
@@ -155,6 +267,13 @@ export using internal::ReferenceFrame;
 }  // namespace physics
 }  // namespace principia
 
-#include "physics/reference_frame_body.hpp"
+// Must come first.
+#include "physics/rigid_reference_frame.hpp"
 
-#endif  // PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
+#include "physics/barycentric_rotating_reference_frame.hpp"
+#include "physics/body_centred_body_direction_reference_frame.hpp"
+#include "physics/body_centred_non_rotating_reference_frame.hpp"
+#include "physics/body_surface_reference_frame.hpp"
+#include "physics/rotating_pulsating_reference_frame.hpp"
+
+#include "physics/reference_frame_body.hpp"

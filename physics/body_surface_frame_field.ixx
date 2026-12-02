@@ -8,7 +8,7 @@ import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.physics.ephemeris;
 import principia.physics.frame_field;
-import principia.physics.rotating_body;
+import principia.physics.body;
 import principia.quantities.quantities;
 
 namespace principia {

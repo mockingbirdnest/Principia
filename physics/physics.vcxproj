@@ -7,21 +7,25 @@
   <Import Project="..\shared\base.vcxitems" Label="Shared" />
   <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
+  <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+  <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+  <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+  <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="apsides.ixx" />
     <ClInclude Include="apsides_body.hpp" />
-    <ClCompile Include="barycentric_rotating_reference_frame.ixx" />
+    <ClInclude Include="barycentric_rotating_reference_frame.hpp" />
     <ClInclude Include="barycentric_rotating_reference_frame_body.hpp" />
     <ClCompile Include="body.ixx" />
     <ClInclude Include="body_body.hpp" />
+    <ClInclude Include="body_centred_body_direction_reference_frame.hpp" />
     <ClInclude Include="body_centred_body_direction_reference_frame_body.hpp" />
-    <ClCompile Include="body_centred_non_rotating_reference_frame.ixx" />
-    <ClCompile Include="body_centred_body_direction_reference_frame.ixx" />
+    <ClInclude Include="body_centred_non_rotating_reference_frame.hpp" />
     <ClInclude Include="body_centred_non_rotating_reference_frame_body.hpp" />
-    <ClCompile Include="body_surface_reference_frame.ixx" />
     <ClCompile Include="body_surface_frame_field.ixx" />
     <ClInclude Include="body_surface_frame_field_body.hpp" />
+    <ClInclude Include="body_surface_reference_frame.hpp" />
     <ClInclude Include="body_surface_reference_frame_body.hpp" />
     <ClCompile Include="checkpointer.ixx" />
     <ClInclude Include="checkpointer_body.hpp" />
@@ -57,7 +61,6 @@
     <ClInclude Include="reference_frame_body.hpp" />
     <ClCompile Include="reference_frame_key.ixx" />
     <ClInclude Include="reference_frame_key_body.hpp" />
-    <ClCompile Include="rigid_reference_frame.ixx" />
     <ClCompile Include="euler_solver.ixx" />
     <ClInclude Include="euler_solver_body.hpp" />
     <ClCompile Include="geopotential.ixx" />
@@ -81,10 +84,11 @@
     <ClInclude Include="massless_body_body.hpp" />
     <ClCompile Include="mock_ephemeris.ixx" />
     <ClInclude Include="oblate_body_body.hpp" />
+    <ClInclude Include="rigid_reference_frame.hpp" />
     <ClInclude Include="rigid_reference_frame_body.hpp" />
     <ClInclude Include="rotating_body.hpp" />
     <ClInclude Include="rotating_body_body.hpp" />
-    <ClCompile Include="rotating_pulsating_reference_frame.ixx" />
+    <ClInclude Include="rotating_pulsating_reference_frame.hpp" />
     <ClInclude Include="rotating_pulsating_reference_frame_body.hpp" />
     <ClCompile Include="similar_motion.ixx" />
     <ClInclude Include="similar_motion_body.hpp" />

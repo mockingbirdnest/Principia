@@ -7,6 +7,7 @@ import "gmock/gmock.h";
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.integrators.integrators;
+import principia.integrators.ordinary_differential_equations;
 import principia.quantities.quantities;
 
 namespace principia {
@@ -17,6 +18,7 @@ namespace internal {
 using namespace principia::base::_not_null;
 using namespace principia::geometry::_instant;
 using namespace principia::integrators::_integrators;
+using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::quantities::_quantities;
 
 export {
@@ -70,7 +72,7 @@ export using internal::MockFixedStepSizeIntegrator;
 
 }  // namespace _integrators
 
-namespace _mock_integrators = _integrators;
+export namespace _mock_integrators = _integrators;
 
 }  // namespace integrators
 }  // namespace principia

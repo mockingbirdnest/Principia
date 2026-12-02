@@ -2,6 +2,7 @@ export module principia.physics.euler_solver;
 
 import std;
 
+import "absl/log/log.h";
 import "serialization/physics.pb.h";
 
 import principia.base.algebra;
@@ -15,7 +16,6 @@ import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
 import principia.geometry.orthogonal_map;
 import principia.geometry.sign;
-import principia.geometry.signature;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.numerics.elementary_functions;
