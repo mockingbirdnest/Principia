@@ -1,3 +1,5 @@
+export module principia.physics.body;
+
 import std;
 
 import "absl/log/check.h";
