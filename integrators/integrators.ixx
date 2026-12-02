@@ -36,6 +36,7 @@ import "absl/status/status.h";
 
 import "absl/status/status.h";
 import "serialization/integrators.pb.h";
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 
 import principia.base.concepts;
 import principia.base.not_null;
@@ -130,7 +131,6 @@ import principia.quantities.quantities;
 import principia.base.algebra;
 import principia.base.for_all_of;
 import principia.base.not_null;
-import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
 import principia.base.tags;
 import principia.geometry.direct_sum;
 import principia.geometry.instant;

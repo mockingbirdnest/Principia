@@ -2,6 +2,7 @@ export module principia.physics.kepler_orbit;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/log/log.h";
 import "base/optional_serialization.hpp";  // 🧙 For optional serialization.
 import "serialization/physics.pb.h";

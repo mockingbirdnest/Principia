@@ -75,7 +75,6 @@
       <ObjectFileName>$(IntDir)base\</ObjectFileName>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\sink_source.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\base\status_utilities.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\string_log_sink.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\string_log_sink.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\tags.ixx" />

@@ -23,10 +23,10 @@ import "base/macros.hpp";  // 🧙 For forward declarations.
 
 import "absl/container/btree_set.h";
 import "base/macros.hpp";  // 🧙 For forward declarations.
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 
 import principia.base.concepts;
 import principia.base.not_null;
-import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
 import principia.base.tags;
 import principia.geometry.instant;
 import principia.geometry.space;
