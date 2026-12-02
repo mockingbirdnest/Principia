@@ -1,13 +1,13 @@
-export module principia.base.status_utilities;
+#pragma once
 
-import "absl/status/status.h";
-import "absl/status/statusor.h";
+#include "absl/status/status.h"
+#include "absl/status/statusor.h"
+#include "base/status_utilities.hpp"  // 🧙 For RETURN_IF_ERROR.
 
 namespace principia {
 namespace base {
 namespace _status_utilities {
 namespace internal {
-export {
 
 inline absl::Status GetStatus(absl::Status const& s) {
   return s;
@@ -18,7 +18,6 @@ absl::Status GetStatus(absl::StatusOr<T> const& s) {
   return s.status();
 }
 
-}  // export
 }  // namespace internal
 
 #define RETURN_IF_ERROR(expr)                                                \

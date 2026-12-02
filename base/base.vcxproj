@@ -81,7 +81,7 @@
     <ClCompile Include="sink_source.ixx" />
     <ClInclude Include="sink_source_body.hpp" />
     <ClCompile Include="not_constructible.ixx" />
-    <ClCompile Include="status_utilities.ixx" />
+    <ClInclude Include="status_utilities.hpp" />
     <ClInclude Include="stoppable_thread.hpp" />
     <ClInclude Include="stoppable_thread_body.hpp" />
     <ClCompile Include="string_log_sink.ixx" />

@@ -182,9 +182,6 @@
     <ClCompile Include="cpuid.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="status_utilities.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="recurring_thread.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -334,6 +331,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="optional_serialization.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="status_utilities.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
