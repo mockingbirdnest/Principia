@@ -13,7 +13,6 @@ import principia.geometry.instant;
 import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
 import principia.numerics.elementary_functions;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

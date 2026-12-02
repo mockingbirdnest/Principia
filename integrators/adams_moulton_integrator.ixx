@@ -20,13 +20,14 @@ struct AdamsMoulton final {
   double denominator;
 };
 
+template<int order>
+AdamsMoulton<order> const& AdamsMoultonOrder();
+
 }  // export
 }  // namespace internal
 
 export using internal::AdamsMoulton;
-
-template<int order>
-AdamsMoulton<order> const& AdamsMoultonOrder();
+export using internal::AdamsMoultonOrder;
 
 }  // namespace _adams_moulton_integrator
 }  // namespace integrators

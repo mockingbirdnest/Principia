@@ -15,7 +15,6 @@ import principia.geometry.instant;
 import principia.geometry.space;
 import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;
-import principia.integrators.чебышёв_picard_integrator;
 import principia.numerics.elementary_functions;
 import principia.quantities.concepts;
 import principia.quantities.numbers;  // 🧙 For π.
