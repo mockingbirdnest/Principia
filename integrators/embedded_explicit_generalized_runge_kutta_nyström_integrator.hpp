@@ -1,33 +1,3 @@
-import std;
-
-import "absl/log/check.h";
-import "absl/log/log.h";
-import "absl/status/status.h";
-import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
-import "serialization/integrators.pb.h";
-
-import principia.base.concepts;
-import principia.base.not_null;
-import principia.base.traits;
-import principia.geometry.instant;
-import principia.geometry.sign;
-import principia.integrators.methods;  // 🧙 For _methods.
-import principia.integrators.ordinary_differential_equations;
-import principia.numerics.double_precision;
-import principia.numerics.elementary_functions;
-import principia.numerics.fixed_arrays;
-import principia.quantities.quantities;
-
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-import "integrators/integrators.hpp";
-#else
-#ifndef PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_GENERALIZED_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
-#define PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_GENERALIZED_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
-
 namespace principia {
 namespace integrators {
 namespace _embedded_explicit_generalized_runge_kutta_nyström_integrator {
@@ -173,6 +143,3 @@ EmbeddedExplicitGeneralizedRungeKuttaNyströmIntegrator();
 }  // namespace principia
 
 #include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp"  // NOLINT(whitespace/line_length)
-
-#endif  // PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_GENERALIZED_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

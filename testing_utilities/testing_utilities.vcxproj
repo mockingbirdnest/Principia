@@ -10,6 +10,7 @@
   <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
   <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
   <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+  <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="algebra.ixx" />

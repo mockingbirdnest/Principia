@@ -1,27 +1,3 @@
-import std;
-
-import "absl/status/status.h";
-
-import principia.base.for_all_of;
-import principia.base.not_null;
-import principia.base.traits;
-import principia.geometry.serialization;
-import principia.integrators.explicit_runge_kutta_integrator;  // NOLINT
-import principia.integrators.ordinary_differential_equations;
-import principia.integrators.starter;  // 🧙 For _starter.
-import principia.numerics.double_precision;
-import principia.numerics.fixed_arrays;
-
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-import "integrators/integrators.hpp";
-#else
-#ifndef PRINCIPIA_INTEGRATORS_EXPLICIT_LINEAR_MULTISTEP_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_EXPLICIT_LINEAR_MULTISTEP_INTEGRATOR_HPP_
-
 namespace principia {
 namespace integrators {
 namespace _explicit_linear_multistep_integrator {
@@ -124,6 +100,3 @@ ExplicitLinearMultistepIntegrator();
 }  // namespace principia
 
 #include "explicit_linear_multistep_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_EXPLICIT_LINEAR_MULTISTEP_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

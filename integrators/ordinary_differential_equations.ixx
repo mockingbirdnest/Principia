@@ -2,6 +2,7 @@ export module principia.integrators.ordinary_differential_equations;
 
 import std;
 
+import "absl/log/log.h";
 import "absl/status/status.h";
 import "serialization/integrators.pb.h";
 

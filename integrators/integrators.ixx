@@ -1,4 +1,38 @@
+export module principia.integrators.integrators;
+
 import std;
+
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
+import "serialization/integrators.pb.h";
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+
+import "absl/status/status.h";
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+
+import "absl/status/status.h";
+
+import "absl/status/status.h";
+
+import "absl/status/status.h";
 
 import "absl/status/status.h";
 import "serialization/integrators.pb.h";
@@ -7,21 +41,111 @@ import principia.base.concepts;
 import principia.base.not_null;
 import principia.base.traits;
 import principia.geometry.instant;
-import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
-import principia.integrators.embedded_explicit_runge_kutta_integrator;  // NOLINT
-import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
-import principia.integrators.explicit_linear_multistep_integrator;  // NOLINT
 import principia.integrators.methods;
-import principia.integrators.ordinary_differential_equations;
-import principia.integrators.symmetric_linear_multistep_integrator;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
-import principia.integrators.чебышёв_picard_integrator;  // NOLINT
 import principia.numerics.double_precision;
 import principia.quantities.quantities;
 import principia.quantities.serialization;
 
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#define PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
+import principia.base.concepts;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.methods;  // 🧙 For _methods.
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.concepts;
+import principia.base.for_all_of;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.sign;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.concepts;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.for_all_of;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.serialization;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.starter;  // 🧙 For _starter.
+import principia.numerics.double_precision;
+import principia.numerics.fixed_arrays;
+
+import principia.base.for_all_of;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.sign;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.concepts;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.geometry.serialization;
+import principia.integrators.cohen_hubbard_oesterwinter;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.starter;  // 🧙 For _starter.
+import principia.numerics.double_precision;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.mod;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.integrators.ordinary_differential_equations;
+import principia.quantities.quantities;
+
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.ulp_distance;
+import principia.quantities.quantities;
+
+import principia.base.algebra;
+import principia.base.for_all_of;
+import principia.base.not_null;
+import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
+import principia.base.tags;
+import principia.geometry.direct_sum;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.matrix_views;
+import principia.numerics.unbounded_arrays;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace integrators {
@@ -263,6 +387,13 @@ export using internal::ParseFixedStepSizeIntegrator;
 }  // namespace integrators
 }  // namespace principia
 
-#include "integrators/integrators_body.hpp"
+#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
+#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
+#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
+#include "integrators/explicit_linear_multistep_integrator.hpp"
+#include "integrators/explicit_runge_kutta_integrator.hpp"
+#include "integrators/symmetric_linear_multistep_integrator.hpp"
+#include "integrators/symplectic_partitioned_runge_kutta_integrator.hpp"
+#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
 
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
+#include "integrators/integrators_body.hpp"

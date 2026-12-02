@@ -17,13 +17,7 @@
     <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="embedded_explicit_runge_kutta_nyström_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="ordinary_differential_equations.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="symplectic_runge_kutta_nyström_integrator.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="symplectic_runge_kutta_nyström_integrator_body.hpp">
@@ -32,9 +26,6 @@
     <ClInclude Include="ordinary_differential_equations_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="symmetric_linear_multistep_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="symmetric_linear_multistep_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -44,9 +35,6 @@
     <ClInclude Include="adams_moulton_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="symplectic_partitioned_runge_kutta_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="symplectic_partitioned_runge_kutta_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -68,21 +56,12 @@
     <ClCompile Include="methods.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="embedded_explicit_runge_kutta_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="embedded_explicit_runge_kutta_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="explicit_runge_kutta_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="explicit_runge_kutta_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -92,17 +71,38 @@
     <ClInclude Include="starter_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="explicit_linear_multistep_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="explicit_linear_multistep_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="чебышёв_picard_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="чебышёв_picard_integrator_body.hpp">
       <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_explicit_runge_kutta_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="explicit_linear_multistep_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="explicit_runge_kutta_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symmetric_linear_multistep_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symplectic_partitioned_runge_kutta_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symplectic_runge_kutta_nyström_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="чебышёв_picard_integrator.hpp">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -1,28 +1,3 @@
-import std;
-
-import "absl/status/status.h";
-
-import principia.base.not_null;
-import principia.base.traits;
-import principia.geometry.instant;
-import principia.geometry.sign;
-import principia.integrators.ordinary_differential_equations;
-import principia.numerics.double_precision;
-import principia.numerics.elementary_functions;
-import principia.numerics.fixed_arrays;
-import principia.numerics.ulp_distance;
-import principia.quantities.quantities;
-
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-//  parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-import "integrators/integrators.hpp";
-#else
-#ifndef PRINCIPIA_INTEGRATORS_SYMPLECTIC_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_SYMPLECTIC_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_
-
 namespace principia {
 namespace integrators {
 namespace _symplectic_runge_kutta_nyström_integrator {
@@ -160,6 +135,3 @@ SymplecticRungeKuttaNyströmIntegrator();
 }  // namespace principia
 
 #include "integrators/symplectic_runge_kutta_nyström_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_SYMPLECTIC_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

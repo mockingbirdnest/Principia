@@ -1,36 +1,3 @@
-import std;
-
-import "absl/status/status.h";
-import "serialization/integrators.pb.h";
-
-import principia.base.algebra;
-import principia.base.for_all_of;
-import principia.base.not_null;
-import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
-import principia.base.tags;
-import principia.geometry.direct_sum;
-import principia.geometry.instant;
-import principia.geometry.sign;
-import principia.integrators.methods;
-import principia.integrators.ordinary_differential_equations;
-import principia.numerics.double_precision;
-import principia.numerics.elementary_functions;
-import principia.numerics.fixed_arrays;
-import principia.numerics.matrix_views;
-import principia.numerics.unbounded_arrays;
-import principia.quantities.quantities;
-import principia.quantities.si;
-
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-import "integrators/integrators.hpp";
-#else
-#ifndef PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
-
 namespace principia {
 namespace integrators {
 namespace _чебышёв_picard_integrator {
@@ -262,6 +229,3 @@ export using internal::ЧебышёвPicardIterationParams;
 }  // namespace principia
 
 #include "integrators/чебышёв_picard_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

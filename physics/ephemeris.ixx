@@ -28,7 +28,6 @@ import principia.geometry.r3_element;
 import principia.geometry.sign;
 import principia.geometry.space;
 import principia.geometry.orthogonal_map;
-import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
 import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;

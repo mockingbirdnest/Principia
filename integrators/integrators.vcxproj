@@ -15,15 +15,15 @@
     <ClInclude Include="adams_moulton_integrator_body.hpp" />
     <ClCompile Include="cohen_hubbard_oesterwinter.ixx" />
     <ClInclude Include="cohen_hubbard_oesterwinter_body.hpp" />
-    <ClCompile Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.ixx" />
+    <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp" />
     <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp" />
-    <ClCompile Include="embedded_explicit_runge_kutta_integrator.ixx" />
+    <ClInclude Include="embedded_explicit_runge_kutta_integrator.hpp" />
     <ClInclude Include="embedded_explicit_runge_kutta_integrator_body.hpp" />
-    <ClCompile Include="embedded_explicit_runge_kutta_nyström_integrator.ixx" />
+    <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator.hpp" />
     <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator_body.hpp" />
-    <ClCompile Include="explicit_linear_multistep_integrator.ixx" />
+    <ClInclude Include="explicit_linear_multistep_integrator.hpp" />
     <ClInclude Include="explicit_linear_multistep_integrator_body.hpp" />
-    <ClCompile Include="explicit_runge_kutta_integrator.ixx" />
+    <ClInclude Include="explicit_runge_kutta_integrator.hpp" />
     <ClInclude Include="explicit_runge_kutta_integrator_body.hpp" />
     <ClCompile Include="integrators.ixx" />
     <ClInclude Include="integrators_body.hpp" />
@@ -33,13 +33,13 @@
     <ClInclude Include="ordinary_differential_equations_body.hpp" />
     <ClCompile Include="starter.ixx" />
     <ClInclude Include="starter_body.hpp" />
-    <ClCompile Include="symmetric_linear_multistep_integrator.ixx" />
+    <ClInclude Include="symmetric_linear_multistep_integrator.hpp" />
     <ClInclude Include="symmetric_linear_multistep_integrator_body.hpp" />
-    <ClCompile Include="symplectic_partitioned_runge_kutta_integrator.ixx" />
+    <ClInclude Include="symplectic_partitioned_runge_kutta_integrator.hpp" />
     <ClInclude Include="symplectic_partitioned_runge_kutta_integrator_body.hpp" />
+    <ClInclude Include="symplectic_runge_kutta_nyström_integrator.hpp" />
     <ClInclude Include="symplectic_runge_kutta_nyström_integrator_body.hpp" />
-    <ClCompile Include="symplectic_runge_kutta_nyström_integrator.ixx" />
-    <ClCompile Include="чебышёв_picard_integrator.ixx" />
+    <ClInclude Include="чебышёв_picard_integrator.hpp" />
     <ClInclude Include="чебышёв_picard_integrator_body.hpp" />
   </ItemGroup>
   <ItemGroup>
