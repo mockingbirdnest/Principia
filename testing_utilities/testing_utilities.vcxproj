@@ -4,7 +4,6 @@
     <ProjectGuid>{2E28828E-8364-4962-A9FF-C20A72EB884C}</ProjectGuid>
     <RootNamespace>testing_utilities</RootNamespace>
   </PropertyGroup>
-  <Import Project="..\shared\base.vcxitems" Label="Shared" />
   <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
@@ -61,5 +60,10 @@
     <ClCompile Include="solar_system_factory_test.cpp" />
     <ClCompile Include="statistics_test.cpp" />
     <ClCompile Include="vanishes_before_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

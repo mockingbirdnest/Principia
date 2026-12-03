@@ -4,7 +4,6 @@
     <ProjectGuid>{0FD08CDF-228C-48C6-8690-CF0A72CF6C69}</ProjectGuid>
     <RootNamespace>geometry</RootNamespace>
   </PropertyGroup>
-  <Import Project="..\shared\base.vcxitems" Label="Shared" />
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
   <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
@@ -99,5 +98,10 @@
     <ClCompile Include="signature_test.cpp" />
     <ClCompile Include="sign_test.cpp" />
     <ClCompile Include="symmetric_bilinear_form_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

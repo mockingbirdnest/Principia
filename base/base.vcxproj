@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{7E7CC89A-FC65-409C-A975-9C3A6A50786B}</ProjectGuid>
+    <ProjectGuid>{B18389A0-BFBC-4561-929D-252399F2A4A4}</ProjectGuid>
     <RootNamespace>base</RootNamespace>
+    <ProjectName>base</ProjectName>
   </PropertyGroup>
-  <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
-  <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
-  <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
-  <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="algebra.ixx" />
@@ -21,12 +18,7 @@
     <ClCompile Include="bits.ixx" />
     <ClInclude Include="bits_body.hpp" />
     <ClCompile Include="bundle.ixx" />
-    <ClCompile Include="concepts.ixx">
-      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
-      <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
-      <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
-      <ObjectFileName>$(IntDir)base\</ObjectFileName>
-    </ClCompile>
+    <ClCompile Include="concepts.ixx" />
     <ClCompile Include="constant_function.ixx" />
     <ClCompile Include="cpuid.ixx" />
     <ClCompile Include="disjoint_sets.ixx" />
@@ -96,36 +88,11 @@
     <ClInclude Include="zfp_compressor_body.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="algebra_test.cpp" />
-    <ClCompile Include="array_test.cpp" />
-    <ClCompile Include="base32768_test.cpp" />
-    <ClCompile Include="base64_test.cpp" />
-    <ClCompile Include="bits_test.cpp" />
     <ClCompile Include="bundle.cpp" />
-    <ClCompile Include="bundle_test.cpp" />
     <ClCompile Include="cpuid.cpp" />
-    <ClCompile Include="cpuid_test.cpp" />
-    <ClCompile Include="disjoint_sets_test.cpp" />
     <ClCompile Include="file_log_sink.cpp" />
-    <ClCompile Include="file_log_sink_test.cpp" />
     <ClCompile Include="flags.cpp" />
-    <ClCompile Include="flags_test.cpp" />
-    <ClCompile Include="for_all_of_test.cpp" />
-    <ClCompile Include="function_test.cpp" />
-    <ClCompile Include="hexadecimal_test.cpp" />
-    <ClCompile Include="macos_allocator_replacement_test.cpp" />
-    <ClCompile Include="malloc_allocator_test.cpp" />
-    <ClCompile Include="multiprecision_test.cpp" />
-    <ClCompile Include="not_null_test.cpp" />
-    <ClCompile Include="pull_serializer_test.cpp" />
-    <ClCompile Include="push_deserializer_test.cpp" />
-    <ClCompile Include="push_pull_callback_test.cpp" />
-    <ClCompile Include="reanimator_test.cpp" />
-    <ClCompile Include="recurring_thread_test.cpp" />
-    <ClCompile Include="stoppable_thread_test.cpp" />
     <ClCompile Include="string_log_sink.cpp" />
-    <ClCompile Include="thread_pool_test.cpp" />
-    <ClCompile Include="traits_test.cpp" />
     <ClCompile Include="version.generated.cc" />
     <ClCompile Include="zfp_compressor.cpp" />
   </ItemGroup>

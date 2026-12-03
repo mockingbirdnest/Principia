@@ -6,7 +6,6 @@
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
   <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
     <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
     <Import Project="..\shared\journal.vcxitems" Label="Shared" />
@@ -86,5 +85,10 @@
     <None Include="reanimation test.proto.b64" />
     <None Include="simple_plugin.proto.bin" />
     <None Include="simple_plugin.proto.hex" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

@@ -5,7 +5,6 @@
     <RootNamespace>quantities</RootNamespace>
     <ProjectName>quantities</ProjectName>
   </PropertyGroup>
-  <Import Project="..\shared\base.vcxitems" Label="Shared" />
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
   <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
@@ -41,5 +40,10 @@
     <ClCompile Include="quantities_test.cpp" />
     <ClCompile Include="concepts_test.cpp" />
     <ClCompile Include="wide_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

@@ -6,7 +6,6 @@
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
   <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
     <Import Project="..\shared\version.generated.vcxitems" Label="Shared" />
   </ImportGroup>
@@ -34,5 +33,10 @@
     </ClCompile>
     <ClCompile Include="recorder.cpp" />
     <ClCompile Include="recorder_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

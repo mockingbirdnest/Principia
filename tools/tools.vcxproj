@@ -6,7 +6,6 @@
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
   <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemDefinitionGroup>
@@ -29,5 +28,10 @@
     <ClCompile Include="generate_kopernicus.ixx" />
     <ClCompile Include="generate_profiles.ixx" />
     <ClCompile Include="journal_proto_processor.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

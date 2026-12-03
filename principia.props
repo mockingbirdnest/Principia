@@ -61,7 +61,8 @@
                                      $(ProjectName) == serialization or
                                      $(ProjectName) == benchmarks or
                                      $(ProjectName) == nanobenchmarks or
-                                     $(ProjectName) == tools">false</PrincipiaTestProject>
+                                     $(ProjectName) == tools or
+									 $(ProjectName) == base">false</PrincipiaTestProject>
     <!--Predicates.-->
     <PrincipiaCompilerClangLLVM>false</PrincipiaCompilerClangLLVM>
     <PrincipiaCompilerClangLLVM Condition="$(ConfigurationWithoutCPUFeatures)==Release_LLVM">true</PrincipiaCompilerClangLLVM>
@@ -83,7 +84,8 @@
   <!--Target.-->
   <PropertyGroup>
     <ConfigurationType Condition="$(ProjectName) == ksp_plugin">DynamicLibrary</ConfigurationType>
-    <ConfigurationType Condition="$(ProjectName) == serialization">StaticLibrary</ConfigurationType>
+	<ConfigurationType Condition="$(ProjectName) == serialization">StaticLibrary</ConfigurationType>
+	<ConfigurationType Condition="$(ProjectName) == base">StaticLibrary</ConfigurationType>
     <ConfigurationType Condition="$(PrincipiaMainProject)">Application</ConfigurationType>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="$(ConfigurationType)==Application">
