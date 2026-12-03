@@ -216,6 +216,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base_tests", "base\base_tes
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base", "base\base.vcxproj", "{B18389A0-BFBC-4561-929D-252399F2A4A4}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphics", "shared\graphics.vcxitems", "{264CDF6D-E01D-4A40-A4E8-5D5F65960A10}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -650,6 +652,7 @@ Global
 		{680F2F63-5CE1-4F32-8332-83F2E3D7B920} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{11C6BD9D-54D7-485D-AFCA-D6C37A747982} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{583277EB-24F7-4371-B5EF-0DA7EE3FF7B1} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{264CDF6D-E01D-4A40-A4E8-5D5F65960A10} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {332981CB-A6C7-4BD0-9EE0-8E8C6FB4E01A}
@@ -663,6 +666,7 @@ Global
 		shared\integrators.vcxitems*{11c6bd9d-54d7-485d-afca-d6c37a747982}*SharedItemsImports = 9
 		shared\numerics.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{264cdf6d-e01d-4a40-a4e8-5d5f65960a10}*SharedItemsImports = 9
 		shared\geometry.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
 		shared\limited_astronomy.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
@@ -703,6 +707,7 @@ Global
 		shared\numerics.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
 		shared\astronomy.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
 		shared\limited_astronomy.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
 		shared\mathematica.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4

@@ -177,5 +177,3 @@ export using internal::RigidReferenceFrame;
 }  // namespace _rigid_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/rigid_reference_frame_body.hpp"

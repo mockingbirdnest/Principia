@@ -1,5 +1,7 @@
 module principia.astronomy.лидов;
 
+import "absl/log/check.h";
+
 namespace principia {
 namespace astronomy {
 namespace _лидов {

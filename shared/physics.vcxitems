@@ -28,6 +28,9 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\integration_parameters.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\jacobi_coordinates.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\kepler_orbit.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\reference_frame.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\rigid_motion.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\similar_motion.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\solar_system.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\tensors.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\trajectory.ixx" />

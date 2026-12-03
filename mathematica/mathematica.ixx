@@ -2,6 +2,7 @@ export module principia.mathematica.mathematica;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/strings/str_cat.h";
 import "absl/strings/str_replace.h";
 
@@ -130,7 +131,8 @@ constexpr auto ExpressInSIUnits = ExpressIn(si::Unit<Length>,
                                             si::Unit<Amount>,
                                             si::Unit<LuminousIntensity>,
                                             si::Unit<Angle>);
-constexpr struct {} PreserveUnits;
+struct PreserveUnitsType {};
+inline constexpr PreserveUnitsType PreserveUnits{};
 
 class Symbol {
  public:

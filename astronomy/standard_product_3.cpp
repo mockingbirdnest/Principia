@@ -6,10 +6,10 @@ import "absl/log/check.h";
 import "absl/log/log.h";
 import "absl/strings/numbers.h";
 import "absl/strings/str_cat.h";
+import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 
 import principia.astronomy.time_scales;
 import principia.base.map_util;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.numerics.finite_difference;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

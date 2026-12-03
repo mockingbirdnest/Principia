@@ -98,5 +98,3 @@ ExplicitLinearMultistepIntegrator();
 }  // namespace _explicit_linear_multistep_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "explicit_linear_multistep_integrator_body.hpp"

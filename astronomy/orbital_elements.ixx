@@ -2,6 +2,8 @@ export module principia.astronomy.orbital_elements;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/statusor.h";
 import "absl/strings/str_cat.h";
 import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
@@ -11,7 +13,6 @@ import principia.base.algebra;
 import principia.geometry.instant;
 import principia.geometry.interval;
 import principia.graphics.graph;
-import principia.integrators.embedded_explicit_runge_kutta_integrator;
 import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;
@@ -21,10 +22,11 @@ import principia.numerics.quadrature;
 import principia.physics.body;
 import principia.physics.degrees_of_freedom;
 import principia.physics.kepler_orbit;
-import principia.physics.massive_body;
-import principia.physics.rigid_reference_frame;
+import principia.physics.body;
+import principia.physics.reference_frame;
 import principia.physics.trajectory;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

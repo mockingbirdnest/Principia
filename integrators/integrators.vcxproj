@@ -14,6 +14,7 @@
     <Import Project="..\shared\physics.vcxitems" Label="Shared" />
     <Import Project="..\shared\mathematica.vcxitems" Label="Shared" />
     <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
     <ClCompile Include="adams_moulton_integrator.ixx" />
