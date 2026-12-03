@@ -64,7 +64,11 @@ class LunarEclipseTest : public ::testing::Test {
  protected:
   static void SetUpTestCase() {
     absl::SetStderrThreshold(absl::LogSeverityAtLeast::kInfo);
-    ephemeris_ = solar_system_1950_.MakeEphemeris(
+    solar_system_1950_ = std::make_unique<SolarSystem<ICRS>>(
+        SOLUTION_DIR / "astronomy" / "sol_gravity_model.proto.txt",
+        SOLUTION_DIR / "astronomy" /
+            "sol_initial_state_jd_2433282_500000000.proto.txt");
+    ephemeris_ = solar_system_1950_->MakeEphemeris(
         /*accuracy_parameters=*/{/*fitting_tolerance=*/5 * Milli(Metre),
                                  /*geopotential_tolerance=*/0x1p-24},
         Ephemeris<ICRS>::FixedStepParameters(
@@ -72,8 +76,8 @@ class LunarEclipseTest : public ::testing::Test {
                 QuinlanTremaine1990Order12,
                 Ephemeris<ICRS>::NewtonianMotionEquation>(),
             /*step=*/10 * Minute));
-    r_sun_ = solar_system_1950_.mean_radius("Sun");
-    r_moon_ = solar_system_1950_.mean_radius("Moon");
+    r_sun_ = solar_system_1950_->mean_radius("Sun");
+    r_moon_ = solar_system_1950_->mean_radius("Moon");
 
     // We follow A. Danjon, see http://eclipse.gsfc.nasa.gov/LEcat5/shadow.html
     // and http://web.archive.org/web/20170915031958/http://www.imcce.fr:80/langues/fr/ephemerides/phenomenes/eclipses/lune/.
@@ -91,9 +95,9 @@ class LunarEclipseTest : public ::testing::Test {
       ApproximateQuantity<Angle> const& angular_error,
       ApproximateQuantity<Time> const& time_error) {
     EXPECT_OK(ephemeris_->Prolong(current_time + bisection_interval));
-    auto const sun = solar_system_1950_.massive_body(*ephemeris_, "Sun");
-    auto const earth = solar_system_1950_.massive_body(*ephemeris_, "Earth");
-    auto const moon = solar_system_1950_.massive_body(*ephemeris_, "Moon");
+    auto const sun = solar_system_1950_->massive_body(*ephemeris_, "Sun");
+    auto const earth = solar_system_1950_->massive_body(*ephemeris_, "Earth");
+    auto const moon = solar_system_1950_->massive_body(*ephemeris_, "Moon");
 
     // Angle formed by a right circular cone with sides defined by tangent lines
     // between Sun and Earth, and axis running through the centres of each.
@@ -154,9 +158,9 @@ class LunarEclipseTest : public ::testing::Test {
       ApproximateQuantity<Angle> const& angular_error,
       ApproximateQuantity<Time> const& time_error) {
     EXPECT_OK(ephemeris_->Prolong(current_time + bisection_interval));
-    auto const sun = solar_system_1950_.massive_body(*ephemeris_, "Sun");
-    auto const earth = solar_system_1950_.massive_body(*ephemeris_, "Earth");
-    auto const moon = solar_system_1950_.massive_body(*ephemeris_, "Moon");
+    auto const sun = solar_system_1950_->massive_body(*ephemeris_, "Sun");
+    auto const earth = solar_system_1950_->massive_body(*ephemeris_, "Earth");
+    auto const moon = solar_system_1950_->massive_body(*ephemeris_, "Moon");
 
     auto const penumbral_half_aperture = [earth, sun](
         Instant const& t) {
@@ -211,7 +215,7 @@ class LunarEclipseTest : public ::testing::Test {
               << " " << actual_contact_time - current_time;
   }
 
-  static SolarSystem<ICRS> solar_system_1950_;
+  static std::unique_ptr<SolarSystem<ICRS>> solar_system_1950_;
   static std::unique_ptr<Ephemeris<ICRS>> ephemeris_;
   static Length r_sun_;
   static Length r_earth_;
@@ -219,10 +223,7 @@ class LunarEclipseTest : public ::testing::Test {
   static Length atmospheric_depth_;
 };
 
-SolarSystem<ICRS> LunarEclipseTest::solar_system_1950_(
-    SOLUTION_DIR / "astronomy" / "sol_gravity_model.proto.txt",
-    SOLUTION_DIR / "astronomy" /
-        "sol_initial_state_jd_2433282_500000000.proto.txt");
+std::unique_ptr<SolarSystem<ICRS>> LunarEclipseTest::solar_system_1950_;
 std::unique_ptr<Ephemeris<ICRS>> LunarEclipseTest::ephemeris_;
 Length LunarEclipseTest::r_sun_;
 Length LunarEclipseTest::r_earth_;

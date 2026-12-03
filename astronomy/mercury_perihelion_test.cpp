@@ -50,7 +50,11 @@ class MercuryPerihelionTest : public testing::Test {
  protected:
   static void SetUpTestCase() {
     absl::SetStderrThreshold(absl::LogSeverityAtLeast::kInfo);
-    ephemeris_ = solar_system_1950_.MakeEphemeris(
+    solar_system_1950_ = std::make_unique<SolarSystem<ICRS>>(
+        SOLUTION_DIR / "astronomy" / "sol_gravity_model.proto.txt",
+        SOLUTION_DIR / "astronomy" /
+            "sol_initial_state_jd_2433282_500000000.proto.txt");
+    ephemeris_ = solar_system_1950_->MakeEphemeris(
         /*accuracy_parameters=*/{/*fitting_tolerance=*/5 * Milli(Metre),
                                  /*geopotential_tolerance=*/0x1p-24},
         Ephemeris<ICRS>::FixedStepParameters(
@@ -61,8 +65,8 @@ class MercuryPerihelionTest : public testing::Test {
   }
 
   MercuryPerihelionTest()
-      : sun_(solar_system_1950_.massive_body(*ephemeris_, "Sun")),
-        mercury_(solar_system_1950_.massive_body(*ephemeris_, "Mercury")),
+      : sun_(solar_system_1950_->massive_body(*ephemeris_, "Sun")),
+        mercury_(solar_system_1950_->massive_body(*ephemeris_, "Mercury")),
         t_1950_("1950-01-01T00:00:00"_TT),
         t_1960_("1960-01-01T00:00:00"_TT),
         t_2050_("2050-01-01T00:00:00"_TT) {
@@ -103,7 +107,7 @@ class MercuryPerihelionTest : public testing::Test {
     keplerian_elements_2050_.mean_anomaly = 3.105229688140852e+01 * Degree;
   }
 
-  static SolarSystem<ICRS> solar_system_1950_;
+  static std::unique_ptr<SolarSystem<ICRS>> solar_system_1950_;
   static std::unique_ptr<Ephemeris<ICRS>> ephemeris_;
 
   not_null<MassiveBody const*> sun_;
@@ -116,19 +120,16 @@ class MercuryPerihelionTest : public testing::Test {
   KeplerianElements<ICRS> keplerian_elements_2050_;
 };
 
-SolarSystem<ICRS> MercuryPerihelionTest::solar_system_1950_(
-    SOLUTION_DIR / "astronomy" / "sol_gravity_model.proto.txt",
-    SOLUTION_DIR / "astronomy" /
-        "sol_initial_state_jd_2433282_500000000.proto.txt");
+std::unique_ptr<SolarSystem<ICRS>> MercuryPerihelionTest::solar_system_1950_;
 std::unique_ptr<Ephemeris<ICRS>> MercuryPerihelionTest::ephemeris_;
 
 TEST_F(MercuryPerihelionTest, Year1950) {
   EXPECT_OK(ephemeris_->Prolong(t_1950_));
 
   auto const& sun_trajectory =
-      solar_system_1950_.trajectory(*ephemeris_, "Sun");
+      solar_system_1950_->  trajectory(*ephemeris_, "Sun");
   auto const& mercury_trajectory =
-      solar_system_1950_.trajectory(*ephemeris_, "Mercury");
+      solar_system_1950_->trajectory(*ephemeris_, "Mercury");
 
   RelativeDegreesOfFreedom<ICRS> const relative_degrees_of_freedom =
       mercury_trajectory.EvaluateDegreesOfFreedom(t_1950_) -
@@ -166,9 +167,9 @@ TEST_F(MercuryPerihelionTest, Year1960) {
   EXPECT_OK(ephemeris_->Prolong(t_1960_));
 
   auto const& sun_trajectory =
-      solar_system_1950_.trajectory(*ephemeris_, "Sun");
+      solar_system_1950_->trajectory(*ephemeris_, "Sun");
   auto const& mercury_trajectory =
-      solar_system_1950_.trajectory(*ephemeris_, "Mercury");
+      solar_system_1950_->trajectory(*ephemeris_, "Mercury");
 
   RelativeDegreesOfFreedom<ICRS> const relative_degrees_of_freedom =
       mercury_trajectory.EvaluateDegreesOfFreedom(t_1960_) -
@@ -205,9 +206,9 @@ TEST_F(MercuryPerihelionTest, DISABLED_Year2050) {
   EXPECT_OK(ephemeris_->Prolong(t_2050_));
 
   auto const& sun_trajectory =
-      solar_system_1950_.trajectory(*ephemeris_, "Sun");
+      solar_system_1950_->trajectory(*ephemeris_, "Sun");
   auto const& mercury_trajectory =
-      solar_system_1950_.trajectory(*ephemeris_, "Mercury");
+      solar_system_1950_->trajectory(*ephemeris_, "Mercury");
 
   RelativeDegreesOfFreedom<ICRS> const relative_degrees_of_freedom =
       mercury_trajectory.EvaluateDegreesOfFreedom(t_2050_) -

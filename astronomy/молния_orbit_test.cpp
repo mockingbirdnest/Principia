@@ -66,7 +66,11 @@ class МолнияOrbitTest : public ::testing::Test {
  protected:
   static void SetUpTestCase() {
     absl::SetStderrThreshold(absl::LogSeverityAtLeast::kInfo);
-    ephemeris_ = solar_system_2000_.MakeEphemeris(
+    solar_system_2000_ = std::make_unique<SolarSystem<ICRS>>(
+        SOLUTION_DIR / "astronomy" / "sol_gravity_model.proto.txt",
+        SOLUTION_DIR / "astronomy" /
+            "sol_initial_state_jd_2451545_000000000.proto.txt");
+    ephemeris_ = solar_system_2000_->MakeEphemeris(
         /*accuracy_parameters=*/{/*fitting_tolerance=*/5 * Milli(Metre),
                                  /*geopotential_tolerance=*/0x1p-24},
         Ephemeris<ICRS>::FixedStepParameters(
@@ -76,23 +80,20 @@ class МолнияOrbitTest : public ::testing::Test {
             /*step=*/10 * Minute));
   }
 
-  static SolarSystem<ICRS> solar_system_2000_;
+  static std::unique_ptr<SolarSystem<ICRS>> solar_system_2000_;
   static std::unique_ptr<Ephemeris<ICRS>> ephemeris_;
 };
 
-SolarSystem<ICRS> МолнияOrbitTest::solar_system_2000_(
-    SOLUTION_DIR / "astronomy" / "sol_gravity_model.proto.txt",
-    SOLUTION_DIR / "astronomy" /
-        "sol_initial_state_jd_2451545_000000000.proto.txt");
+std::unique_ptr<SolarSystem<ICRS>> МолнияOrbitTest::solar_system_2000_;
 std::unique_ptr<Ephemeris<ICRS>> МолнияOrbitTest::ephemeris_;
 
 #if !defined(_DEBUG)
 
 TEST_F(МолнияOrbitTest, DISABLED_Satellite) {
   auto const earth_body = dynamic_cast_not_null<OblateBody<ICRS> const*>(
-      solar_system_2000_.massive_body(*ephemeris_, "Earth"));
+      solar_system_2000_->massive_body(*ephemeris_, "Earth"));
   auto const earth_degrees_of_freedom =
-      solar_system_2000_.degrees_of_freedom("Earth");
+      solar_system_2000_->degrees_of_freedom("Earth");
 
   Time const integration_duration = 1.0 * JulianYear;
   Time const integration_step = 10 * Second;
