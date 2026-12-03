@@ -19,7 +19,7 @@ import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_iterator;
 import principia.physics.ephemeris;
 import principia.physics.euler_solver;
-import principia.physics.massless_body;
+import principia.physics.body;
 import principia.physics.mechanical_system;
 import principia.physics.rigid_motion;
 import principia.physics.tensors;

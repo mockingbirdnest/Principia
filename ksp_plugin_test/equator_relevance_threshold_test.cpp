@@ -8,7 +8,7 @@ import "gtest/gtest.h";
 import principia.base.not_null;
 import principia.ksp_plugin.equator_relevance_threshold;
 import principia.ksp_plugin.frames;
-import principia.physics.rotating_body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.astronomy;
 import principia.quantities.quantities;

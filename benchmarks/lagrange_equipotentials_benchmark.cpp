@@ -7,10 +7,10 @@ import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.geometry.frame;
 import principia.geometry.instant;
 import principia.integrators.methods;
-import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.integrators;
 import principia.physics.ephemeris;
 import principia.physics.lagrange_equipotentials;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.si;
 import principia.testing_utilities.solar_system_factory;

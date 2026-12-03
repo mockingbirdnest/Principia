@@ -25,7 +25,7 @@ import principia.ksp_plugin_test.mock_plugin;
 import principia.ksp_plugin_test.mock_renderer;
 import principia.physics.degrees_of_freedom;
 import principia.physics.frame_field;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.physics.mock_rigid_reference_frame;
 import principia.physics.reference_frame;
 import principia.quantities.named_quantities;

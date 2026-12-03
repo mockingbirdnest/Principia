@@ -24,7 +24,7 @@ import principia.numerics.elementary_functions;
 import principia.physics.continuous_trajectory;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.physics.mock_ephemeris;
 import principia.physics.mock_rigid_reference_frame;
 import principia.physics.reference_frame;

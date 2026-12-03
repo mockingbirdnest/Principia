@@ -1,7 +1,7 @@
 export module principia.ksp_plugin.equator_relevance_threshold;
 
 import principia.ksp_plugin.frames;
-import principia.physics.rotating_body;
+import principia.physics.body;
 import principia.quantities.quantities;
 
 namespace principia {

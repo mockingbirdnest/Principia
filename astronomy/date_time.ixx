@@ -15,7 +15,7 @@ namespace _date_time {
 // Declared in _date_time, rather than in the internal namespace and
 // re-exported, so that we can refer to it as date_time::Calendar when it is
 // hidden by Date::Calendar below.
-enum class Calendar {
+export enum class Calendar {
   Julian = 'J',
   Gregorian = 'G',
 };
@@ -200,7 +200,7 @@ export using internal::operator""_DateTime;
 export using internal::operator""_Julian;
 export using internal::operator""_Time;
 export using internal::TimeOfDay;
-namespace date_time = _date_time;
+export namespace date_time = _date_time;
 
 }  // namespace _date_time
 }  // namespace astronomy

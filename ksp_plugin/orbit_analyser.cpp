@@ -10,8 +10,8 @@ import "base/stoppable_thread.hpp";
 import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
 import principia.ksp_plugin.integrators;
 import principia.physics.kepler_orbit;
-import principia.physics.massive_body;
-import principia.physics.massless_body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.quantities.astronomy;
 
 namespace principia {

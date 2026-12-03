@@ -11,7 +11,7 @@ import "base/stoppable_thread.hpp";
 import principia.base.algebra;
 import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
-import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.ksp_plugin.integrators;
 import principia.quantities.named_quantities;

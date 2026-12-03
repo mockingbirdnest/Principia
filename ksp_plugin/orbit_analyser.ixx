@@ -17,11 +17,11 @@ import principia.geometry.interval;
 import principia.graphics.colours;
 import principia.graphics.graph;
 import principia.ksp_plugin.frames;
-import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
-import principia.physics.rotating_body;
+import principia.physics.body;
 import principia.quantities.quantities;
 
 namespace principia {

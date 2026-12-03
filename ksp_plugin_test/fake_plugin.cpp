@@ -6,7 +6,7 @@ import "absl/hash/internal/city.h";
 import "absl/log/check.h";
 import "absl/log/log.h";
 
-import principia.physics.massless_body;
+import principia.physics.body;
 import principia.quantities.si;
 import principia.testing_utilities.solar_system_factory;
 

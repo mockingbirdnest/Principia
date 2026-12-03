@@ -11,7 +11,7 @@ import principia.integrators.integrators;
 import principia.mathematica.mathematica;
 import principia.physics.degrees_of_freedom;
 import principia.physics.ephemeris;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.quantities;
 import principia.quantities.si;

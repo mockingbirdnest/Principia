@@ -11,8 +11,8 @@ import principia.geometry.instant;
 import principia.ksp_plugin.celestial;
 import principia.ksp_plugin.frames;
 import principia.physics.continuous_trajectory;
-import principia.physics.massive_body;
-import principia.physics.rotating_body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.quantities.si;
 
 namespace principia {

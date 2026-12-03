@@ -2,14 +2,17 @@ export module principia.astronomy.orbit_recurrence;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/status/statusor.h";
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
+import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
 
 import principia.base.mod;
-import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
 import principia.geometry.sign;
 import principia.numerics.elementary_functions;
-import principia.physics.rotating_body;
+import principia.physics.body;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 
@@ -120,6 +123,9 @@ bool operator==(OrbitRecurrence const& left, OrbitRecurrence const& right);
 bool operator!=(OrbitRecurrence const& left, OrbitRecurrence const& right);
 
 std::ostream& operator<<(std::ostream& out, OrbitRecurrence const& recurrence);
+
+// Do not expose outside of `internal`.
+inline absl::StatusOr<int> SafeNearbyInt(double const x);
 
 }  // export
 }  // namespace internal

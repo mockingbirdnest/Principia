@@ -11,7 +11,7 @@ import principia.ksp_plugin.frames;
 import principia.physics.body;
 import principia.physics.continuous_trajectory;
 import principia.physics.degrees_of_freedom;
-import principia.physics.rotating_body;
+import principia.physics.body;
 
 namespace principia {
 namespace ksp_plugin {

@@ -28,9 +28,9 @@ import principia.ksp_plugin.part;
 import principia.ksp_plugin.part_subsets;  // 🧙 For Subset<Part>.
 import principia.physics.barycentric_rotating_reference_frame;
 import principia.physics.body_centred_body_direction_reference_frame;
-import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.body_surface_frame_field;
-import principia.physics.body_surface_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.discrete_trajectory;
 import principia.physics.reference_frame;
 import principia.physics.rotating_pulsating_reference_frame;

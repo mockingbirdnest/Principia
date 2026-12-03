@@ -3,6 +3,7 @@ export module principia.astronomy.orbit_ground_track;
 import std;
 
 import "absl/status/statusor.h";
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 
 import principia.astronomy.orbit_recurrence;
 import principia.geometry.grassmann;
@@ -14,7 +15,8 @@ import principia.numerics.elementary_functions;
 import principia.physics.apsides;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
-import principia.physics.rotating_body;
+import principia.physics.body;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

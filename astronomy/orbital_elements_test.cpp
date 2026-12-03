@@ -16,16 +16,16 @@ import principia.astronomy.time_scales;
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.integrators.methods;
-import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.integrators;
 import principia.mathematica.logger;
 import principia.mathematica.mathematica;
-import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.kepler_orbit;
-import principia.physics.massive_body;
-import principia.physics.massless_body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.quantities;
 import principia.quantities.si;
@@ -263,13 +263,11 @@ TEST_F(OrbitalElementsTest, Years) {
 
   LOG(ERROR) << "Analysing...";
 
-  auto const status_or_elements =
-      OrbitalElements::OrbitalElements::ForTrajectory(
-          *ephemeris->trajectory(&sun),
-          BodyCentredNonRotatingReferenceFrame<ICRS, GCRS>(ephemeris.get(),
-                                                           &earth),
-          /*primary=*/earth,
-          /*secondary=*/sun);
+  auto const status_or_elements = OrbitalElements::ForTrajectory(
+      *ephemeris->trajectory(&sun),
+      BodyCentredNonRotatingReferenceFrame<ICRS, GCRS>(ephemeris.get(), &earth),
+      /*primary=*/earth,
+      /*secondary=*/sun);
   LOG(ERROR) << "Done.";
   ASSERT_THAT(status_or_elements, IsOk());
   OrbitalElements const& elements = status_or_elements.value();

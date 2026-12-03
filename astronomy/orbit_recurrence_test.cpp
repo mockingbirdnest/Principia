@@ -10,7 +10,7 @@ import "testing_utilities/matchers.hpp";
 import principia.astronomy.frames;
 import principia.astronomy.orbit_recurrence;
 import principia.base.not_null;
-import principia.physics.rotating_body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.named_quantities;
 import principia.quantities.si;
