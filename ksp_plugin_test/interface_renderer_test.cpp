@@ -11,7 +11,7 @@ import principia.ksp_plugin.plugin;
 import principia.ksp_plugin_test.mock_plugin;
 import principia.ksp_plugin_test.mock_renderer;
 import principia.physics.mock_rigid_reference_frame;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.quantities.si;
 
 namespace principia {

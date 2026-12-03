@@ -36,6 +36,7 @@
       <ModuleDependenciesFile>$(IntDir)testing_utilities\</ModuleDependenciesFile>
       <ObjectFileName>$(IntDir)testing_utilities\</ObjectFileName>
     </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\solar_system_factory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\statistics.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\vanishes_before.ixx" />
   </ItemGroup>

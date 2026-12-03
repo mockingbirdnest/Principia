@@ -14,7 +14,9 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\fortran_astrodynamics_toolkit.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\orbital_elements.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\stabilize_ksp.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\standard_product_3.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\standard_product_3.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\лидов.cpp" />

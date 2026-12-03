@@ -39,7 +39,7 @@ import principia.physics.mock_continuous_trajectory;
 import principia.physics.mock_ephemeris;
 import principia.physics.mock_rigid_reference_frame;
 import principia.physics.rigid_motion;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.rotating_body;
 import principia.physics.rotating_pulsating_reference_frame;
 import principia.physics.solar_system;

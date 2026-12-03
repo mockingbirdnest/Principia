@@ -12,7 +12,7 @@ import principia.astronomy.frames;
 import principia.geometry.frame;
 import principia.geometry.instant;
 import principia.integrators.methods;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.physics.ephemeris;
 import principia.physics.solar_system;
 import principia.quantities.si;

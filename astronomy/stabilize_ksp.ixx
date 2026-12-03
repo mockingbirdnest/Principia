@@ -2,6 +2,7 @@ export module principia.astronomy.stabilize_ksp;
 
 import principia.physics.kepler_orbit;
 import principia.physics.solar_system;
+import principia.quantities.numbers;
 import principia.quantities.si;
 
 namespace principia {

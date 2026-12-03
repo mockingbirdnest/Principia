@@ -15,13 +15,13 @@ import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.integrators.methods;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.numerics.elementary_functions;
-import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.ephemeris;
 import principia.physics.reference_frame_key;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.named_quantities;
 import principia.quantities.numbers;  // 🧙 For π.

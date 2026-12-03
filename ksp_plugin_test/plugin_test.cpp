@@ -35,7 +35,7 @@ import principia.physics.kepler_orbit;
 import principia.physics.massive_body;
 import principia.physics.mock_ephemeris;
 import principia.physics.rigid_motion;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

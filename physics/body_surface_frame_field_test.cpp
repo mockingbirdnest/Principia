@@ -13,10 +13,10 @@ import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.physics.body_surface_frame_field;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.physics.mock_continuous_trajectory;
 import principia.physics.mock_ephemeris;
-import principia.physics.rotating_body;
+import principia.physics.body;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;

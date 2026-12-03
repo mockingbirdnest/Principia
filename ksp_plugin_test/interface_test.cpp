@@ -27,7 +27,7 @@ import principia.physics.degrees_of_freedom;
 import principia.physics.frame_field;
 import principia.physics.massive_body;
 import principia.physics.mock_rigid_reference_frame;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 import principia.quantities.si;

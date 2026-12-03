@@ -2,7 +2,9 @@ export module principia.testing_utilities.discrete_trajectory_factories;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/status/status.h";
+import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 
 import principia.base.not_null;
 import principia.geometry.grassmann;

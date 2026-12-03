@@ -11,7 +11,8 @@ import "absl/status/status.h";
 import "absl/status/statusor.h";
 import "absl/strings/str_cat.h";
 import "absl/synchronization/mutex.h";
-import "base/macros.hpp"; // 🧙 For NAMED.
+import "base/macros.hpp";  // 🧙 For NAMED.
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
 import "google/protobuf/repeated_field.h";
 import "serialization/ksp_plugin.pb.h";

@@ -2,6 +2,8 @@ export module principia.physics.equipotential;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/status.h";
 
 import principia.base.algebra;
@@ -19,8 +21,10 @@ import principia.numerics.gradient_descent;
 import principia.numerics.root_finders;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
+import principia.physics.integration_parameters;
 import principia.physics.reference_frame;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

@@ -14,11 +14,11 @@ import principia.geometry.r3_element;
 import principia.geometry.space;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory_iterator;
 import principia.physics.ephemeris;
 import principia.physics.reference_frame;
 import principia.physics.rigid_motion;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 

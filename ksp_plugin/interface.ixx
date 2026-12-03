@@ -45,7 +45,7 @@ import principia.physics.ephemeris;
 import principia.physics.kepler_orbit;
 import principia.physics.reference_frame;
 import principia.physics.rigid_motion;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

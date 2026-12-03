@@ -6,7 +6,7 @@ import "gmock/gmock.h";
 
 import principia.ksp_plugin_test.mock_celestial;
 import principia.physics.mock_rigid_reference_frame;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 
 namespace principia {
 namespace ksp_plugin {

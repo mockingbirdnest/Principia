@@ -20,7 +20,7 @@ import principia.physics.ephemeris;
 import principia.physics.massive_body;
 import principia.physics.massless_body;
 import principia.physics.reference_frame;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.rotating_pulsating_reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.astronomy;

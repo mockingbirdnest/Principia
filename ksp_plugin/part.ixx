@@ -16,7 +16,7 @@ import principia.ksp_plugin.part_subsets;  // 🧙 For Subset<Part>.
 import principia.ksp_plugin.pile_up;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory_iterator;
 import principia.physics.rigid_motion;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;

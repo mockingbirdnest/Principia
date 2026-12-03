@@ -11,7 +11,7 @@ import principia.ksp_plugin.frames;
 import principia.ksp_plugin.orbit_analyser;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory_iterator;
 import principia.physics.ephemeris;
 import principia.quantities.quantities;
 

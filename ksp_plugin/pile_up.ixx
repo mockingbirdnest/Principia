@@ -16,7 +16,7 @@ import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory_iterator;
 import principia.physics.ephemeris;
 import principia.physics.euler_solver;
 import principia.physics.massless_body;

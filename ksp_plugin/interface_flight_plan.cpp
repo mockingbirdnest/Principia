@@ -27,7 +27,7 @@ import principia.physics.body_centred_non_rotating_reference_frame;
 import principia.physics.body_surface_reference_frame;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.quantities.constants;
 import principia.quantities.si;
 
