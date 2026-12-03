@@ -22,13 +22,16 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_view.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\ephemeris.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\equipotential.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\geopotential.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\harmonic_damping.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\hierarchical_system.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\integration_parameters.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\jacobi_coordinates.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\kepler_orbit.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\lagrange_equipotentials.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\reference_frame.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\reference_frame_key.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\rigid_motion.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\similar_motion.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\solar_system.ixx" />

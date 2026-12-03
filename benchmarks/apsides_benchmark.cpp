@@ -7,7 +7,6 @@ import "benchmark/benchmark.h";
 import principia.astronomy.frames;
 import principia.astronomy.standard_product_3;
 import principia.base.not_null;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.integrators.integrators;

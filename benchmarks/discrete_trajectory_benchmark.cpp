@@ -5,7 +5,6 @@ import "absl/log/log.h";
 import "benchmark/benchmark.h";
 
 import principia.astronomy.time_scales;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.geometry.barycentre_calculator;
 import principia.geometry.frame;
 import principia.geometry.instant;
@@ -16,7 +15,7 @@ import principia.ksp_plugin.frames;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_types;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.kepler_orbit;
 import principia.physics.body;

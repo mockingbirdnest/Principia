@@ -25,7 +25,7 @@ import principia.ksp_plugin.part;
 import principia.ksp_plugin.pile_up;
 import principia.numerics.elementary_functions;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_iterator;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.body;
 import principia.physics.mock_ephemeris;

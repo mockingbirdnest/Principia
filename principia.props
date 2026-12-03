@@ -59,7 +59,6 @@
     <PrincipiaTestProject>true</PrincipiaTestProject>
     <PrincipiaTestProject Condition="$(ProjectName) == ksp_plugin or
                                      $(ProjectName) == serialization or
-                                     $(ProjectName) == benchmarks or
                                      $(ProjectName) == nanobenchmarks or
                                      $(ProjectName) == tools or
 									 $(ProjectName) == base">false</PrincipiaTestProject>

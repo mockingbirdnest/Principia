@@ -12,6 +12,7 @@ import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
 import principia.base.algebra;
 import principia.geometry.instant;
 import principia.geometry.interval;
+import principia.graphics.colours;
 import principia.graphics.graph;
 import principia.integrators.integrators;
 import principia.integrators.methods;

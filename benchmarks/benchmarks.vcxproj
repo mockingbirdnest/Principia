@@ -10,9 +10,14 @@
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
     <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
     <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+    <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\ksp_plugin.vcxitems" Label="Shared" />
+    <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
-    <ClCompile Include="..\ksp_plugin\planetarium.cpp" />
     <ClCompile Include="approximation_benchmark.cpp" />
     <ClCompile Include="apsides_benchmark.cpp" />
     <ClCompile Include="checkpointer_benchmark.cpp" />
@@ -45,5 +50,10 @@
     <ClCompile Include="metric.ixx" />
     <ClCompile Include="quantities.ixx" />
     <ClInclude Include="quantities_body.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

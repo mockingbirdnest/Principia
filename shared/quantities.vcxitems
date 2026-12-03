@@ -29,7 +29,12 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\quantities\named_quantities.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\quantities\numbers.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\quantities\parser.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\quantities\quantities.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\quantities\quantities.ixx" >
+      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)quantities\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)quantities\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)quantities\</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\quantities\serialization.ixx">
       <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
       <ModuleOutputFile>$(IntDir)quantities\</ModuleOutputFile>

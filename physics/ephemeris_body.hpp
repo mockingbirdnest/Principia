@@ -192,8 +192,8 @@ absl::Status Ephemeris<Frame>::last_severe_integration_status() const {
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToPositions Ephemeris<Frame>::EvaluateAllPositions(
-    Instant const& t) const {
+typename Ephemeris<Frame>::BodiesToPositions
+Ephemeris<Frame>::EvaluateAllPositions(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToPositions all_positions;
   all_positions.reserve(bodies_.size());
@@ -205,8 +205,8 @@ Ephemeris<Frame>::BodiesToPositions Ephemeris<Frame>::EvaluateAllPositions(
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToVelocities Ephemeris<Frame>::EvaluateAllVelocities(
-    Instant const& t) const {
+typename Ephemeris<Frame>::BodiesToVelocities
+Ephemeris<Frame>::EvaluateAllVelocities(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToVelocities all_velocities;
   all_velocities.reserve(bodies_.size());
@@ -218,7 +218,7 @@ Ephemeris<Frame>::BodiesToVelocities Ephemeris<Frame>::EvaluateAllVelocities(
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToDegreesOfFreedom
+typename Ephemeris<Frame>::BodiesToDegreesOfFreedom
 Ephemeris<Frame>::EvaluateAllDegreesOfFreedom(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToDegreesOfFreedom all_degrees_of_freedom;

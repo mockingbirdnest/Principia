@@ -27,7 +27,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\bundle.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\bundle.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\concepts.ixx">
-      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
       <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
       <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
       <ObjectFileName>$(IntDir)base\</ObjectFileName>
@@ -55,7 +55,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\mod.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\monostable.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\multiprecision.ixx">
-      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
       <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
       <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
       <ObjectFileName>$(IntDir)base\</ObjectFileName>
@@ -69,7 +69,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\reanimator.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\recurring_thread.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\serialization.ixx">
-      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
       <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
       <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
       <ObjectFileName>$(IntDir)base\</ObjectFileName>

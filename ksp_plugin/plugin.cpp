@@ -26,14 +26,14 @@ import principia.ksp_plugin.equator_relevance_threshold;
 import principia.ksp_plugin.integrators;
 import principia.ksp_plugin.part;
 import principia.ksp_plugin.part_subsets;  // 🧙 For Subset<Part>.
-import principia.physics.barycentric_rotating_reference_frame;
-import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.reference_frame;
 import principia.physics.body_surface_frame_field;
 import principia.physics.reference_frame;
 import principia.physics.discrete_trajectory;
 import principia.physics.reference_frame;
-import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.parser;

@@ -53,7 +53,7 @@ import principia.physics.frame_field;
 import principia.physics.body;
 import principia.physics.body;
 import principia.physics.body;
-import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;
 import principia.quantities.parser;

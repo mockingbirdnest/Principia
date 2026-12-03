@@ -18,7 +18,7 @@ import principia.geometry.orthogonal_map;
 import principia.geometry.perspective;
 import principia.geometry.orthogonal_map;
 import principia.geometry.sign;
-import principia.geometry.signature;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.integrators.embedded_explicit_runge_kutta_integrator;
@@ -41,7 +41,7 @@ import principia.physics.mock_rigid_reference_frame;
 import principia.physics.rigid_motion;
 import principia.physics.reference_frame;
 import principia.physics.body;
-import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.quantities;

@@ -1,12 +1,12 @@
 import std;
 
+import "absl/log/check.h";
 import "benchmark/benchmark.h";
 
 import principia.astronomy.frames;
 import principia.astronomy.stabilize_ksp;
 import principia.base.algebra;
 import principia.base.not_null;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.base.thread_pool;
 import principia.geometry.frame;
 import principia.geometry.grassmann;

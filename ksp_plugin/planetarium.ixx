@@ -2,6 +2,8 @@ export module principia.ksp_plugin.planetarium;
 
 import std;
 
+import "absl/log/log.h";
+
 import principia.base.algebra;
 import principia.base.not_null;
 import principia.geometry.grassmann;

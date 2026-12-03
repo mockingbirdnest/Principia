@@ -35,7 +35,7 @@ import principia.physics.body;
 import principia.physics.mock_ephemeris;
 import principia.physics.rigid_motion;
 import principia.physics.body;
-import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;

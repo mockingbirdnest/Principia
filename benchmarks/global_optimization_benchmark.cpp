@@ -1,5 +1,6 @@
 import std;
 
+import "absl/log/check.h";
 import "absl/log/globals.h";
 import "absl/log/initialize.h";
 import "absl/strings/str_cat.h";

@@ -3,7 +3,7 @@ export module principia.ksp_plugin_test.mock_planetarium;
 import "gmock/gmock.h";
 
 import principia.geometry.orthogonal_map;
-import principia.geometry.signature;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.quantities.si;

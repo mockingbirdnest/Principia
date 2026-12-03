@@ -1,8 +1,9 @@
 import std;
 
+import "absl/log/check.h";
+import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 import "benchmark/benchmark.h";
 
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;

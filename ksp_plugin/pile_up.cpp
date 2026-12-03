@@ -11,7 +11,7 @@ import principia.geometry.identity;
 import principia.geometry.orthogonal_map;
 import principia.geometry.quaternion;
 import principia.geometry.orthogonal_map;
-import principia.geometry.signature;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.ksp_plugin.integrators;
 import principia.ksp_plugin.part;

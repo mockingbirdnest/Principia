@@ -2,6 +2,8 @@ export module principia.ksp_plugin.frames;
 
 import std;
 
+import "serialization/ksp_plugin.pb.h";
+
 import principia.geometry.frame;
 import principia.geometry.permutation;
 import principia.ksp_plugin.manœuvre;
