@@ -10,7 +10,7 @@ import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
 import principia.geometry.permutation;
 import principia.geometry.orthogonal_map;
-import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.ksp_plugin.frames;

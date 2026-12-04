@@ -15,6 +15,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\journal\profiles.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\journal\profiles.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\journal\recorder.cpp" />
   </ItemGroup>
 </Project>

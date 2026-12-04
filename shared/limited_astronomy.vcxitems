@@ -16,7 +16,12 @@
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\date_time.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\epoch.ixx" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\frames.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\frames.ixx" >
+      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)astronomy\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)astronomy\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)astronomy\</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\time_scales.ixx" />
   </ItemGroup>
 </Project>

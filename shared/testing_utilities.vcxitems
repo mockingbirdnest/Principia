@@ -26,6 +26,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\discrete_trajectory_factories.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\integration.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\is_near.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\make_not_null.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\numerics.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\numerics_matchers.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\testing_utilities\optimization_test_functions.cpp" />

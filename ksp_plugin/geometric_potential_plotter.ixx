@@ -2,6 +2,8 @@ export module principia.ksp_plugin.geometric_potential_plotter;
 
 import std;
 
+import "absl/base/thread_annotations.h";
+
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.ksp_plugin.frames;

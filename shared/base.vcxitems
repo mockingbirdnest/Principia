@@ -15,7 +15,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\base\algebra.ixx">
-      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
       <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
       <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
       <ObjectFileName>$(IntDir)base\</ObjectFileName>

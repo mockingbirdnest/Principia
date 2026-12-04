@@ -4,6 +4,7 @@ import std;
 
 import "absl/status/status.h";
 import "absl/synchronization/mutex.h";
+import "base/macros.hpp"; // 🧙 For forward declations.
 import "serialization/ksp_plugin.pb.h";
 
 import principia.base.not_null;

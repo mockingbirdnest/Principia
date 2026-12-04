@@ -11,7 +11,7 @@ import principia.astronomy.epoch;
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.geometry.space;
-import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;

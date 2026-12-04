@@ -2,7 +2,10 @@ export module principia.ksp_plugin.part_subsets;
 
 import std;
 
+import "base/macros.hpp";  // 🧙 For forward declations.
+
 import principia.base.disjoint_sets;  // 🧙 For _disjoint_sets.
+import principia.base.not_null;
 import principia.geometry.instant;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.pile_up;
@@ -19,6 +22,7 @@ namespace base {
 namespace _disjoint_sets {
 namespace internal {
 
+using namespace principia::base::_not_null;
 using namespace principia::geometry::_instant;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_pile_up;

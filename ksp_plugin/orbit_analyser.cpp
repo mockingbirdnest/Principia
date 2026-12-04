@@ -5,9 +5,9 @@ import std;
 import "absl/status/status.h";
 import "absl/status/statusor.h";
 import "absl/synchronization/mutex.h";
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 import "base/stoppable_thread.hpp";
 
-import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
 import principia.ksp_plugin.integrators;
 import principia.physics.kepler_orbit;
 import principia.physics.body;

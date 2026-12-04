@@ -247,6 +247,7 @@ namespace base {
 namespace _disjoint_sets {
 namespace internal {
 
+using namespace principia::base::_not_null;
 using namespace principia::ksp_plugin::_part;
 
 export {
