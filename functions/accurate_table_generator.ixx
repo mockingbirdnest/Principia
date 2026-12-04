@@ -7,11 +7,11 @@ import "absl/log/check.h";
 import "absl/log/log.h";
 import "absl/status/statusor.h";
 import "absl/strings/str_cat.h";
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 
 import principia.base.bits;
 import principia.base.for_all_of;
 import principia.base.multiprecision;
-import principia.base.status_utilities;  // 🧙 For RETURN_IF_ERROR.
 import principia.base.thread_pool;
 import principia.geometry.interval;
 import principia.numerics.elementary_functions;

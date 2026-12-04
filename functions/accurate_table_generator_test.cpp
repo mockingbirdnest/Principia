@@ -13,7 +13,6 @@ import "gtest/gtest.h";
 import "testing_utilities/matchers.hpp";
 
 import principia.base.multiprecision;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.functions.accurate_table_generator;
 import principia.functions.multiprecision;
 import principia.mathematica.logger;
