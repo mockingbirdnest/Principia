@@ -10,6 +10,7 @@ import principia.geometry.interval;
 import principia.graphics.colours;
 import principia.graphics.graph;
 import principia.numerics.elementary_functions;
+import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.quantities;
 import principia.quantities.si;
 
