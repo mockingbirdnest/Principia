@@ -60,7 +60,6 @@
     <PrincipiaTestProject Condition="$(ProjectName) == ksp_plugin or
                                      $(ProjectName) == serialization or
                                      $(ProjectName) == nanobenchmarks or
-                                     $(ProjectName) == tools or
 									 $(ProjectName) == base">false</PrincipiaTestProject>
     <!--Predicates.-->
     <PrincipiaCompilerClangLLVM>false</PrincipiaCompilerClangLLVM>

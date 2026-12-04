@@ -1,5 +1,3 @@
-module principia.tools.main;
-
 import std;
 
 import "absl/log/check.h";

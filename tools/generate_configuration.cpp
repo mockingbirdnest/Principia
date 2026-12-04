@@ -4,7 +4,7 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
-import "google/protobuf/io/zero_copy_stream.h";
+import "google/protobuf/io/zero_copy_stream_impl.h";
 import "google/protobuf/text_format.h";
 import "serialization/astronomy.pb.h";
 import "serialization/integrators.pb.h";
