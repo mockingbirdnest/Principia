@@ -1,6 +1,6 @@
 ﻿param([switch]$strict = $false)
 
-$version = "18.11.3"
+$version = "18.12.0"
 $preview = ""
 
 if ($preview.length -gt 0) {
