@@ -1,5 +1,7 @@
-#include "ksp_plugin/part.hpp"
-#include "ksp_plugin/vessel.hpp"
+module principia.ksp_plugin.identification;
+
+import principia.ksp_plugin.part;
+import principia.ksp_plugin.vessel;
 
 namespace principia {
 namespace ksp_plugin {

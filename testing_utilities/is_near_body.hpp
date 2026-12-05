@@ -1,16 +1,6 @@
-#pragma once
+// Body of link:testing_utilities/is_near.ixx
 
-#include "testing_utilities/is_near.hpp"
-
-#include <algorithm>
-#include <cmath>
-#include <cstdint>
-#include <limits>
-#include <string>
-#include <utility>
-
-#include "gmock/gmock.h"
-#include "numerics/elementary_functions.hpp"
+import "absl/log/check.h";
 
 namespace principia {
 namespace testing_utilities {

@@ -1,18 +1,3 @@
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_BODY_HPP_
-#include "physics/body.hpp"
-#endif  // PRINCIPIA_PHYSICS_BODY_HPP_
-#ifndef PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-#define PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-
-#include <memory>
-#include <string>
-
-#include "base/not_null.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-
 namespace principia {
 namespace physics {
 namespace _massive_body {
@@ -22,6 +7,8 @@ using namespace principia::base::_not_null;
 using namespace principia::physics::_body;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;
+
+export {
 
 class MassiveBody : public Body {
  public:
@@ -87,14 +74,11 @@ class MassiveBody : public Body {
   Parameters const parameters_;
 };
 
+}  // export
 }  // namespace internal
 
-using internal::MassiveBody;
+export using internal::MassiveBody;
 
 }  // namespace _massive_body
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/massive_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_

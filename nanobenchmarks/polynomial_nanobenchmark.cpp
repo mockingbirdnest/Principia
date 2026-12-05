@@ -1,12 +1,14 @@
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "nanobenchmarks/dependencies.hpp"
-#include "nanobenchmarks/nanobenchmark.hpp"  // 🧙 For NANOBENCHMARK_*.
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
+module principia.nanobenchmarks.polynomial_nanobenchmark;
+
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.nanobenchmarks.dependencies;
+import principia.nanobenchmarks.nanobenchmark;  // 🧙 For NANOBENCHMARK_*.
+import principia.numerics.polynomial;
+import principia.physics.degrees_of_freedom;
+import principia.quantities.named_quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace nanobenchmarks {

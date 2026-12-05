@@ -1,12 +1,3 @@
-#pragma once
-
-#include <iterator>
-
-#include "absl/container/btree_map.h"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
-#include "base/not_null.hpp"
-#include "physics/discrete_trajectory_types.hpp"
-
 namespace principia {
 
 namespace testing_utilities {
@@ -39,6 +30,8 @@ namespace internal {
 
 using namespace principia::base::_not_null;
 using namespace principia::physics::_discrete_trajectory_types;
+
+export {
 
 template<typename Frame>
 class DiscreteTrajectorySegmentIterator {
@@ -93,9 +86,10 @@ class DiscreteTrajectorySegmentIterator {
       DiscreteTrajectoryFactoriesFriend;
 };
 
+}  // export
 }  // namespace internal
 
-using internal::DiscreteTrajectorySegmentIterator;
+export using internal::DiscreteTrajectorySegmentIterator;
 
 }  // namespace _discrete_trajectory_segment_iterator
 }  // namespace physics

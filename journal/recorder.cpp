@@ -1,14 +1,14 @@
-#include "journal/recorder.hpp"
+module principia.journal.recorder;
 
-#include <filesystem>
-#include <ios>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/array.hpp"
-#include "base/hexadecimal.hpp"
-#include "base/serialization.hpp"
-#include "ksp_plugin/interface.hpp"  // 🧙 For principia__GetVersion.
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.base.array;
+import principia.base.hexadecimal;
+import principia.base.serialization;
+import principia.ksp_plugin.interface;  // 🧙 For principia__GetVersion.
 
 namespace principia {
 namespace journal {

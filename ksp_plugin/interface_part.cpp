@@ -1,22 +1,22 @@
-#include "ksp_plugin/interface.hpp"
+module principia.ksp_plugin.interface_part;
 
-#include <algorithm>
-#include <cstdint>
-#include <optional>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/die_if_null.h"
-#include "absl/log/log.h"
-#include "base/algebra.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/part.hpp"
-#include "physics/tensors.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/die_if_null.h";
+import "absl/log/log.h";
+
+import principia.base.algebra;
+import principia.geometry.grassmann;
+import principia.geometry.r3x3_matrix;
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.interface;
+import principia.ksp_plugin.part;
+import principia.physics.tensors;
+import principia.quantities.named_quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace interface {

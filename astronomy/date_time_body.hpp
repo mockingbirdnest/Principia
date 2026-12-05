@@ -1,15 +1,4 @@
-#pragma once
-
-#include "astronomy/date_time.hpp"
-
-#include <array>
-#include <iomanip>
-#include <limits>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/macros.hpp"  // 🧙 For CONSTEXPR_CHECK.
-#include "base/mod.hpp"
+// Body of link:astronomy/date_time.ixx
 
 namespace principia {
 namespace astronomy {

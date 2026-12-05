@@ -1,20 +1,23 @@
-#include "geometry/hilbert.hpp"
+// Test for link:geometry/hilbert.ixx
 
-#include <concepts>
+import std;
 
-#include "base/algebra.hpp"
-#include "geometry/complexification.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/algebra.hpp"
+import "gtest/gtest.h";
+import "gmock/gmock.h";
+import "serialization/geometry.pb.h";
+
+import principia.base.algebra;
+import principia.geometry.complexification;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.hilbert;
+import principia.geometry.instant;
+import principia.geometry.r3_element;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.algebra;
 
 namespace principia {
 namespace geometry {

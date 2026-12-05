@@ -1,15 +1,16 @@
-#include "geometry/homothecy.hpp"
+// Test for link:geometry/homothecy.ixx
 
-#include "geometry/conformal_map.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/componentwise.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.conformal_map;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.componentwise;
 
 namespace principia {
 namespace geometry {

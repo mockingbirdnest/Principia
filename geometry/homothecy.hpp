@@ -1,14 +1,3 @@
-#pragma once
-
-#include "base/algebra.hpp"
-#include "base/concepts.hpp"
-#include "base/mappable.hpp"
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/linear_map.hpp"
-#include "geometry/space.hpp"
-#include "quantities/concepts.hpp"
-
 namespace principia {
 namespace geometry {
 namespace _homothecy {
@@ -22,6 +11,8 @@ using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_linear_map;
 using namespace principia::geometry::_space;
 using namespace principia::quantities::_concepts;
+
+export {
 
 template<convertible_to_quantity Scalar, typename FromFrame, typename ToFrame>
 class Homothecy : public LinearMap<Homothecy<Scalar, FromFrame, ToFrame>,
@@ -89,9 +80,10 @@ std::ostream& operator<<(
     std::ostream& out,
     Homothecy<Scalar, FromFrame, ToFrame> const& homothecy);
 
+}  // export
 }  // namespace internal
 
-using internal::Homothecy;
+export using internal::Homothecy;
 
 }  // namespace _homothecy
 }  // namespace geometry

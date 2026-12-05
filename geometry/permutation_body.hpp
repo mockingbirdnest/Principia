@@ -1,16 +1,4 @@
-#pragma once
-
-#include "geometry/permutation.hpp"
-
-#include <array>
-#include <string>
-#include <utility>
-
-#include "base/traits.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/rotation.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/permutation.ixx
 
 namespace principia {
 namespace geometry {

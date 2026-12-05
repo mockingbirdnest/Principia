@@ -1,11 +1,12 @@
-#include "testing_utilities/algebra.hpp"
+// Test for link:testing_utilities/algebra.ixx
 
-#include <concepts>
-#include <functional>
+import std;
 
-#include "base/algebra.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.algebra;
+import principia.testing_utilities.algebra;
 
 namespace principia {
 namespace testing_utilities {

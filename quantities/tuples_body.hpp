@@ -1,15 +1,4 @@
-#pragma once
-
-#include "base/algebra.hpp"
-#include "geometry/direct_sum.hpp"
-#include "quantities/tuples.hpp"
-
-#include <algorithm>
-#include <cstddef>
-#include <tuple>
-#include <utility>
-
-#include "base/not_constructible.hpp"
+// Body of link:quantities/tuples.ixx
 
 namespace principia {
 namespace quantities {

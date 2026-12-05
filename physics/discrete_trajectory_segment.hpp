@@ -1,26 +1,3 @@
-#pragma once
-
-#include <cstdint>
-#include <iterator>
-#include <memory>
-#include <optional>
-#include <vector>
-
-#include "absl/status/status.h"
-#include "base/concepts.hpp"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "numerics/hermite3.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory_iterator.hpp"
-#include "physics/discrete_trajectory_segment_iterator.hpp"
-#include "physics/discrete_trajectory_types.hpp"
-#include "physics/trajectory.hpp"
-#include "quantities/quantities.hpp"
-#include "serialization/physics.pb.h"
-
 namespace principia {
 
 namespace testing_utilities {
@@ -54,6 +31,8 @@ using namespace principia::physics::_discrete_trajectory_segment_iterator;
 using namespace principia::physics::_discrete_trajectory_types;
 using namespace principia::physics::_trajectory;
 using namespace principia::quantities::_quantities;
+
+export {
 
 template<typename Frame>
 class DiscreteTrajectorySegment : public Trajectory<Frame> {
@@ -246,9 +225,10 @@ class DiscreteTrajectorySegment : public Trajectory<Frame> {
       DiscreteTrajectoryFactoriesFriend;
 };
 
+}  // export
 }  // namespace internal
 
-using internal::DiscreteTrajectorySegment;
+export using internal::DiscreteTrajectorySegment;
 
 }  // namespace _discrete_trajectory_segment
 }  // namespace physics

@@ -1,33 +1,32 @@
+import std;
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "benchmark/benchmark.h";
+
+import principia.astronomy.time_scales;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.methods;
+import principia.integrators.integrators;
+import principia.ksp_plugin.frames;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.discrete_trajectory_factories;
+import principia.testing_utilities.solar_system_factory;
+
 // .\Release\x64\benchmarks.exe --benchmark_filter=BM_DiscreteTrajectory --benchmark_repetitions=5  // NOLINT(whitespace/line_length)
-
-#include <optional>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/time_scales.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "benchmark/benchmark.h"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_segment.hpp"
-#include "physics/discrete_trajectory_types.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/discrete_trajectory_factories.hpp"
-#include "testing_utilities/solar_system_factory.hpp"
 
 namespace principia {
 namespace physics {

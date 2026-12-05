@@ -1,19 +1,17 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.numerics.approximation;
+import principia.numerics.elementary_functions;
+import principia.numerics.polynomial;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=ApproximationBenchmark  // NOLINT(whitespace/line_length)
-
-#include <cstdint>
-#include <memory>
-#include <random>
-#include <vector>
-
-#include "base/not_null.hpp"
-#include "benchmark/benchmark.h"
-#include "geometry/instant.hpp"
-#include "numerics/approximation.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace numerics {

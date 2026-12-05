@@ -1,21 +1,21 @@
-#include "ksp_plugin/interface.hpp"
+import std;
 
-#include <memory>
+import "gmock/gmock.h";
+import "gtest/gtest.h";
 
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/permutation.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space_transformations.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/planetarium.hpp"
-#include "ksp_plugin_test/mock_planetarium.hpp"
-#include "ksp_plugin_test/mock_plugin.hpp"
-#include "ksp_plugin_test/mock_renderer.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.permutation;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space_transformations;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.interface;
+import principia.ksp_plugin.planetarium;
+import principia.ksp_plugin_test.mock_planetarium;
+import principia.ksp_plugin_test.mock_plugin;
+import principia.ksp_plugin_test.mock_renderer;
+import principia.quantities.numbers;  // 🧙 For π.
 
 namespace principia {
 namespace interface {

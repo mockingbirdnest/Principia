@@ -1,14 +1,4 @@
-#pragma once
-
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "geometry/serialization.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"    // 🧙 For _symplectic_runge_kutta_nyström_integrator.  // NOLINT
+// Body of link:integrators/symmetric_linear_multistep_integrator.ixx
 
 namespace principia {
 namespace integrators {

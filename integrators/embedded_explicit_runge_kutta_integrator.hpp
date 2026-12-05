@@ -1,24 +1,3 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_RUNGE_KUTTA_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_RUNGE_KUTTA_INTEGRATOR_HPP_
-
-#include <functional>
-#include <memory>
-
-#include "absl/status/status.h"
-#include "base/concepts.hpp"
-#include "base/not_null.hpp"
-#include "base/traits.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "serialization/integrators.pb.h"
-
 namespace principia {
 namespace integrators {
 namespace _embedded_explicit_runge_kutta_integrator {
@@ -30,6 +9,8 @@ using namespace principia::base::_traits;
 using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 // This class solves ordinary differential equations of the form q′ = f(q, t)
 // using an embedded Runge-Kutta method.  We follow the standard conventions for
@@ -129,17 +110,13 @@ class EmbeddedExplicitRungeKuttaIntegrator
   static constexpr auto b_ = Method::b;
 };
 
+}  // export
 }  // namespace internal
 
-template<typename Method, typename ODE>
+export template<typename Method, typename ODE>
 internal::EmbeddedExplicitRungeKuttaIntegrator<Method, ODE> const&
 EmbeddedExplicitRungeKuttaIntegrator();
 
 }  // namespace _embedded_explicit_runge_kutta_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/embedded_explicit_runge_kutta_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_RUNGE_KUTTA_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

@@ -1,21 +1,20 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.astronomy.frames;
+import principia.base.not_null;
+import principia.geometry.direct_sum;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.newhall;
+import principia.numerics.polynomial;
+import principia.numerics.polynomial_evaluators;
+import principia.numerics.polynomial;
+import principia.quantities.named_quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=10 --benchmark_filter=Newhall  // NOLINT(whitespace/line_length)
-
-#include <memory>
-#include <random>
-#include <vector>
-
-#include "astronomy/frames.hpp"
-#include "base/not_null.hpp"
-#include "benchmark/benchmark.h"
-#include "geometry/direct_sum.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "numerics/newhall.hpp"
-#include "numerics/polynomial.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace numerics {

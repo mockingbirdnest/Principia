@@ -1,9 +1,12 @@
-#include "numerics/lattices.hpp"
+// Test for link:numerics/lattices.ixx
 
-#include "base/multiprecision.hpp"
-#include "gtest/gtest.h"
-#include "numerics/fixed_arrays.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.multiprecision;
+import principia.numerics.fixed_arrays;
+import principia.numerics.lattices;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

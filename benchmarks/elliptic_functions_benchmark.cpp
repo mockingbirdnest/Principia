@@ -1,12 +1,12 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.numerics.elliptic_functions;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=10 --benchmark_filter=Jacobi  // NOLINT(whitespace/line_length)
-
-#include <random>
-#include <vector>
-
-#include "benchmark/benchmark.h"
-#include "numerics/elliptic_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace numerics {

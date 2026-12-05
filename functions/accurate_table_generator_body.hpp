@@ -1,30 +1,4 @@
-#pragma once
-
-#include "functions/accurate_table_generator.hpp"
-
-#include <algorithm>
-#include <chrono>
-#include <concepts>
-#include <future>
-#include <limits>
-#include <memory>
-#include <thread>
-#include <utility>
-#include <vector>
-
-#include "absl/base/thread_annotations.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/strings/str_cat.h"
-#include "base/bits.hpp"
-#include "base/for_all_of.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For RETURN_IF_ERROR.
-#include "geometry/interval.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/lattices.hpp"
-#include "numerics/matrix_views.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:functions/accurate_table_generator.ixx
 
 #define PRINCIPIA_USE_MIDPOINT_POLYNOMIALS 1
 #define PRINCIPIA_USE_NGUYỄN_STEHLÉ_REDUCTION 1

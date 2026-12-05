@@ -1,17 +1,18 @@
+import std;
+
+import "absl/status/status.h";
+import "benchmark/benchmark.h";
+import "serialization/geometry.pb.h";
+import "serialization/integrators.pb.h";
+import "serialization/numerics.pb.h";
+import "serialization/physics.pb.h";
+
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.physics.checkpointer;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_filter=Checkpointer --benchmark_repetitions=5  // NOLINT(whitespace/line_length)
-
-#include <memory>
-
-#include "absl/status/status.h"
-#include "base/not_null.hpp"
-#include "benchmark/benchmark.h"
-#include "geometry/instant.hpp"
-#include "physics/checkpointer.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "serialization/integrators.pb.h"
-#include "serialization/numerics.pb.h"
-#include "serialization/physics.pb.h"
 
 namespace principia {
 namespace physics {

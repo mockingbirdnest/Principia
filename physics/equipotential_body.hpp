@@ -1,19 +1,4 @@
-#pragma once
-
-#include "physics/equipotential.hpp"
-
-#include <functional>
-#include <optional>
-#include <set>
-#include <tuple>
-#include <utility>
-#include <vector>
-
-#include "geometry/barycentre_calculator.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/gradient_descent.hpp"
-#include "numerics/root_finders.hpp"
+// Body of link:physics/equipotential.ixx
 
 namespace principia {
 namespace physics {

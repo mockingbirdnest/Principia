@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -11,87 +11,87 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="plugin.hpp">
+    <ClCompile Include="plugin.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="interface.hpp">
+    </ClCompile>
+    <ClCompile Include="interface.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="vessel.hpp">
+    </ClCompile>
+    <ClCompile Include="vessel.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="celestial.hpp">
+    </ClCompile>
+    <ClCompile Include="celestial.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="frames.hpp">
+    </ClCompile>
+    <ClCompile Include="frames.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="part.hpp">
+    </ClCompile>
+    <ClCompile Include="part.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="manœuvre.hpp">
+    </ClCompile>
+    <ClCompile Include="manœuvre.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="manœuvre_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="interface_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="flight_plan.hpp">
+    <ClCompile Include="flight_plan.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="interface.generated.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="pile_up.hpp">
+    <ClCompile Include="pile_up.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="part_subsets.hpp">
+    </ClCompile>
+    <ClCompile Include="part_subsets.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="identification.hpp">
+    </ClCompile>
+    <ClCompile Include="identification.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="integrators.hpp">
+    </ClCompile>
+    <ClCompile Include="integrators.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="renderer.hpp">
+    </ClCompile>
+    <ClCompile Include="renderer.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="planetarium.hpp">
+    </ClCompile>
+    <ClCompile Include="planetarium.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="iterators.hpp">
+    </ClCompile>
+    <ClCompile Include="iterators.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="iterators_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="equator_relevance_threshold.hpp">
+    <ClCompile Include="equator_relevance_threshold.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="orbit_analyser.hpp">
+    </ClCompile>
+    <ClCompile Include="orbit_analyser.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="geometric_potential_plotter.hpp">
+    <ClCompile Include="geometric_potential_plotter.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="planetarium_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="flight_plan_optimizer.hpp">
+    <ClCompile Include="flight_plan_optimizer.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="flight_plan_optimization_driver.hpp">
+    </ClCompile>
+    <ClCompile Include="flight_plan_optimization_driver.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="plugin_reader.hpp">
+    </ClCompile>
+    <ClCompile Include="plugin_reader.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="interface.cpp">

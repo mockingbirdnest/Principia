@@ -1,14 +1,14 @@
-#include "ksp_plugin_test/fake_plugin.hpp"
+module principia.ksp_plugin_test.fake_plugin;
 
-#include <optional>
-#include <string>
+import std;
 
-#include "absl/hash/internal/city.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "physics/massless_body.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/solar_system_factory.hpp"
+import "absl/hash/internal/city.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.physics.body;
+import principia.quantities.si;
+import principia.testing_utilities.solar_system_factory;
 
 namespace principia {
 namespace ksp_plugin_test {

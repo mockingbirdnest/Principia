@@ -1,23 +1,23 @@
-#include "numerics/sin_cos.hpp"
+// Test for link:numerics/sin_cos.ixx
 
-#include <algorithm>
-#include <limits>
-#include <random>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/strings/str_cat.h"
-#include "absl/synchronization/mutex.h"
-#include "base/bundle.hpp"
-#include "base/multiprecision.hpp"
-#include "functions/multiprecision.hpp"
-#include "gtest/gtest.h"
-#include "numerics/fma.hpp"
-#include "numerics/m128d.hpp"
-#include "numerics/next.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "testing_utilities/almost_equals.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/strings/str_cat.h";
+import "absl/synchronization/mutex.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.bundle;
+import principia.base.multiprecision;
+import principia.functions.multiprecision;
+import principia.numerics.fma;
+import principia.numerics.m128d;
+import principia.numerics.next;
+import principia.numerics.sin_cos;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.testing_utilities.almost_equals;
 
 // This test lives in `functions` to avoid pulling `boost` into `numerics`.
 // It uses neither the `functions` nor the `numerics` namespace so that the Sin

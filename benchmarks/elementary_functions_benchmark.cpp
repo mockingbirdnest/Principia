@@ -1,20 +1,18 @@
+import std;
+
+import "absl/strings/str_cat.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_REPEAT.
+import "benchmark/benchmark.h";
+import "core-math/cos.h";
+import "core-math/sin.h";
+
+import principia.base.traits;
+import principia.benchmarks.metric;
+import principia.numerics.fma;
+import principia.numerics.sin_cos;
+import principia.quantities.numbers;  // 🧙 For π.
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=BM_EvaluateElementaryFunction  // NOLINT(whitespace/line_length)
-
-#include <cmath>
-#include <cstdint>
-#include <random>
-#include <sstream>
-
-#include "absl/strings/str_cat.h"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_REPEAT.
-#include "base/traits.hpp"
-#include "benchmark/benchmark.h"
-#include "benchmarks/metric.hpp"
-#include "core-math/cos.h"
-#include "core-math/sin.h"
-#include "numerics/fma.hpp"
-#include "numerics/sin_cos.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
 
 namespace principia {
 namespace functions {

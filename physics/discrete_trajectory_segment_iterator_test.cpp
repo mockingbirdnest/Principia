@@ -1,16 +1,16 @@
-#include "physics/discrete_trajectory_segment_iterator.hpp"
+// Test for link:physics/discrete_trajectory_segment_iterator.ixx
 
-#include <iterator>
-#include <memory>
+import std;
 
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "gtest/gtest.h"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory_segment.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.quantities.si;
 
 namespace principia {
 namespace physics {

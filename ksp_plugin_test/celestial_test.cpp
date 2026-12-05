@@ -1,17 +1,19 @@
-#include "ksp_plugin/celestial.hpp"
+// Test for link:ksp_plugin/celestial.ixx
 
-#include <memory>
+import std;
 
-#include "astronomy/epoch.hpp"
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "ksp_plugin/frames.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/rotating_body.hpp"
-#include "quantities/si.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.astronomy.epoch;
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.ksp_plugin.celestial;
+import principia.ksp_plugin.frames;
+import principia.physics.continuous_trajectory;
+import principia.physics.body;
+import principia.physics.body;
+import principia.quantities.si;
 
 namespace principia {
 namespace ksp_plugin {

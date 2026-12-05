@@ -1,14 +1,4 @@
-#pragma once
-
-#include "integrators/explicit_linear_multistep_integrator.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <utility>
-
-#include "base/for_all_of.hpp"
-#include "geometry/serialization.hpp"
-#include "integrators/explicit_runge_kutta_integrator.hpp"  // 🧙 For _explicit_runge_kutta_integrator.  // NOLINT
+// Body of link:integrators/explicit_linear_multistep_integrator.ixx
 
 namespace principia {
 namespace integrators {

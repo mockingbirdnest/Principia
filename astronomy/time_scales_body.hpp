@@ -1,17 +1,4 @@
-#pragma once
-
-#include "astronomy/time_scales.hpp"
-
-#include <array>
-#include <cstdint>
-#include <string>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/epoch.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:astronomy/time_scales.ixx
 
 namespace principia {
 namespace astronomy {

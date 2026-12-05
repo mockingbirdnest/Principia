@@ -1,15 +1,4 @@
-#pragma once
-
-#include "numerics/gradient_descent.hpp"
-
-#include <algorithm>
-#include <optional>
-
-#include "absl/status/status.h"
-#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
-#include "geometry/symmetric_bilinear_form.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/hermite2.hpp"
+// Body of link:numerics/gradient_descent.ixx
 
 namespace principia {
 namespace numerics {

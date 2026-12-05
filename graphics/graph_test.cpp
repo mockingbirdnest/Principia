@@ -1,15 +1,18 @@
-#include "graphics/graph.hpp"
+// Test for link:graphics/graph.ixx
 
-#include <algorithm>
+import std;
 
-#include "geometry/interval.hpp"
-#include "gmock/gmock.h"
-#include "graphics/colours.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/golden_graphs.hpp"  // 🧙 for EXPECT_GOLDEN_GRAPH.
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/golden_graphs.hpp";  // 🧙 for EXPECT_GOLDEN_GRAPH.
+
+import principia.geometry.interval;
+import principia.graphics.colours;
+import principia.graphics.graph;
+import principia.numerics.elementary_functions;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace graphics {

@@ -1,18 +1,3 @@
-#pragma once
-
-#include <string>
-
-#include "base/algebra.hpp"
-#include "base/concepts.hpp"
-#include "base/not_null.hpp"
-#include "base/traits.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/rotation.hpp"
-#include "quantities/concepts.hpp"
-#include "quantities/quantities.hpp"
-#include "serialization/geometry.pb.h"
-
 namespace principia {
 namespace geometry {
 namespace _symmetric_bilinear_form {
@@ -27,6 +12,8 @@ using namespace principia::geometry::_r3x3_matrix;
 using namespace principia::geometry::_rotation;
 using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_quantities;
+
+export {
 
 // A symmetric bilinear form with dimensionality given by `Scalar`, acting on
 // vector spaces parameterized by `Parameters`.  The `Tag` makes it possible to
@@ -304,15 +291,16 @@ template<typename Scalar>
 using QuantitySymmetricBilinearForm =
     SymmetricBilinearForm<Scalar, QuantityTag>;
 
+}  // export
 }  // namespace internal
 
-using internal::Anticommutator;
-using internal::BivectorSymmetricBilinearForm;
-using internal::QuantitySymmetricBilinearForm;
-using internal::SymmetricBilinearForm;
-using internal::SymmetricProduct;
-using internal::SymmetricSquare;
-using internal::VectorSymmetricBilinearForm;
+export using internal::Anticommutator;
+export using internal::BivectorSymmetricBilinearForm;
+export using internal::QuantitySymmetricBilinearForm;
+export using internal::SymmetricBilinearForm;
+export using internal::SymmetricProduct;
+export using internal::SymmetricSquare;
+export using internal::VectorSymmetricBilinearForm;
 
 }  // namespace _symmetric_bilinear_form
 }  // namespace geometry

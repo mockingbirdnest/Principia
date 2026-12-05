@@ -1,9 +1,4 @@
-#pragma once
-
-#include "numerics/wide.hpp"
-
-#include "numerics/fma.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:numerics/wide.ixx
 
 namespace principia {
 namespace numerics {
@@ -52,7 +47,7 @@ using namespace principia::quantities::_quantities;
   Wide<type>(MM_PD(intrinsic)(a.value_, b.value_, c.value_));
 #endif
 
-inline UnderlyingType wide_sign_bit = MM_PD(set1)(-0.0);
+export UnderlyingType const wide_sign_bit = MM_PD(set1)(-0.0);
 
 #if PRINCIPIA_USE_AVX()
 template<real_affine_space Scalar>

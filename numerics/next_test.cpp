@@ -1,10 +1,12 @@
-#include "numerics/next.hpp"
+// Test for link:numerics/next.ixx
 
-#include <limits>
+import std;
 
-#include "geometry/sign.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.sign;
+import principia.numerics.next;
 
 namespace principia {
 namespace numerics {

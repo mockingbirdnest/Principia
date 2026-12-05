@@ -1,0 +1,119 @@
+export module principia.physics.apsides;
+
+import std;
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/container/btree_set.h";
+import "absl/status/status.h";
+import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
+
+import principia.base.algebra;
+import principia.base.array;
+import principia.base.constant_function;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.interval;
+import principia.geometry.r3_element;
+import principia.geometry.sign;
+import principia.geometry.space;
+import principia.numerics.approximation;
+import principia.numerics.elementary_functions;
+import principia.numerics.hermite3;
+import principia.numerics.root_finders;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.body;
+import principia.physics.trajectory;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
+namespace principia {
+namespace physics {
+namespace _apsides {
+namespace internal {
+
+using namespace principia::base::_constant_function;
+using namespace principia::geometry::_grassmann;
+using namespace principia::geometry::_instant;
+using namespace principia::geometry::_interval;
+using namespace principia::physics::_degrees_of_freedom;
+using namespace principia::physics::_discrete_trajectory;
+using namespace principia::physics::_discrete_trajectory_view;
+using namespace principia::physics::_rotating_body;
+using namespace principia::physics::_trajectory;
+using namespace principia::quantities::_quantities;
+
+export {
+
+template<typename Frame>
+using DistinguishedPoints = absl::btree_map<Instant, DegreesOfFreedom<Frame>>;
+
+// Computes the apsides with respect to `reference` for the discrete trajectory
+// view `trajectory`.  Appends to the given output containers one point for each
+// apsis.
+template<typename Frame>
+void ComputeApsides(Trajectory<Frame> const& reference,
+                    DiscreteTrajectoryView<Frame> const& trajectory,
+                    int max_points,
+                    DistinguishedPoints<Frame>& apoapsides,
+                    DistinguishedPoints<Frame>& periapsides);
+
+// Returns the ordered time intervals where there can be a collision with the
+// `reference_body` because the `trajectory` is below its `max_radius`.
+template<typename Frame>
+std::vector<Interval<Instant>> ComputeCollisionIntervals(
+    RotatingBody<Frame> const& reference_body,
+    Trajectory<Frame> const& reference,
+    Trajectory<Frame> const& trajectory,
+    DistinguishedPoints<Frame> const& apoapsides,
+    DistinguishedPoints<Frame> const& periapsides);
+
+// Computes the first collision between a vessel and a rotating body over the
+// given time `interval` with an accuracy better than `max_collision_error`.
+// Returns `nullopt` if there is no collision over the `interval`.  The
+// `interval` should have been obtained by `ComputeCollisionIntervals`. `radius`
+// must give the radius of the celestial at a particular position given by its
+// latitude and longitude.  It must never exceed the `max_radius` of the body.
+template<typename Frame>
+std::optional<typename DistinguishedPoints<Frame>::value_type>
+ComputeFirstCollision(
+    RotatingBody<Frame> const& reference_body,
+    Trajectory<Frame> const& reference,
+    Trajectory<Frame> const& trajectory,
+    Interval<Instant> const& interval,
+    Length const& max_collision_error,
+    std::function<Length(Angle const& latitude, Angle const& longitude)> const&
+        radius);
+
+// Computes the crossings of the section given by the discrete trajectory view
+// `trajectory` with the xy plane.  Appends the crossings that go towards the
+// `north` side of the xy plane to `ascending`, and those that go away from the
+// `north` side to `descending`.
+// Nodes for which `predicate` returns false are excluded.
+template<typename Frame, typename Predicate = ConstantFunction<bool>>
+absl::Status ComputeNodes(DiscreteTrajectoryView<Frame> const& trajectory,
+                          Vector<double, Frame> const& north,
+                          int max_points,
+                          DistinguishedPoints<Frame>& ascending,
+                          DistinguishedPoints<Frame>& descending,
+                          Predicate predicate = Identically(true));
+
+}  // export
+}  // namespace internal
+
+export using internal::ComputeApsides;
+export using internal::ComputeCollisionIntervals;
+export using internal::ComputeFirstCollision;
+export using internal::ComputeNodes;
+export using internal::DistinguishedPoints;
+
+}  // namespace _apsides
+}  // namespace physics
+}  // namespace principia
+
+#include "physics/apsides_body.hpp"

@@ -1,41 +1,39 @@
-#include "ksp_plugin/interface.hpp"
+import std;
 
-#include <memory>
-#include <string>
-#include <utility>
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
 
-#include "absl/status/status.h"
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/permutation.hpp"
-#include "geometry/rotation.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/plugin.hpp"
-#include "ksp_plugin_test/mock_flight_plan.hpp"
-#include "ksp_plugin_test/mock_manœuvre.hpp"
-#include "ksp_plugin_test/mock_plugin.hpp"
-#include "ksp_plugin_test/mock_renderer.hpp"
-#include "ksp_plugin_test/mock_vessel.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/mock_continuous_trajectory.hpp"
-#include "physics/mock_ephemeris.hpp"
-#include "physics/mock_rigid_reference_frame.hpp"
-#include "physics/rigid_motion.hpp"
-#include "physics/rigid_reference_frame.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.permutation;
+import principia.geometry.orthogonal_map;
+import principia.integrators.integrators;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.interface;
+import principia.ksp_plugin.plugin;
+import principia.ksp_plugin_test.mock_flight_plan;
+import principia.ksp_plugin_test.mock_manœuvre;
+import principia.ksp_plugin_test.mock_plugin;
+import principia.ksp_plugin_test.mock_renderer;
+import principia.ksp_plugin_test.mock_vessel;
+import principia.physics.reference_frame;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.body;
+import principia.physics.mock_continuous_trajectory;
+import principia.physics.mock_ephemeris;
+import principia.physics.mock_rigid_reference_frame;
+import principia.physics.rigid_motion;
+import principia.physics.reference_frame;
+import principia.quantities.constants;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace interface {

@@ -1,13 +1,16 @@
-#include "physics/degrees_of_freedom.hpp"
+// Test for link:physics/degrees_of_freedom.ixx
 
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/componentwise.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.space;
+import principia.physics.degrees_of_freedom;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.componentwise;
 
 namespace principia {
 namespace physics {

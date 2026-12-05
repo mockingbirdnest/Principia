@@ -1,14 +1,16 @@
-#include "quantities/parser.hpp"
+// Test for link:quantities/parser.ixx
 
-#include "base/algebra.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.algebra;
+import principia.numerics.elementary_functions;
+import principia.quantities.astronomy;
+import principia.quantities.named_quantities;
+import principia.quantities.parser;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace quantities {

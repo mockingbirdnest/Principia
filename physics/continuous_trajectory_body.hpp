@@ -1,23 +1,4 @@
-#pragma once
-
-#include "physics/continuous_trajectory.hpp"
-
-#include <algorithm>
-#include <limits>
-#include <memory>
-#include <optional>
-#include <sstream>
-#include <utility>
-#include <vector>
-
-#include "absl/log/internal/container.h"
-#include "geometry/interval.hpp"
-#include "numerics/fma.hpp"
-#include "numerics/newhall.hpp"
-#include "numerics/poisson_series.hpp"
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
-#include "numerics/ulp_distance.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/continuous_trajectory.ixx
 
 namespace principia {
 namespace physics {

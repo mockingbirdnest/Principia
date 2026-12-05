@@ -1,27 +1,3 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_GENERALIZED_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
-#define PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_GENERALIZED_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
-
-#include <functional>
-#include <memory>
-#include <vector>
-
-#include "absl/status/status.h"
-#include "base/concepts.hpp"
-#include "base/not_null.hpp"
-#include "base/traits.hpp"
-#include "geometry/instant.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "quantities/quantities.hpp"
-#include "serialization/integrators.pb.h"
-
 namespace principia {
 namespace integrators {
 namespace _embedded_explicit_generalized_runge_kutta_nyström_integrator {
@@ -35,6 +11,8 @@ using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::numerics::_fixed_arrays;
 using namespace principia::quantities::_quantities;
+
+export {
 
 // This class solves ordinary differential equations of the form
 //   q″ = f(q, q′, t)
@@ -152,9 +130,10 @@ class EmbeddedExplicitGeneralizedRungeKuttaNyströmIntegrator
   static constexpr auto bʹ_ = Method::bʹ;
 };
 
+}  // export
 }  // namespace internal
 
-template<typename Method, typename ODE>
+export template<typename Method, typename ODE>
 internal::EmbeddedExplicitGeneralizedRungeKuttaNyströmIntegrator<Method,
                                                                  ODE> const&
 EmbeddedExplicitGeneralizedRungeKuttaNyströmIntegrator();
@@ -162,8 +141,3 @@ EmbeddedExplicitGeneralizedRungeKuttaNyströmIntegrator();
 }  // namespace _embedded_explicit_generalized_runge_kutta_nyström_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp"  // NOLINT(whitespace/line_length)
-
-#endif  // PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_GENERALIZED_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

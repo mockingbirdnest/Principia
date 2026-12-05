@@ -1,19 +1,19 @@
-#include "numerics/elliptic_integrals.hpp"
+// Test for link:numerics/elliptic_integrals.ixx
 
-#include <algorithm>
-#include <cstdio>
-#include <filesystem>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/serialization.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.numerics.elliptic_integrals;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.serialization;
 
 namespace principia {
 namespace numerics {

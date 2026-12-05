@@ -1,17 +1,18 @@
-#include "ksp_plugin/interface.hpp"
+module principia.ksp_plugin.interface_renderer;
 
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/die_if_null.h"
-#include "absl/log/log.h"
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/iterators.hpp"
-#include "ksp_plugin/renderer.hpp"
-#include "physics/apsides.hpp"
-#include "physics/discrete_trajectory_view.hpp"
+import "absl/log/check.h";
+import "absl/log/die_if_null.h";
+import "absl/log/log.h";
+
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.interface;
+import principia.ksp_plugin.iterators;
+import principia.ksp_plugin.renderer;
+import principia.physics.apsides;
+import principia.physics.discrete_trajectory_view;
 
 namespace principia {
 namespace interface {

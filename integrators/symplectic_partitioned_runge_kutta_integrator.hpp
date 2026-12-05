@@ -1,16 +1,3 @@
-#pragma once
-
-#include <memory>
-#include <type_traits>
-
-#include "absl/status/status.h"
-#include "base/not_null.hpp"
-#include "base/traits.hpp"
-#include "geometry/instant.hpp"
-#include "integrators/integrators.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "quantities/quantities.hpp"
-
 namespace principia {
 namespace integrators {
 namespace _symplectic_partitioned_runge_kutta_integrator {
@@ -22,6 +9,8 @@ using namespace principia::geometry::_instant;
 using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::quantities::_quantities;
+
+export {
 
 // A symplectic partitioned Runge-Kutta integrator.  Does not subclass
 // `Integrator`; used to generate (less general)
@@ -107,14 +96,13 @@ class SymplecticPartitionedRungeKuttaIntegrator
   static constexpr auto b_ = Method::b;
 };
 
+}  // export
 }  // namespace internal
 
-template<typename Method, typename Position>
+export template<typename Method, typename Position>
 internal::SymplecticPartitionedRungeKuttaIntegrator<Method, Position> const&
 SymplecticPartitionedRungeKuttaIntegrator();
 
 }  // namespace _symplectic_partitioned_runge_kutta_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/symplectic_partitioned_runge_kutta_integrator_body.hpp"

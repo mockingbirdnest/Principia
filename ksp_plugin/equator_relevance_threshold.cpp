@@ -1,11 +1,11 @@
-#include "ksp_plugin/equator_relevance_threshold.hpp"
+module principia.ksp_plugin.equator_relevance_threshold;
 
-#include <algorithm>
+import std;
 
-#include "numerics/elementary_functions.hpp"
-#include "physics/geopotential.hpp"
-#include "physics/oblate_body.hpp"
-#include "quantities/si.hpp"
+import principia.numerics.elementary_functions;
+import principia.physics.geopotential;
+import principia.physics.body;
+import principia.quantities.si;
 
 namespace principia {
 namespace ksp_plugin {

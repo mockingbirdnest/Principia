@@ -1,39 +1,35 @@
-#include "physics/euler_solver.hpp"
+// Test for link:physics/euler_solver.ixx
 
-#include <algorithm>
-#include <array>
-#include <iterator>
-#include <limits>
-#include <random>
-#include <set>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/frames.hpp"
-#include "astronomy/time_scales.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/permutation.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "physics/tensors.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.astronomy.frames;
+import principia.astronomy.time_scales;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.permutation;
+import principia.geometry.r3_element;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.physics.euler_solver;
+import principia.physics.tensors;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace physics {

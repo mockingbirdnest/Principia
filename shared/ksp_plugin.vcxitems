@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <ItemsProjectGuid>{a82cb04c-42e1-4ebe-9816-6fc033a9c2b5}</ItemsProjectGuid>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectCapability Include="SourceItemsFromImports" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\frames.ixx">
+      <AssemblerListingLocation>$(IntDir)ksp_plugin\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)ksp_plugin\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)ksp_plugin\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)ksp_plugin\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\manœuvre.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\planetarium.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\planetarium.ixx" />
+  </ItemGroup>
+</Project>

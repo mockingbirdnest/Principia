@@ -14,6 +14,38 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\affine_map.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\barycentre_calculator.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\complexification.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\conformal_map.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\differential_geometry.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\direct_sum.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\frame.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\grassmann.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\hilbert.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\identity.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\instant.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\instant.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\interval.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\linear_map.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\orthogonal_map.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\permutation.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\perspective.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\plane.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\point.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\quaternion.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\r3x3_matrix.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\r3_element.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\rp2_point.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\serialization.ixx">
+      <AssemblerListingLocation>$(IntDir)quantities\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)geometry\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)geometry\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)geometry\</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\sign.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\space.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\space_transformations.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\geometry\sphere.ixx" />
   </ItemGroup>
 </Project>

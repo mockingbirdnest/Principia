@@ -1,24 +1,20 @@
-#include "testing_utilities/solar_system_factory.hpp"
+// Test for link:testing_utilities/solar_system_factory.ixx
 
-#include <array>
-#include <cmath>
-#include <functional>
-#include <memory>
-#include <optional>
-#include <string>
-#include <vector>
+import std;
 
-#include "astronomy/epoch.hpp"
-#include "astronomy/frames.hpp"
-#include "geometry/grassmann.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/quantities.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.astronomy.epoch;
+import principia.astronomy.frames;
+import principia.geometry.grassmann;
+import principia.physics.degrees_of_freedom;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.quantities;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.solar_system_factory;
 
 namespace principia {
 namespace testing_utilities {

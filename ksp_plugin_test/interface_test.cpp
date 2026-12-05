@@ -1,42 +1,37 @@
-#include "ksp_plugin/interface.hpp"
+// Test for link:ksp_plugin/interface.ixx
 
-#include <array>
-#include <cstdint>
-#include <cstdlib>
-#include <iostream>
-#include <memory>
-#include <optional>
-#include <string>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/time_scales.hpp"
-#include "base/not_null.hpp"
-#include "base/pull_serializer.hpp"
-#include "base/push_deserializer.hpp"
-#include "base/serialization.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "google/protobuf/text_format.h"
-#include "gtest/gtest.h"
-#include "journal/recorder.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/plugin.hpp"
-#include "ksp_plugin_test/mock_plugin.hpp"
-#include "ksp_plugin_test/mock_renderer.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/frame_field.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/mock_rigid_reference_frame.hpp"
-#include "physics/rigid_reference_frame.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/serialization.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "google/protobuf/text_format.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.astronomy.time_scales;
+import principia.base.not_null;
+import principia.base.pull_serializer;
+import principia.base.push_deserializer;
+import principia.base.serialization;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.journal.recorder;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.interface;
+import principia.ksp_plugin.plugin;
+import principia.ksp_plugin_test.mock_plugin;
+import principia.ksp_plugin_test.mock_renderer;
+import principia.physics.degrees_of_freedom;
+import principia.physics.frame_field;
+import principia.physics.body;
+import principia.physics.mock_rigid_reference_frame;
+import principia.physics.reference_frame;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.serialization;
 
 namespace principia {
 namespace interface {

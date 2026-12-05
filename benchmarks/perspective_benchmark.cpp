@@ -1,20 +1,19 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.geometry.frame;
+import principia.geometry.orthogonal_map;
+import principia.geometry.perspective;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.geometry.sphere;
+import principia.numerics.elementary_functions;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=VisibleSegments  // NOLINT(whitespace/line_length)
-
-#include <random>
-#include <string>
-#include <vector>
-
-#include "benchmark/benchmark.h"
-#include "geometry/frame.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/perspective.hpp"
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "geometry/sphere.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace geometry {

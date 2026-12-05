@@ -1,51 +1,39 @@
-#include "mathematica/integrator_plots.hpp"
+module principia.mathematica.integrator_plots;
 
-#include <algorithm>
-#include <cmath>
-#include <cstdint>
-#include <functional>
-#include <future>
-#include <iostream>  // NOLINT(readability/streams)
-#include <limits>
-#include <optional>
-#include <string>
-#include <thread>
-#include <type_traits>
-#include <utility>
-#include <variant>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "base/file.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "base/thread_pool.hpp"
-#include "geometry/direct_sum.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/explicit_runge_kutta_integrator.hpp"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "mathematica/mathematica.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/integrators.pb.h"
-#include "testing_utilities/integration.hpp"
-#include "testing_utilities/numerics.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+
+import principia.base.file;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.base.thread_pool;
+import principia.geometry.direct_sum;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.embedded_explicit_runge_kutta_integrator;
+import principia.integrators.integrators;
+import principia.integrators.explicit_runge_kutta_integrator;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.integrators;
+import principia.integrators.integrators;
+import principia.mathematica.mathematica;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.physics.body;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.integration;
+import principia.testing_utilities.numerics;
 
 #define SLMS_INTEGRATOR(name)                                      \
   {                                                                \

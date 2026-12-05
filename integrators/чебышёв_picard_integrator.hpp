@@ -1,30 +1,3 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
-
-#include <functional>
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "absl/status/status.h"
-#include "base/algebra.hpp"
-#include "base/not_null.hpp"
-#include "geometry/direct_sum.hpp"
-#include "geometry/instant.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/unbounded_arrays.hpp"
-#include "quantities/quantities.hpp"
-#include "serialization/integrators.pb.h"
-
 namespace principia {
 namespace integrators {
 namespace _чебышёв_picard_integrator {
@@ -40,6 +13,8 @@ using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::numerics::_fixed_arrays;
 using namespace principia::numerics::_unbounded_arrays;
 using namespace principia::quantities::_quantities;
+
+export {
 
 template<typename ODE>
 struct ЧебышёвPicardIterationParams {
@@ -243,16 +218,12 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
   ЧебышёвPicardMatrices<Method, ODE::order> matrices_;
 };
 
+}  // export
 }  // namespace internal
 
-using internal::ЧебышёвPicardIntegrator;
-using internal::ЧебышёвPicardIterationParams;
+export using internal::ЧебышёвPicardIntegrator;
+export using internal::ЧебышёвPicardIterationParams;
 
 }  // namespace _чебышёв_picard_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/чебышёв_picard_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

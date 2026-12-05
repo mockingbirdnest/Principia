@@ -1,17 +1,22 @@
-#include "numerics/poisson_series_basis.hpp"
+// Test for link:numerics/poisson_series_basis.ixx
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/hilbert.hpp"
-#include "geometry/instant.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/poisson_series.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.hilbert;
+import principia.geometry.instant;
+import principia.numerics.elementary_functions;
+import principia.numerics.poisson_series;
+import principia.numerics.poisson_series_basis;
+import principia.numerics.polynomial_evaluators;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers; // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

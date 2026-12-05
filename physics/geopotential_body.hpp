@@ -1,18 +1,4 @@
-#pragma once
-
-#include "physics/geopotential.hpp"
-
-#include <algorithm>
-#include <cmath>
-#include <queue>
-#include <vector>
-
-#include "base/tags.hpp"
-#include "geometry/r3_element.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/legendre_normalization_factor.mathematica.h"
-#include "numerics/max_abs_normalized_associated_legendre_function.mathematica.h"
+// Body of link:physics/geopotential.ixx
 
 namespace principia {
 namespace physics {

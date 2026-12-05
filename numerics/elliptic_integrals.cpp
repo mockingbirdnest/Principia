@@ -1,23 +1,19 @@
-#include "numerics/elliptic_integrals.hpp"
+module principia.numerics.elliptic_integrals;
 
-#include <array>
-#include <cmath>
-#include <cstdint>
-#include <limits>
-#include <type_traits>
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/tags.hpp"
-#include "geometry/direct_sum.hpp"
-#include "numerics/angle_reduction.hpp"
-#include "numerics/combinatorics.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.base.tags;
+import principia.geometry.direct_sum;
+import principia.numerics.angle_reduction;
+import principia.numerics.combinatorics;
+import principia.numerics.elementary_functions;
+import principia.numerics.polynomial_evaluators;
+import principia.numerics.polynomial;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.si;
 
 // The implementation in this file is derived from [Fuk18] (license: MIT). The
 // original code has been translated into C++ and adapted to the needs of this

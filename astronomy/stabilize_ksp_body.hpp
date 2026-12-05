@@ -1,9 +1,4 @@
-#pragma once
-
-#include "astronomy/stabilize_ksp.hpp"
-
-#include "physics/kepler_orbit.hpp"
-#include "quantities/si.hpp"
+// Body of link:astronomy/stabilize_ksp.ixx
 
 namespace principia {
 namespace astronomy {

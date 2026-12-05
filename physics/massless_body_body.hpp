@@ -1,8 +1,4 @@
-#pragma once
-
-#include "physics/massless_body.hpp"
-
-#include <memory>
+// Body of link:physics/massless_body.hpp
 
 namespace principia {
 namespace physics {

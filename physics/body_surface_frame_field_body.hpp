@@ -1,9 +1,4 @@
-#pragma once
-
-#include "physics/body_surface_frame_field.hpp"
-
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:physics/body_surface_frame_field.ixx
 
 namespace principia {
 namespace physics {

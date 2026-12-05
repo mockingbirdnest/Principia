@@ -1,16 +1,4 @@
-#pragma once
-
-#include "numerics/angle_reduction.hpp"
-
-#include <algorithm>
-#include <cmath>
-#include <limits>
-
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_USE_SSE3_INTRINSICS.
-#include "numerics/elementary_functions.hpp"
-#include "numerics/payne_hanek.mathematica.h"
-#include "numerics/sin_cos.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/angle_reduction.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,21 +1,18 @@
-#include "ksp_plugin/orbit_analyser.hpp"
+module principia.ksp_plugin.orbit_analyser;
 
-#include <algorithm>
-#include <memory>
-#include <optional>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/status/status.h"
-#include "absl/status/statusor.h"
-#include "absl/synchronization/mutex.h"
-#include "base/status_utilities.hpp"  // 🧙 For RETURN_IF_ERROR.
-#include "base/stoppable_thread.hpp"
-#include "ksp_plugin/integrators.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
-#include "quantities/astronomy.hpp"
+import "absl/status/status.h";
+import "absl/status/statusor.h";
+import "absl/synchronization/mutex.h";
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
+import "base/stoppable_thread.hpp";
+
+import principia.ksp_plugin.integrators;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.physics.body;
+import principia.quantities.astronomy;
 
 namespace principia {
 namespace ksp_plugin {

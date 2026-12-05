@@ -1,8 +1,4 @@
-#pragma once
-
-#include "geometry/hilbert.hpp"
-
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/hilbert.ixx
 
 namespace principia {
 namespace geometry {

@@ -1,8 +1,4 @@
-#pragma once
-
-#include <type_traits>
-
-#include "physics/integration_parameters.hpp"
+// Body of link:physics/integration_parameters.ixx
 
 namespace principia {
 namespace physics {

@@ -1,15 +1,4 @@
-#include "geometry/direct_sum.hpp"
-
-#include <algorithm>
-#include <string>
-#include <tuple>
-#include <type_traits>
-#include <utility>
-#include <vector>
-
-#include "absl/strings/str_join.h"
-#include "base/for_all_of.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/direct_sum.ixx
 
 namespace principia {
 namespace geometry {

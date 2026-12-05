@@ -1,21 +1,4 @@
-#pragma once
-
-#include "integrators/чебышёв_picard_integrator.hpp"
-
-#include <algorithm>
-#include <limits>
-#include <memory>
-#include <tuple>
-#include <utility>
-
-#include "base/for_all_of.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For RETURN_IF_ERROR.
-#include "base/tags.hpp"
-#include "geometry/sign.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/matrix_views.hpp"
-#include "quantities/si.hpp"
+// Body of link:integrators/чебышёв_picard_integrator.ixx
 
 namespace principia {
 namespace integrators {

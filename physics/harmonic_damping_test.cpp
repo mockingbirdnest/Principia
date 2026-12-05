@@ -1,13 +1,16 @@
-#include "physics/harmonic_damping.hpp"
+// Test for link:physics/harmonic_damping.ixx
 
-#include "base/algebra.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.base.algebra;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.numerics.elementary_functions;
+import principia.physics.harmonic_damping;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace physics {

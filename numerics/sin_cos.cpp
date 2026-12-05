@@ -1,25 +1,22 @@
-#include "numerics/sin_cos.hpp"
+module principia.numerics.sin_cos;
 
-#include <immintrin.h>
+import std;
 
-#include <cstdint>
-#include <limits>
-#include <utility>
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
+import "core-math/cos.h";
+import "core-math/sin.h";
+import "numerics/osaca.hpp";  // 🧙 For OSACA_*.
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/macros.hpp"  // 🧙 For FORCE_INLINE.
-#include "base/tags.hpp"
-#include "core-math/cos.h"
-#include "core-math/sin.h"
-#include "numerics/accurate_tables.mathematica.h"
-#include "numerics/angle_reduction.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/m128d.hpp"
-#include "numerics/osaca.hpp"  // 🧙 For OSACA_*.
-#include "numerics/polynomial_evaluators.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
+import principia.base.tags;
+import principia.numerics.accurate_tables;
+import principia.numerics.angle_reduction;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.m128d;
+import principia.numerics.polynomial_evaluators;
+import principia.quantities.numbers;  // 🧙 For π.
 
 // The algorithms in this file are documented in `Sin Cos.pdf`.  To the extent
 // possible, the code follows the notation of that document.

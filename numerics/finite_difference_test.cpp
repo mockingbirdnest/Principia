@@ -1,16 +1,19 @@
-#include "numerics/finite_difference.hpp"
+// Test for link:numerics/finite_difference.ixx
 
-#include <vector>
+import std;
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/statistics.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.numerics.elementary_functions;
+import principia.numerics.finite_difference;
+import principia.quantities.numbers;
+import principia.quantities.quantities;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.statistics;
 
 namespace principia {
 namespace numerics {

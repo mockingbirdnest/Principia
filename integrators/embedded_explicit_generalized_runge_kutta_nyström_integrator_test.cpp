@@ -1,26 +1,24 @@
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"  // NOLINT(whitespace/line_length)
+// Test for link:integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.ixx
 
-#include <algorithm>
-#include <functional>
-#include <limits>
-#include <vector>
+import std;
 
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/legendre.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/integration.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.geometry.instant;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.elementary_functions;
+import principia.numerics.legendre;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.integration;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
 
 namespace principia {
 namespace integrators {

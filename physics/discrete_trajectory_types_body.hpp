@@ -1,9 +1,4 @@
-#pragma once
-
-#include "physics/discrete_trajectory_types.hpp"
-
-#include <memory>
-#include <utility>
+// Body of link:physics/discrete_trajectory_types.ixx
 
 namespace principia {
 namespace physics {

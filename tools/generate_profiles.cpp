@@ -1,14 +1,11 @@
-#include "tools/generate_profiles.hpp"
+module principia.tools.generate_profiles;
 
-#include <filesystem>
-#include <fstream>
-#include <ranges>
-#include <string>
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "tools/journal_proto_processor.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.tools.journal_proto_processor;
 
 namespace principia {
 namespace tools {

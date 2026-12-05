@@ -1,23 +1,23 @@
-#include "physics/hierarchical_system.hpp"
+// Test for link:physics/hierarchical_system.ixx
 
-#include <algorithm>
-#include <iterator>
-#include <vector>
+import std;
 
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.hierarchical_system;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace physics {

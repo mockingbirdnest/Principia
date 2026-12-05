@@ -1,32 +1,32 @@
-#include "ksp_plugin/orbit_analyser.hpp"
+// Test for link:ksp_plugin/orbit_analyser.ixx
 
-#include <memory>
-#include <string>
-#include <vector>
+import std;
 
-#include "absl/time/clock.h"
-#include "absl/time/time.h"
-#include "astronomy/epoch.hpp"
-#include "astronomy/frames.hpp"
-#include "astronomy/orbit_recurrence.hpp"
-#include "astronomy/standard_product_3.hpp"
-#include "base/not_null.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/integrators.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/body_surface_reference_frame.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/rotating_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
+import "absl/time/clock.h";
+import "absl/time/time.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.epoch;
+import principia.astronomy.frames;
+import principia.astronomy.orbit_recurrence;
+import principia.astronomy.standard_product_3;
+import principia.base.not_null;
+import principia.integrators.methods;
+import principia.integrators.integrators;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.integrators;
+import principia.ksp_plugin.orbit_analyser;
+import principia.numerics.elementary_functions;
+import principia.physics.reference_frame;
+import principia.physics.ephemeris;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
 
 namespace principia {
 namespace ksp_plugin {

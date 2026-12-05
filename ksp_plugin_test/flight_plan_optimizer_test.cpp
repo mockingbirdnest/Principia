@@ -1,55 +1,49 @@
-#include "ksp_plugin/flight_plan_optimizer.hpp"
+// Test for link:ksp_plugin/flight_plan_optimizer.ixx
 
-#include <algorithm>
-#include <array>
-#include <cstdint>
-#include <functional>
-#include <memory>
-#include <random>
-#include <string_view>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "astronomy/date_time.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "ksp_plugin/celestial.hpp"
-#include "ksp_plugin/flight_plan.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/plugin.hpp"
-#include "ksp_plugin_test/plugin_io.hpp"
-#include "numerics/transposed_view.hpp"
-#include "physics/apsides.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/reference_frame.hpp"
-#include "physics/rotating_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics.hpp"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.astronomy.date_time;
+import principia.astronomy.time_scales;
+import principia.base.not_null;
+import principia.base.status_utilities;  // 🧙 For CHECK_OK.
+import principia.geometry.barycentre_calculator;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.integrators;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.integrators;
+import principia.ksp_plugin.celestial;
+import principia.ksp_plugin.flight_plan;
+import principia.ksp_plugin.flight_plan_optimizer;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.plugin;
+import principia.ksp_plugin_test.plugin_io;
+import principia.numerics.transposed_view;
+import principia.physics.apsides;
+import principia.physics.reference_frame;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.physics.ephemeris;
+import principia.physics.reference_frame;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
 
 namespace principia {
 namespace ksp_plugin {

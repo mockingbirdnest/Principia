@@ -1,11 +1,14 @@
-#include "numerics/matrix_views.hpp"
+// Test for link:numerics/matrix_views.ixx
 
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/transposed_view.hpp"
-#include "numerics/unbounded_arrays.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.matrix_views;
+import principia.numerics.transposed_view;
+import principia.numerics.unbounded_arrays;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

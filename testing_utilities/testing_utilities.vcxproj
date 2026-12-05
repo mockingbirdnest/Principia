@@ -1,46 +1,49 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{2E28828E-8364-4962-A9FF-C20A72EB884C}</ProjectGuid>
     <RootNamespace>testing_utilities</RootNamespace>
   </PropertyGroup>
-  <Import Project="..\shared\base.vcxitems" Label="Shared" />
   <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
   <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
+  <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+  <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+  <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+  <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
-    <ClInclude Include="algebra.hpp" />
+    <ClCompile Include="algebra.ixx" />
     <ClInclude Include="algebra_body.hpp" />
-    <ClInclude Include="almost_equals.hpp" />
+    <ClCompile Include="almost_equals.ixx" />
     <ClInclude Include="almost_equals_body.hpp" />
-    <ClInclude Include="approximate_quantity.hpp" />
+    <ClCompile Include="approximate_quantity.ixx" />
     <ClInclude Include="approximate_quantity_body.hpp" />
     <ClInclude Include="check_well_formedness.hpp" />
-    <ClInclude Include="componentwise.hpp" />
+    <ClCompile Include="componentwise.ixx" />
     <ClInclude Include="componentwise_body.hpp" />
-    <ClInclude Include="discrete_trajectory_factories.hpp" />
+    <ClCompile Include="discrete_trajectory_factories.ixx" />
     <ClInclude Include="discrete_trajectory_factories_body.hpp" />
     <ClInclude Include="golden_graphs.hpp" />
     <ClInclude Include="golden_graphs_body.hpp" />
-    <ClInclude Include="numerics_matchers.hpp" />
+    <ClCompile Include="numerics_matchers.ixx" />
     <ClInclude Include="numerics_matchers_body.hpp" />
-    <ClInclude Include="integration.hpp" />
+    <ClCompile Include="integration.ixx" />
     <ClInclude Include="integration_body.hpp" />
-    <ClInclude Include="is_near.hpp" />
+    <ClCompile Include="is_near.ixx" />
     <ClInclude Include="is_near_body.hpp" />
-    <ClInclude Include="make_not_null.hpp" />
+    <ClCompile Include="make_not_null.ixx" />
     <ClInclude Include="make_not_null_body.hpp" />
     <ClInclude Include="matchers.hpp" />
-    <ClInclude Include="numerics.hpp" />
+    <ClCompile Include="numerics.ixx" />
     <ClInclude Include="numerics_body.hpp" />
-    <ClInclude Include="optimization_test_functions.hpp" />
-    <ClInclude Include="serialization.hpp" />
+    <ClCompile Include="optimization_test_functions.ixx" />
+    <ClCompile Include="serialization.ixx" />
     <ClInclude Include="serialization_body.hpp" />
-    <ClInclude Include="solar_system_factory.hpp" />
+    <ClCompile Include="solar_system_factory.ixx" />
     <ClInclude Include="solar_system_factory_body.hpp" />
-    <ClInclude Include="statistics.hpp" />
+    <ClCompile Include="statistics.ixx" />
     <ClInclude Include="statistics_body.hpp" />
-    <ClInclude Include="vanishes_before.hpp" />
+    <ClCompile Include="vanishes_before.ixx" />
     <ClInclude Include="vanishes_before_body.hpp" />
   </ItemGroup>
   <ItemGroup>
@@ -57,5 +60,10 @@
     <ClCompile Include="solar_system_factory_test.cpp" />
     <ClCompile Include="statistics_test.cpp" />
     <ClCompile Include="vanishes_before_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

@@ -1,8 +1,4 @@
-#pragma once
-
-#include "geometry/space.hpp"
-
-#include "geometry/serialization.hpp"
+// Body of link:geometry/space.ixx
 
 namespace principia {
 namespace geometry {

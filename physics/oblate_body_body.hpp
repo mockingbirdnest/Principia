@@ -1,15 +1,4 @@
-#pragma once
-
-#include "physics/oblate_body.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <set>
-#include <vector>
-
-#include "astronomy/epoch.hpp"
-#include "numerics/legendre_normalization_factor.mathematica.h"
-#include "quantities/si.hpp"
+// Body of link:physics/oblate_body.hpp
 
 namespace principia {
 namespace physics {

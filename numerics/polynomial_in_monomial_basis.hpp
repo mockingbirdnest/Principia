@@ -1,28 +1,3 @@
-// The files containing the tree of child classes of `Polynomial` must be
-// included in the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#include "numerics/polynomial.hpp"
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_
-#define PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_
-
-#include <algorithm>
-#include <memory>
-#include <string>
-#include <tuple>
-#include <type_traits>
-#include <utility>
-
-#include "base/algebra.hpp"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
-#include "base/not_null.hpp"
-#include "base/traits.hpp"
-#include "geometry/hilbert.hpp"
-#include "geometry/point.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "quantities/tuples.hpp"
-#include "serialization/numerics.pb.h"
-
 // The presence of an operator+ below causes a bizarre compilation error in
 // seemingly unrelated code in PolynomialTestInMonomialBasis.VectorSpace.
 // In recent versions of Visual Studio, this problem has been resolved; however,
@@ -86,6 +61,8 @@ using namespace principia::geometry::_point;
 using namespace principia::numerics::_polynomial;
 using namespace principia::numerics::_polynomial_evaluators;
 using namespace principia::quantities::_tuples;
+
+export {
 
 // Used to decide which evaluator to use for a particular polynomial.
 class Policy {
@@ -518,16 +495,15 @@ std::ostream& operator<<(
     PolynomialInMonomialBasis<Value, Argument, degree_,
                               Evaluator_> const& polynomial);
 
+}  // export
 }  // namespace internal
 
-using internal::DefaultEvaluator;
-using internal::Policy;
-using internal::PolynomialInMonomialBasis;
+export using internal::DefaultEvaluator;
+export using internal::Policy;
+export using internal::PolynomialInMonomialBasis;
 
 }  // namespace _polynomial_in_monomial_basis
 }  // namespace numerics
 }  // namespace principia
 
 #include "numerics/polynomial_in_monomial_basis_body.hpp"
-
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_

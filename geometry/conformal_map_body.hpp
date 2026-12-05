@@ -1,10 +1,4 @@
-#pragma once
-
-#include "geometry/conformal_map.hpp"
-
-#include "geometry/homothecy.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/serialization.hpp"
+// Body of link:geometry/conformal_map.ixx
 
 namespace principia {
 namespace geometry {

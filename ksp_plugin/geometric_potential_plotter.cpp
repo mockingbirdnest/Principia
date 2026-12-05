@@ -1,15 +1,12 @@
-#include "ksp_plugin/geometric_potential_plotter.hpp"
+module principia.ksp_plugin.geometric_potential_plotter;
 
-#include <iterator>
-#include <optional>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "absl/synchronization/mutex.h"
-#include "base/stoppable_thread.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "absl/synchronization/mutex.h";
+import "base/stoppable_thread.hpp";
 
 namespace principia {
 namespace ksp_plugin {

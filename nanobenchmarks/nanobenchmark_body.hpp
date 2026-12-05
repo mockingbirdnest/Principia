@@ -1,18 +1,4 @@
-#pragma once
-
-#include "nanobenchmarks/nanobenchmark.hpp"
-
-#include <algorithm>
-#include <functional>
-#include <limits>
-#include <string>
-#include <vector>
-
-#include "absl/flags/flag.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_MSVC.
-#include "nanobenchmarks/dependencies.hpp"
+// Body of link:nanobenchmarks/nanobenchmark.ixx
 
 #if PRINCIPIA_COMPILER_MSVC
 #include <intrin.h>

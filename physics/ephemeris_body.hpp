@@ -1,34 +1,4 @@
-#pragma once
-
-#include "physics/ephemeris.hpp"
-
-#include <algorithm>
-#include <functional>
-#include <limits>
-#include <memory>
-#include <optional>
-#include <ranges>
-#include <utility>
-#include <vector>
-
-#include "absl/container/btree_set.h"
-#include "absl/strings/str_cat.h"
-#include "astronomy/epoch.hpp"
-#include "base/algebra.hpp"
-#include "base/map_util.hpp"
-#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/symmetric_bilinear_form.hpp"
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/hermite3.hpp"
-#include "numerics/root_finders.hpp"
-#include "physics/oblate_body.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/ephemeris.ixx
 
 namespace principia {
 namespace physics {
@@ -222,8 +192,8 @@ absl::Status Ephemeris<Frame>::last_severe_integration_status() const {
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToPositions Ephemeris<Frame>::EvaluateAllPositions(
-    Instant const& t) const {
+typename Ephemeris<Frame>::BodiesToPositions
+Ephemeris<Frame>::EvaluateAllPositions(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToPositions all_positions;
   all_positions.reserve(bodies_.size());
@@ -235,8 +205,8 @@ Ephemeris<Frame>::BodiesToPositions Ephemeris<Frame>::EvaluateAllPositions(
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToVelocities Ephemeris<Frame>::EvaluateAllVelocities(
-    Instant const& t) const {
+typename Ephemeris<Frame>::BodiesToVelocities
+Ephemeris<Frame>::EvaluateAllVelocities(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToVelocities all_velocities;
   all_velocities.reserve(bodies_.size());
@@ -248,7 +218,7 @@ Ephemeris<Frame>::BodiesToVelocities Ephemeris<Frame>::EvaluateAllVelocities(
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToDegreesOfFreedom
+typename Ephemeris<Frame>::BodiesToDegreesOfFreedom
 Ephemeris<Frame>::EvaluateAllDegreesOfFreedom(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToDegreesOfFreedom all_degrees_of_freedom;

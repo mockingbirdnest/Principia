@@ -1,12 +1,4 @@
-#pragma once
-
-#include "physics/rigid_motion.hpp"
-
-#include <utility>
-
-#include "geometry/conformal_map.hpp"
-#include "geometry/identity.hpp"
-#include "geometry/permutation.hpp"
+// Body of link:physics/rigid_motion.ixx
 
 namespace principia {
 namespace physics {

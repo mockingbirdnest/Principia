@@ -1,15 +1,18 @@
-#include "numerics/unbounded_arrays.hpp"
+// Test for link:numerics/unbounded_arrays.ixx
 
-#include "base/algebra.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/transposed_view.hpp"
-#include "quantities/quantities.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.base.algebra;
+import principia.geometry.frame;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.transposed_view;
+import principia.numerics.unbounded_arrays;
+import principia.quantities.quantities;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

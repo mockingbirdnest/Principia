@@ -1,12 +1,4 @@
-#pragma once
-
-#include "graphics/graph.hpp"
-
-#include <algorithm>
-#include <optional>
-#include <string>
-#include <utility>
-#include <vector>
+// Body of link:graphics/graph.ixx
 
 namespace principia {
 namespace graphics {

@@ -1,22 +1,4 @@
-#pragma once
-
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-
-#include <algorithm>
-#include <cmath>
-#include <ctime>
-#include <memory>
-#include <optional>
-#include <utility>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
-#include "geometry/sign.hpp"
-#include "integrators/methods.hpp"  // 🧙 For _methods.
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.ixx
 
 namespace principia {
 namespace integrators {

@@ -1,27 +1,3 @@
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#include "physics/rigid_reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
-
-#include <memory>
-
-#include "absl/hash/hash.h"
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/space.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/rigid_motion.hpp"
-#include "quantities/named_quantities.hpp"
-
 namespace principia {
 namespace physics {
 namespace _body_centred_non_rotating_reference_frame {
@@ -38,6 +14,8 @@ using namespace principia::physics::_massive_body;
 using namespace principia::physics::_rigid_motion;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::quantities::_named_quantities;
+
+export {
 
 // The origin of the frame is the centre of mass of the body.  The Y axis is at
 // the intersection of the equator and the XY plane of `InertialFrame`, in the
@@ -110,15 +88,11 @@ bool operator==(
     BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame> const&
         right);
 
+}  // export
 }  // namespace internal
 
-using internal::BodyCentredNonRotatingReferenceFrame;
+export using internal::BodyCentredNonRotatingReferenceFrame;
 
 }  // namespace _body_centred_non_rotating_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/body_centred_non_rotating_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_

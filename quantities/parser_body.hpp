@@ -1,16 +1,4 @@
-#pragma once
-
-#include "quantities/parser.hpp"
-
-#include <array>
-#include <string>
-#include <utility>
-
-#include "quantities/astronomy.hpp"
-#include "quantities/bipm.hpp"
-#include "quantities/dimensions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+// Body of link:quantities/parser.ixx
 
 namespace principia {
 namespace quantities {

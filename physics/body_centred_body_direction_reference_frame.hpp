@@ -1,29 +1,3 @@
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#include "physics/rigid_reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
-
-#include <memory>
-
-#include "absl/hash/hash.h"
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/rigid_motion.hpp"
-#include "physics/trajectory.hpp"
-#include "quantities/named_quantities.hpp"
-
 namespace principia {
 namespace physics {
 namespace _body_centred_body_direction_reference_frame {
@@ -42,6 +16,8 @@ using namespace principia::physics::_rigid_motion;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::physics::_trajectory;
 using namespace principia::quantities::_named_quantities;
+
+export {
 
 // The origin of the frame is the centre of mass of the primary body.  The X
 // axis points to the secondary.  The Y axis is in the direction of the velocity
@@ -131,15 +107,11 @@ bool operator==(BodyCentredBodyDirectionReferenceFrame<InertialFrame,
                 BodyCentredBodyDirectionReferenceFrame<InertialFrame,
                                                        ThisFrame> const& right);
 
+}  // export
 }  // namespace internal
 
-using internal::BodyCentredBodyDirectionReferenceFrame;
+export using internal::BodyCentredBodyDirectionReferenceFrame;
 
 }  // namespace _body_centred_body_direction_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/body_centred_body_direction_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_

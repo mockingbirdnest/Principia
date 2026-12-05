@@ -1,35 +1,27 @@
-#include "functions/accurate_table_generator.hpp"
+// Test for link:functions/accurate_table_generator.ixx
 
-#include <algorithm>
-#include <array>
-#include <cmath>
-#include <cstdint>
-#include <functional>
-#include <optional>
-#include <string>
-#include <string_view>
-#include <tuple>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "absl/status/statusor.h"
-#include "absl/strings/str_cat.h"
-#include "absl/strings/strip.h"
-#include "base/multiprecision.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "functions/multiprecision.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "mathematica/logger.hpp"
-#include "mathematica/mathematica.hpp"
-#include "numerics/combinatorics.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "absl/status/statusor.h";
+import "absl/strings/str_cat.h";
+import "absl/strings/strip.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.base.multiprecision;
+import principia.functions.accurate_table_generator;
+import principia.functions.multiprecision;
+import principia.mathematica.logger;
+import principia.mathematica.mathematica;
+import principia.numerics.combinatorics;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace functions {

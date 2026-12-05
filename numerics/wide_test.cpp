@@ -1,19 +1,23 @@
-#include "numerics/wide.hpp"
+// Test for link:numerics/wide.ixx
 
-#include "astronomy/time_scales.hpp"
-#include "base/algebra.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fma.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.astronomy.time_scales;
+import principia.base.algebra;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.fma;
+import principia.numerics.wide;
+import principia.physics.degrees_of_freedom;
+import principia.quantities.numbers;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

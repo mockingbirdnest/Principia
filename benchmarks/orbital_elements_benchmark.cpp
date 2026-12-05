@@ -1,27 +1,29 @@
+import std;
+
+import "absl/log/check.h";
+import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
+import "benchmark/benchmark.h";
+
+import principia.astronomy.epoch;
+import principia.astronomy.frames;
+import principia.astronomy.orbital_elements;
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.integrators.methods;
+import principia.integrators.integrators;
+import principia.physics.reference_frame;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=OrbitalElements  // NOLINT(whitespace/line_length)
-
-#include <memory>
-
-#include "astronomy/epoch.hpp"
-#include "astronomy/frames.hpp"
-#include "astronomy/orbital_elements.hpp"
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "benchmark/benchmark.h"
-#include "geometry/instant.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_segment.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/oblate_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace astronomy {

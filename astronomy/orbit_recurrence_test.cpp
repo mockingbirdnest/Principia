@@ -1,20 +1,20 @@
-#include "astronomy/orbit_recurrence.hpp"
+// Test for link:astronomy/orbit_recurrence.ixx
 
-#include <cmath>
-#include <limits>
-#include <memory>
+import std;
 
-#include "absl/status/status.h"
-#include "astronomy/frames.hpp"
-#include "base/not_null.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "physics/rotating_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.astronomy.frames;
+import principia.astronomy.orbit_recurrence;
+import principia.base.not_null;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.named_quantities;
+import principia.quantities.si;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace astronomy {

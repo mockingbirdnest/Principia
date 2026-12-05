@@ -1,10 +1,3 @@
-#pragma once
-
-#include <list>
-
-#include "base/not_null.hpp"
-#include "integrators/integrators.hpp"
-
 namespace principia {
 namespace integrators {
 namespace _starter {
@@ -12,6 +5,8 @@ namespace internal {
 
 using namespace principia::base::_not_null;
 using namespace principia::integrators::_integrators;
+
+export {
 
 // A helper object for starting a linear multistep integrator.  `ODE` is the
 // equation being integrated.  `Step` is an object holding the data produced by
@@ -74,9 +69,10 @@ class Starter {
   std::list<Step> previous_steps_;  // At most `order` elements.
 };
 
+}  // export
 }  // namespace internal
 
-using internal::Starter;
+export using internal::Starter;
 
 }  // namespace _starter
 }  // namespace integrators

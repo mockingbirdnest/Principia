@@ -1,6 +1,4 @@
-#pragma once
-
-#include "numerics/transposed_view.hpp"
+// Body of link:numerics/transposed_view.ixx
 
 namespace principia {
 namespace numerics {

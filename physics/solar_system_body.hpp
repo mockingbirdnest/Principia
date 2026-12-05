@@ -1,34 +1,4 @@
-#pragma once
-
-#include "physics/solar_system.hpp"
-
-#include <filesystem>
-#include <fstream>
-#include <map>
-#include <memory>
-#include <set>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/epoch.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/fingerprint2011.hpp"
-#include "base/map_util.hpp"
-#include "base/serialization.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/space.hpp"
-#include "google/protobuf/io/zero_copy_stream_impl.h"
-#include "google/protobuf/text_format.h"
-#include "quantities/parser.hpp"
-#include "quantities/si.hpp"
-#include "serialization/astronomy.pb.h"
-#include "serialization/geometry.pb.h"
-#include "serialization/physics.pb.h"
+// Body of link:physics/solar_system.ixx
 
 namespace principia {
 namespace physics {
