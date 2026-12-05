@@ -7,14 +7,14 @@ namespace ksp_plugin_adapter {
 
 internal class MainWindow : VesselSupervisedWindowRenderer {
   // Update this section before each release.
-  private const string next_release_name = "Lindelöf";
-  private const int next_release_lunation_number = 333;
+  private const string next_release_name = "Lindemann";
+  private const int next_release_lunation_number = 334;
   // This field must appear first for the `AssemblyInfo.cs` to be properly
   // constructed.
   private readonly DateTimeOffset current_release_date_ =
-      new DateTimeOffset(2026, 11, 09, 07, 02, 07, TimeSpan.Zero);
-  private readonly DateTimeOffset next_release_date_ =
       new DateTimeOffset(2026, 12, 09, 00, 51, 51, TimeSpan.Zero);
+  private readonly DateTimeOffset next_release_date_ =
+      new DateTimeOffset(2027, 01, 07, 20, 24, 23, TimeSpan.Zero);
 
   public MainWindow(PrincipiaPluginAdapter adapter,
                     FlightPlanner flight_planner,
