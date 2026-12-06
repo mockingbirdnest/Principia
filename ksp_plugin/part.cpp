@@ -9,9 +9,15 @@ import principia.base.array;
 import principia.base.hexadecimal;
 import principia.geometry.orthogonal_map;
 import principia.geometry.r3x3_matrix;
+import principia.geometry.space;
 import principia.geometry.space_transformations;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.identification;
 import principia.numerics.elementary_functions;
+import principia.physics.rigid_motion;
+import principia.physics.tensors;
 import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
 import principia.quantities.si;
 
 namespace principia {
@@ -23,8 +29,14 @@ using namespace principia::base::_array;
 using namespace principia::base::_hexadecimal;
 using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_r3x3_matrix;
+using namespace principia::geometry::_space;
 using namespace principia::geometry::_space_transformations;
+using namespace principia::ksp_plugin::_frames;
+using namespace principia::ksp_plugin::_identification;
 using namespace principia::numerics::_elementary_functions;
+using namespace principia::physics::_rigid_motion;
+using namespace principia::physics::_tensors;
+using namespace principia::quantities::_quantities;
 using namespace principia::quantities::_si;
 
 constexpr Mass untruthful_part_mass = 1 * Kilogram;
