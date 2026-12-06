@@ -1,7 +1,5 @@
 module principia.ksp_plugin.pile_up;
 
-import :part;
-
 namespace principia {
 namespace ksp_plugin {
 namespace _part_containers {
