@@ -4,6 +4,7 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
 import "serialization/ksp_plugin.pb.h";
 
 import principia.base.not_null;
