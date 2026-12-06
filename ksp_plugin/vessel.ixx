@@ -23,7 +23,6 @@ import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.manœuvre;
 import principia.ksp_plugin.orbit_analyser;
-import principia.ksp_plugin.part;
 import principia.ksp_plugin.pile_up;
 import principia.physics.checkpointer;
 import principia.physics.degrees_of_freedom;

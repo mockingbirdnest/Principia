@@ -23,7 +23,6 @@ import principia.ksp_plugin.flight_plan;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.integrators;
-import principia.ksp_plugin.part;
 import principia.ksp_plugin.pile_up;
 import principia.ksp_plugin.plugin;
 import principia.ksp_plugin.vessel;

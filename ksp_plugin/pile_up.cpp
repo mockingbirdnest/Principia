@@ -14,7 +14,6 @@ import principia.geometry.orthogonal_map;
 import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.ksp_plugin.integrators;
-import principia.ksp_plugin.part;
 import principia.numerics.davenport_q_method;
 import principia.quantities.si;
 

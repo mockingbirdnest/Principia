@@ -1,10 +1,10 @@
-export module principia.ksp_plugin.pile_up;
+export module principia.ksp_plugin.pile_up:pile_up;
 
 import std;
 
 import "absl/status/status.h";
 import "absl/synchronization/mutex.h";
-import "base/macros.hpp"; // 🧙 For forward declations.
+import "base/macros.hpp";  // 🧙 For forward declations.
 import "serialization/ksp_plugin.pb.h";
 
 import principia.base.not_null;

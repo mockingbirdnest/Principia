@@ -1,4 +1,4 @@
-module principia.ksp_plugin.part_subsets;
+module principia.ksp_plugin.pile_up;
 
 import std;
 
@@ -7,8 +7,6 @@ import "absl/log/log.h";
 
 import principia.base.not_null;
 import principia.ksp_plugin.frames;
-import principia.ksp_plugin.part;
-import principia.ksp_plugin.pile_up;
 import principia.physics.ephemeris;
 
 namespace principia {

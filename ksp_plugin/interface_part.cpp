@@ -13,7 +13,7 @@ import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.interface;
-import principia.ksp_plugin.part;
+import principia.ksp_plugin.pile_up;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;
 import principia.quantities.si;

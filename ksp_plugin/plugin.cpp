@@ -24,8 +24,7 @@ import principia.geometry.permutation;
 import principia.geometry.space_transformations;
 import principia.ksp_plugin.equator_relevance_threshold;
 import principia.ksp_plugin.integrators;
-import principia.ksp_plugin.part;
-import principia.ksp_plugin.part_subsets;  // 🧙 For Subset<Part>.
+import principia.ksp_plugin.pile_up;
 import principia.physics.reference_frame;
 import principia.physics.reference_frame;
 import principia.physics.reference_frame;

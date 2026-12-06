@@ -61,6 +61,7 @@
     <ClCompile Include="manœuvre.ixx" />
     <ClInclude Include="manœuvre_body.hpp" />
     <ClCompile Include="part.ixx" />
+    <ClCompile Include="pile_up_primary_interface.ixx" />
     <ClCompile Include="planetarium.ixx" />
     <ClInclude Include="planetarium_body.hpp" />
     <ClCompile Include="plugin.ixx" />

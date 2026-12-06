@@ -92,6 +92,9 @@
     <ClCompile Include="plugin_reader.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
+    <ClCompile Include="pile_up_primary_interface.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="interface.cpp">

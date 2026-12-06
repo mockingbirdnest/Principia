@@ -1,14 +1,15 @@
-export module principia.ksp_plugin.part_subsets;
+export module principia.ksp_plugin.pile_up:part_subsets;
 
 import std;
 
 import "base/macros.hpp";  // 🧙 For forward declations.
 
+import :pile_up;
+
 import principia.base.disjoint_sets;  // 🧙 For _disjoint_sets.
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.ksp_plugin.frames;
-import principia.ksp_plugin.pile_up;
 import principia.physics.ephemeris;
 
 // This ksp_plugin file is in namespace `base` to specialize templates declared

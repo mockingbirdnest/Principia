@@ -1,6 +1,6 @@
 module principia.ksp_plugin.identification;
 
-import principia.ksp_plugin.part;
+import principia.ksp_plugin.pile_up;
 import principia.ksp_plugin.vessel;
 
 namespace principia {

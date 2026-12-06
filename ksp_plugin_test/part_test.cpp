@@ -22,7 +22,6 @@ import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
-import principia.ksp_plugin.part;
 import principia.ksp_plugin.pile_up;
 import principia.numerics.elementary_functions;
 import principia.physics.degrees_of_freedom;

@@ -1,4 +1,4 @@
-module principia.ksp_plugin.part;
+module principia.ksp_plugin.pile_up;
 
 import std;
 
