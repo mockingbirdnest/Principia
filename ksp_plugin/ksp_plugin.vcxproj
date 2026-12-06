@@ -45,6 +45,8 @@
     <ClCompile Include="iterators.ixx" />
     <ClInclude Include="iterators_body.hpp" />
     <ClCompile Include="orbit_analyser.ixx" />
+    <ClCompile Include="part_containers.cpp" />
+    <ClCompile Include="part_containers.ixx" />
     <ClCompile Include="part_subsets.ixx" />
     <ClCompile Include="pile_up.ixx" />
     <ClCompile Include="flight_plan.ixx" />

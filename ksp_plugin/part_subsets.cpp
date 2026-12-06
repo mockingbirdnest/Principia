@@ -5,6 +5,8 @@ import std;
 import "absl/log/check.h";
 import "absl/log/log.h";
 
+import :part;
+
 import principia.base.not_null;
 import principia.ksp_plugin.frames;
 import principia.physics.ephemeris;

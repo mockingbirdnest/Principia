@@ -7,6 +7,8 @@ import "absl/synchronization/mutex.h";
 import "base/macros.hpp";  // 🧙 For forward declations.
 import "serialization/ksp_plugin.pb.h";
 
+import :part_containers;
+
 import principia.base.not_null;
 import principia.geometry.frame;
 import principia.geometry.grassmann;
@@ -45,6 +47,7 @@ using namespace principia::geometry::_space_transformations;
 using namespace principia::integrators::_integrators;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
+using namespace principia::ksp_plugin::_part_containers;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_discrete_trajectory_segment_iterator;
