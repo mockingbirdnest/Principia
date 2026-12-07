@@ -4,11 +4,11 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "ksp_plugin/interface.hpp";  // 🧙 For principia__GetVersion.
 
 import principia.base.array;
 import principia.base.hexadecimal;
 import principia.base.serialization;
-import principia.ksp_plugin.interface;  // 🧙 For principia__GetVersion.
 
 namespace principia {
 namespace journal {

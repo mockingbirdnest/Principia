@@ -17,6 +17,7 @@ import principia.base.graveyard;
 import principia.base.map_util;
 import principia.geometry.barycentre_calculator;
 import principia.ksp_plugin.integrators;
+import principia.ksp_plugin.pile_up;
 import principia.quantities.named_quantities;
 import principia.testing_utilities.make_not_null;
 
