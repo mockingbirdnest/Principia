@@ -2,20 +2,12 @@ export module principia.ksp_plugin.identification;
 
 import std;
 
-import "absl/container/btree_map.h";
-import "base/macros.hpp";  // 🧙 For forward declarations.
-
-import principia.base.not_null;
+import <cstdint>;
 
 namespace principia {
 namespace ksp_plugin {
-
-FORWARD_DECLARE(class, Vessel, FROM(vessel), INTO(identification));
-
 namespace _identification {
 namespace internal {
-
-using namespace principia::base::_not_null;
 
 export {
 
@@ -32,19 +24,6 @@ using GUID = std::string;
 // corresponds to `uint32_t`.
 using PartId = std::uint32_t;
 
-// Comparator by GUID.  Useful for ensuring a consistent ordering in sets of
-// pointers to Vessels.
-struct VesselByGUIDComparator {
-  bool operator()(not_null<Vessel*> left, not_null<Vessel*> right) const;
-  bool operator()(not_null<Vessel const*> left,
-                  not_null<Vessel const*> right) const;
-};
-
-using VesselSet = std::set<not_null<Vessel*>,
-                           VesselByGUIDComparator>;
-using VesselConstSet = std::set<not_null<Vessel const*>,
-                                VesselByGUIDComparator>;
-
 }  // export
 }  // namespace internal
 
@@ -52,9 +31,6 @@ export using internal::no_city;
 export using internal::CityHash;
 export using internal::GUID;
 export using internal::PartId;
-export using internal::VesselByGUIDComparator;
-export using internal::VesselConstSet;
-export using internal::VesselSet;
 
 }  // namespace _identification
 }  // namespace ksp_plugin

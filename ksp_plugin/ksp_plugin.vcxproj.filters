@@ -14,9 +14,6 @@
     <ClCompile Include="plugin.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="interface.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="vessel.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -45,9 +42,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClCompile Include="pile_up.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="part_subsets.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClCompile Include="identification.ixx">
@@ -101,6 +95,15 @@
     <ClCompile Include="part_containers.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="vessel_containers.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="vessel_containers.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="vessel_primary_interface.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="interface.cpp">
@@ -128,12 +131,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="part.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="part_subsets.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="identification.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="celestial.cpp">
@@ -196,5 +193,16 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="ksp_plugin.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="interface.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="part_subsets.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="part_subsets_body.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
