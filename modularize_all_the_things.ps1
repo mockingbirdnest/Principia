@@ -22,6 +22,7 @@ Push-Location ..\Principia
     --exclude:check_well_formedness.hpp `
     --exclude:golden_graphs.hpp `
     --exclude:golden_graphs_body.hpp `
+    --exclude:interface.hpp `
     --exclude:macros.hpp `
     --exclude:matchers.hpp `
     --exclude:optional_serialization.hpp `
