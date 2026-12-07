@@ -1,4 +1,4 @@
-export module principia.ksp_plugin.vessel;
+export module principia.ksp_plugin.vessel:vessel;
 
 import std;
 

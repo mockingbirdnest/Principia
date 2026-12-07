@@ -1,10 +1,10 @@
-module principia.ksp_plugin.identification;
+module principia.ksp_plugin.vessel;
 
-import principia.ksp_plugin.vessel;
+import :vessel;
 
 namespace principia {
 namespace ksp_plugin {
-namespace _identification {
+namespace _vessel_containers {
 namespace internal {
 
 using namespace principia::ksp_plugin::_vessel;
@@ -21,6 +21,6 @@ bool VesselByGUIDComparator::operator()(
 }
 
 }  // namespace internal
-}  // namespace _identification
+}  // namespace _vessel_containers
 }  // namespace ksp_plugin
 }  // namespace principia

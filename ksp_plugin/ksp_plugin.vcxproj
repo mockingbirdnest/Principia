@@ -43,6 +43,9 @@
     <ClCompile Include="identification.ixx" />
     <ClCompile Include="integrators.ixx" />
     <ClCompile Include="iterators.ixx" />
+    <ClCompile Include="vessel_containers.cpp" />
+    <ClCompile Include="vessel_containers.ixx" />
+    <ClCompile Include="vessel_primary_interface.ixx" />
     <ClInclude Include="iterators_body.hpp" />
     <ClCompile Include="orbit_analyser.ixx" />
     <ClCompile Include="part_containers.cpp" />
@@ -81,7 +84,6 @@
     <ClCompile Include="flight_plan_optimization_driver.cpp" />
     <ClCompile Include="flight_plan_optimizer.cpp" />
     <ClCompile Include="geometric_potential_plotter.cpp" />
-    <ClCompile Include="identification.cpp" />
     <ClCompile Include="integrators.cpp" />
     <ClCompile Include="interface.cpp" />
     <ClCompile Include="interface_celestial.cpp" />
