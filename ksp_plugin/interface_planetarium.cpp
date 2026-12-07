@@ -1,10 +1,9 @@
-module principia.ksp_plugin.interface_planetarium;
-
 import std;
 
 import "absl/log/check.h";
 import "absl/log/die_if_null.h";
 import "absl/log/log.h";
+import "ksp_plugin/interface.hpp";
 
 import principia.geometry.affine_map;
 import principia.geometry.grassmann;
@@ -15,7 +14,6 @@ import principia.geometry.space_transformations;
 import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
 import principia.ksp_plugin.frames;
-import principia.ksp_plugin.interface;
 import principia.ksp_plugin.planetarium;
 import principia.ksp_plugin.renderer;
 import principia.physics.discrete_trajectory;

@@ -1,13 +1,11 @@
-module principia.ksp_plugin.interface_vessel;
-
 import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "ksp_plugin/interface.hpp";
 
 import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
-import principia.ksp_plugin.interface;
 import principia.quantities.si;
 
 namespace principia {

@@ -1,14 +1,12 @@
-module principia.ksp_plugin.interface_renderer;
-
 import std;
 
 import "absl/log/check.h";
 import "absl/log/die_if_null.h";
 import "absl/log/log.h";
+import "ksp_plugin/interface.hpp";
 
 import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
-import principia.ksp_plugin.interface;
 import principia.ksp_plugin.iterators;
 import principia.ksp_plugin.renderer;
 import principia.physics.apsides;

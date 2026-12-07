@@ -1,15 +1,13 @@
-module principia.ksp_plugin.interface_collision;
-
 import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "ksp_plugin/interface.hpp";
 
 import principia.base.push_pull_callback;
 import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
 import principia.ksp_plugin.frames;
-import principia.ksp_plugin.interface;
 import principia.physics.apsides;
 import principia.physics.discrete_trajectory_view;
 import principia.quantities.quantities;

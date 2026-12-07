@@ -1,10 +1,10 @@
-module principia.ksp_plugin.interface_celestial;
-
 import std;
+
+import "absl/log/check.h";
+import "ksp_plugin/interface.hpp";
 
 import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
-import principia.ksp_plugin.interface;
 import principia.ksp_plugin.iterators;
 
 namespace principia {
