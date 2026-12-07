@@ -17,6 +17,7 @@ import principia.geometry.space;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory;
 import principia.physics.rigid_motion;
@@ -52,6 +53,8 @@ using namespace principia::physics::_rigid_motion;
 using namespace principia::physics::_tensors;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;
+
+export {
 
 // Represents a KSP part.
 class Part final {
@@ -244,6 +247,7 @@ InertiaTensor<RigidPart> MakeWaterSphereInertiaTensor(Mass const& mass);
 
 std::ostream& operator<<(std::ostream& out, Part const& part);
 
+}  // export
 }  // namespace internal
 
 export using internal::Part;
