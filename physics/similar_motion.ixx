@@ -7,7 +7,7 @@ import "serialization/physics.pb.h";
 import principia.base.algebra;
 import principia.base.not_null;
 import principia.base.traits;
-import principia.geometry.conformal_map;
+import principia.geometry.orthogonal_map;
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.orthogonal_map;

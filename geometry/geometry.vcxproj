@@ -18,7 +18,7 @@
     <ClInclude Include="barycentre_calculator_body.hpp" />
     <ClCompile Include="complexification.ixx" />
     <ClInclude Include="complexification_body.hpp" />
-    <ClCompile Include="conformal_map.ixx" />
+    <ClInclude Include="conformal_map.hpp" />
     <ClInclude Include="conformal_map_body.hpp" />
     <ClCompile Include="differential_geometry.ixx" />
     <ClCompile Include="direct_sum.ixx" />

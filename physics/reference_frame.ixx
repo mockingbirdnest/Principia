@@ -136,7 +136,7 @@ import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.quantities.tuples;
 
-import principia.geometry.conformal_map;
+import principia.geometry.orthogonal_map;
 import principia.physics.body;
 
 namespace principia {

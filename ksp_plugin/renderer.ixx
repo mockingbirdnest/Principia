@@ -4,7 +4,7 @@ import std;
 
 import principia.base.not_null;
 import principia.geometry.affine_map;
-import principia.geometry.conformal_map;
+import principia.geometry.orthogonal_map;
 import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
 import principia.geometry.orthogonal_map;

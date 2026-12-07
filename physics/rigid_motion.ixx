@@ -8,7 +8,7 @@ import principia.base.algebra;
 import principia.base.not_null;
 import principia.base.traits;
 import principia.geometry.affine_map;
-import principia.geometry.conformal_map;
+import principia.geometry.orthogonal_map;
 import principia.geometry.grassmann;
 import principia.geometry.identity;
 import principia.geometry.orthogonal_map;

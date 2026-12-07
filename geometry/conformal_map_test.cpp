@@ -7,7 +7,7 @@ import "gtest/gtest.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.algebra;
-import principia.geometry.conformal_map;
+import principia.geometry.orthogonal_map;
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.identity;

@@ -4,7 +4,7 @@ import "gmock/gmock.h";
 import "gtest/gtest.h";
 import "serialization/geometry.pb.h";
 
-import principia.geometry.conformal_map;
+import principia.geometry.orthogonal_map;
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.quantities.quantities;

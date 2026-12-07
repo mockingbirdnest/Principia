@@ -1,7 +1,7 @@
 export module principia.geometry.space_transformations;
 
 import principia.geometry.affine_map;
-import principia.geometry.conformal_map;
+import principia.geometry.orthogonal_map;
 import principia.geometry.orthogonal_map;
 import principia.quantities.quantities;
 

@@ -5,7 +5,7 @@ import "gtest/gtest.h";
 
 import principia.geometry.frame;
 import principia.geometry.grassmann;
-import principia.geometry.conformal_map;
+import principia.geometry.orthogonal_map;
 import principia.geometry.orthogonal_map;
 import principia.geometry.orthogonal_map;
 import principia.geometry.sign;
