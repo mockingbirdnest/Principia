@@ -9,7 +9,7 @@ import principia.base.not_null;
 namespace principia {
 namespace ksp_plugin {
 
-FORWARD_DECLARE(class, Vessel, FROM(vessel), INTO(vessel_containers));
+FORWARD_DECLARE(export class, Vessel, FROM(vessel), INTO(vessel_containers));
 
 namespace _vessel_containers {
 namespace internal {

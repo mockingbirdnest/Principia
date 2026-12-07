@@ -32,7 +32,7 @@ import principia.quantities.quantities;
 namespace principia {
 namespace ksp_plugin {
 
-FORWARD_DECLARE(class, Part, FROM(part), INTO(pile_up));
+FORWARD_DECLARE(export class, Part, FROM(part), INTO(pile_up));
 
 class TestablePileUp;
 

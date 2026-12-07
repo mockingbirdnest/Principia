@@ -2,7 +2,7 @@
 // therein.
 namespace principia {
 
-FORWARD_DECLARE(class, Part, FROM(ksp_plugin, part), INTO(base, disjoint_sets));
+FORWARD_DECLARE(export class, Part, FROM(ksp_plugin, part), INTO(base, disjoint_sets));
 
 namespace base {
 namespace _disjoint_sets {
