@@ -6,7 +6,6 @@ import "absl/log/check.h";
 import "base/macros.hpp";  // 🧙 For forward declations.
 import "serialization/ksp_plugin.pb.h";
 
-import :part_subsets;
 import :pile_up;
 
 import principia.base.algebra;
@@ -25,101 +24,14 @@ import principia.physics.tensors;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 
+// NOTE(phl): I tried to make `part_subsets` a separate partition, but I failed
+// miserably because it refused to match the implementation of the specialized
+// methods (see `part_subsets_body.hpp`) with the specialization of
+// `Properties`.  I have no idea if it's a compiler bug or if I just don't
+// understand modules well enough.  Revisit this.
+#include "ksp_plugin/part_subsets.hpp"
+
 namespace principia {
-
-
-FORWARD_DECLARE(class, Part, FROM(ksp_plugin, part), INTO(base, disjoint_sets));
-
-namespace base {
-namespace _disjoint_sets {
-namespace internal {
-
-using namespace principia::base::_not_null;
-using namespace principia::geometry::_instant;
-using namespace principia::ksp_plugin::_frames;
-using namespace principia::ksp_plugin::_pile_up;
-using namespace principia::physics::_ephemeris;
-
-export {
-
-// Within an union-find on `Part`s, we maintain lists of the elements in the
-// disjoint sets.  Moreover, we keep track of the inclusion relations of those
-// sets to the sets of `Part`s in existing `PileUp`s, destroying existing
-// `PileUp`s as we learn that they will not appear in the new arrangement.
-// The `Collect` operation finalizes this, destroying existing `PileUp` which
-// are strict supersets of the new sets, and creating the new `PileUp`s.
-template<>
-class Subset<Part>::Properties final {
-  using PileUps = std::list<PileUp*>;
-
- public:
-  // `*part` must outlive the constructed object.
-  explicit Properties(not_null<Part*> part);
-
-  // If `*this` and `other` are subsets of different `PileUp`s, or one is a
-  // subset and not the other, the relevant `PileUp`s are erased.
-  // Otherwise, `this->subset_of_existing_pile_up_` keeps track of the number of
-  // missing parts.
-  // Maintains `parts_` by joining the lists.
-  void MergeWith(Properties& other);
-
-  // “What’s this thing suddenly coming towards me very fast? Very very fast.
-  // So big and flat and round, it needs a big wide sounding name like … ow …
-  // ound … round … ground! That’s it! That’s a good name – ground!  I wonder if
-  // it will be friends with me?”
-  void Ground();
-  bool grounded() const;
-
-  // If `collected_`, performs no action.
-  // Otherwise, sets `collected_`, and:
-  // - if `EqualsExistingPileUp()`, performs no action.
-  // - if `StrictSubsetOfExistingPileUp()`, erases the existing `PileUp` inserts
-  //   a new `PileUp` into `pile_ups` with the parts in `parts_`.
-  // - if `!subset_of_existing_pile_up_`, inserts a new `PileUp` into `pile_ups`
-  //   with the parts in `parts_`.  The new `PileUp` is created using the given
-  //   parameters.
-  void Collect(
-      PileUps& pile_ups,
-      Instant const& t,
-      Ephemeris<Barycentric>::AdaptiveStepParameters const&
-          adaptive_step_parameters,
-      Ephemeris<Barycentric>::FixedStepParameters const&
-          fixed_step_parameters,
-      not_null<Ephemeris<Barycentric>*> ephemeris);
-
- private:
-  // Whether `left` and `right` are both subsets of the same existing `PileUp`.
-  // Implies `left.SubsetOfExistingPileUp()` and
-  // `right.SubsetOfExistingPileUp()`.
-  static bool SubsetsOfSamePileUp(Properties const& left,
-                                  Properties const& right);
-  // Whether the set of `Part`s in `parts_` is equal to the set of `Part`s
-  // in an existing `PileUp`.  Implies `SubsetOfExistingPileUp()`.
-  bool EqualsExistingPileUp() const;
-  // Whether the set of `Part`s in `parts_` is a subset of the set of
-  // `Part`s in an existing `PileUp`.  In that case
-  // `parts_.front()->containing_pile_up()` is that `PileUp`.
-  bool SubsetOfExistingPileUp() const;
-  // Whether the set of `Part`s in `parts_` is a strict subset of the set of
-  // `Part`s in an existing `PileUp`.  Implies `SubsetOfExistingPileUp()`.
-  bool StrictSubsetOfExistingPileUp() const;
-
-  // Whether `Collect` has been called.
-  bool collected_ = false;
-  // if `SubsetOfExistingPileUp()`, `missing_` is the number of parts in that
-  // `PileUp` that are not in this subset.
-  int missing_;
-  // The list of parts in this subset.
-  std::list<not_null<Part*>> parts_;
-  // Whether the subset touches the ground.
-  bool grounded_ = false;
-};
-
-}  // export
-}  // namespace internal
-}  // namespace _disjoint_sets
-}  // namespace base
-
 namespace ksp_plugin {
 namespace _part {
 namespace internal {
@@ -357,107 +269,10 @@ inline not_null<Subset<Part>::Node*> Subset<Part>::Node::Get(Part& element) {
   return element.subset_node_.get();
 }
 
-Subset<Part>::Properties::Properties(not_null<Part*> const part) {
-  if (part->is_piled_up()) {
-    missing_ = part->containing_pile_up()->parts().size() - 1;
-  }
-  parts_.emplace_back(part);
-}
-
-void Subset<Part>::Properties::MergeWith(Properties& other) {
-  if (SubsetsOfSamePileUp(*this, other)) {
-    // The subsets `*this` and `other` are disjoint.
-    CHECK_EQ(missing_ - other.parts_.size(),
-             other.missing_ - parts_.size());
-    missing_ -= other.parts_.size();
-    CHECK_GE(missing_, 0);
-  } else {
-    for (auto const part : parts_) {
-      part->reset_containing_pile_up();
-    }
-    for (auto const part : other.parts_) {
-      part->reset_containing_pile_up();
-    }
-  }
-  parts_.splice(parts_.end(), other.parts_);
-  grounded_ |= other.grounded_;
-}
-
-void Subset<Part>::Properties::Ground() {
-  grounded_ = true;
-}
-
-bool Subset<Part>::Properties::grounded() const {
-  return grounded_;
-}
-
-void Subset<Part>::Properties::Collect(
-    PileUps& pile_ups,
-    Instant const& t,
-    Ephemeris<Barycentric>::AdaptiveStepParameters const&
-        adaptive_step_parameters,
-    Ephemeris<Barycentric>::FixedStepParameters const& fixed_step_parameters,
-    not_null<Ephemeris<Barycentric>*> ephemeris) {
-  if (collected_) {
-    return;
-  }
-  collected_ = true;
-  if (EqualsExistingPileUp()) {
-    PileUp& pile_up = *parts_.front()->containing_pile_up();
-    pile_up.RecomputeFromParts();
-  } else {
-    if (StrictSubsetOfExistingPileUp()) {
-      for (auto const part : parts_) {
-        part->reset_containing_pile_up();
-      }
-    }
-    CHECK(!parts_.empty());
-
-    // First push a nullptr to be able to capture an iterator to the new
-    // location in the list in the deletion callback.
-    pile_ups.push_front(nullptr);
-    auto deletion_callback = [it = pile_ups.begin(), &pile_ups]() {
-      pile_ups.erase(it);
-    };
-    auto const pile_up =
-        make_not_null_shared<PileUp>(std::move(parts_),
-                                     t,
-                                     adaptive_step_parameters,
-                                     fixed_step_parameters,
-                                     ephemeris,
-                                     std::move(deletion_callback));
-    *pile_ups.begin() = pile_up.get();
-
-    // The pile-up is now co-owned by all its parts.
-    for (not_null<Part*> const part : pile_up->parts()) {
-      part->set_containing_pile_up(pile_up);
-    }
-  }
-}
-
-bool Subset<Part>::Properties::SubsetsOfSamePileUp(
-    Properties const& left,
-    Properties const& right) {
-  return left.SubsetOfExistingPileUp() && right.SubsetOfExistingPileUp() &&
-         left.parts_.front()->containing_pile_up() ==
-             right.parts_.front()->containing_pile_up();
-}
-
-bool Subset<Part>::Properties::EqualsExistingPileUp() const {
-  return SubsetOfExistingPileUp() && missing_ == 0;
-}
-
-bool Subset<Part>::Properties::SubsetOfExistingPileUp() const {
-  return parts_.front()->is_piled_up();
-}
-
-bool Subset<Part>::Properties::StrictSubsetOfExistingPileUp()
-    const {
-  return SubsetOfExistingPileUp() && missing_ > 0;
-}
-
 }  // export
 }  // namespace internal
 }  // namespace _disjoint_sets
 }  // namespace base
 }  // namespace principia
+
+#include "ksp_plugin/part_subsets_body.hpp"

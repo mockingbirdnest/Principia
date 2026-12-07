@@ -47,7 +47,6 @@
     <ClCompile Include="orbit_analyser.ixx" />
     <ClCompile Include="part_containers.cpp" />
     <ClCompile Include="part_containers.ixx" />
-    <ClCompile Include="part_subsets.ixx" />
     <ClCompile Include="pile_up.ixx" />
     <ClCompile Include="flight_plan.ixx" />
     <ClCompile Include="frames.ixx" />
@@ -65,6 +64,8 @@
     <ClCompile Include="part.ixx" />
     <ClCompile Include="pile_up_primary_interface.ixx" />
     <ClCompile Include="planetarium.ixx" />
+    <ClInclude Include="part_subsets.hpp" />
+    <ClInclude Include="part_subsets_body.hpp" />
     <ClInclude Include="planetarium_body.hpp" />
     <ClCompile Include="plugin.ixx" />
     <ClCompile Include="interface.ixx" />
@@ -95,7 +96,6 @@
     <ClCompile Include="interface_vessel.cpp" />
     <ClCompile Include="orbit_analyser.cpp" />
     <ClCompile Include="part.cpp" />
-    <ClCompile Include="part_subsets.cpp" />
     <ClCompile Include="pile_up.cpp" />
     <ClCompile Include="planetarium.cpp" />
     <ClCompile Include="plugin.cpp" />
