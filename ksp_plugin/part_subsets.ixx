@@ -14,7 +14,7 @@ import principia.physics.ephemeris;
 
 // This ksp_plugin file is in namespace `base` to specialize templates declared
 // therein.
-
+#if 0
 namespace principia {
 
 FORWARD_DECLARE(class, Part, FROM(ksp_plugin, part), INTO(base, disjoint_sets));
@@ -109,3 +109,4 @@ class Subset<Part>::Properties final {
 }  // namespace _disjoint_sets
 }  // namespace base
 }  // namespace principia
+#endif
