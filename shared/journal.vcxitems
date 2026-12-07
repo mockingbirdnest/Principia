@@ -14,8 +14,10 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\journal\player.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\journal\profiles.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\journal\profiles.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\journal\recorder.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\journal\recorder.ixx" />
   </ItemGroup>
 </Project>
