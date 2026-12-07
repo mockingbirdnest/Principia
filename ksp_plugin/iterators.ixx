@@ -2,6 +2,8 @@ export module principia.ksp_plugin.iterators;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.not_null;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.plugin;

@@ -10,11 +10,11 @@ import "absl/status/status.h";
 import "absl/status/statusor.h";
 import "absl/synchronization/mutex.h";
 import "base/macros.hpp";  // 🧙 For NAMED.
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 
 import principia.base.concepts;
 import principia.base.graveyard;
 import principia.base.map_util;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.geometry.barycentre_calculator;
 import principia.ksp_plugin.integrators;
 import principia.quantities.named_quantities;

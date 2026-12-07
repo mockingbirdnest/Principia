@@ -16,6 +16,7 @@
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\apsides.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\body.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\body_surface_frame_field.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\checkpointer.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\continuous_trajectory.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\degrees_of_freedom.ixx" />
@@ -24,6 +25,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\ephemeris.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\equipotential.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\euler_solver.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\frame_field.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\geopotential.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\harmonic_damping.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\hierarchical_system.ixx" />

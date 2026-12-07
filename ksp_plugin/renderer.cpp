@@ -6,6 +6,7 @@ import "absl/log/check.h";
 import "absl/log/log.h";
 
 import principia.geometry.grassmann;
+import principia.geometry.orthogonal_map;
 import principia.geometry.permutation;
 import principia.physics.reference_frame;
 

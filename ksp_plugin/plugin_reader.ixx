@@ -4,6 +4,7 @@ import std;
 
 import "absl/synchronization/mutex.h";
 import "google/protobuf/arena.h";
+import "serialization/ksp_plugin.pb.h";
 
 import principia.base.not_null;
 import principia.base.string_log_sink;
