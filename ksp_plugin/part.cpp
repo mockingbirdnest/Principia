@@ -231,6 +231,10 @@ void Part::reset_containing_pile_up() {
   containing_pile_up_.reset();
 }
 
+not_null<PartSubset::Node*> Part::subset_node() const {
+  return subset_node_.get();
+}
+
 void Part::WriteToMessage(not_null<serialization::Part*> const message,
                           PileUp::SerializationIndexForPileUp const&
                               serialization_index_for_pile_up) const {

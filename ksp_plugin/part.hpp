@@ -155,6 +155,9 @@ class Part final {
   // be destroyed if this was the last part owning the pile-up.
   void reset_containing_pile_up();
 
+  // Getter for the intrusive `Subset` data structure.
+  not_null<PartSubset::Node*> subset_node() const;
+
   void WriteToMessage(not_null<serialization::Part*> message,
                       PileUp::SerializationIndexForPileUp const&
                           serialization_index_for_pile_up) const;

@@ -16,9 +16,13 @@ using namespace principia::base::_not_null;
 // a single globally unique partition is being built.  If `MakeSingleton` is
 // called on an element `e` of type `T`, all properties of the subset previously
 // containing `e` are invalidated.
-// To use an union-find algorithm on elements of `T`, specialize
-// `Subset<T>::Node::Get`, run `Subset<T>::MakeSingleton` on all elements
-// involved, and proceed with calls to `Subset<T>::Unite` and `Subset<T>::Find`.
+//
+// `T` must export a getter that returns a `Node` owned by a value of `T` in
+// constant time thus:
+//   class T {
+//    public:
+//     not_null<PartSubset::Node*> subset_node() const;
+//   };
 //
 // `Properties` holds any properties about a subset of `T` that can be
 // efficiently maintained when merging (e.g. a list of elements).  It must
@@ -27,8 +31,10 @@ using namespace principia::base::_not_null;
 //    public:
 //     void MergeWith(MyProperties& other) {}
 //   };
-
-// A subset of `T`.
+//
+// To use an union-find algorithm on elements of `T`, run
+// `Subset<T>::MakeSingleton` on all elements involved, and proceed with calls
+// to `Subset<T>::Unite` and `Subset<T>::Find`.
 template<typename T, typename Properties_>
 class Subset final {
  public:
@@ -56,10 +62,6 @@ class Subset final {
     Node();
 
    private:
-    // Specialize to return a `Node` owned by `element` (in constant time).  The
-    // linker will complain if this is not specialized.
-    static not_null<typename Subset::Node*> Get(T& element);
-
     not_null<Node*> Root();
 
     not_null<Node*> parent_;

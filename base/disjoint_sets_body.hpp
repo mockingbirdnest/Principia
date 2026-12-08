@@ -29,7 +29,7 @@ template<typename... SubsetPropertiesArgs>
 Subset<T, Properties> Subset<T, Properties>::MakeSingleton(
     T& element,
     SubsetPropertiesArgs... subset_properties_args) {
-  not_null<Node*> const node = Node::Get(element);
+  not_null<Node*> const node = element.subset_node();
   node->parent_ = node;
   node->rank_ = 0;
   node->properties_ =
@@ -61,7 +61,7 @@ Subset<T, Properties> Subset<T, Properties>::Unite(Subset left, Subset right) {
 
 template<typename T, typename Properties>
 Subset<T, Properties> Subset<T, Properties>::Find(T& element) {
-  return Subset(Node::Get(element)->Root());
+  return Subset(element.subset_node()->Root());
 }
 
 template<typename T, typename Properties>
