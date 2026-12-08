@@ -8,6 +8,7 @@ import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.iterators;
+import principia.ksp_plugin.vessel;
 
 namespace principia {
 namespace interface {
@@ -15,6 +16,7 @@ namespace interface {
 using namespace principia::journal::_method;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_iterators;
+using namespace principia::ksp_plugin::_vessel_containers;
 
 PileUpFuture* __cdecl principia__FutureCatchUpVessel(
     Plugin* const plugin,
