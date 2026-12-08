@@ -42,12 +42,18 @@ using IntegerSubset = Subset<Integer, IntegerProperties>;
 
 struct Integer final {
   int value;
-  IntegerSubset::Node subset_node;
+  IntegerSubset::Node subset_node_;
+  not_null<IntegerSubset::Node*> subset_node() {
+    return &subset_node_;
+  }
 };
 
 struct CountableInteger final {
   int value;
-  CountableIntegerSubset::Node subset_node;
+  CountableIntegerSubset::Node subset_node_;
+  not_null<CountableIntegerSubset::Node*> subset_node() {
+    return &subset_node_;
+  }
 };
 
 }  // namespace
@@ -69,17 +75,6 @@ class DisjointSetsTest : public testing::Test {
   std::vector<CountableInteger> countable_integers_;
 };
 
-
-template<>
-not_null<IntegerSubset::Node*> IntegerSubset::Node::Get(Integer& element) {
-  return &element.subset_node;
-}
-
-template<>
-not_null<CountableIntegerSubset::Node*> CountableIntegerSubset::Node::Get(
-    CountableInteger& element) {
-  return &element.subset_node;
-}
 
 TEST_F(DisjointSetsTest, Congruence) {
   for (auto& left : integers_) {
