@@ -15,14 +15,12 @@ namespace {
 
 struct CountableInteger;
 
-}  // namespace
-
-template<>
-class Subset<CountableInteger>::Properties final {
+class CountableIntegerProperties final {
  public:
-  explicit Properties(int const cardinality) : cardinality(cardinality) {}
+  explicit CountableIntegerProperties(int const cardinality)
+      : cardinality(cardinality) {}
 
-  void MergeWith(Properties& other) {
+  void MergeWith(CountableIntegerProperties& other) {
     cardinality += other.cardinality;
     other.cardinality = -1;
   }
@@ -30,16 +28,26 @@ class Subset<CountableInteger>::Properties final {
   int cardinality = -1;
 };
 
-namespace {
+using CountableIntegerSubset =
+    Subset<CountableInteger, CountableIntegerProperties>;
+
+struct Integer;
+
+class IntegerProperties final {
+ public:
+  void MergeWith(IntegerProperties& other) {}
+};
+
+using IntegerSubset = Subset<Integer, IntegerProperties>;
 
 struct Integer final {
   int value;
-  Subset<Integer>::Node subset_node;
+  IntegerSubset::Node subset_node;
 };
 
 struct CountableInteger final {
   int value;
-  Subset<CountableInteger>::Node subset_node;
+  CountableIntegerSubset::Node subset_node;
 };
 
 }  // namespace
@@ -52,8 +60,8 @@ class DisjointSetsTest : public testing::Test {
     for (int i = 0; i < 50; ++i) {
       integers_[i].value = i;
       countable_integers_[i].value = i;
-      Subset<Integer>::MakeSingleton(integers_[i]);
-      Subset<CountableInteger>::MakeSingleton(countable_integers_[i], 1);
+      IntegerSubset::MakeSingleton(integers_[i]);
+      CountableIntegerSubset::MakeSingleton(countable_integers_[i], 1);
     }
   }
 
@@ -63,12 +71,12 @@ class DisjointSetsTest : public testing::Test {
 
 
 template<>
-not_null<Subset<Integer>::Node*> Subset<Integer>::Node::Get(Integer& element) {
+not_null<IntegerSubset::Node*> IntegerSubset::Node::Get(Integer& element) {
   return &element.subset_node;
 }
 
 template<>
-not_null<Subset<CountableInteger>::Node*> Subset<CountableInteger>::Node::Get(
+not_null<CountableIntegerSubset::Node*> CountableIntegerSubset::Node::Get(
     CountableInteger& element) {
   return &element.subset_node;
 }
@@ -77,29 +85,28 @@ TEST_F(DisjointSetsTest, Congruence) {
   for (auto& left : integers_) {
     for (auto& right : integers_) {
       if (left.value % 5 == right.value % 5) {
-        auto const unified =
-            Subset<Integer>::Unite(Subset<Integer>::Find(left),
-                                   Subset<Integer>::Find(right));
-        EXPECT_EQ(unified, Subset<Integer>::Find(left));
-        EXPECT_EQ(unified, Subset<Integer>::Find(right));
+        auto const unified = IntegerSubset::Unite(IntegerSubset::Find(left),
+                                                  IntegerSubset::Find(right));
+        EXPECT_EQ(unified, IntegerSubset::Find(left));
+        EXPECT_EQ(unified, IntegerSubset::Find(right));
       }
     }
   }
   for (auto& i : integers_) {
-    EXPECT_EQ(Subset<Integer>::Find(integers_[i.value % 5]),
-              Subset<Integer>::Find(i));
+    EXPECT_EQ(IntegerSubset::Find(integers_[i.value % 5]),
+              IntegerSubset::Find(i));
   }
 
   for (auto& left : countable_integers_) {
     for (auto& right : countable_integers_) {
       if (left.value % 5 == right.value % 5) {
-        Subset<CountableInteger>::Unite(Subset<CountableInteger>::Find(left),
-                                        Subset<CountableInteger>::Find(right));
+        CountableIntegerSubset::Unite(CountableIntegerSubset::Find(left),
+                                      CountableIntegerSubset::Find(right));
       }
     }
   }
   for (auto& i : countable_integers_) {
-    EXPECT_EQ(10, Subset<CountableInteger>::Find(i).properties().cardinality);
+    EXPECT_EQ(10, CountableIntegerSubset::Find(i).properties().cardinality);
   }
 }
 

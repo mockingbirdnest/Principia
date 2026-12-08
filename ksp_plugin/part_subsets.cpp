@@ -22,14 +22,14 @@ using namespace principia::ksp_plugin::_part;
 using namespace principia::ksp_plugin::_pile_up;
 using namespace principia::physics::_ephemeris;
 
-Subset<Part>::Properties::Properties(not_null<Part*> const part) {
+Subset<Part, Properties>::Properties::Properties(not_null<Part*> const part) {
   if (part->is_piled_up()) {
     missing_ = part->containing_pile_up()->parts().size() - 1;
   }
   parts_.emplace_back(part);
 }
 
-void Subset<Part>::Properties::MergeWith(Properties& other) {
+void Subset<Part, Properties>::Properties::MergeWith(Properties& other) {
   if (SubsetsOfSamePileUp(*this, other)) {
     // The subsets `*this` and `other` are disjoint.
     CHECK_EQ(missing_ - other.parts_.size(),
@@ -48,15 +48,15 @@ void Subset<Part>::Properties::MergeWith(Properties& other) {
   grounded_ |= other.grounded_;
 }
 
-void Subset<Part>::Properties::Ground() {
+void Subset<Part, Properties>::Properties::Ground() {
   grounded_ = true;
 }
 
-bool Subset<Part>::Properties::grounded() const {
+bool Subset<Part, Properties>::Properties::grounded() const {
   return grounded_;
 }
 
-void Subset<Part>::Properties::Collect(
+void Subset<Part, Properties>::Properties::Collect(
     PileUps& pile_ups,
     Instant const& t,
     Ephemeris<Barycentric>::AdaptiveStepParameters const&
@@ -100,7 +100,7 @@ void Subset<Part>::Properties::Collect(
   }
 }
 
-bool Subset<Part>::Properties::SubsetsOfSamePileUp(
+bool Subset<Part, Properties>::Properties::SubsetsOfSamePileUp(
     Properties const& left,
     Properties const& right) {
   return left.SubsetOfExistingPileUp() && right.SubsetOfExistingPileUp() &&
@@ -108,17 +108,21 @@ bool Subset<Part>::Properties::SubsetsOfSamePileUp(
              right.parts_.front()->containing_pile_up();
 }
 
-bool Subset<Part>::Properties::EqualsExistingPileUp() const {
+bool Subset<Part, Properties>::Properties::EqualsExistingPileUp() const {
   return SubsetOfExistingPileUp() && missing_ == 0;
 }
 
-bool Subset<Part>::Properties::SubsetOfExistingPileUp() const {
+bool Subset<Part, Properties>::Properties::SubsetOfExistingPileUp() const {
   return parts_.front()->is_piled_up();
 }
 
-bool Subset<Part>::Properties::StrictSubsetOfExistingPileUp()
+bool Subset<Part, Properties>::Properties::StrictSubsetOfExistingPileUp()
     const {
   return SubsetOfExistingPileUp() && missing_ > 0;
+}
+
+not_null<PartSubset::Node*> PartSubset::Node::Get(Part& element) {
+  return element.subset_node_.get();
 }
 
 }  // namespace internal

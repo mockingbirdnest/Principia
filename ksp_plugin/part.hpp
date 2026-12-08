@@ -225,8 +225,8 @@ class Part final {
   DiscreteTrajectorySegmentIterator<Barycentric> psychohistory_;
 
   // We will use union-find algorithms on `Part`s.
-  not_null<std::unique_ptr<Subset<Part>::Node>> const subset_node_;
-  friend class Subset<Part>::Node;
+  not_null<std::unique_ptr<PartSubset::Node>> const subset_node_;
+  friend class PartSubset::Node;
 
   // Called in the destructor.
   std::function<void()> deletion_callback_;

@@ -563,10 +563,10 @@ void Plugin::PrepareToReportCollisions() {
   for (auto const& [_, vessel] : vessels_) {
     // NOTE(egg): The lifetime requirement on the second argument of
     // `MakeSingleton` (which forwards to the argument of the constructor of
-    // `Subset<Part>::Properties`) is that `part` outlives the constructed
+    // `PartSubset::Properties`) is that `part` outlives the constructed
     // `Properties`; since these are owned by `part`, this is true.
     vessel->ForAllParts(
-        [](Part& part) { Subset<Part>::MakeSingleton(part, &part); });
+        [](Part& part) { PartSubset::MakeSingleton(part, &part); });
   }
 }
 
@@ -575,7 +575,7 @@ void Plugin::ReportGroundCollision(PartId const part) const {
   Part& p = *v.part(part);
   LOG(INFO) << "Collision between " << p.ShortDebugString()
             << " and the ground.";
-  Subset<Part>::Find(p).mutable_properties().Ground();
+  PartSubset::Find(p).mutable_properties().Ground();
 }
 
 void Plugin::ReportPartCollision(PartId const part1, PartId const part2) const {
@@ -589,7 +589,7 @@ void Plugin::ReportPartCollision(PartId const part1, PartId const part2) const {
   CHECK(kept_vessels_.contains(&v2)) << v2.ShortDebugString() << " will vanish";
   CHECK(v1.WillKeepPart(part1)) << p1.ShortDebugString() << " will vanish";
   CHECK(v2.WillKeepPart(part2)) << p2.ShortDebugString() << " will vanish";
-  Subset<Part>::Unite(Subset<Part>::Find(p1), Subset<Part>::Find(p2));
+  PartSubset::Unite(PartSubset::Find(p1), PartSubset::Find(p2));
 }
 
 void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
@@ -628,8 +628,8 @@ void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
   for (auto const& [_, vessel] : vessels_) {
     vessel->ForSomePart([&vessel = vessel](Part& first_part) {
       vessel->ForAllParts([&first_part](Part& part) {
-        Subset<Part>::Unite(Subset<Part>::Find(first_part),
-                            Subset<Part>::Find(part));
+        PartSubset::Unite(PartSubset::Find(first_part),
+                            PartSubset::Find(part));
       });
     });
   }
@@ -644,7 +644,7 @@ void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
     VesselSet grounded_vessels;
     for (auto const& [_, vessel] : vessels_) {
       vessel->ForSomePart([&vessel = vessel, &grounded_vessels](Part& part) {
-        if (Subset<Part>::Find(part).properties().grounded()) {
+        if (PartSubset::Find(part).properties().grounded()) {
           grounded_vessels.insert(vessel.get());
         }
       });
@@ -665,7 +665,7 @@ void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
     Instant const vessel_time =
         is_loaded(vessel.get()) ? current_time_ - Δt : current_time_;
     vessel->ForSomePart([&vessel_time, this](Part& first_part) {
-      Subset<Part>::Find(first_part).mutable_properties().Collect(
+      PartSubset::Find(first_part).mutable_properties().Collect(
           pile_ups_,
           vessel_time,
           psychohistory_parameters_,
