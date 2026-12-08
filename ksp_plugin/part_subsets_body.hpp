@@ -108,10 +108,6 @@ bool Subset<Part, Properties>::Properties::StrictSubsetOfExistingPileUp()
   return SubsetOfExistingPileUp() && missing_ > 0;
 }
 
-not_null<PartSubset::Node*> PartSubset::Node::Get(Part& element) {
-  return element.subset_node_.get();
-}
-
 }  // namespace internal
 }  // namespace _disjoint_sets
 }  // namespace base
