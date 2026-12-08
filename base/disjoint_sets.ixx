@@ -20,18 +20,20 @@ export {
 // To use an union-find algorithm on elements of `T`, specialize
 // `Subset<T>::Node::Get`, run `Subset<T>::MakeSingleton` on all elements
 // involved, and proceed with calls to `Subset<T>::Unite` and `Subset<T>::Find`.
+//
+// `Properties` holds any properties about a subset of `T` that can be
+// efficiently maintained when merging (e.g. a list of elements).  It must
+// export a method to do the merge thus:
+//   class MyProperties final {
+//    public:
+//     void MergeWith(MyProperties& other) {}
+//   };
 
 // A subset of `T`.
-template<typename T>
+template<typename T, typename Properties_>
 class Subset final {
  public:
-  // Any properties about a subset of `T` that can be efficiently maintained
-  // when merging (e.g. a list of elements) should be kept in
-  // `Subset<T>::Properties`; specialize it as needed.
-  class Properties final {
-   public:
-    void MergeWith(Properties& other) {}
-  };
+  using Properties = Properties_;
 
   // The `SubsetPropertiesArgs` are forwarded to the constructor of
   // `Properties`; the constructed `Properties` are owned by
@@ -56,9 +58,8 @@ class Subset final {
 
    private:
     // Specialize to return a `Node` owned by `element` (in constant time).  The
-    // compiler will warn about returning from a non-void function if this is
-    // not specialized.
-    static not_null<typename Subset::Node*> Get(T& element) {}
+    // linker will complain if this is not specialized.
+    static not_null<typename Subset::Node*> Get(T& element);
 
     not_null<Node*> Root();
 
@@ -68,7 +69,7 @@ class Subset final {
     // Do not require a default constructor for `Properties`.
     std::optional<Properties> properties_;
 
-    friend class Subset<T>;
+    friend class Subset<T, Properties>;
   };
 
   // These operators cannot be defaulted because that would force instantiation

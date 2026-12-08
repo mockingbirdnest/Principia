@@ -234,8 +234,8 @@ class Part final {
   DiscreteTrajectorySegmentIterator<Barycentric> psychohistory_;
 
   // We will use union-find algorithms on `Part`s.
-  not_null<std::unique_ptr<Subset<Part>::Node>> const subset_node_;
-  friend class Subset<Part>::Node;
+  not_null<std::unique_ptr<PartSubset::Node>> const subset_node_;
+  friend class PartSubset::Node;
 
   // Called in the destructor.
   std::function<void()> deletion_callback_;
@@ -255,28 +255,6 @@ export using internal::MakeWaterSphereInertiaTensor;
 
 }  // namespace _part
 }  // namespace ksp_plugin
-
-namespace base {
-namespace _disjoint_sets {
-namespace internal {
-
-using namespace principia::base::_not_null;
-using namespace principia::geometry::_instant;
-using namespace principia::ksp_plugin::_frames;
-using namespace principia::ksp_plugin::_part;
-using namespace principia::physics::_ephemeris;
-
-export {
-
-template<>
-inline not_null<Subset<Part>::Node*> Subset<Part>::Node::Get(Part& element) {
-  return element.subset_node_.get();
-}
-
-}  // export
-}  // namespace internal
-}  // namespace _disjoint_sets
-}  // namespace base
 }  // namespace principia
 
 #include "ksp_plugin/part_subsets_body.hpp"
