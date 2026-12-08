@@ -202,7 +202,7 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="part_subsets_body.hpp">
-      <Filter>Header Files</Filter>
+      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
