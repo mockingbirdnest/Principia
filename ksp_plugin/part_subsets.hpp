@@ -27,13 +27,13 @@ using namespace principia::physics::_ephemeris;
 // Within an union-find on `Part`s, we maintain lists of the elements in the
 // disjoint sets.  Moreover, we keep track of the inclusion relations of those
 // sets to the sets of `Part`s in existing `PileUp`s, destroying existing
-// `PileUp`s as we learn that they will not appear in the new arrangement.
-// The `Collect` operation finalizes this, destroying existing `PileUp` which
-// are strict supersets of the new sets, and creating the new `PileUp`s.
+// `PileUp`s as we learn that they will not appear in the new arrangement.  The
+// `Collect` operation finalizes this, destroying existing `PileUp` which are
+// strict supersets of the new sets, and creating the new `PileUp`s.
 class Properties final {
   using PileUps = std::list<PileUp*>;
 
-  public:
+ public:
   // `*part` must outlive the constructed object.
   explicit Properties(not_null<Part*> part);
 
@@ -53,11 +53,9 @@ class Properties final {
   // If `collected_`, performs no action.
   // Otherwise, sets `collected_`, and:
   // - if `EqualsExistingPileUp()`, performs no action.
-  // - if `StrictSubsetOfExistingPileUp()`, erases the existing `PileUp`
-  // inserts
+  // - if `StrictSubsetOfExistingPileUp()`, erases the existing `PileUp` inserts
   //   a new `PileUp` into `pile_ups` with the parts in `parts_`.
-  // - if `!subset_of_existing_pile_up_`, inserts a new `PileUp` into
-  // `pile_ups`
+  // - if `!subset_of_existing_pile_up_`, inserts a new `PileUp` into `pile_ups`
   //   with the parts in `parts_`.  The new `PileUp` is created using the
   //   given parameters.
   void Collect(PileUps& pile_ups,
@@ -68,18 +66,18 @@ class Properties final {
                     fixed_step_parameters,
                 not_null<Ephemeris<Barycentric>*> ephemeris);
 
-  private:
-  // Whether `left` and `right` are both subsets of the same existing
-  // `PileUp`. Implies `left.SubsetOfExistingPileUp()` and
+ private:
+  // Whether `left` and `right` are both subsets of the same existing `PileUp`.
+  // Implies `left.SubsetOfExistingPileUp()` and
   // `right.SubsetOfExistingPileUp()`.
   static bool SubsetsOfSamePileUp(Properties const& left,
                                   Properties const& right);
-  // Whether the set of `Part`s in `parts_` is equal to the set of `Part`s
-  // in an existing `PileUp`.  Implies `SubsetOfExistingPileUp()`.
+  // Whether the set of `Part`s in `parts_` is equal to the set of `Part`s in an
+  // existing `PileUp`.  Implies `SubsetOfExistingPileUp()`.
   bool EqualsExistingPileUp() const;
-  // Whether the set of `Part`s in `parts_` is a subset of the set of
-  // `Part`s in an existing `PileUp`.  In that case
-  // `parts_.front()->containing_pile_up()` is that `PileUp`.
+  // Whether the set of `Part`s in `parts_` is a subset of the set of `Part`s in
+  // an existing `PileUp`.  In that case `parts_.front()->containing_pile_up()`
+  // is that `PileUp`.
   bool SubsetOfExistingPileUp() const;
   // Whether the set of `Part`s in `parts_` is a strict subset of the set of
   // `Part`s in an existing `PileUp`.  Implies `SubsetOfExistingPileUp()`.
