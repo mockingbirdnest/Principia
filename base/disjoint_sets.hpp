@@ -25,7 +25,7 @@ using namespace principia::base::_not_null;
 //   };
 //
 // `Properties` holds any properties about a subset of `T` that can be
-// efficiently maintained when merging (e.g. a list of elements).  It must
+// efficiently maintained when merging (e.g., a list of elements).  It must
 // export a method to do the merge thus:
 //   class MyProperties final {
 //    public:

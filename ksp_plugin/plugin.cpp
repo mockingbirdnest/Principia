@@ -628,8 +628,7 @@ void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
   for (auto const& [_, vessel] : vessels_) {
     vessel->ForSomePart([&vessel = vessel](Part& first_part) {
       vessel->ForAllParts([&first_part](Part& part) {
-        PartSubset::Unite(PartSubset::Find(first_part),
-                            PartSubset::Find(part));
+        PartSubset::Unite(PartSubset::Find(first_part), PartSubset::Find(part));
       });
     });
   }

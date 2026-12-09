@@ -56,8 +56,8 @@ class Properties final {
   // - if `StrictSubsetOfExistingPileUp()`, erases the existing `PileUp` inserts
   //   a new `PileUp` into `pile_ups` with the parts in `parts_`.
   // - if `!subset_of_existing_pile_up_`, inserts a new `PileUp` into `pile_ups`
-  //   with the parts in `parts_`.  The new `PileUp` is created using the
-  //   given parameters.
+  //   with the parts in `parts_`.  The new `PileUp` is created using the given
+  //   parameters.
   void Collect(PileUps& pile_ups,
                 Instant const& t,
                 Ephemeris<Barycentric>::AdaptiveStepParameters const&
