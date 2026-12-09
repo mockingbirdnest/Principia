@@ -77,7 +77,7 @@ class Subset final {
   // of `not_null<Node*>` which itself would force instantiation of
   // `std::optional<Properties>` which itself would force instantiation of
   // `Properties`, thereby preventing further specialization in
-  // `part_subsets.hpp`.
+  // `part_subset.hpp`.
   friend bool operator==(Subset left, Subset right) {
     return left.node_ == right.node_;
   }

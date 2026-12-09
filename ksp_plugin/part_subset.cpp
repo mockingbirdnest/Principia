@@ -1,10 +1,9 @@
-#include "ksp_plugin/part_subsets.hpp"
+#include "ksp_plugin/part_subset.hpp"
 
 #include <list>
 #include <utility>
 
 #include "absl/log/check.h"
-#include "absl/log/log.h"
 #include "base/not_null.hpp"
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/part.hpp"
