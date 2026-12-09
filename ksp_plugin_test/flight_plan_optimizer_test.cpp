@@ -505,7 +505,37 @@ class MetricTest
   using TestNavigationFrame =
       BodyCentredNonRotatingReferenceFrame<Barycentric, Navigation>;
 
+  static void SetUpTestSuite() {
+    if (earth_celestial_ != nullptr) {
+      return;
+    }
+    solar_system_1950_ = std::make_unique<SolarSystem<Barycentric>>(
+        SOLUTION_DIR / "astronomy" / "sol_gravity_model.proto.txt",
+        SOLUTION_DIR / "astronomy" /
+            "sol_initial_state_jd_2433282_500000000.proto.txt",
+        /*ignore_frame=*/true);
+    ephemeris_ = solar_system_1950_->MakeEphemeris(
+        /*accuracy_parameters=*/{/*fitting_tolerance=*/5 * Milli(Metre),
+                                 /*geopotential_tolerance=*/0x1p-24},
+        Ephemeris<Barycentric>::FixedStepParameters(
+            SymmetricLinearMultistepIntegrator<
+                QuinlanTremaine1990Order12,
+                Ephemeris<Barycentric>::NewtonianMotionEquation>(),
+            /*step=*/10 * Minute));
+    earth_body_ = solar_system_1950_->rotating_body(*ephemeris_, "Earth");
+    earth_celestial_ = []() {
+      auto celestial = std::make_unique<Celestial>(earth_body_);
+      celestial->set_trajectory(ephemeris_->trajectory(earth_body_));
+      return celestial;
+    }();
+  }
+
   static Celestial const* earth_celestial() {
+    // This function is called during registration, so it must force
+    // initialization of the static members.
+    if (earth_celestial_ == nullptr) {
+      SetUpTestSuite();
+    }
     return earth_celestial_.get();
   }
 
@@ -519,13 +549,13 @@ class MetricTest
 
  protected:
   MetricTest()
-      : epoch_(solar_system_1950_.epoch()),
+      : epoch_(solar_system_1950_->epoch()),
         navigation_frame_(*frame()()),
         burn_(MakeBurn()) {
     Instant const desired_final_time = epoch_ + 1 * Hour;
     EXPECT_OK(ephemeris_->Prolong(desired_final_time));
-    auto const earth_dof = solar_system_1950_.degrees_of_freedom("Earth");
-    auto const mars_dof = solar_system_1950_.degrees_of_freedom("Mars");
+    auto const earth_dof = solar_system_1950_->degrees_of_freedom("Earth");
+    auto const mars_dof = solar_system_1950_->degrees_of_freedom("Mars");
     auto const midway = Barycentre({earth_dof, mars_dof});
     EXPECT_OK(root_.Append(epoch_, midway));
     flight_plan_ = std::make_unique<FlightPlan>(
@@ -571,10 +601,10 @@ class MetricTest
             /*is_inertially_fixed=*/true};
   }
 
-  static SolarSystem<Barycentric> const solar_system_1950_;
-  static not_null<std::unique_ptr<Ephemeris<Barycentric>>> const ephemeris_;
-  static not_null<RotatingBody<Barycentric> const*> const earth_body_;
-  static not_null<std::unique_ptr<Celestial>> const earth_celestial_;
+  static std::unique_ptr<SolarSystem<Barycentric>> solar_system_1950_;
+  static std::unique_ptr<Ephemeris<Barycentric>> ephemeris_;
+  static RotatingBody<Barycentric> const* earth_body_;
+  static std::unique_ptr<Celestial> earth_celestial_;
 
   Instant const epoch_;
   TestNavigationFrame const navigation_frame_;
@@ -586,30 +616,10 @@ class MetricTest
   std::unique_ptr<FlightPlanOptimizer::Metric> metric_;
 };
 
-SolarSystem<Barycentric> const MetricTest::solar_system_1950_(
-    SOLUTION_DIR / "astronomy" / "sol_gravity_model.proto.txt",
-    SOLUTION_DIR / "astronomy" /
-        "sol_initial_state_jd_2433282_500000000.proto.txt",
-    /*ignore_frame=*/true);
-
-not_null<std::unique_ptr<Ephemeris<Barycentric>>> const MetricTest::ephemeris_(
-    solar_system_1950_.MakeEphemeris(
-        /*accuracy_parameters=*/{/*fitting_tolerance=*/5 * Milli(Metre),
-                                 /*geopotential_tolerance=*/0x1p-24},
-        Ephemeris<Barycentric>::FixedStepParameters(
-            SymmetricLinearMultistepIntegrator<
-                QuinlanTremaine1990Order12,
-                Ephemeris<Barycentric>::NewtonianMotionEquation>(),
-            /*step=*/10 * Minute)));
-
-not_null<RotatingBody<Barycentric> const*> const MetricTest::earth_body_(
-    solar_system_1950_.rotating_body(*ephemeris_, "Earth"));
-
-not_null<std::unique_ptr<Celestial>> const MetricTest::earth_celestial_ = []() {
-  auto celestial = std::make_unique<Celestial>(earth_body_);
-  celestial->set_trajectory(ephemeris_->trajectory(earth_body_));
-  return celestial;
-}();
+std::unique_ptr<SolarSystem<Barycentric>> MetricTest::solar_system_1950_;
+std::unique_ptr<Ephemeris<Barycentric>> MetricTest::ephemeris_;
+RotatingBody<Barycentric> const* MetricTest::earth_body_;
+std::unique_ptr<Celestial> MetricTest::earth_celestial_;
 
 TEST_P(MetricTest, Positive) {
   std::mt19937_64 random(42);
