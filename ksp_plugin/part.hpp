@@ -1,8 +1,6 @@
 #pragma once
 
 #include <functional>
-#include <list>
-#include <map>
 #include <memory>
 #include <string>
 
@@ -14,7 +12,7 @@
 #include "geometry/space.hpp"
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/part_subsets.hpp"  // 🧙 For Subset<Part>.
+#include "ksp_plugin/part_subsets.hpp"  // 🧙 For PartSubset.
 #include "ksp_plugin/pile_up.hpp"
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/discrete_trajectory.hpp"
@@ -248,19 +246,4 @@ using internal::MakeWaterSphereInertiaTensor;
 
 }  // namespace _part
 }  // namespace ksp_plugin
-
-namespace base {
-namespace _disjoint_sets {
-namespace internal {
-
-using namespace principia::ksp_plugin::_part;
-
-template<>
-inline not_null<Subset<Part>::Node*> Subset<Part>::Node::Get(Part& element) {
-  return element.subset_node_.get();
-}
-
-}  // namespace internal
-}  // namespace _disjoint_sets
-}  // namespace base
 }  // namespace principia

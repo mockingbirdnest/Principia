@@ -98,10 +98,9 @@ class Properties final {
 
 using PartSubset = Subset<Part, Properties>;
 
-}  // export
 }  // namespace internal
 
-export using internal::PartSubset;
+using internal::PartSubset;
 
 }  // namespace _disjoint_sets
 }  // namespace base
