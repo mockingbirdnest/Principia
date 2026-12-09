@@ -435,7 +435,7 @@ Part::Part(PartId const part_id,
       rigid_motion_(std::move(rigid_motion)),
       history_(trajectory_.segments().begin()),
       psychohistory_(trajectory_.segments().end()),
-      subset_node_(make_not_null_unique<Subset<Part>::Node>()),
+      subset_node_(make_not_null_unique<PartSubset::Node>()),
       deletion_callback_(std::move(deletion_callback)) {}
 
 RigidMotion<RigidPart, EccentricPart> Part::MakeRigidToEccentricMotion(
