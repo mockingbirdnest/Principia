@@ -10,7 +10,6 @@ import "gtest/gtest.h";
 
 import principia.base.not_null;
 import principia.base.serialization;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
@@ -21,7 +20,7 @@ import principia.geometry.sign;
 import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
-import principia.integrators.embedded_explicit_runge_kutta_integrator;
+import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.integrators.integrators;
 import principia.ksp_plugin.frames;
@@ -62,7 +61,7 @@ import principia.testing_utilities.vanishes_before;
                                 _MSC_FULL_VER == 194'435'224)
 
 #if PRINCIPIA_COMPILER_MSVC_HANDLES_SOLAR_SYSTEM_FACTORY
-import "testing_utilities/solar_system_factory.hpp";
+import principia.testing_utilities.solar_system_factory;
 #endif
 
 namespace principia {

@@ -65,12 +65,6 @@
     <ClCompile Include="..\ksp_plugin\part.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\part_subsets.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\identification.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\ksp_plugin\celestial.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -109,9 +103,6 @@
     </ClCompile>
     <ClCompile Include="planetarium_test.cpp">
       <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\planetarium.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="interface_planetarium_test.cpp">
       <Filter>Test Files</Filter>
@@ -174,6 +165,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\ksp_plugin\interface_celestial.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ksp_plugin\part_containers.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ksp_plugin\vessel_containers.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

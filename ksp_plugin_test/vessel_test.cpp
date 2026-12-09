@@ -8,6 +8,7 @@ import "absl/log/log.h";
 import "absl/status/status.h";
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "testing_utilities/discrete_trajectory_actions.hpp";
 import "testing_utilities/matchers.hpp";
 
 import principia.astronomy.time_scales;

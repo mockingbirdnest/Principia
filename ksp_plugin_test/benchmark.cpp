@@ -1,15 +1,13 @@
-module principia.ksp_plugin_test.benchmark;
-
 import std;
 
 import "benchmark/benchmark.h";
 import "gtest/gtest.h";
+import "ksp_plugin/interface.hpp";
 import "serialization/ksp_plugin.pb.h";
 
 import principia.base.pull_serializer;
 import principia.base.serialization;
 import principia.ksp_plugin.identification;
-import principia.ksp_plugin.interface;  // 🧙 For interfacing functions.
 import principia.ksp_plugin.iterators;
 import principia.ksp_plugin.pile_up;
 import principia.ksp_plugin.plugin;

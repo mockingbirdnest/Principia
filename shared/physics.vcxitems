@@ -34,6 +34,9 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\kepler_orbit.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\lagrange_equipotentials.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\mechanical_system.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\mock_continuous_trajectory.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\mock_ephemeris.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\mock_rigid_reference_frame.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\reference_frame.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\reference_frame_key.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\rigid_motion.ixx" />

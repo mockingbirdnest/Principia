@@ -11,6 +11,7 @@ import "absl/time/time.h";
 import "base/macros.hpp";  // 🧙 For OS_LINUX.
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "ksp_plugin/interface.hpp";  // 🧙 For interface functions.
 import "serialization/physics.pb.h";
 
 import principia.astronomy.date_time;
@@ -18,14 +19,17 @@ import principia.astronomy.mercury_orbiter;
 import principia.astronomy.time_scales;
 import principia.base.not_null;
 import principia.base.serialization;
+import principia.geometry.instant;
+import principia.geometry.space;
 import principia.ksp_plugin.celestial;
 import principia.ksp_plugin.flight_plan;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
-import principia.ksp_plugin.interface;  // 🧙 For interface functions.
 import principia.ksp_plugin.plugin;
+import principia.ksp_plugin.vessel;
 import principia.ksp_plugin_test.plugin_io;
 import principia.physics.apsides;
+import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
 import principia.quantities.named_quantities;
@@ -55,13 +59,17 @@ using namespace principia::astronomy::_mercury_orbiter;
 using namespace principia::astronomy::_time_scales;
 using namespace principia::base::_not_null;
 using namespace principia::base::_serialization;
+using namespace principia::geometry::_instant;
+using namespace principia::geometry::_space;
 using namespace principia::ksp_plugin::_celestial;
 using namespace principia::ksp_plugin::_flight_plan;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_plugin;
+using namespace principia::ksp_plugin::_vessel;
 using namespace principia::ksp_plugin_test::_plugin_io;
 using namespace principia::physics::_apsides;
+using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_discrete_trajectory_view;
 using namespace principia::quantities::_named_quantities;

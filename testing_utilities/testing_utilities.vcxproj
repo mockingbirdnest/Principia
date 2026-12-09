@@ -22,6 +22,7 @@
     <ClCompile Include="componentwise.ixx" />
     <ClInclude Include="componentwise_body.hpp" />
     <ClCompile Include="discrete_trajectory_factories.ixx" />
+    <ClInclude Include="discrete_trajectory_actions.hpp" />
     <ClInclude Include="discrete_trajectory_factories_body.hpp" />
     <ClInclude Include="golden_graphs.hpp" />
     <ClInclude Include="golden_graphs_body.hpp" />

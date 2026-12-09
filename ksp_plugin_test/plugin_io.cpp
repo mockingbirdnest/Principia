@@ -4,11 +4,11 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "ksp_plugin/interface.hpp";  // 🧙 For interface functions.
 
 import principia.base.file;
 import principia.base.pull_serializer;
 import principia.base.push_deserializer;
-import principia.ksp_plugin.interface;  // 🧙 For interface functions.
 import principia.ksp_plugin.plugin_reader;
 import principia.testing_utilities.serialization;
 

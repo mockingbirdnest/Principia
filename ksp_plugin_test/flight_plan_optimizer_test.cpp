@@ -12,7 +12,6 @@ import "testing_utilities/matchers.hpp";
 import principia.astronomy.date_time;
 import principia.astronomy.time_scales;
 import principia.base.not_null;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.geometry.barycentre_calculator;
 import principia.geometry.grassmann;
 import principia.geometry.instant;

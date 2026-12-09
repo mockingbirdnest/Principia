@@ -11,6 +11,13 @@
     <Import Project="..\shared\journal.vcxitems" Label="Shared" />
     <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
     <Import Project="..\shared\version.generated.vcxitems" Label="Shared" />
+    <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\ksp_plugin.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+    <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -24,7 +31,6 @@
     <ClCompile Include="..\ksp_plugin\flight_plan_optimization_driver.cpp" />
     <ClCompile Include="..\ksp_plugin\flight_plan_optimizer.cpp" />
     <ClCompile Include="..\ksp_plugin\geometric_potential_plotter.cpp" />
-    <ClCompile Include="..\ksp_plugin\identification.cpp" />
     <ClCompile Include="..\ksp_plugin\integrators.cpp" />
     <ClCompile Include="..\ksp_plugin\interface.cpp" />
     <ClCompile Include="..\ksp_plugin\interface_celestial.cpp" />
@@ -39,13 +45,14 @@
     <ClCompile Include="..\ksp_plugin\interface_vessel.cpp" />
     <ClCompile Include="..\ksp_plugin\orbit_analyser.cpp" />
     <ClCompile Include="..\ksp_plugin\part.cpp" />
-    <ClCompile Include="..\ksp_plugin\part_subsets.cpp" />
+    <ClCompile Include="..\ksp_plugin\part_containers.cpp" />
     <ClCompile Include="..\ksp_plugin\pile_up.cpp" />
     <ClCompile Include="..\ksp_plugin\planetarium.cpp" />
     <ClCompile Include="..\ksp_plugin\plugin.cpp" />
     <ClCompile Include="..\ksp_plugin\plugin_reader.cpp" />
     <ClCompile Include="..\ksp_plugin\renderer.cpp" />
     <ClCompile Include="..\ksp_plugin\vessel.cpp" />
+    <ClCompile Include="..\ksp_plugin\vessel_containers.cpp" />
     <ClCompile Include="benchmark.cpp" />
     <ClCompile Include="celestial_test.cpp" />
     <ClCompile Include="equator_relevance_threshold_test.cpp" />

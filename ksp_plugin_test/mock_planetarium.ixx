@@ -2,10 +2,16 @@ export module principia.ksp_plugin_test.mock_planetarium;
 
 import "gmock/gmock.h";
 
+import principia.base.not_null;
+import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
 import principia.geometry.orthogonal_map;
+import principia.geometry.perspective;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.planetarium;  // 🧙 For Planetarium.
+import principia.physics.ephemeris;
 import principia.quantities.si;
 import principia.testing_utilities.make_not_null;
 
@@ -14,10 +20,15 @@ namespace ksp_plugin {
 namespace _planetarium {
 namespace internal {
 
+using namespace principia::base::_not_null;
+using namespace principia::geometry::_instant;
 using namespace principia::geometry::_orthogonal_map;
+using namespace principia::geometry::_perspective;
 using namespace principia::geometry::_signature;
 using namespace principia::geometry::_space;
 using namespace principia::geometry::_space_transformations;
+using namespace principia::ksp_plugin::_frames;
+using namespace principia::physics::_ephemeris;
 using namespace principia::quantities::_si;
 using namespace principia::testing_utilities::_make_not_null;
 
@@ -52,10 +63,10 @@ export using internal::MockPlanetarium;
 
 }  // namespace _planetarium
 
-namespace _mock_planetarium = _planetarium;
+export namespace _mock_planetarium = _planetarium;
 
 }  // namespace ksp_plugin
 
-namespace ksp_plugin_test = ksp_plugin;
+export namespace ksp_plugin_test = ksp_plugin;
 
 }  // namespace principia

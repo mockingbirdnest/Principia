@@ -15,7 +15,7 @@ import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.space;
-import principia.integrators.embedded_explicit_runge_kutta_integrator;
+import principia.integrators.integrators;
 import principia.integrators.integrators;
 import principia.integrators.explicit_runge_kutta_integrator;
 import principia.integrators.integrators;

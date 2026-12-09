@@ -7,6 +7,7 @@ import "absl/log/log.h";
 import "absl/status/status.h";
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "testing_utilities/discrete_trajectory_actions.hpp";
 import "testing_utilities/matchers.hpp";
 
 import principia.astronomy.epoch;
@@ -57,6 +58,7 @@ using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_integrators;
 using namespace principia::ksp_plugin::_part;
+using namespace principia::ksp_plugin::_part_containers;
 using namespace principia::ksp_plugin::_pile_up;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::physics::_degrees_of_freedom;

@@ -2,11 +2,11 @@ import std;
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "ksp_plugin/interface.hpp";
 
 import principia.base.not_null;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
-import principia.ksp_plugin.interface;
 import principia.ksp_plugin.plugin;
 import principia.ksp_plugin_test.mock_plugin;
 import principia.ksp_plugin_test.mock_renderer;

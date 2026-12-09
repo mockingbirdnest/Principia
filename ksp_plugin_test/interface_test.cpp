@@ -7,6 +7,7 @@ import "absl/log/log.h";
 import "gmock/gmock.h";
 import "google/protobuf/text_format.h";
 import "gtest/gtest.h";
+import "ksp_plugin/interface.hpp";
 import "testing_utilities/matchers.hpp";
 
 import principia.astronomy.time_scales;
@@ -19,7 +20,6 @@ import principia.geometry.space;
 import principia.journal.recorder;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
-import principia.ksp_plugin.interface;
 import principia.ksp_plugin.plugin;
 import principia.ksp_plugin_test.mock_plugin;
 import principia.ksp_plugin_test.mock_renderer;

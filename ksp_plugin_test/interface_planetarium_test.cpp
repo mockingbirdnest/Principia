@@ -2,6 +2,7 @@ import std;
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "ksp_plugin/interface.hpp";
 
 import principia.base.not_null;
 import principia.geometry.instant;
@@ -10,7 +11,6 @@ import principia.geometry.permutation;
 import principia.geometry.orthogonal_map;
 import principia.geometry.space_transformations;
 import principia.ksp_plugin.frames;
-import principia.ksp_plugin.interface;
 import principia.ksp_plugin.planetarium;
 import principia.ksp_plugin_test.mock_planetarium;
 import principia.ksp_plugin_test.mock_plugin;

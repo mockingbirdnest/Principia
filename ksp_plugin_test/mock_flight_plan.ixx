@@ -1,16 +1,32 @@
 export module principia.ksp_plugin_test.mock_flight_plan;
 
+import "absl/status/status.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
 import "gmock/gmock.h";
 
+import principia.geometry.instant;
+import principia.ksp_plugin.frames;
 import principia.ksp_plugin.flight_plan;  // 🧙 For FlightPlan.
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
 
 namespace principia {
 namespace ksp_plugin {
 namespace _flight_plan {
 namespace internal {
+
+using namespace principia::geometry::_instant;
+using namespace principia::ksp_plugin::_frames;
+using namespace principia::physics::_discrete_trajectory_segment_iterator;
+using namespace principia::physics::_ephemeris;
+
 export {
 
-class MockFlightPlan : public FlightPlan {
+class
+#if PRINCIPIA_COMPILER_MSVC && (_MSC_FULL_VER == 195'336'930)
+      __declspec(empty_bases)
+#endif
+      MockFlightPlan : public FlightPlan {
  public:
   MOCK_METHOD(Instant, initial_time, (), (const, override));
   MOCK_METHOD(Instant, desired_final_time, (), (const, override));
@@ -67,10 +83,10 @@ export using internal::MockFlightPlan;
 
 }  // namespace _flight_plan
 
-namespace _mock_flight_plan = _flight_plan;
+export namespace _mock_flight_plan = _flight_plan;
 
 }  // namespace ksp_plugin
 
-namespace ksp_plugin_test = ksp_plugin;
+export namespace ksp_plugin_test = ksp_plugin;
 
 }  // namespace principia

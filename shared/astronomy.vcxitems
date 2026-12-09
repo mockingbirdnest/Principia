@@ -15,6 +15,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\fortran_astrodynamics_toolkit.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\mercury_orbiter.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\orbital_elements.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\orbit_ground_track.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\astronomy\orbit_recurrence.ixx" />
