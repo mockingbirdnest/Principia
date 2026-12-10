@@ -48,5 +48,7 @@
   </ImportGroup>
   <ImportGroup Label="Shared">
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
   </ImportGroup>
 </Project>

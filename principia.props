@@ -58,7 +58,6 @@
                                           $(ProjectName) != journal">false</PrincipiaBenchmarkProject>
     <PrincipiaTestProject>true</PrincipiaTestProject>
     <PrincipiaTestProject Condition="$(ProjectName) == base or
-                                     $(ProjectName) == nanobenchmarks or
                                      $(ProjectName) == serialization">false</PrincipiaTestProject>
     <!--Predicates.-->
     <PrincipiaCompilerClangLLVM>false</PrincipiaCompilerClangLLVM>
