@@ -16,6 +16,7 @@
     <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
     <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
     <Import Project="..\shared\ksp_plugin.vcxitems" Label="Shared" />
+    <Import Project="..\shared\journal.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
     <ClCompile Include="error_analysis_test.cpp" />
