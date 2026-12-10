@@ -12,7 +12,6 @@
 
 #include "absl/container/btree_set.h"
 #include "base/algebra.hpp"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
 #include "base/not_null.hpp"
 #include "numerics/fixed_arrays.hpp"
 #include "quantities/concepts.hpp"

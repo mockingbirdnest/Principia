@@ -14,7 +14,6 @@
 #include <utility>
 
 #include "base/algebra.hpp"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
 #include "base/not_null.hpp"
 #include "base/traits.hpp"
 #include "geometry/hilbert.hpp"
