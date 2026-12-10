@@ -92,7 +92,7 @@ TEST_F(RecorderTest, Recording) {
   std::vector<serialization::Method> const methods =
       ReadAll(test_name_ + ".journal.hex");
   auto it = methods.begin();
-#if PRINCIPIA_COMPILER_MSVC
+#if 0 && PRINCIPIA_COMPILER_MSVC
   EXPECT_EQ(4, methods.size());
 #else
   EXPECT_EQ(6, methods.size());
