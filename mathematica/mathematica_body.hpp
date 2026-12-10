@@ -151,8 +151,8 @@ std::string ToMathematicaBody(
     PoissonSeries<V, ad, pd> const& series,
     OptionalExpressIn express_in) {
   std::vector<std::string> components = {
-      ToMathematicaBody(series.aperiodic_, express_in)};
-  for (auto const& [ω, polynomials] : series.periodic_) {
+      ToMathematicaBody(series.aperiodic(), express_in)};
+  for (auto const& [ω, polynomials] : series.periodic()) {
     std::string const polynomial_sin =
         ToMathematicaBody(polynomials.sin, express_in);
     std::string const polynomial_cos =
@@ -161,7 +161,7 @@ std::string ToMathematicaBody(
         RawApply("Times",
                  {ToMathematica(ω, express_in),
                   RawApply("Subtract",
-                           {"#", ToMathematica(series.origin_, express_in)})});
+                           {"#", ToMathematica(series.origin(), express_in)})});
     components.push_back(
         RawApply("Times", {polynomial_sin, RawApply("Sin", {angle})}));
     components.push_back(
@@ -176,15 +176,15 @@ std::string ToMathematicaBody(
     PiecewisePoissonSeries<V, ad, pd> const& series,
     OptionalExpressIn express_in) {
   std::vector<std::string> conditions_and_functions;
-  for (int i = 0; i < series.series_.size(); ++i) {
+  for (int i = 0; i < series.size(); ++i) {
     std::string const function =
-        ToMathematicaBody(series.series_[i], express_in);
+        ToMathematicaBody(series.series()[i], express_in);
     std::string const condition = RawApply(
         "Between",
         {"#",
          RawApply("List",
-                  {ToMathematica(series.bounds_[i], express_in),
-                   ToMathematica(series.bounds_[i + 1], express_in)})});
+                  {ToMathematica(series.bounds()[i], express_in),
+                   ToMathematica(series.bounds()[i + 1], express_in)})});
     conditions_and_functions.push_back(RawApply("List", {function, condition}));
   }
   return RawApply("Piecewise", {RawApply("List", conditions_and_functions)});
@@ -585,13 +585,14 @@ std::string ToMathematicaBody(
   coefficients.reserve(std::tuple_size_v<Coefficients>);
   TupleHelper<std::tuple_size_v<Coefficients>,
               Coefficients,
-              OptionalExpressIn>::ToMathematicaStrings(polynomial.coefficients_,
-                                                       coefficients,
-                                                       express_in);
+              OptionalExpressIn>::ToMathematicaStrings(
+                  polynomial.coefficients(),
+                  coefficients,
+                  express_in);
   std::string argument;
   if constexpr (is_instance_of_v<Point, A>) {
     argument = RawApply("Subtract",
-                        {"#", ToMathematica(polynomial.origin_, express_in)});
+                        {"#", ToMathematica(polynomial.origin(), express_in)});
   } else {
     argument = "#";
   }
@@ -632,7 +633,7 @@ std::string ToMathematicaBody(
       "Divide",
       {RawApply("Subtract", {"#", ToMathematica(midpoint, express_in)}),
        ToMathematica((b - a) / 2.0, express_in)});
-  auto const& coefficients = polynomial.coefficients_;
+  auto const& coefficients = polynomial.coefficients();
   std::vector<std::string> terms;
   terms.reserve(coefficients.size());
   for (int i = 0; i < coefficients.size(); ++i) {

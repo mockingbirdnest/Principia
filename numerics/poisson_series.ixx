@@ -4,7 +4,6 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
-import "base/macros.hpp";  // 🧙 For forward declarations.
 import "serialization/numerics.pb.h";
 
 import principia.base.algebra;
@@ -23,26 +22,6 @@ import principia.quantities.quantities;
 import principia.quantities.si;
 
 namespace principia {
-namespace numerics {
-FORWARD_DECLARE(
-    TEMPLATE(typename Value,
-             int aperiodic_degree, int periodic_degree) class,
-    PoissonSeries,
-    FROM(poisson_series));
-}  // namespace numerics
-
-namespace mathematica {
-FORWARD_DECLARE_FUNCTION(
-    TEMPLATE(typename Value,
-             int aperiodic_degree, int periodic_degree,
-             typename OptionalExpressIn) std::string,
-    ToMathematicaBody,
-    (numerics::_poisson_series::PoissonSeries<
-         Value, aperiodic_degree, periodic_degree> const& series,
-     OptionalExpressIn express_in),
-     FROM(mathematica));
-}  // namespace mathematica
-
 namespace numerics {
 namespace _poisson_series {
 namespace internal {
@@ -102,6 +81,8 @@ class PoissonSeries {
       PoissonSeries<Value, aperiodic_rdegree, periodic_rdegree> const& right);
 
   Instant const& origin() const;
+  AperiodicPolynomial const& aperiodic() const;
+  PolynomialsByAngularFrequency const& periodic() const;
   AngularFrequency max_ω() const;
 
   Value operator()(Instant const& t) const;
@@ -196,10 +177,6 @@ class PoissonSeries {
       PoissonSeries<double, aw, pw> const& weight,
       Instant const& t_min,
       Instant const& t_max);
-  template<typename V, int ad, int pd, typename O>
-  friend std::string mathematica::_mathematica::internal::ToMathematicaBody(
-      PoissonSeries<V, ad, pd> const& polynomial,
-      O express_in);
   template<typename V, int ad, int pd>
   friend class PoissonSeries;
 };

@@ -212,6 +212,14 @@ bool PolynomialInЧебышёвBasis<Value_, Argument_, degree_>::is_zero() cons
 
 template<additive_group Value_, affine Argument_, int degree_>
   requires homogeneous_vector_space<Value_, Difference<Argument_>>
+typename PolynomialInЧебышёвBasis<Value_, Argument_, degree_>::
+    Coefficients const&
+PolynomialInЧебышёвBasis<Value_, Argument_, degree_>::coefficients() const {
+  return coefficients_;
+}
+
+template<additive_group Value_, affine Argument_, int degree_>
+  requires homogeneous_vector_space<Value_, Difference<Argument_>>
 Argument_ const&
 PolynomialInЧебышёвBasis<Value_, Argument_, degree_>::lower_bound() const {
   return lower_bound_;

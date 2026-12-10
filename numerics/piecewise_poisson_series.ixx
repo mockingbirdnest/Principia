@@ -3,7 +3,6 @@ export module principia.numerics.piecewise_poisson_series;
 import std;
 
 import "absl/log/check.h";
-import "base/macros.hpp";  // 🧙 For forward declarations.
 import "serialization/numerics.pb.h";
 
 import principia.base.algebra;
@@ -19,27 +18,6 @@ import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 
 namespace principia {
-namespace numerics {
-FORWARD_DECLARE(
-    TEMPLATE(typename Value,
-             int aperiodic_degree, int periodic_degree) class,
-    PiecewisePoissonSeries,
-    FROM(piecewise_poisson_series));
-}  // namespace numerics
-
-namespace mathematica {
-FORWARD_DECLARE_FUNCTION(
-    TEMPLATE(typename Value,
-             int aperiodic_degree, int periodic_degree,
-             typename OptionalExpressIn) std::string,
-    ToMathematicaBody,
-    (numerics::_piecewise_poisson_series::PiecewisePoissonSeries<
-         Value,
-         aperiodic_degree, periodic_degree> const& series,
-     OptionalExpressIn express_in),
-     FROM(mathematica));
-}  // namespace mathematica
-
 namespace numerics {
 namespace _piecewise_poisson_series {
 namespace internal {
@@ -94,6 +72,10 @@ class PiecewisePoissonSeries {
   Instant t_min() const;
   Instant t_max() const;
   AngularFrequency max_ω() const;
+
+  std::int64_t size() const;
+  std::vector<Instant> const& bounds() const;
+  std::vector<Series> const& series() const;
 
   // t must be in the interval [t_min, t_max].
   Value operator()(Instant const& t) const;
@@ -204,10 +186,6 @@ class PiecewisePoissonSeries {
                       Instant const& t_min,
                       Instant const& t_max,
                       std::optional<int> max_points);
-  template<typename V, int ad, int pd, typename O>
-  friend std::string mathematica::_mathematica::internal::ToMathematicaBody(
-      PiecewisePoissonSeries<V, ad, pd> const& polynomial,
-      O express_in);
 };
 
 // Some of the vector space operations for piecewise Poisson series.  Note that

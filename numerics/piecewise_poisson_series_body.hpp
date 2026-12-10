@@ -104,6 +104,29 @@ max_ω() const {
   return max_ω;
 }
 
+template<typename Value, int aperiodic_degree_, int periodic_degree_>
+std::int64_t
+PiecewisePoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+size() const {
+  return series_.size();
+}
+
+template<typename Value, int aperiodic_degree_, int periodic_degree_>
+std::vector<Instant> const&
+PiecewisePoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+bounds() const {
+  return bounds_;
+}
+
+template<typename Value, int aperiodic_degree_, int periodic_degree_>
+std::vector<typename PiecewisePoissonSeries<Value,
+                                            aperiodic_degree_,
+                                            periodic_degree_>::Series> const&
+PiecewisePoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+series() const {
+  return series_;
+}
+
 template<typename Value,
          int aperiodic_degree_, int periodic_degree_>
 Value
