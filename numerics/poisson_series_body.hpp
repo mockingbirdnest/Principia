@@ -259,6 +259,22 @@ origin() const {
 
 template<typename Value,
          int aperiodic_degree_, int periodic_degree_>
+typename PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+AperiodicPolynomial const&
+PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::aperiodic() const {
+  return aperiodic_;
+}
+
+template<typename Value,
+         int aperiodic_degree_, int periodic_degree_>
+typename PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+PolynomialsByAngularFrequency const&
+PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::periodic() const {
+  return periodic_;
+}
+
+template<typename Value,
+         int aperiodic_degree_, int periodic_degree_>
 AngularFrequency
 PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
 max_ω() const {
