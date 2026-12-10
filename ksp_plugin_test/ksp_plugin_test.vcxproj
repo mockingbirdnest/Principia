@@ -46,6 +46,7 @@
     <ClCompile Include="..\ksp_plugin\orbit_analyser.cpp" />
     <ClCompile Include="..\ksp_plugin\part.cpp" />
     <ClCompile Include="..\ksp_plugin\part_containers.cpp" />
+    <ClCompile Include="..\ksp_plugin\part_subset.cpp" />
     <ClCompile Include="..\ksp_plugin\pile_up.cpp" />
     <ClCompile Include="..\ksp_plugin\planetarium.cpp" />
     <ClCompile Include="..\ksp_plugin\plugin.cpp" />

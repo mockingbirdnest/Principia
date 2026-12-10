@@ -1,9 +1,11 @@
-module principia.ksp_plugin.pile_up;
+module principia.ksp_plugin.pile_up:part.cpp;
 
 import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+
+import :part;
 
 import principia.base.array;
 import principia.base.hexadecimal;

@@ -33,6 +33,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\orbit_analyser.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part_containers.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part_subset.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\pile_up.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\pile_up_primary_interface.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\planetarium.ixx" />

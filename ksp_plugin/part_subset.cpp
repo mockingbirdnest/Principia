@@ -1,8 +1,11 @@
-module principia.ksp_plugin.pile_up;
+module principia.ksp_plugin.pile_up:part_subset.cpp;
 
 import std;
 
 import "absl/log/check.h";
+
+import :part;
+import :part_subset;
 
 namespace principia {
 namespace base {

@@ -1,10 +1,13 @@
-module principia.ksp_plugin.pile_up;
+module principia.ksp_plugin.pile_up:pile_up.cpp;
 
 import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
 import "absl/synchronization/mutex.h";
+
+import :part;
+import :pile_up;
 
 import principia.base.map_util;
 import principia.geometry.identity;
