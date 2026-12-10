@@ -11,7 +11,6 @@ import principia.astronomy.stabilize_ksp;
 import principia.base.bundle;
 import principia.base.file;
 import principia.base.not_null;
-import principia.base.status_utilities;  // 🧙 For CHECK_OK.
 import principia.geometry.barycentre_calculator;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
