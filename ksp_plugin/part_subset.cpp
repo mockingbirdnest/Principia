@@ -1,3 +1,9 @@
+module principia.ksp_plugin.pile_up;
+
+import std;
+
+import "absl/log/check.h";
+
 namespace principia {
 namespace base {
 namespace _disjoint_sets {

@@ -1,3 +1,17 @@
+export module principia.ksp_plugin.pile_up:part_subset;
+
+import std;
+
+import "base/macros.hpp";  // 🧙 For forward declations.
+
+import :pile_up;
+
+import principia.base.disjoint_sets;
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.ksp_plugin.frames;
+import principia.physics.ephemeris;
+
 // This ksp_plugin file is in namespace `base` to specialize templates declared
 // therein.
 namespace principia {
@@ -28,7 +42,7 @@ export {
 class Properties final {
   using PileUps = std::list<PileUp*>;
 
-  public:
+ public:
   // `*part` must outlive the constructed object.
   explicit Properties(not_null<Part*> part);
 
@@ -63,7 +77,7 @@ class Properties final {
                     fixed_step_parameters,
                 not_null<Ephemeris<Barycentric>*> ephemeris);
 
-  private:
+ private:
   // Whether `left` and `right` are both subsets of the same existing
   // `PileUp`. Implies `left.SubsetOfExistingPileUp()` and
   // `right.SubsetOfExistingPileUp()`.

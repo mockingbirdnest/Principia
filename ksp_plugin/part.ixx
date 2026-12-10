@@ -6,6 +6,7 @@ import "absl/log/check.h";
 import "base/macros.hpp";  // 🧙 For forward declations.
 import "serialization/ksp_plugin.pb.h";
 
+import :part_subset;
 import :pile_up;
 
 import principia.base.algebra;
@@ -24,13 +25,6 @@ import principia.physics.rigid_motion;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
-
-// NOTE(phl): I tried to make `part_subsets` a separate partition, but I failed
-// miserably because it refused to match the implementation of the specialized
-// methods (see `part_subsets_body.hpp`) with the specialization of
-// `Properties`.  I have no idea if it's a compiler bug or if I just don't
-// understand modules well enough.  Revisit this.
-#include "ksp_plugin/part_subsets.hpp"
 
 namespace principia {
 namespace ksp_plugin {
@@ -259,5 +253,3 @@ export using internal::MakeWaterSphereInertiaTensor;
 }  // namespace _part
 }  // namespace ksp_plugin
 }  // namespace principia
-
-#include "ksp_plugin/part_subsets_body.hpp"

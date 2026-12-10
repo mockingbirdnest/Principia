@@ -104,6 +104,12 @@
     <ClCompile Include="vessel_primary_interface.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
+    <ClCompile Include="part_subset.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="part_subset.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="interface.cpp">
@@ -197,12 +203,6 @@
   <ItemGroup>
     <ClInclude Include="interface.hpp">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="part_subsets.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="part_subsets_body.hpp">
-      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
