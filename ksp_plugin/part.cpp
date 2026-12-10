@@ -231,6 +231,10 @@ void Part::reset_containing_pile_up() {
   containing_pile_up_.reset();
 }
 
+not_null<PartSubset::Node*> Part::subset_node() const {
+  return subset_node_.get();
+}
+
 void Part::WriteToMessage(not_null<serialization::Part*> const message,
                           PileUp::SerializationIndexForPileUp const&
                               serialization_index_for_pile_up) const {
@@ -425,7 +429,7 @@ Part::Part(PartId const part_id,
       rigid_motion_(std::move(rigid_motion)),
       history_(trajectory_.segments().begin()),
       psychohistory_(trajectory_.segments().end()),
-      subset_node_(make_not_null_unique<Subset<Part>::Node>()),
+      subset_node_(make_not_null_unique<PartSubset::Node>()),
       deletion_callback_(std::move(deletion_callback)) {}
 
 RigidMotion<RigidPart, EccentricPart> Part::MakeRigidToEccentricMotion(
