@@ -14,10 +14,15 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\celestial.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\celestial.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\equator_relevance_threshold.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\equator_relevance_threshold.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\flight_plan.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\flight_plan.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\flight_plan_optimization_driver.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\flight_plan_optimization_driver.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\flight_plan_optimizer.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\flight_plan_optimizer.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\frames.ixx">
       <AssemblerListingLocation>$(IntDir)ksp_plugin\</AssemblerListingLocation>
@@ -25,22 +30,46 @@
       <ModuleDependenciesFile>$(IntDir)ksp_plugin\</ModuleDependenciesFile>
       <ObjectFileName>$(IntDir)ksp_plugin\</ObjectFileName>
     </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\geometric_potential_plotter.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\geometric_potential_plotter.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\identification.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\integrators.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\integrators.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_celestial.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_collision.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_flight_plan.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_future.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_iterator.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_monitor.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_part.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_planetarium.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_renderer.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\interface_vessel.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\iterators.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\manœuvre.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\orbit_analyser.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\orbit_analyser.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part_containers.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part_containers.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part_subset.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\part_subset.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\pile_up.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\pile_up.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\pile_up_primary_interface.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\planetarium.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\planetarium.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\plugin.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\plugin.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\plugin_reader.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\plugin_reader.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\renderer.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\renderer.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\vessel.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\vessel.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\vessel_containers.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\vessel_containers.ixx" />
     <ClCompile Include="$(MSBuildThisFileDirectory)..\ksp_plugin\vessel_primary_interface.ixx" />
   </ItemGroup>

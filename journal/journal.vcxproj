@@ -9,6 +9,14 @@
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
     <Import Project="..\shared\version.generated.vcxitems" Label="Shared" />
     <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
+    <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\ksp_plugin.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+    <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
     <ClCompile Include="concepts.ixx" />

@@ -96,7 +96,7 @@ class Properties final {
 
   // Whether `Collect` has been called.
   bool collected_ = false;
-  // if `SubsetOfExistingPileUp()`, `missing_` is the number of parts in that
+  // If `SubsetOfExistingPileUp()`, `missing_` is the number of parts in that
   // `PileUp` that are not in this subset.
   int missing_;
   // The list of parts in this subset.
