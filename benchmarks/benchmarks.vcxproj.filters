@@ -35,9 +35,6 @@
     <ClCompile Include="newhall_benchmark.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\planetarium.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="planetarium_benchmark.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
