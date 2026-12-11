@@ -1,8 +1,4 @@
-#pragma once
-
-#include "numerics/finite_difference.hpp"
-
-#include "numerics/finite_difference_coefficients.mathematica.h"
+// Body of link:numerics/finite_difference.ixx
 
 namespace principia {
 namespace numerics {

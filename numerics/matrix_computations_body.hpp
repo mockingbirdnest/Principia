@@ -1,23 +1,4 @@
-#pragma once
-
-#include "numerics/matrix_computations.hpp"
-
-#include <algorithm>
-#include <limits>
-#include <utility>
-
-#include "absl/container/btree_set.h"
-#include "base/algebra.hpp"
-#include "base/multiprecision.hpp"
-#include "base/tags.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/matrix_views.hpp"
-#include "numerics/root_finders.hpp"
-#include "numerics/transposed_view.hpp"
-#include "numerics/unbounded_arrays.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/matrix_computations.ixx
 
 namespace principia {
 namespace numerics {

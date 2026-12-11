@@ -1,29 +1,31 @@
-#include "physics/rigid_reference_frame.hpp"
+// Test for link:physics/rigid_reference_frame.ixx
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/mock_rigid_reference_frame.hpp"
-#include "physics/reference_frame.hpp"
-#include "physics/rigid_motion.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.mock_rigid_reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.rigid_motion;
+import principia.physics.reference_frame;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace physics {

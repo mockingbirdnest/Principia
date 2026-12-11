@@ -1,18 +1,4 @@
-#pragma once
-
-#include "numerics/quadrature.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <vector>
-
-#include "base/bits.hpp"
-#include "geometry/hilbert.hpp"
-#include "numerics/fast_fourier_transform.hpp"
-#include "numerics/gauss_legendre_weights.mathematica.h"
-#include "numerics/legendre_roots.mathematica.h"
-#include "numerics/чебышёв_lobatto.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/quadrature.ixx
 
 namespace principia {
 namespace numerics {

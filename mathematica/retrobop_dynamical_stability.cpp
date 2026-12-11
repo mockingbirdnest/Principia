@@ -1,47 +1,40 @@
-#include "mathematica/retrobop_dynamical_stability.hpp"
+module principia.mathematica.retrobop_dynamical_stability;
 
-#include <algorithm>
-#include <array>
-#include <list>
-#include <map>
-#include <memory>
-#include <random>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/container/flat_hash_map.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "astronomy/stabilize_ksp.hpp"
-#include "base/bundle.hpp"
-#include "base/file.hpp"
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/space.hpp"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "mathematica/mathematica.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/hierarchical_system.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/numerics.hpp"
+import "absl/container/flat_hash_map.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+
+import principia.astronomy.stabilize_ksp;
+import principia.base.bundle;
+import principia.base.file;
+import principia.base.not_null;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.geometry.space;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.integrators;
+import principia.ksp_plugin.frames;
+import principia.mathematica.mathematica;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.hierarchical_system;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.numerics;
 
 namespace principia {
 namespace mathematica {

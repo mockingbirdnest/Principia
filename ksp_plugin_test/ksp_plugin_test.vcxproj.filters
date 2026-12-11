@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -65,12 +65,6 @@
     <ClCompile Include="..\ksp_plugin\part.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\part_subsets.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\identification.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\ksp_plugin\celestial.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -109,9 +103,6 @@
     </ClCompile>
     <ClCompile Include="planetarium_test.cpp">
       <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\planetarium.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="interface_planetarium_test.cpp">
       <Filter>Test Files</Filter>
@@ -176,37 +167,49 @@
     <ClCompile Include="..\ksp_plugin\interface_celestial.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\ksp_plugin\part_containers.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ksp_plugin\vessel_containers.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ksp_plugin\planetarium.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ksp_plugin\part_subset.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_plugin.hpp">
+    <ClCompile Include="mock_plugin.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_flight_plan.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_flight_plan.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_manœuvre.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_manœuvre.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_renderer.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_renderer.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_celestial.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_celestial.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_planetarium.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_planetarium.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="fake_plugin.hpp">
+    </ClCompile>
+    <ClCompile Include="fake_plugin.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="plugin_io.hpp">
+    </ClCompile>
+    <ClCompile Include="plugin_io.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_vessel.hpp">
+    <ClCompile Include="mock_vessel.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="simple_plugin.proto.bin">

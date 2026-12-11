@@ -1,27 +1,20 @@
-#include <cstddef>
-#include <cstdio>
-#include <filesystem>
-#include <map>
-#include <optional>
-#include <print>
-#include <string>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "base/not_null.hpp"
-#include "gtest/gtest.h"
-#include "integrators/integrators.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "mathematica/integrator_plots.hpp"
-#include "mathematica/local_error_analysis.hpp"
-#include "mathematica/retrobop_dynamical_stability.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/parser.hpp"
-#include "quantities/quantities.hpp"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "gtest/gtest.h";
+
+import principia.base.not_null;
+import principia.integrators.integrators;
+import principia.ksp_plugin.frames;
+import principia.mathematica.integrator_plots;
+import principia.mathematica.local_error_analysis;
+import principia.mathematica.retrobop_dynamical_stability;
+import principia.physics.ephemeris;
+import principia.physics.solar_system;
+import principia.quantities.parser;
+import principia.quantities.quantities;
 
 namespace principia {
 namespace mathematica {

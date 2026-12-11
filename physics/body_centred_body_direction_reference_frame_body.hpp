@@ -1,17 +1,4 @@
-#pragma once
-
-#include "physics/body_centred_body_direction_reference_frame.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <utility>
-
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/space_transformations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/body_centred_body_direction_reference_frame.ixx
 
 namespace principia {
 namespace physics {

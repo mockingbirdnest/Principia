@@ -1,17 +1,4 @@
-#pragma once
-
-#include "testing_utilities/serialization.hpp"
-
-#include <cstdint>
-#include <fstream>
-#include <iomanip>
-#include <string>
-#include <vector>
-
-#include "base/base32768.hpp"
-#include "google/protobuf/io/zero_copy_stream_impl.h"
-#include "google/protobuf/text_format.h"
-#include "serialization/testing_utilities.pb.h"
+// Body of link:testing_utilities/serialization.ixx
 
 namespace principia {
 namespace testing_utilities {

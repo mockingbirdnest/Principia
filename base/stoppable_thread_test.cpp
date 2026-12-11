@@ -1,10 +1,9 @@
-#include "base/stoppable_thread.hpp"
+// Test for link:base/stoppable_thread.ixx
 
-#include <chrono>
-#include <iostream>
-#include <thread>
+import std;
 
-#include "gtest/gtest.h"
+import "base/stoppable_thread.hpp";
+import "gtest/gtest.h";
 
 namespace principia {
 namespace base {

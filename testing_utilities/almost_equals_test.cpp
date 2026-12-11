@@ -1,24 +1,26 @@
-#include "testing_utilities/almost_equals.hpp"
+// Test for link:testing_utilities/almost_equals.ixx
 
-#include <sstream>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/rotation.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/unbounded_arrays.hpp"
-#include "quantities/bipm.hpp"
-#include "quantities/cgs.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For e.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "quantities/uk.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.quaternion;
+import principia.geometry.r3_element;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.orthogonal_map;
+import principia.numerics.fixed_arrays;
+import principia.numerics.unbounded_arrays;
+import principia.quantities.bipm;
+import principia.quantities.cgs;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For e.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.quantities.uk;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace testing_utilities {

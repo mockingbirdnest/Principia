@@ -1,24 +1,26 @@
-#include "ksp_plugin/part.hpp"
+module principia.ksp_plugin.pile_up:part.cpp;
 
-#include <algorithm>
-#include <cstdint>
-#include <functional>
-#include <iterator>
-#include <memory>
-#include <ostream>
-#include <string>
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/array.hpp"
-#include "base/hexadecimal.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/space_transformations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import :part;
+
+import principia.base.array;
+import principia.base.hexadecimal;
+import principia.geometry.orthogonal_map;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.identification;
+import principia.numerics.elementary_functions;
+import principia.physics.rigid_motion;
+import principia.physics.tensors;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace ksp_plugin {
@@ -29,8 +31,14 @@ using namespace principia::base::_array;
 using namespace principia::base::_hexadecimal;
 using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_r3x3_matrix;
+using namespace principia::geometry::_space;
 using namespace principia::geometry::_space_transformations;
+using namespace principia::ksp_plugin::_frames;
+using namespace principia::ksp_plugin::_identification;
 using namespace principia::numerics::_elementary_functions;
+using namespace principia::physics::_rigid_motion;
+using namespace principia::physics::_tensors;
+using namespace principia::quantities::_quantities;
 using namespace principia::quantities::_si;
 
 constexpr Mass untruthful_part_mass = 1 * Kilogram;
@@ -231,6 +239,10 @@ void Part::reset_containing_pile_up() {
   containing_pile_up_.reset();
 }
 
+not_null<PartSubset::Node*> Part::subset_node() const {
+  return subset_node_.get();
+}
+
 void Part::WriteToMessage(not_null<serialization::Part*> const message,
                           PileUp::SerializationIndexForPileUp const&
                               serialization_index_for_pile_up) const {
@@ -425,7 +437,7 @@ Part::Part(PartId const part_id,
       rigid_motion_(std::move(rigid_motion)),
       history_(trajectory_.segments().begin()),
       psychohistory_(trajectory_.segments().end()),
-      subset_node_(make_not_null_unique<Subset<Part>::Node>()),
+      subset_node_(make_not_null_unique<PartSubset::Node>()),
       deletion_callback_(std::move(deletion_callback)) {}
 
 RigidMotion<RigidPart, EccentricPart> Part::MakeRigidToEccentricMotion(

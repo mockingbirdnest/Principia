@@ -1,23 +1,4 @@
-#pragma once
-
-#include "nanobenchmarks/microarchitectures.hpp"
-
-#include <memory>
-#include <regex>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "absl/container/btree_map.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/cpuid.hpp"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_CLANG.
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "nanobenchmarks/dependencies.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "quantities/si.hpp"
+// Body of link:nanobenchmarks/microarchitectures.ixx
 
 namespace principia {
 namespace nanobenchmarks {
@@ -65,53 +46,73 @@ NANOBENCHMARK_EXTERN_ALTERNATE_NAME_FUNCTION(
     fill3_from_xmm0,
     "?fill3_from_xmm0@internal@_microarchitectures@nanobenchmarks@principia@@"
     "YQ?AV?$Multivector@V?$Quantity@U?$Dimensions@$00$0A@$0A@$0A@$0A@$0A@$0A@$"
-    "0A@@internal@_dimensions@quantities@principia@@@internal@_quantities@"
+    "0A@@$$_Aprincipia.quantities.dimensions@@internal@_dimensions@quantities@"
+    "principia@@@$$_Aprincipia.quantities.quantities@@internal@_quantities@"
     "quantities@principia@@U?$Frame@W4Frame_TestTag@serialization@principia@@$"
-    "0A@$00$00@2_frame@geometry@5@$00@1_grassmann@geometry@4@V?$Point@V?$"
-    "Quantity@U?$Dimensions@$0A@$0A@$00$0A@$0A@$0A@$0A@$0A@@internal@_"
-    "dimensions@quantities@principia@@@internal@_quantities@quantities@"
-    "principia@@@1_point@74@@Z");
+    "0A@$00$00@$$_Aprincipia.geometry.frame@@3_frame@geometry@6@$00@$$_"
+    "Aprincipia.geometry.grassmann@@1_grassmann@geometry@4@V?$Point@V?$"
+    "Quantity@U?$Dimensions@$0A@$0A@$00$0A@$0A@$0A@$0A@$0A@@$$_Aprincipia."
+    "quantities.dimensions@@internal@_dimensions@quantities@principia@@@$$_"
+    "Aprincipia.quantities.quantities@@internal@_quantities@quantities@"
+    "principia@@@$$_Aprincipia.geometry.point@@1_point@84@@Z::<!principia."
+    "nanobenchmarks.microarchitectures>");
 NANOBENCHMARK_EXTERN_ALTERNATE_NAME_FUNCTION(
     DisplacementInstantNanobenchmark,
     fill_from_ymm0,
     "?fill_from_ymm0@internal@_microarchitectures@nanobenchmarks@principia@@YQ?"
     "AV?$Multivector@V?$Quantity@U?$Dimensions@$00$0A@$0A@$0A@$0A@$0A@$0A@$0A@@"
-    "internal@_dimensions@quantities@principia@@@internal@_quantities@"
+    "$$_Aprincipia.quantities.dimensions@@internal@_dimensions@quantities@"
+    "principia@@@$$_Aprincipia.quantities.quantities@@internal@_quantities@"
     "quantities@principia@@U?$Frame@W4Frame_TestTag@serialization@principia@@$"
-    "0A@$00$00@2_frame@geometry@5@$00@1_grassmann@geometry@4@V?$Point@V?$"
-    "Quantity@U?$Dimensions@$0A@$0A@$00$0A@$0A@$0A@$0A@$0A@@internal@_"
-    "dimensions@quantities@principia@@@internal@_quantities@quantities@"
-    "principia@@@1_point@74@@Z");
+    "0A@$00$00@$$_Aprincipia.geometry.frame@@3_frame@geometry@6@$00@$$_"
+    "Aprincipia.geometry.grassmann@@1_grassmann@geometry@4@V?$Point@V?$"
+    "Quantity@U?$Dimensions@$0A@$0A@$00$0A@$0A@$0A@$0A@$0A@@$$_Aprincipia."
+    "quantities.dimensions@@internal@_dimensions@quantities@principia@@@$$_"
+    "Aprincipia.quantities.quantities@@internal@_quantities@quantities@"
+    "principia@@@$$_Aprincipia.geometry.point@@1_point@84@@Z::<!principia."
+    "nanobenchmarks.microarchitectures>");
 NANOBENCHMARK_EXTERN_ALTERNATE_NAME_FUNCTION(
     RelativeDegreesOfFreedomInstantNanobenchmark,
     fill6_from_xmm0,
     "?fill6_from_xmm0@internal@_microarchitectures@nanobenchmarks@principia@@"
     "YQ?AV?$DirectSum@V?$Multivector@V?$Quantity@U?$Dimensions@$00$0A@$0A@$0A@$"
-    "0A@$0A@$0A@$0A@@internal@_dimensions@quantities@principia@@@internal@_"
+    "0A@$0A@$0A@$0A@@$$_Aprincipia.quantities.dimensions@@internal@_dimensions@"
+    "quantities@principia@@@$$_Aprincipia.quantities.quantities@@internal@_"
     "quantities@quantities@principia@@U?$Frame@W4Frame_TestTag@serialization@"
-    "principia@@$0A@$00$00@2_frame@geometry@5@$00@internal@_grassmann@geometry@"
+    "principia@@$0A@$00$00@$$_Aprincipia.geometry.frame@@3_frame@geometry@6@$"
+    "00@$$_Aprincipia.geometry.grassmann@@internal@_grassmann@geometry@"
     "principia@@V?$Multivector@V?$Quantity@U?$Dimensions@$00$0A@$0?0$0A@$0A@$"
-    "0A@$0A@$0A@@internal@_dimensions@quantities@principia@@@internal@_"
+    "0A@$0A@$0A@@$$_Aprincipia.quantities.dimensions@@internal@_dimensions@"
+    "quantities@principia@@@$$_Aprincipia.quantities.quantities@@internal@_"
     "quantities@quantities@principia@@U?$Frame@W4Frame_TestTag@serialization@"
-    "principia@@$0A@$00$00@2_frame@geometry@5@$00@2345@@1_direct_sum@geometry@"
-    "4@V?$Point@V?$Quantity@U?$Dimensions@$0A@$0A@$00$0A@$0A@$0A@$0A@$0A@@"
-    "internal@_dimensions@quantities@principia@@@internal@_quantities@"
-    "quantities@principia@@@1_point@74@@Z");
+    "principia@@$0A@$00$00@$$_Aprincipia.geometry.frame@@3_frame@geometry@6@$"
+    "00@$$_A2@3456@@$$_Aprincipia.geometry.direct_sum@@1_direct_sum@geometry@4@"
+    "V?$Point@V?$Quantity@U?$Dimensions@$0A@$0A@$00$0A@$0A@$0A@$0A@$0A@@$$_"
+    "Aprincipia.quantities.dimensions@@internal@_dimensions@quantities@"
+    "principia@@@$$_Aprincipia.quantities.quantities@@internal@_quantities@"
+    "quantities@principia@@@$$_Aprincipia.geometry.point@@1_point@84@@Z::<!"
+    "principia.nanobenchmarks.microarchitectures>");
 NANOBENCHMARK_EXTERN_ALTERNATE_NAME_FUNCTION(
     RelativeDegreesOfFreedomInstantNanobenchmark,
     fill_from_ymm0_ymm1,
     "?fill_from_ymm0_ymm1@internal@_microarchitectures@nanobenchmarks@"
     "principia@@YQ?AV?$DirectSum@V?$Multivector@V?$Quantity@U?$Dimensions@$00$"
-    "0A@$0A@$0A@$0A@$0A@$0A@$0A@@internal@_dimensions@quantities@principia@@@"
+    "0A@$0A@$0A@$0A@$0A@$0A@$0A@@$$_Aprincipia.quantities.dimensions@@internal@"
+    "_dimensions@quantities@principia@@@$$_Aprincipia.quantities.quantities@@"
     "internal@_quantities@quantities@principia@@U?$Frame@W4Frame_TestTag@"
-    "serialization@principia@@$0A@$00$00@2_frame@geometry@5@$00@internal@_"
-    "grassmann@geometry@principia@@V?$Multivector@V?$Quantity@U?$Dimensions@$"
-    "00$0A@$0?0$0A@$0A@$0A@$0A@$0A@@internal@_dimensions@quantities@principia@@"
-    "@internal@_quantities@quantities@principia@@U?$Frame@W4Frame_TestTag@"
-    "serialization@principia@@$0A@$00$00@2_frame@geometry@5@$00@2345@@1_direct_"
+    "serialization@principia@@$0A@$00$00@$$_Aprincipia.geometry.frame@@3_frame@"
+    "geometry@6@$00@$$_Aprincipia.geometry.grassmann@@internal@_grassmann@"
+    "geometry@principia@@V?$Multivector@V?$Quantity@U?$Dimensions@$00$0A@$0?0$"
+    "0A@$0A@$0A@$0A@$0A@@$$_Aprincipia.quantities.dimensions@@internal@_"
+    "dimensions@quantities@principia@@@$$_Aprincipia.quantities.quantities@@"
+    "internal@_quantities@quantities@principia@@U?$Frame@W4Frame_TestTag@"
+    "serialization@principia@@$0A@$00$00@$$_Aprincipia.geometry.frame@@3_frame@"
+    "geometry@6@$00@$$_A2@3456@@$$_Aprincipia.geometry.direct_sum@@1_direct_"
     "sum@geometry@4@V?$Point@V?$Quantity@U?$Dimensions@$0A@$0A@$00$0A@$0A@$0A@$"
-    "0A@$0A@@internal@_dimensions@quantities@principia@@@internal@_quantities@"
-    "quantities@principia@@@1_point@74@@Z");
+    "0A@$0A@@$$_Aprincipia.quantities.dimensions@@internal@_dimensions@"
+    "quantities@principia@@@$$_Aprincipia.quantities.quantities@@internal@_"
+    "quantities@quantities@principia@@@$$_Aprincipia.geometry.point@@1_point@"
+    "84@@Z::<!principia.nanobenchmarks.microarchitectures>");
 
 #if PRINCIPIA_COMPILER_CLANG
 #if OS_MACOSX
@@ -228,6 +229,8 @@ std::regex const intel(R"(((6|7|9|10|11|12)th Gen Intel\(R\) Core\(TM\))"
 std::regex const zen3("AMD Ryzen Threadripper PRO 5.*");
 std::regex const rosetta2("VirtualApple .*");
 
+}  // namespace
+
 // Don't use `absl::flat_hash_map` below, for some reason it introduces noise in
 // the timings.
 template<typename Value, typename Argument>
@@ -307,8 +310,6 @@ MicroarchitectureDescription<RelativeDegreesOfFreedom<World>, Instant> const
                                               Instant>::BenchmarkedFunction,
                             int>{std::pair{&fill6_from_xmm0, 0},
                                  std::pair{&fill_from_ymm0_ymm1, 0}}}};
-
-}  // namespace
 
 template<typename Value, typename Argument>
 std::vector<NanobenchmarkAndCycles<Value, Argument>> const&

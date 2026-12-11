@@ -1,12 +1,4 @@
-#pragma once
-
-#include "numerics/piecewise_poisson_series.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <vector>
-
-#include "numerics/elementary_functions.hpp"
+// Body of link:numerics/piecewise_poisson_series.ixx
 
 namespace principia {
 namespace numerics {
@@ -110,6 +102,29 @@ max_ω() const {
     max_ω = std::max(max_ω, series_[i].max_ω());
   }
   return max_ω;
+}
+
+template<typename Value, int aperiodic_degree_, int periodic_degree_>
+std::int64_t
+PiecewisePoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+size() const {
+  return series_.size();
+}
+
+template<typename Value, int aperiodic_degree_, int periodic_degree_>
+std::vector<Instant> const&
+PiecewisePoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+bounds() const {
+  return bounds_;
+}
+
+template<typename Value, int aperiodic_degree_, int periodic_degree_>
+std::vector<typename PiecewisePoissonSeries<Value,
+                                            aperiodic_degree_,
+                                            periodic_degree_>::Series> const&
+PiecewisePoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+series() const {
+  return series_;
 }
 
 template<typename Value,

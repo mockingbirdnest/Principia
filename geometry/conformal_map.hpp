@@ -1,18 +1,3 @@
-#pragma once
-
-#include "base/algebra.hpp"
-#include "base/concepts.hpp"
-#include "base/mappable.hpp"
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/linear_map.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/signature.hpp"
-#include "geometry/space.hpp"
-#include "quantities/concepts.hpp"
-
 namespace principia {
 namespace geometry {
 
@@ -42,6 +27,8 @@ using namespace principia::geometry::_rotation;
 using namespace principia::geometry::_signature;
 using namespace principia::geometry::_space;
 using namespace principia::quantities::_concepts;
+
+export {
 
 // This is really a *linear* conformal map, but we don't call it
 // LinearConformalMap because that's a mouthful.
@@ -132,12 +119,15 @@ std::ostream& operator<<(
     std::ostream& out,
     ConformalMap<Scalar, FromFrame, ToFrame> const& conformal_map);
 
+}  // export
 }  // namespace internal
 
-using internal::ConformalMap;
+export using internal::ConformalMap;
 
 }  // namespace _conformal_map
 }  // namespace geometry
 }  // namespace principia
+
+#include "geometry/homothecy.hpp"
 
 #include "geometry/conformal_map_body.hpp"

@@ -1,19 +1,19 @@
-#include "physics/jacobi_coordinates.hpp"
+// Test for link:physics/jacobi_coordinates.ixx
 
-#include <algorithm>
-#include <iterator>
-#include <vector>
+import std;
 
-#include "geometry/frame.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.physics.degrees_of_freedom;
+import principia.physics.jacobi_coordinates;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace physics {

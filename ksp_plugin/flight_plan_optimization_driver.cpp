@@ -1,15 +1,12 @@
-#include "ksp_plugin/flight_plan_optimization_driver.hpp"
+module principia.ksp_plugin.flight_plan_optimization_driver;
 
-#include <memory>
-#include <optional>
-#include <thread>
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "absl/synchronization/mutex.h"
-#include "base/stoppable_thread.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "absl/synchronization/mutex.h";
+import "base/stoppable_thread.hpp";
 
 namespace principia {
 namespace ksp_plugin {

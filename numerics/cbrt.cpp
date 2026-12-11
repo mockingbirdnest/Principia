@@ -1,21 +1,14 @@
-#include "numerics/cbrt.hpp"
+module principia.numerics.cbrt;
 
-#include <immintrin.h>
+import std;
 
-#include <algorithm>
-#include <array>
-#include <cmath>
-#include <cstddef>
-#include <cstdint>
-#include <limits>
-#include <utility>
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "numerics/osaca.hpp";  // 🧙 For OSACA_*.
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fma.hpp"
-#include "numerics/osaca.hpp"  // 🧙 For OSACA_*.
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fma;
 
 namespace principia {
 namespace numerics {

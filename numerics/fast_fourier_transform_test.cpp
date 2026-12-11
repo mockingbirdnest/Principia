@@ -1,22 +1,23 @@
-#include "numerics/fast_fourier_transform.hpp"
+// Test for link:numerics/fast_fourier_transform.ixx
 
-#include <algorithm>
-#include <memory>
-#include <random>
-#include <vector>
+import std;
 
-#include "base/algebra.hpp"
-#include "geometry/complexification.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.base.algebra;
+import principia.geometry.complexification;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.fast_fourier_transform;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

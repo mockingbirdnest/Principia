@@ -1,9 +1,4 @@
-#pragma once
-
-#include "geometry/orthogonal_map.hpp"
-
-#include "geometry/rotation.hpp"
-#include "geometry/signature.hpp"
+// Body of link:geometry/orthogonal_map.ixx
 
 namespace principia {
 namespace geometry {

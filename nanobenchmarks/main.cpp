@@ -1,54 +1,23 @@
+import std;
 
-#include <algorithm>
-#include <cstdio>
-#include <format>
-#include <memory>
-#include <print>
-#include <ranges>
-#include <regex>
-#include <string>
-#include <vector>
+import "absl/container/flat_hash_map.h";
+import "absl/container/flat_hash_set.h";
+import "absl/flags/flag.h";
+import "absl/flags/parse.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.
 
-#include "absl/container/flat_hash_map.h"
-#include "absl/container/flat_hash_set.h"
-#include "absl/flags/flag.h"
-#include "absl/flags/parse.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/cpuid.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "mathematica/logger.hpp"
-#include "nanobenchmarks/dependencies.hpp"
-#include "nanobenchmarks/flag_parsing.hpp"  // 🧙 For std::vector-valued flags.
-#include "nanobenchmarks/latency_distribution_table.hpp"
-#include "nanobenchmarks/microarchitectures.hpp"
-#include "nanobenchmarks/nanobenchmark.hpp"
-#include "nanobenchmarks/performance_settings_controller.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "testing_utilities/statistics.hpp"
-
-ABSL_FLAG(std::size_t,
-          loop_iterations,
-          100,
-          "Number of iterations of the measured loop");
-ABSL_FLAG(std::size_t,
-          samples,
-          1'000'000,
-          "Number of measurements to perform for each benchmarked function");
-ABSL_FLAG(std::string,
-          benchmark_filter,
-          ".*",
-          "Regular expression matching the names of functions to benchmark");
-ABSL_FLAG(std::string,
-          log_to_mathematica,
-          "",
-          "File to which to log the measurements");
-ABSL_FLAG(double, input, 5, "Input for the benchmarked functions");
-ABSL_FLAG(std::vector<double>,
-          quantiles,
-          (std::vector<double>{0.001, 0.01, 0.05, 0.1, 0.25, 0.5}),
-          "Quantiles to report");
+import principia.base.cpuid;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.mathematica.logger;
+import principia.nanobenchmarks.dependencies;
+import principia.nanobenchmarks.latency_distribution_table;
+import principia.nanobenchmarks.microarchitectures;
+import principia.nanobenchmarks.performance_settings_controller;
+import principia.physics.degrees_of_freedom;
+import principia.testing_utilities.statistics;
 
 namespace principia {
 namespace nanobenchmarks {

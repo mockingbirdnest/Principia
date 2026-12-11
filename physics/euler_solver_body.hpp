@@ -1,19 +1,4 @@
-#pragma once
-
-#include "physics/euler_solver.hpp"
-
-#include <algorithm>
-
-#include "base/algebra.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/space_transformations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/elliptic_functions.hpp"
-#include "numerics/elliptic_integrals.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/euler_solver.ixx
 
 namespace principia {
 namespace physics {

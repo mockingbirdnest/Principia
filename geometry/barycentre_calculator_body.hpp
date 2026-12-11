@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/barycentre_calculator.hpp"
-
-#include <utility>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
+// Body of link:geometry/barycentre_calculator.ixx
 
 namespace principia {
 namespace geometry {

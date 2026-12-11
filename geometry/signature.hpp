@@ -1,13 +1,3 @@
-#pragma once
-
-#include "base/concepts.hpp"
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/linear_map.hpp"
-#include "geometry/sign.hpp"
-#include "quantities/concepts.hpp"
-#include "quantities/quantities.hpp"
-
 namespace principia {
 namespace geometry {
 
@@ -28,6 +18,8 @@ using namespace principia::geometry::_linear_map;
 using namespace principia::geometry::_sign;
 using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_quantities;
+
+export {
 
 struct DeduceSignPreservingOrientation final {};
 struct DeduceSignReversingOrientation final {};
@@ -126,11 +118,12 @@ template<typename FromFrame, typename ToFrame>
 std::ostream& operator<<(std::ostream& out,
                          Signature<FromFrame, ToFrame> const& signature);
 
+}  // export
 }  // namespace internal
 
-using internal::DeduceSignPreservingOrientation;
-using internal::DeduceSignReversingOrientation;
-using internal::Signature;
+export using internal::DeduceSignPreservingOrientation;
+export using internal::DeduceSignReversingOrientation;
+export using internal::Signature;
 
 }  // namespace _signature
 }  // namespace geometry

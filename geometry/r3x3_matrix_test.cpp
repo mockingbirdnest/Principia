@@ -1,12 +1,14 @@
-#include "geometry/r3x3_matrix.hpp"
+// Test for link:geometry/r3x3_matrix.ixx
 
-#include "geometry/r3_element.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.r3_element;
+import principia.geometry.r3x3_matrix;
+import principia.numerics.elementary_functions;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace geometry {

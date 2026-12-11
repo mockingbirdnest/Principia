@@ -1,10 +1,4 @@
-#pragma once
-
-#include "integrators/ordinary_differential_equations.hpp"
-
-#include <vector>
-
-#include "base/for_all_of.hpp"  // 🧙 For for_all_of.
+// Body of link:integrators/ordinary_differential_equations.ixx
 
 namespace principia {
 namespace integrators {

@@ -1,11 +1,3 @@
-#pragma once
-
-#include <string>
-#include <vector>
-
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-
 namespace principia {
 namespace testing_utilities {
 namespace _statistics {

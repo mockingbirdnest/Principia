@@ -1,22 +1,21 @@
+import std;
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "benchmark/benchmark.h";
+
+import principia.astronomy.frames;
+import principia.benchmarks.metric;
+import principia.geometry.grassmann;
+import principia.geometry.r3_element;
+import principia.geometry.space;
+import principia.numerics.polynomial_evaluators;
+import principia.numerics.polynomial;
+import principia.quantities.concepts;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=EvaluatePolynomialInMonomialBasis  // NOLINT(whitespace/line_length)
-
-#include <cstdint>
-#include <random>
-#include <tuple>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/frames.hpp"
-#include "benchmark/benchmark.h"
-#include "benchmarks/metric.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/space.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "quantities/concepts.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace numerics {

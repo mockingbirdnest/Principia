@@ -1,12 +1,10 @@
-#include "nanobenchmarks/flag_parsing.hpp"
+module principia.nanobenchmarks.flag_parsing;
 
-#include <string>
-#include <string_view>
-#include <vector>
+import std;
 
-#include "absl/flags/flag.h"
-#include "absl/strings/str_join.h"
-#include "absl/strings/str_split.h"
+import "absl/flags/flag.h";
+import "absl/strings/str_join.h";
+import "absl/strings/str_split.h";
 
 namespace std {
 

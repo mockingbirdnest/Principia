@@ -1,8 +1,4 @@
-#pragma once
-
-#include "physics/discrete_trajectory_view.hpp"
-
-#include <iterator>
+// Body of link:physics/discrete_trajectory_view.ixx
 
 namespace principia {
 namespace physics {

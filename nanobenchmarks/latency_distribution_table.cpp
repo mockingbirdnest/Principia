@@ -1,14 +1,11 @@
-#include "nanobenchmarks/latency_distribution_table.hpp"
+module principia.nanobenchmarks.latency_distribution_table;
 
-#include <algorithm>
-#include <iterator>
-#include <print>
-#include <sstream>
-#include <string>
-#include <vector>
+import std;
 
-#include "absl/flags/flag.h"
-#include "nanobenchmarks/flag_parsing.hpp"  // 🧙 For FLAGS_quantiles.
+import "absl/flags/flag.h";
+
+import principia.nanobenchmarks.flags;
+import principia.nanobenchmarks.flag_parsing;  // 🧙 For FLAGS_quantiles.
 
 namespace principia {
 namespace nanobenchmarks {

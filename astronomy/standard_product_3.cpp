@@ -1,28 +1,19 @@
-#include "astronomy/standard_product_3.hpp"
+module principia.astronomy.standard_product_3;
 
-#include <array>
-#include <filesystem>
-#include <functional>
-#include <fstream>
-#include <memory>
-#include <optional>
-#include <ostream>
-#include <string>
-#include <tuple>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/strings/numbers.h"
-#include "absl/strings/str_cat.h"
-#include "astronomy/time_scales.hpp"
-#include "base/map_util.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "numerics/finite_difference.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/strings/numbers.h";
+import "absl/strings/str_cat.h";
+import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
+
+import principia.astronomy.time_scales;
+import principia.base.map_util;
+import principia.numerics.finite_difference;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace astronomy {

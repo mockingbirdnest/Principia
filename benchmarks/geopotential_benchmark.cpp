@@ -1,32 +1,31 @@
+import std;
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "benchmark/benchmark.h";
+
+import principia.astronomy.fortran_astrodynamics_toolkit;  // NOLINT
+import principia.astronomy.frames;
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.legendre_normalization_factor;
+import principia.physics.geopotential;
+import principia.physics.body;
+import principia.physics.body;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.named_quantities;
+import principia.quantities.parser;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=10 --benchmark_filter=Geopotential  // NOLINT(whitespace/line_length)
-
-#include <cstdint>
-#include <random>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/fortran_astrodynamics_toolkit.hpp"  // 🧙 For fortran_astrodynamics_toolkit_.  // NOLINT
-#include "astronomy/frames.hpp"
-#include "base/algebra.hpp"
-#include "base/not_null.hpp"
-#include "benchmark/benchmark.h"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/legendre_normalization_factor.mathematica.h"
-#include "physics/geopotential.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/oblate_body.hpp"
-#include "physics/rotating_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/parser.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace physics {

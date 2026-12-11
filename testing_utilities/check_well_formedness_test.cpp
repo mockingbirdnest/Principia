@@ -1,7 +1,8 @@
-#include "testing_utilities/check_well_formedness.hpp"
+// Test for link:testing_utilities/check_well_formedness.ixx
 
-#include <string>
-#include <utility>
+import std;
+
+import "testing_utilities/check_well_formedness.hpp";
 
 PRINCIPIA_CHECK_ILL_FORMED_WITH_TYPES(T::npos, (typename T = int));
 PRINCIPIA_CHECK_WELL_FORMED_WITH_TYPES(T::npos, (typename T = std::string));

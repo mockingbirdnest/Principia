@@ -1,17 +1,4 @@
-#pragma once
-
-#include "numerics/poisson_series.hpp"
-
-#include <algorithm>
-#include <functional>
-#include <map>
-#include <optional>
-#include <utility>
-#include <vector>
-
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/poisson_series.ixx
 
 namespace principia {
 namespace numerics {
@@ -255,6 +242,22 @@ Instant const&
 PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
 origin() const {
   return origin_;
+}
+
+template<typename Value,
+         int aperiodic_degree_, int periodic_degree_>
+typename PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+AperiodicPolynomial const&
+PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::aperiodic() const {
+  return aperiodic_;
+}
+
+template<typename Value,
+         int aperiodic_degree_, int periodic_degree_>
+typename PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+PolynomialsByAngularFrequency const&
+PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::periodic() const {
+  return periodic_;
 }
 
 template<typename Value,

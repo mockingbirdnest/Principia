@@ -1,21 +1,4 @@
-#pragma once
-
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
-
-#include <memory>
-#include <utility>
-
-#include "base/not_constructible.hpp"
-#include "base/tags.hpp"
-#include "base/traits.hpp"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/serialization.hpp"
-#include "numerics/combinatorics.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/matrix_computations.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/polynomial_in_чебышёв_basis.ixx
 
 namespace principia {
 namespace numerics {
@@ -225,6 +208,14 @@ template<additive_group Value_, affine Argument_, int degree_>
   requires homogeneous_vector_space<Value_, Difference<Argument_>>
 bool PolynomialInЧебышёвBasis<Value_, Argument_, degree_>::is_zero() const {
   return coefficients_ == Coefficients{};
+}
+
+template<additive_group Value_, affine Argument_, int degree_>
+  requires homogeneous_vector_space<Value_, Difference<Argument_>>
+typename PolynomialInЧебышёвBasis<Value_, Argument_, degree_>::
+    Coefficients const&
+PolynomialInЧебышёвBasis<Value_, Argument_, degree_>::coefficients() const {
+  return coefficients_;
 }
 
 template<additive_group Value_, affine Argument_, int degree_>

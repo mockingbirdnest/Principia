@@ -1,18 +1,4 @@
-#pragma once
-
-#include "numerics/nearest_neighbour.hpp"
-
-#include <algorithm>
-#include <limits>
-#include <memory>
-#include <utility>
-#include <vector>
-#include <type_traits>
-
-#include "absl/log/check.h"
-#include "geometry/barycentre_calculator.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:numerics/nearest_neighbour.ixx
 
 namespace principia {
 namespace numerics {

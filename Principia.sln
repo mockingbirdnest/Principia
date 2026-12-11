@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.10.12224.181 stable
+VisualStudioVersion = 18.12.12405.243
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "quantities", "quantities\quantities.vcxproj", "{273987F9-5E73-43E6-868E-E9D3C137F01A}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -76,11 +76,6 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ksp_plugin_test", "ksp_plugin_test\ksp_plugin_test.vcxproj", "{A942ADF0-62F4-435C-85B2-934D5B666DB8}"
 	ProjectSection(ProjectDependencies) = postProject
 		{873680B3-2406-4A30-9EE7-569E9B9DA661} = {873680B3-2406-4A30-9EE7-569E9B9DA661}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base", "base\base.vcxproj", "{7E7CC89A-FC65-409C-A975-9C3A6A50786B}"
-	ProjectSection(ProjectDependencies) = postProject
-		{5C482C18-BBAE-484D-A211-A25C86370061} = {5C482C18-BBAE-484D-A211-A25C86370061}
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Scripts", "Scripts", "{B0F47E49-0EDF-4D58-AB27-F99CCCE4253A}"
@@ -189,8 +184,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared Items Projects", "Sh
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "astronomy", "shared\astronomy.vcxitems", "{582350F1-F2A6-4663-BB67-AD9EE13B3464}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base", "shared\base.vcxitems", "{A82CB04C-42E1-4EBE-9816-6FC033A9C2B5}"
-EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "geometry", "shared\geometry.vcxitems", "{4687C5DA-576F-4D9C-B024-9F2F9CD76F48}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "journal", "shared\journal.vcxitems", "{388CBEA7-7BC1-4146-8813-66B951E63A96}"
@@ -203,11 +196,29 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "functions", "functions\func
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "nanobenchmarks", "nanobenchmarks\nanobenchmarks.vcxproj", "{1C6654C0-14E2-4A9E-B0E6-508B84FA8A0E}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "functions", "shared\functions\functions.vcxitems", "{680F2F63-5CE1-4F32-8332-83F2E3D7B920}"
-EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphics", "graphics\graphics.vcxproj", "{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "version.generated", "shared\version.generated.vcxitems", "{36291755-D6D8-42AE-B40C-C97EE6412A73}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "quantities", "shared\quantities.vcxitems", "{E0412DAE-8B0C-4F86-A338-D029549ABAD2}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "limited_astronomy", "shared\limited_astronomy.vcxitems", "{BA973C02-2E2E-43F7-AC53-C3D277A6BBED}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "physics", "shared\physics.vcxitems", "{CA792CA7-7F2F-4C9F-A697-EEC8F82269F2}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "functions", "shared\functions.vcxitems", "{680F2F63-5CE1-4F32-8332-83F2E3D7B920}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "mathematica", "shared\mathematica.vcxitems", "{583277EB-24F7-4371-B5EF-0DA7EE3FF7B1}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base_tests", "base\base_tests.vcxproj", "{7E7CC89A-FC65-409C-A975-9C3A6A50786B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "base", "base\base.vcxproj", "{B18389A0-BFBC-4561-929D-252399F2A4A4}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphics", "shared\graphics.vcxitems", "{264CDF6D-E01D-4A40-A4E8-5D5F65960A10}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ksp_plugin", "shared\ksp_plugin.vcxitems", "{A82CB04C-42E1-4EBE-9816-6FC033A9C2B5}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "integrators", "shared\integrators.vcxitems", "{11C6BD9D-54D7-485D-AFCA-D6C37A747982}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -365,22 +376,6 @@ Global
 		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64.Build.0 = Release|x64
 		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64_AVX_FMA.ActiveCfg = Release_AVX_FMA|x64
 		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64_AVX_FMA.Build.0 = Release_AVX_FMA|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64.ActiveCfg = Debug|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64.Build.0 = Debug|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64_AVX_FMA.ActiveCfg = Debug_AVX_FMA|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64_AVX_FMA.Build.0 = Debug_AVX_FMA|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release KSP 1.7.3|x64.ActiveCfg = Release|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release KSP 1.7.3|x64.Build.0 = Release|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release KSP 1.7.3|x64_AVX_FMA.ActiveCfg = Release_LLVM_AVX_FMA|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release KSP 1.7.3|x64_AVX_FMA.Build.0 = Release_LLVM_AVX_FMA|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release_LLVM|x64.ActiveCfg = Release_LLVM|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release_LLVM|x64.Build.0 = Release_LLVM|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release_LLVM|x64_AVX_FMA.ActiveCfg = Release_LLVM_AVX_FMA|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release_LLVM|x64_AVX_FMA.Build.0 = Release_LLVM_AVX_FMA|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release|x64.ActiveCfg = Release|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release|x64.Build.0 = Release|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release|x64_AVX_FMA.ActiveCfg = Release_AVX_FMA|x64
-		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release|x64_AVX_FMA.Build.0 = Release_AVX_FMA|x64
 		{5C482C18-BBAE-484D-A211-A25C86370061}.Debug|x64.ActiveCfg = Debug|x64
 		{5C482C18-BBAE-484D-A211-A25C86370061}.Debug|x64.Build.0 = Debug|x64
 		{5C482C18-BBAE-484D-A211-A25C86370061}.Debug|x64_AVX_FMA.ActiveCfg = Debug_AVX_FMA|x64
@@ -605,6 +600,38 @@ Global
 		{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}.Release|x64.Build.0 = Release|x64
 		{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}.Release|x64_AVX_FMA.ActiveCfg = Release_AVX_FMA|x64
 		{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}.Release|x64_AVX_FMA.Build.0 = Release_AVX_FMA|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64.ActiveCfg = Debug|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64.Build.0 = Debug|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64_AVX_FMA.ActiveCfg = Debug|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64_AVX_FMA.Build.0 = Debug|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release KSP 1.7.3|x64.ActiveCfg = Release|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release KSP 1.7.3|x64.Build.0 = Release|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release KSP 1.7.3|x64_AVX_FMA.ActiveCfg = Release|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release KSP 1.7.3|x64_AVX_FMA.Build.0 = Release|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release_LLVM|x64.ActiveCfg = Release_LLVM|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release_LLVM|x64.Build.0 = Release_LLVM|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release_LLVM|x64_AVX_FMA.ActiveCfg = Release_LLVM|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release_LLVM|x64_AVX_FMA.Build.0 = Release_LLVM|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release|x64.ActiveCfg = Release|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release|x64.Build.0 = Release|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release|x64_AVX_FMA.ActiveCfg = Release|x64
+		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Release|x64_AVX_FMA.Build.0 = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Debug|x64.ActiveCfg = Debug|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Debug|x64.Build.0 = Debug|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Debug|x64_AVX_FMA.ActiveCfg = Debug|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Debug|x64_AVX_FMA.Build.0 = Debug|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release KSP 1.7.3|x64.ActiveCfg = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release KSP 1.7.3|x64.Build.0 = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release KSP 1.7.3|x64_AVX_FMA.ActiveCfg = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release KSP 1.7.3|x64_AVX_FMA.Build.0 = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release_LLVM|x64.ActiveCfg = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release_LLVM|x64.Build.0 = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release_LLVM|x64_AVX_FMA.ActiveCfg = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release_LLVM|x64_AVX_FMA.Build.0 = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release|x64.ActiveCfg = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release|x64.Build.0 = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release|x64_AVX_FMA.ActiveCfg = Release|x64
+		{B18389A0-BFBC-4561-929D-252399F2A4A4}.Release|x64_AVX_FMA.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -616,77 +643,178 @@ Global
 		{28F20764-FBF8-40CF-A930-1562D1562B83} = {B0F47E49-0EDF-4D58-AB27-F99CCCE4253A}
 		{3B6E70E8-9FC3-4DC3-97B6-1A51B6DEB009} = {B0F47E49-0EDF-4D58-AB27-F99CCCE4253A}
 		{582350F1-F2A6-4663-BB67-AD9EE13B3464} = {6722AD00-0A85-4156-B912-38E99A12AE75}
-		{A82CB04C-42E1-4EBE-9816-6FC033A9C2B5} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{4687C5DA-576F-4D9C-B024-9F2F9CD76F48} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{388CBEA7-7BC1-4146-8813-66B951E63A96} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{C59F84DA-2F82-43DD-BBA4-5A469B32557C} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{2E39517A-4713-455F-8C78-610DDFD8EA99} = {6722AD00-0A85-4156-B912-38E99A12AE75}
-		{680F2F63-5CE1-4F32-8332-83F2E3D7B920} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 		{36291755-D6D8-42AE-B40C-C97EE6412A73} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{E0412DAE-8B0C-4F86-A338-D029549ABAD2} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{BA973C02-2E2E-43F7-AC53-C3D277A6BBED} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{CA792CA7-7F2F-4C9F-A697-EEC8F82269F2} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{680F2F63-5CE1-4F32-8332-83F2E3D7B920} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{583277EB-24F7-4371-B5EF-0DA7EE3FF7B1} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{264CDF6D-E01D-4A40-A4E8-5D5F65960A10} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{A82CB04C-42E1-4EBE-9816-6FC033A9C2B5} = {6722AD00-0A85-4156-B912-38E99A12AE75}
+		{11C6BD9D-54D7-485D-AFCA-D6C37A747982} = {6722AD00-0A85-4156-B912-38E99A12AE75}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {332981CB-A6C7-4BD0-9EE0-8E8C6FB4E01A}
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
-		shared\base.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
-		shared\base.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\physics.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{0fd08cdf-228c-48c6-8690-cf0a72cf6c69}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{11c6bd9d-54d7-485d-afca-d6c37a747982}*SharedItemsImports = 9
+		shared\astronomy.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\geometry.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\mathematica.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
-		shared\base.vcxitems*{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}*SharedItemsImports = 4
+		shared\physics.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{1c6654c0-14e2-4a9e-b0e6-508b84fa8a0e}*SharedItemsImports = 4
+		shared\geometry.vcxitems*{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}*SharedItemsImports = 4
-		shared\base.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{264cdf6d-e01d-4a40-a4e8-5d5f65960a10}*SharedItemsImports = 9
+		shared\geometry.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
-		shared\base.vcxitems*{2e28828e-8364-4962-a9ff-c20a72eb884c}*SharedItemsImports = 4
+		shared\physics.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{273987f9-5e73-43e6-868e-e9d3c137f01a}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{2e28828e-8364-4962-a9ff-c20a72eb884c}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{2e28828e-8364-4962-a9ff-c20a72eb884c}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{2e28828e-8364-4962-a9ff-c20a72eb884c}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{2e28828e-8364-4962-a9ff-c20a72eb884c}*SharedItemsImports = 4
+		shared\physics.vcxitems*{2e28828e-8364-4962-a9ff-c20a72eb884c}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{2e28828e-8364-4962-a9ff-c20a72eb884c}*SharedItemsImports = 4
 		shared\testing_utilities.vcxitems*{2e39517a-4713-455f-8c78-610ddfd8ea99}*SharedItemsImports = 9
 		shared\version.generated.vcxitems*{36291755-d6d8-42ae-b40c-c97ee6412a73}*SharedItemsImports = 9
 		shared\journal.vcxitems*{388cbea7-7bc1-4146-8813-66b951e63a96}*SharedItemsImports = 9
-		shared\base.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
+		shared\astronomy.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
+		shared\mathematica.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{41332e9a-729c-45c4-bde1-a567608dadf2}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{4687c5da-576f-4d9c-b024-9f2f9cd76f48}*SharedItemsImports = 9
 		shared\astronomy.vcxitems*{582350f1-f2a6-4663-bb67-ad9ee13b3464}*SharedItemsImports = 9
-		shared\base.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
+		shared\mathematica.vcxitems*{583277eb-24f7-4371-b5ef-0da7ee3ff7b1}*SharedItemsImports = 9
 		shared\geometry.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
+		shared\mathematica.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
-		shared\functions\functions.vcxitems*{680f2f63-5ce1-4f32-8332-83f2e3d7b920}*SharedItemsImports = 9
+		shared\physics.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{5eea5210-0fa9-4b44-8466-c40b22d24e8e}*SharedItemsImports = 4
+		shared\functions.vcxitems*{680f2f63-5ce1-4f32-8332-83f2e3d7b920}*SharedItemsImports = 9
 		shared\astronomy.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
-		shared\base.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
+		shared\journal.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
+		shared\ksp_plugin.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
+		shared\physics.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
 		shared\testing_utilities.vcxitems*{7b174b21-0837-4bee-864e-08ad3c74046a}*SharedItemsImports = 4
-		shared\base.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\astronomy.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\geometry.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\mathematica.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\physics.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}*SharedItemsImports = 4
+		shared\geometry.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
-		shared\base.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{7e7cc89a-fc65-409c-a975-9c3a6a50786b}*SharedItemsImports = 4
+		shared\astronomy.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\journal.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\ksp_plugin.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
-		shared\base.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
+		shared\physics.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{83a31da7-3f62-464d-9f6b-09cce07a865a}*SharedItemsImports = 4
+		shared\astronomy.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
+		shared\mathematica.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
-		shared\base.vcxitems*{873680b3-2406-4a30-9ee7-569e9b9da661}*SharedItemsImports = 4
+		shared\physics.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{86aff67d-38cd-487e-b4c1-b93984a9ed0d}*SharedItemsImports = 4
+		shared\geometry.vcxitems*{873680b3-2406-4a30-9ee7-569e9b9da661}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{873680b3-2406-4a30-9ee7-569e9b9da661}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{873680b3-2406-4a30-9ee7-569e9b9da661}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{873680b3-2406-4a30-9ee7-569e9b9da661}*SharedItemsImports = 4
-		shared\base.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\physics.vcxitems*{873680b3-2406-4a30-9ee7-569e9b9da661}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{873680b3-2406-4a30-9ee7-569e9b9da661}*SharedItemsImports = 4
+		shared\astronomy.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\geometry.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\ksp_plugin.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\physics.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
 		shared\version.generated.vcxitems*{972e4e09-3b2c-4a23-9338-74d97d589207}*SharedItemsImports = 4
-		shared\base.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
-		shared\functions\functions.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
+		shared\functions.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
+		shared\physics.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
 		shared\testing_utilities.vcxitems*{9e0ae155-47b1-4090-af00-038af87a876d}*SharedItemsImports = 4
 		shared\astronomy.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
-		shared\base.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
 		shared\journal.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
+		shared\physics.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
 		shared\version.generated.vcxitems*{a3f94607-2666-408f-af98-0e47d61c98bb}*SharedItemsImports = 4
-		shared\base.vcxitems*{a82cb04c-42e1-4ebe-9816-6fc033a9c2b5}*SharedItemsImports = 9
+		shared\ksp_plugin.vcxitems*{a82cb04c-42e1-4ebe-9816-6fc033a9c2b5}*SharedItemsImports = 9
 		shared\astronomy.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
-		shared\base.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\geometry.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\graphics.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\integrators.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\journal.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\ksp_plugin.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\numerics.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\physics.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\quantities.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\testing_utilities.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
 		shared\version.generated.vcxitems*{a942adf0-62f4-435c-85b2-934d5b666db8}*SharedItemsImports = 4
+		shared\limited_astronomy.vcxitems*{ba973c02-2e2e-43f7-ac53-c3d277a6bbed}*SharedItemsImports = 9
 		shared\numerics.vcxitems*{c59f84da-2f82-43dd-bba4-5a469b32557c}*SharedItemsImports = 9
+		shared\physics.vcxitems*{ca792ca7-7f2f-4c9f-a697-eec8f82269f2}*SharedItemsImports = 9
+		shared\quantities.vcxitems*{e0412dae-8b0c-4f86-a338-d029549abad2}*SharedItemsImports = 9
 	EndGlobalSection
 EndGlobal

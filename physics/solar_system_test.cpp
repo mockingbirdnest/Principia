@@ -1,22 +1,24 @@
-#include "physics/solar_system.hpp"
+// Test for link:physics/solar_system.ixx
 
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/strings/str_replace.h"
-#include "astronomy/frames.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "physics/ephemeris.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/strings/str_replace.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.astronomy.frames;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.integrators.methods;
+import principia.integrators.integrators;
+import principia.physics.ephemeris;
+import principia.physics.solar_system;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace physics {

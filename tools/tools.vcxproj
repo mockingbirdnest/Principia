@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{873680B3-2406-4A30-9EE7-569E9B9DA661}</ProjectGuid>
@@ -6,8 +6,12 @@
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
   <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
+    <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemDefinitionGroup>
     <CustomBuildStep>
@@ -25,9 +29,14 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="generate_configuration.hpp" />
-    <ClInclude Include="generate_kopernicus.hpp" />
-    <ClInclude Include="generate_profiles.hpp" />
-    <ClInclude Include="journal_proto_processor.hpp" />
+    <ClCompile Include="generate_configuration.ixx" />
+    <ClCompile Include="generate_kopernicus.ixx" />
+    <ClCompile Include="generate_profiles.ixx" />
+    <ClCompile Include="journal_proto_processor.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

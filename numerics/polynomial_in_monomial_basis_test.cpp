@@ -1,36 +1,37 @@
-#include "numerics/polynomial_in_monomial_basis.hpp"
+// Test for link:numerics/polynomial_in_monomial_basis.ixx
 
-#include <concepts>
-#include <tuple>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/log/scoped_mock_log.h"
-#include "base/algebra.hpp"
-#include "base/for_all_of.hpp"
-#include "base/multiprecision.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/polynomial.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "serialization/numerics.pb.h"
-#include "testing_utilities/algebra.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/check_well_formedness.hpp"  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
-#include "testing_utilities/matchers.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/log/scoped_mock_log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+import "serialization/numerics.pb.h";
+import "testing_utilities/check_well_formedness.hpp";  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
+import "testing_utilities/matchers.hpp";
+
+import principia.base.algebra;
+import principia.base.for_all_of;
+import principia.base.multiprecision;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.polynomial;
+import principia.numerics.polynomial_evaluators;
+import principia.numerics.polynomial;
+import principia.quantities.constants;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.algebra;
+import principia.testing_utilities.almost_equals;
 
 #define PRINCIPIA_USE_IACA 0
 #if PRINCIPIA_USE_IACA
-#include "intel/iacaMarks.h"
+import "intel/iacaMarks.h";
 #endif
 
 namespace principia {

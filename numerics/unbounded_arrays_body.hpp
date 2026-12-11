@@ -1,12 +1,4 @@
-#pragma once
-
-#include "numerics/unbounded_arrays.hpp"
-
-#include <cmath>
-#include <utility>
-#include <vector>
-
-#include "numerics/elementary_functions.hpp"
+// Body of link:numerics/unbounded_arrays.ixx
 
 namespace principia {
 namespace numerics {

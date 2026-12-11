@@ -1,13 +1,4 @@
-#pragma once
-
-#include "geometry/rotation.hpp"
-
-#include <algorithm>
-
-#include "base/traits.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/rotation.ixx
 
 namespace principia {
 namespace geometry {
@@ -22,7 +13,8 @@ using namespace principia::numerics::_elementary_functions;
 // Well-conditioned conversion of a rotation matrix to a quaternion.  See
 // http://en.wikipedia.org/wiki/Rotation_matrix#Quaternion and
 // http://www.euclideanspace.com/maths/geometry/rotations/conversions/matrixToQuaternion/.
-FORCE_INLINE inline Quaternion ToQuaternion(R3x3Matrix<double> const& matrix) {
+// Exported for testing.
+export FORCE_INLINE inline Quaternion ToQuaternion(R3x3Matrix<double> const& matrix) {
   // TODO(egg): this should probably contain some checks that `matrix` has
   // positive determinant...
   double const t = matrix.Trace();

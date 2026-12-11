@@ -1,32 +1,3 @@
-// The files containing the tree of child classes of `ReferenceFrame` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
-#include "physics/reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-
-#include <memory>
-
-#include "base/algebra.hpp"
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/rigid_motion.hpp"
-#include "physics/similar_motion.hpp"
-#include "quantities/concepts.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "serialization/geometry.pb.h"
-#include "serialization/physics.pb.h"
-
 namespace principia {
 namespace physics {
 namespace _rigid_reference_frame {
@@ -47,6 +18,8 @@ using namespace principia::physics::_similar_motion;
 using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;
+
+export {
 
 // The definition of a reference frame `ThisFrame` in arbitrary motion with
 // respect to the inertial reference frame `InertialFrame`.
@@ -196,15 +169,11 @@ template<typename InertialFrame, typename ThisFrame>
 bool operator==(RigidReferenceFrame<InertialFrame, ThisFrame> const& left,
                 RigidReferenceFrame<InertialFrame, ThisFrame> const& right);
 
+}  // export
 }  // namespace internal
 
-using internal::RigidReferenceFrame;
+export using internal::RigidReferenceFrame;
 
 }  // namespace _rigid_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/rigid_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_

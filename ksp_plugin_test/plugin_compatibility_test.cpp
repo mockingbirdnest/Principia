@@ -1,47 +1,43 @@
-#include "ksp_plugin/plugin.hpp"
+import std;
 
-#include <chrono>
-#include <map>
-#include <memory>
-#include <optional>
-#include <string>
-#include <string_view>
-#include <thread>
-#include <utility>
-#include <vector>
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "absl/log/scoped_mock_log.h";
+import "absl/strings/str_cat.h";
+import "absl/strings/str_replace.h";
+import "absl/time/clock.h";
+import "absl/time/time.h";
+import "base/macros.hpp";  // 🧙 For OS_LINUX.
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "ksp_plugin/interface.hpp";  // 🧙 For interface functions.
+import "serialization/physics.pb.h";
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "absl/log/scoped_mock_log.h"
-#include "absl/strings/str_cat.h"
-#include "absl/strings/str_replace.h"
-#include "absl/time/clock.h"
-#include "absl/time/time.h"
-#include "astronomy/date_time.hpp"
-#include "astronomy/mercury_orbiter.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/macros.hpp"  // 🧙 For OS_LINUX.
-#include "base/not_null.hpp"
-#include "base/serialization.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "ksp_plugin/celestial.hpp"
-#include "ksp_plugin/flight_plan.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/interface.hpp"  // 🧙 For interface functions.
-#include "ksp_plugin_test/plugin_io.hpp"
-#include "physics/apsides.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
-#include "serialization/physics.pb.h"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/serialization.hpp"
+import principia.astronomy.date_time;
+import principia.astronomy.mercury_orbiter;
+import principia.astronomy.time_scales;
+import principia.base.not_null;
+import principia.base.serialization;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.ksp_plugin.celestial;
+import principia.ksp_plugin.flight_plan;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.plugin;
+import principia.ksp_plugin.vessel;
+import principia.ksp_plugin_test.plugin_io;
+import principia.physics.apsides;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.serialization;
 
 namespace principia {
 namespace interface {
@@ -63,13 +59,17 @@ using namespace principia::astronomy::_mercury_orbiter;
 using namespace principia::astronomy::_time_scales;
 using namespace principia::base::_not_null;
 using namespace principia::base::_serialization;
+using namespace principia::geometry::_instant;
+using namespace principia::geometry::_space;
 using namespace principia::ksp_plugin::_celestial;
 using namespace principia::ksp_plugin::_flight_plan;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_plugin;
+using namespace principia::ksp_plugin::_vessel;
 using namespace principia::ksp_plugin_test::_plugin_io;
 using namespace principia::physics::_apsides;
+using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_discrete_trajectory_view;
 using namespace principia::quantities::_named_quantities;

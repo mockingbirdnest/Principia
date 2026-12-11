@@ -1,22 +1,21 @@
-#include "nanobenchmarks/performance_settings_controller.hpp"
+module;
 
-#include <iostream>
-#include <memory>
-#include <print>
-#include <utility>
-#include <string_view>
-#include <tuple>
-
-#include "absl/flags/flag.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/macros.hpp"  // 🧙 For OS_WIN.
-
-#if OS_WIN
+#ifdef _WIN32
 #include <windows.h>
 #include <powersetting.h>
 #include <powrprof.h>
+#endif
 
+module principia.nanobenchmarks.performance_settings_controller;
+
+import std;
+
+import "absl/flags/flag.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For OS_WIN.
+
+#if OS_WIN
 ABSL_FLAG(bool,
           keep_perf_boost,
           false,

@@ -1,6 +1,6 @@
-#include <immintrin.h>
+import std;
 
-#include "nanobenchmarks/nanobenchmark.hpp"  // 🧙 For NANOBENCHMARK_*.
+import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.
 
 namespace principia {
 namespace nanobenchmarks {

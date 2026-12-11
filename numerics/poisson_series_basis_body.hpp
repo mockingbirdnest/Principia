@@ -1,11 +1,4 @@
-#pragma once
-
-#include "numerics/poisson_series_basis.hpp"
-
-#include <algorithm>
-
-#include "geometry/barycentre_calculator.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:numerics/poisson_series_basis.ixx
 
 namespace principia {
 namespace numerics {

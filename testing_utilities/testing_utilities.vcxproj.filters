@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -14,96 +14,96 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="almost_equals.hpp">
+    <ClCompile Include="almost_equals.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="almost_equals_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="numerics.hpp">
+    <ClCompile Include="numerics.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="numerics_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="algebra.hpp">
+    <ClCompile Include="algebra.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="algebra_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="statistics.hpp">
+    <ClCompile Include="statistics.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="statistics_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="vanishes_before.hpp">
+    <ClCompile Include="vanishes_before.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="vanishes_before_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="componentwise.hpp">
+    <ClCompile Include="componentwise.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="componentwise_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="integration.hpp">
+    <ClCompile Include="integration.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="integration_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="solar_system_factory.hpp">
+    <ClCompile Include="solar_system_factory.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="solar_system_factory_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="make_not_null.hpp">
+    <ClCompile Include="make_not_null.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="make_not_null_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="matchers.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="serialization.hpp">
+    <ClCompile Include="serialization.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="serialization_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="is_near.hpp">
+    <ClCompile Include="is_near.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="is_near_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="approximate_quantity.hpp">
+    <ClCompile Include="approximate_quantity.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="approximate_quantity_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="numerics_matchers.hpp">
+    <ClCompile Include="numerics_matchers.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="numerics_matchers_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="discrete_trajectory_factories.hpp">
+    <ClCompile Include="discrete_trajectory_factories.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="discrete_trajectory_factories_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="optimization_test_functions.hpp">
+    <ClCompile Include="optimization_test_functions.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="check_well_formedness.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -154,5 +154,10 @@
     <ClCompile Include="check_well_formedness_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="discrete_trajectory_actions.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -1,22 +1,4 @@
-#pragma once
-
-#include <algorithm>
-#include <functional>
-#include <utility>
-#include <vector>
-
-#include "physics/lagrange_equipotentials.hpp"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/plane.hpp"
-#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/global_optimization.hpp"
-#include "numerics/root_finders.hpp"
-#include "physics/rotating_pulsating_reference_frame.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/lagrange_equipotentials.ixx
 
 namespace principia {
 namespace physics {

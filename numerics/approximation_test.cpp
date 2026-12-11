@@ -1,14 +1,16 @@
-#include "numerics/approximation.hpp"
+// Test for link:numerics/approximation.ixx
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.numerics.approximation;
+import principia.numerics.elementary_functions;
+import principia.numerics.polynomial;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace numerics {

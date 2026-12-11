@@ -1,9 +1,12 @@
-#include "testing_utilities/optimization_test_functions.hpp"
+// Test for link:testing_utilities/optimization_test_functions.ixx
 
-#include "gtest/gtest.h"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.optimization_test_functions;
 
 namespace principia {
 namespace testing_utilities {

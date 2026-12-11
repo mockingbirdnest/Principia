@@ -1,13 +1,4 @@
-#pragma once
-
-#include "numerics/m128d.hpp"
-
-#include <immintrin.h>
-
-#include <string>
-
-#include "numerics/fma.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:numerics/m128d.ixx
 
 namespace principia {
 namespace numerics {

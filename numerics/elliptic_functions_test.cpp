@@ -1,22 +1,22 @@
-#include "numerics/elliptic_functions.hpp"
+// Test for link:numerics/elliptic_functions.ixx
 
-#include <cmath>
-#include <cstdio>
-#include <limits>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elliptic_integrals.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/serialization.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.numerics.elliptic_functions;
+import principia.numerics.elliptic_integrals;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.serialization;
 
 namespace principia {
 namespace numerics {

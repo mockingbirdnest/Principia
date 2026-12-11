@@ -1,12 +1,14 @@
-#include "geometry/frame.hpp"
+// Test for link:geometry/frame.ixx
 
-#include <type_traits>
+import std;
 
-#include "base/concepts.hpp"
-#include "google/protobuf/descriptor.h"
-#include "gtest/gtest.h"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/check_well_formedness.hpp"  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
+import "google/protobuf/descriptor.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+import "testing_utilities/check_well_formedness.hpp";  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
+
+import principia.base.concepts;
+import principia.geometry.frame;
 
 namespace principia {
 namespace geometry {

@@ -1,20 +1,20 @@
-#include "geometry/permutation.hpp"
+// Test for link:geometry/permutation.ixx
 
-#include <array>
-#include <iostream>
-#include <type_traits>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/identity.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/componentwise.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.identity;
+import principia.geometry.orthogonal_map;
+import principia.geometry.permutation;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.componentwise;
 
 namespace principia {
 namespace geometry {

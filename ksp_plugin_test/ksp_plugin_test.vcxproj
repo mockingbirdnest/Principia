@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A942ADF0-62F4-435C-85B2-934D5B666DB8}</ProjectGuid>
@@ -6,12 +6,18 @@
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
   <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
     <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
     <Import Project="..\shared\journal.vcxitems" Label="Shared" />
     <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
     <Import Project="..\shared\version.generated.vcxitems" Label="Shared" />
+    <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\ksp_plugin.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+    <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -19,34 +25,6 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\ksp_plugin\celestial.cpp" />
-    <ClCompile Include="..\ksp_plugin\equator_relevance_threshold.cpp" />
-    <ClCompile Include="..\ksp_plugin\flight_plan.cpp" />
-    <ClCompile Include="..\ksp_plugin\flight_plan_optimization_driver.cpp" />
-    <ClCompile Include="..\ksp_plugin\flight_plan_optimizer.cpp" />
-    <ClCompile Include="..\ksp_plugin\geometric_potential_plotter.cpp" />
-    <ClCompile Include="..\ksp_plugin\identification.cpp" />
-    <ClCompile Include="..\ksp_plugin\integrators.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_celestial.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_collision.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_flight_plan.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_future.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_iterator.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_monitor.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_part.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_planetarium.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_renderer.cpp" />
-    <ClCompile Include="..\ksp_plugin\interface_vessel.cpp" />
-    <ClCompile Include="..\ksp_plugin\orbit_analyser.cpp" />
-    <ClCompile Include="..\ksp_plugin\part.cpp" />
-    <ClCompile Include="..\ksp_plugin\part_subsets.cpp" />
-    <ClCompile Include="..\ksp_plugin\pile_up.cpp" />
-    <ClCompile Include="..\ksp_plugin\planetarium.cpp" />
-    <ClCompile Include="..\ksp_plugin\plugin.cpp" />
-    <ClCompile Include="..\ksp_plugin\plugin_reader.cpp" />
-    <ClCompile Include="..\ksp_plugin\renderer.cpp" />
-    <ClCompile Include="..\ksp_plugin\vessel.cpp" />
     <ClCompile Include="benchmark.cpp" />
     <ClCompile Include="celestial_test.cpp" />
     <ClCompile Include="equator_relevance_threshold_test.cpp" />
@@ -69,22 +47,27 @@
     <ClCompile Include="vessel_test.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_celestial.hpp" />
-    <ClInclude Include="mock_flight_plan.hpp" />
-    <ClInclude Include="mock_manœuvre.hpp" />
-    <ClInclude Include="mock_planetarium.hpp" />
-    <ClInclude Include="mock_plugin.hpp" />
-    <ClInclude Include="fake_plugin.hpp" />
-    <ClInclude Include="plugin_io.hpp" />
+    <ClCompile Include="mock_celestial.ixx" />
+    <ClCompile Include="mock_flight_plan.ixx" />
+    <ClCompile Include="mock_manœuvre.ixx" />
+    <ClCompile Include="mock_planetarium.ixx" />
+    <ClCompile Include="mock_plugin.ixx" />
+    <ClCompile Include="fake_plugin.ixx" />
+    <ClCompile Include="plugin_io.ixx" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_renderer.hpp" />
-    <ClInclude Include="mock_vessel.hpp" />
+    <ClCompile Include="mock_renderer.ixx" />
+    <ClCompile Include="mock_vessel.ixx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="3 vessels.proto.bin" />
     <None Include="reanimation test.proto.b64" />
     <None Include="simple_plugin.proto.bin" />
     <None Include="simple_plugin.proto.hex" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

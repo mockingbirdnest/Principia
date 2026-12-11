@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/grassmann.hpp"
-
-#include <string>
-
-#include "base/not_constructible.hpp"
-#include "geometry/sign.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/grassmann.ixx
 
 namespace principia {
 namespace geometry {
@@ -275,49 +267,35 @@ Bivector<Product<LScalar, RScalar>, Frame> Commutator(
       Cross(left.coordinates(), right.coordinates()));
 }
 
-template<quantity Scalar, typename Frame>
-Multivector<double, Frame, 1> Normalize(
-    Multivector<Scalar, Frame, 1> const& multivector) {
-  return Multivector<double, Frame, 1>(Normalize(multivector.coordinates()));
-}
-
-template<quantity Scalar, typename Frame>
-Multivector<double, Frame, 2> Normalize(
-    Multivector<Scalar, Frame, 2> const& multivector) {
-  return Multivector<double, Frame, 2>(Normalize(multivector.coordinates()));
-}
-
-template<quantity Scalar, typename Frame>
-Multivector<double, Frame, 3> Normalize(
-    Multivector<Scalar, Frame, 3> const& multivector) {
-  Scalar const norm = multivector.Norm();
-  CHECK_NE(Scalar(), norm);
-  return multivector / norm;
-}
-
-template<quantity Scalar, typename Frame>
-Multivector<double, Frame, 1> NormalizeOrZero(
-    Multivector<Scalar, Frame, 1> const& multivector) {
-  return Multivector<double, Frame, 1>(
-      NormalizeOrZero(multivector.coordinates()));
-}
-
-template<quantity Scalar, typename Frame>
-Multivector<double, Frame, 2> NormalizeOrZero(
-    Multivector<Scalar, Frame, 2> const& multivector) {
-  return Multivector<double, Frame, 2>(
-      NormalizeOrZero(multivector.coordinates()));
-}
-
-template<quantity Scalar, typename Frame>
-Multivector<double, Frame, 3> NormalizeOrZero(
-    Multivector<Scalar, Frame, 3> const& multivector) {
-  Scalar const norm = multivector.Norm();
-  if (norm == Scalar()) {
-    static Multivector<double, Frame, 3> zero(0);
-    return zero;
-  } else {
+template<quantity Scalar, typename Frame, int rank>
+  requires (rank >= 1 && rank <= 3)
+Multivector<double, Frame, rank> Normalize(
+    Multivector<Scalar, Frame, rank> const& multivector) {
+  if constexpr (rank == 3) {
+    Scalar const norm = multivector.Norm();
+    CHECK_NE(Scalar(), norm);
     return multivector / norm;
+  } else {
+    return Multivector<double, Frame, rank>(
+        Normalize(multivector.coordinates()));
+  }
+}
+
+template<quantity Scalar, typename Frame, int rank>
+  requires(rank >= 1 && rank <= 3)
+Multivector<double, Frame, rank> NormalizeOrZero(
+    Multivector<Scalar, Frame, rank> const& multivector) {
+  if constexpr (rank == 3) {
+    Scalar const norm = multivector.Norm();
+    if (norm == Scalar()) {
+      static Multivector<double, Frame, 3> zero(0);
+      return zero;
+    } else {
+      return multivector / norm;
+    }
+  } else {
+    return Multivector<double, Frame, rank>(
+        NormalizeOrZero(multivector.coordinates()));
   }
 }
 

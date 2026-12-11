@@ -1,23 +1,3 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-//  parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_SYMPLECTIC_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_SYMPLECTIC_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_
-
-#include <memory>
-
-#include "absl/status/status.h"
-#include "base/not_null.hpp"
-#include "base/traits.hpp"
-#include "geometry/instant.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "quantities/quantities.hpp"
-
 namespace principia {
 namespace integrators {
 namespace _symplectic_runge_kutta_nyström_integrator {
@@ -30,6 +10,8 @@ using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::numerics::_fixed_arrays;
 using namespace principia::quantities::_quantities;
+
+export {
 
 // This class solves ordinary differential equations of following forms using a
 // symplectic Runge-Kutta-Nyström method:
@@ -132,15 +114,17 @@ class SymplecticRungeKuttaNyströmIntegrator
   FixedVector<double, Method::stages> c_;
 };
 
+}  // export
 }  // namespace internal
 
-template<typename Method, typename ODE_>
+export template<typename Method, typename ODE_>
 internal::SymplecticRungeKuttaNyströmIntegrator<Method, ODE_> const&
 SymplecticRungeKuttaNyströmIntegrator();
 
-template<typename Method,
-         serialization::FixedStepSizeIntegrator::CompositionMethod composition,
-         typename ODE_>
+export template<
+    typename Method,
+    serialization::FixedStepSizeIntegrator::CompositionMethod composition,
+    typename ODE_>
 internal::SymplecticRungeKuttaNyströmIntegrator<
     typename _methods::AsSymplecticRungeKuttaNyström<Method,
                                                      composition>::Method,
@@ -150,8 +134,3 @@ SymplecticRungeKuttaNyströmIntegrator();
 }  // namespace _symplectic_runge_kutta_nyström_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "integrators/symplectic_runge_kutta_nyström_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_SYMPLECTIC_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

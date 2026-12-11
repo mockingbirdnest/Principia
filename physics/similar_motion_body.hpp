@@ -1,10 +1,4 @@
-#pragma once
-
-#include "physics/similar_motion.hpp"
-
-#include <utility>
-
-#include "geometry/rotation.hpp"
+// Body of link:physics/similar_motion.ixx
 
 namespace principia {
 namespace physics {

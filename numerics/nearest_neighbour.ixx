@@ -1,0 +1,216 @@
+export module principia.numerics.nearest_neighbour;
+
+import std;
+
+import "absl/log/check.h";
+
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.grassmann;
+import principia.geometry.hilbert;
+import principia.geometry.orthogonal_map;
+import principia.numerics.elementary_functions;
+import principia.quantities.quantities;
+
+namespace principia {
+namespace numerics {
+namespace _nearest_neighbour {
+namespace internal {
+
+using namespace principia::base::_algebra;
+using namespace principia::base::_not_null;
+using namespace principia::geometry::_grassmann;
+using namespace principia::geometry::_hilbert;
+using namespace principia::geometry::_symmetric_bilinear_form;
+
+export {
+
+// Principal component partitioning trees (PCP trees) are introduced by [WZ91]
+// in the context of quantization.  Their use for nearest neighbour search was
+// proposed by [ZJL02].  We choose to use this algorithm not because it is easy
+// but because it is coordinate-free.
+// The `Payload` may be used to store client-specific data that is useful for
+// filtering.
+template<euclidean Point_, typename Payload_ = std::nullopt_t>
+class PrincipalComponentPartitioningTree {
+  static constexpr bool has_payload = !std::is_same_v<Payload_, std::nullopt_t>;
+
+  // A displacement between two points.
+  using Displacement = Difference<Point_>;
+
+ public:
+  using Point = Point_;
+  using Payload = Payload_;
+
+  // The type of the norm of `Displacement`.
+  using NormType = NormType<Displacement>;
+
+  using Filter = std::conditional_t<
+      has_payload,
+      std::function<bool(Point const&, std::optional<Payload> const&)>,
+      std::function<bool(Point const&)>>;
+
+  // We stop subdividing a cell when it contains `max_points_per_cell` or fewer
+  // points.
+  PrincipalComponentPartitioningTree(
+      std::vector<Point> const& points,
+      std::int64_t max_points_per_cell);
+
+  // Adds a new point to the tree, restructuring it as needed.  Optionally
+  // supports adding a payload, if the tree has one.  This is the only way to
+  // add payloads.
+  void Add(Point const& point);
+  void Add(Point const& point, Payload const& payload)
+    requires has_payload;
+
+  // May be called after all points have been added to the tree to optimize the
+  // ordering of internal data structures.  This may result in better cache
+  // locality during calls to `FindNearestNeighbour` for large trees.  Linear in
+  // the size of the tree.
+  void Optimize();
+
+  // Finds the nearest neighbour of the given `point` at a distance less than or
+  // equal to `radius`, and for which `filter` returns true.  Returns
+  // `std::nullopt` if no such point is found.
+  // Beware! if `filter` rejects many points and `radius` is large, the search
+  // may end up looking at the entire tree.
+  std::optional<Point> FindNearestNeighbour(
+      Point const& point,
+      NormType const& radius,
+      Filter const& filter = nullptr) const;
+
+ private:
+  using Norm²Type = Norm²Type<Displacement>;
+
+  // A unit vector corresponding to `Displacement`.
+  using Axis = NormalizedType<Displacement>;
+
+  // A form that operates on `Displacement`s.
+  // NOTE(phl): We don't have SymmetricSquare for Bivector, so this effectively
+  // means that Displacement is a Vector.
+  using DisplacementSymmetricBilinearForm =
+      decltype(SymmetricSquare(std::declval<Displacement>()));
+
+  // The declarations of the tree structure.
+  struct Internal;
+
+  using Leaf = std::vector<std::int32_t>;  // Indices in `points_`.
+
+  using Node = std::variant<Internal, Leaf>;
+
+  using Children = std::pair<not_null<Node*>, not_null<Node*>>;
+
+  struct Internal {
+    Axis principal_axis;
+    Point anchor;
+    Children children;
+  };
+
+  // The construction of the tree uses this type, which contains an index in the
+  // `points_` array and storage for the projection of the corresponding `Point`
+  // on the current principal axis.  We use 32-bit integers because these
+  // objects will be swapped a lot, so the less memory we touch the better.
+  struct Index {
+    std::int32_t index;
+    NormType projection;
+  };
+  using Indices = std::vector<Index>;
+
+  // Called when the first point is added to the tree to initialize the `root_`.
+  void Initialize();
+
+  // Constructs a tree for the points given by the index range [begin, end[.
+  // `size` must be equal to `std::distance(begin, end)`, but is passed by the
+  // caller for efficiency.  If `node` is not null, the root of the newly
+  // constructed tree is stored in `node` and `node` is returned. This is useful
+  // when splitting leaves.  Otherwise, a new node is allocated in the `nodes_`
+  // deque and returned.
+  not_null<Node*> BuildTree(typename Indices::iterator begin,
+                            typename Indices::iterator end,
+                            std::int64_t size,
+                            Node* node = nullptr);
+
+  // Returns the symmetric bilinear form that represents the "inertia" of the
+  // points given by the index range [begin, end[.
+  DisplacementSymmetricBilinearForm ComputePrincipalComponentForm(
+      typename Indices::iterator begin,
+      typename Indices::iterator end) const;
+
+  // Adds `point` to the tree, initializing it if needed.  The caller must take
+  // care of managing `payloads_` if needed.
+  void AddPoint(Point const& point);
+
+  // Adds the point at the given `index` by first finding the location in the
+  // subtree rooted at `node` where it would be located, and then adding it to
+  // the leaf (if there is room) or splitting the leaf (if not).
+  void Add(std::int32_t index, Node& node);
+
+  // Specializations for internal nodes and leaves, respectively.
+  void Add(std::int32_t index, Internal const& internal);
+  void Add(std::int32_t index, Leaf& leaf, not_null<Node*> node);
+
+  // Finds the point closest to `point` in the `node` and its children, and
+  // returns its index and its (squared) distance.  If `point` is close to the
+  // separator plane of `parent`, sets `must_check_other_side` to true.  That
+  // pointer may be null if the client doesn't want to check this condition.
+  // `parent` should be null for the root of the tree.
+  void Find(Point const& point,
+            Norm²Type const& radius²,
+            Filter const& filter,
+            Internal const* parent,
+            Node const& node,
+            Norm²Type& min_distance²,
+            std::int32_t& min_index,
+            bool* must_check_other_side) const;
+
+  // Specializations for internal nodes and leaves, respectively.
+  void Find(Point const& point,
+            Norm²Type const& radius²,
+            Filter const& filter,
+            Internal const* parent,
+            Internal const& internal,
+            Norm²Type& min_distance²,
+            std::int32_t& min_index,
+            bool* must_check_other_side) const;
+  void Find(Point const& point,
+            Norm²Type const& radius²,
+            Filter const& filter,
+            Internal const* parent,
+            Leaf const& leaf,
+            Norm²Type& min_distance²,
+            std::int32_t& min_index,
+            bool* must_check_other_side) const;
+
+  // Construction parameters.
+  std::vector<Point> points_;
+  std::int64_t const max_points_per_cell_;
+
+  // All the nodes in the tree are allocated in this `deque`.  This gives us a
+  // bit of locality (because `deque` has internal arrays) without expensive
+  // reallocations or pointer invalidations.  It also makes it possible to
+  // iterate over all the nodes in `Optimize`.
+  std::deque<Node> nodes_;
+
+  // Payloads.  Note that the not-a-payload type, `std::nullopt_t` cannot be
+  // stored in an `optional`, so it helps detect mistakes.
+  using Payloads = std::conditional_t<has_payload,
+                                      std::vector<std::optional<Payload>>,
+                                      std::monostate>;
+  Payloads payloads_;
+
+  Node* root_ = nullptr;
+
+  static Point const origin_;
+};
+
+}  // export
+}  // namespace internal
+
+export using internal::PrincipalComponentPartitioningTree;
+
+}  // namespace _nearest_neighbour
+}  // namespace numerics
+}  // namespace principia
+
+#include "numerics/nearest_neighbour_body.hpp"

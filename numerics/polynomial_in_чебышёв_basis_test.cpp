@@ -1,19 +1,22 @@
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
+// Test for link:numerics/polynomial_in_чебышёв_basis.ixx
 
-#include "astronomy/frames.hpp"
-#include "base/algebra.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/matrix_computations.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/numerics.pb.h";
+
+import principia.astronomy.frames;
+import principia.base.algebra;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.matrix_computations;
+import principia.numerics.polynomial;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace numerics {

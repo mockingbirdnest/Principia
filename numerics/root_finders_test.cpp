@@ -1,28 +1,25 @@
-#include "numerics/root_finders.hpp"
+// Test for link:numerics/root_finders.ixx
 
-#include <cmath>
-#include <cstdint>
-#include <functional>
-#include <set>
-#include <vector>
-#include <limits>
+import std;
 
-#include "absl/base/casts.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "geometry/instant.hpp"
-#include "geometry/point.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "numerics/scale_b.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "absl/base/casts.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.instant;
+import principia.geometry.point;
+import principia.numerics.elementary_functions;
+import principia.numerics.polynomial_evaluators;
+import principia.numerics.polynomial;
+import principia.numerics.root_finders;
+import principia.numerics.scale_b;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

@@ -1,36 +1,4 @@
-#pragma once
-
-#include "ksp_plugin/interface.hpp"
-
-#include <algorithm>
-#include <cmath>
-#include <cstdint>
-#include <limits>
-#include <memory>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "absl/strings/str_split.h"
-#include "astronomy/лидов.hpp"
-#include "base/array.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/permutation.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/space_transformations.hpp"
-#include "graphics/graph.hpp"
-#include "integrators/integrators.hpp"
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/orbit_analyser.hpp"
-#include "ksp_plugin/plugin.hpp"
-#include "ksp_plugin/renderer.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/rigid_motion.hpp"
-#include "quantities/si.hpp"
+// Body of link:ksp_plugin/interface.ixx
 
 namespace principia {
 namespace interface {

@@ -1,21 +1,18 @@
-#include "ksp_plugin/flight_plan_optimizer.hpp"
+module principia.ksp_plugin.flight_plan_optimizer;
 
-#include <functional>
-#include <memory>
-#include <optional>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "numerics/angle_reduction.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+
+import principia.geometry.barycentre_calculator;
+import principia.geometry.grassmann;
+import principia.numerics.angle_reduction;
+import principia.numerics.elementary_functions;
+import principia.physics.discrete_trajectory_view;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.si;
 
 namespace principia {
 namespace ksp_plugin {

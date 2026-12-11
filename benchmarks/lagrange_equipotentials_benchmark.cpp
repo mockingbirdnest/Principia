@@ -1,20 +1,21 @@
+import std;
+
+import "absl/log/check.h";
+import "benchmark/benchmark.h";
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.integrators.methods;
+import principia.integrators.integrators;
+import principia.physics.ephemeris;
+import principia.physics.lagrange_equipotentials;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.si;
+import principia.testing_utilities.solar_system_factory;
+
 // .\Release\x64\benchmarks.exe --benchmark_filter=LagrangeEquipotential
-
-#include <vector>
-
-#include "base/not_null.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "benchmark/benchmark.h"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/lagrange_equipotentials.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/solar_system_factory.hpp"
 
 namespace principia {
 namespace physics {

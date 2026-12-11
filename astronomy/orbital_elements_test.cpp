@@ -1,37 +1,37 @@
-#include "astronomy/orbital_elements.hpp"
+// Test for link:astronomy/orbital_elements.ixx
 
-#include <memory>
-#include <string>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "astronomy/epoch.hpp"
-#include "astronomy/frames.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "mathematica/logger.hpp"
-#include "mathematica/mathematica.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.epoch;
+import principia.astronomy.frames;
+import principia.astronomy.orbital_elements;
+import principia.astronomy.time_scales;
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.integrators.methods;
+import principia.integrators.integrators;
+import principia.mathematica.logger;
+import principia.mathematica.mathematica;
+import principia.physics.reference_frame;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.body;
+import principia.physics.body;
+import principia.physics.solar_system;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace astronomy {
@@ -263,13 +263,11 @@ TEST_F(OrbitalElementsTest, Years) {
 
   LOG(ERROR) << "Analysing...";
 
-  auto const status_or_elements =
-      OrbitalElements::OrbitalElements::ForTrajectory(
-          *ephemeris->trajectory(&sun),
-          BodyCentredNonRotatingReferenceFrame<ICRS, GCRS>(ephemeris.get(),
-                                                           &earth),
-          /*primary=*/earth,
-          /*secondary=*/sun);
+  auto const status_or_elements = OrbitalElements::ForTrajectory(
+      *ephemeris->trajectory(&sun),
+      BodyCentredNonRotatingReferenceFrame<ICRS, GCRS>(ephemeris.get(), &earth),
+      /*primary=*/earth,
+      /*secondary=*/sun);
   LOG(ERROR) << "Done.";
   ASSERT_THAT(status_or_elements, IsOk());
   OrbitalElements const& elements = status_or_elements.value();

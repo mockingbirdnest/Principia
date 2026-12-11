@@ -1,22 +1,25 @@
-#include "physics/mechanical_system.hpp"
+// Test for link:physics/mechanical_system.ixx
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/identity.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "geometry/symmetric_bilinear_form.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/rigid_motion.hpp"
-#include "physics/tensors.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/componentwise.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.identity;
+import principia.geometry.orthogonal_map;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.geometry.orthogonal_map;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.mechanical_system;
+import principia.physics.rigid_motion;
+import principia.physics.tensors;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.componentwise;
 
 namespace principia {
 namespace physics {

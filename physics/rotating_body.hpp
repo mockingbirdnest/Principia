@@ -1,24 +1,3 @@
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-#include "physics/massive_body.hpp"
-#endif  // PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-#ifndef PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_
-#define PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_
-
-#include <memory>
-#include <vector>
-
-#include "base/algebra.hpp"
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-
 namespace principia {
 namespace physics {
 namespace _rotating_body {
@@ -34,6 +13,8 @@ using namespace principia::base::_algebra;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;
 using namespace principia::quantities::_si;
+
+export {
 
 template<typename Frame>
 class RotatingBody : public MassiveBody {
@@ -197,14 +178,11 @@ Rotation<Frame, SurfaceFrame> RotatingBody<Frame>::ToSurfaceFrame(
   return FromSurfaceFrame<SurfaceFrame>(t).Inverse();
 }
 
+}  // export
 }  // namespace internal
 
-using internal::RotatingBody;
+export using internal::RotatingBody;
 
 }  // namespace _rotating_body
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/rotating_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_

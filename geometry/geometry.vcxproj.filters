@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -14,27 +14,24 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="grassmann.hpp">
+    <ClCompile Include="grassmann.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="rotation.hpp">
+    </ClCompile>
+    <ClCompile Include="sign.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="sign.hpp">
+    </ClCompile>
+    <ClCompile Include="permutation.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="permutation.hpp">
+    </ClCompile>
+    <ClCompile Include="quaternion.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="quaternion.hpp">
+    </ClCompile>
+    <ClCompile Include="linear_map.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="linear_map.hpp">
+    </ClCompile>
+    <ClCompile Include="r3_element.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="r3_element.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="grassmann_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -53,144 +50,126 @@
     <ClInclude Include="sign_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="orthogonal_map.hpp">
+    <ClCompile Include="orthogonal_map.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="orthogonal_map_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="affine_map.hpp">
+    <ClCompile Include="affine_map.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="point.hpp">
+    </ClCompile>
+    <ClCompile Include="point.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="point_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="affine_map_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="identity.hpp">
+    <ClCompile Include="identity.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="identity_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="r3x3_matrix.hpp">
+    <ClCompile Include="r3x3_matrix.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="r3x3_matrix_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="barycentre_calculator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="barycentre_calculator.hpp">
+    <ClCompile Include="barycentre_calculator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="frame.hpp">
+    </ClCompile>
+    <ClCompile Include="frame.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="frame_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="linear_map_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="serialization.hpp">
+    <ClCompile Include="serialization.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="serialization_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="perspective.hpp">
+    <ClCompile Include="perspective.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="perspective_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="rp2_point.hpp">
+    <ClCompile Include="rp2_point.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="rp2_point_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="sphere.hpp">
+    <ClCompile Include="sphere.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="sphere_body.hpp">
       <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="symmetric_bilinear_form.hpp">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="symmetric_bilinear_form_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="interval.hpp">
+    <ClCompile Include="interval.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="interval_body.hpp">
       <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="signature.hpp">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="signature_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="hilbert.hpp">
+    <ClCompile Include="hilbert.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="hilbert_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="complexification.hpp">
+    <ClCompile Include="complexification.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="complexification_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="plane.hpp">
+    <ClCompile Include="plane.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="plane_body.hpp">
       <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="homothecy.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="conformal_map.hpp">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="conformal_map_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="instant.hpp">
+    <ClCompile Include="instant.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="space.hpp">
+    </ClCompile>
+    <ClCompile Include="space.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="space_transformations.hpp">
+    </ClCompile>
+    <ClCompile Include="space_transformations.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="homothecy_body.hpp">
+    </ClCompile>
+    <ClCompile Include="direct_sum.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="direct_sum.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="direct_sum_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="space_body.hpp">
+    <ClCompile Include="differential_geometry.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="differential_geometry.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="sign_test.cpp">
@@ -268,8 +247,31 @@
     <ClCompile Include="direct_sum_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="differential_geometry_body.hpp">
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="rotation.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="signature.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symmetric_bilinear_form.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="space_body.hpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
+    </ClInclude>
+    <ClInclude Include="homothecy_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="differential_geometry_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="homothecy.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="conformal_map.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

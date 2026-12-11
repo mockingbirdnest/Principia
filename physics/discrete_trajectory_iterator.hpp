@@ -1,15 +1,3 @@
-#pragma once
-
-#include <cstdint>
-#include <iterator>
-#include <optional>
-
-#include "absl/container/btree_map.h"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory_segment_iterator.hpp"
-#include "physics/discrete_trajectory_types.hpp"
-
 namespace principia {
 namespace physics {
 
@@ -24,6 +12,8 @@ namespace internal {
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory_segment_iterator;
 using namespace principia::physics::_discrete_trajectory_types;
+
+export {
 
 template<typename Frame>
 class DiscreteTrajectoryIterator {
@@ -105,9 +95,10 @@ DiscreteTrajectoryIterator<Frame> operator+(
     typename DiscreteTrajectoryIterator<Frame>::difference_type n,
     DiscreteTrajectoryIterator<Frame> it);
 
+}  // export
 }  // namespace internal
 
-using internal::DiscreteTrajectoryIterator;
+export using internal::DiscreteTrajectoryIterator;
 
 }  // namespace _discrete_trajectory_iterator
 }  // namespace physics

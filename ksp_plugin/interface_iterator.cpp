@@ -1,23 +1,23 @@
-#include "ksp_plugin/interface.hpp"
+import std;
 
-#include <string>
-#include <vector>
+import "absl/log/check.h";
+import "absl/log/die_if_null.h";
+import "absl/log/log.h";
+import "ksp_plugin/interface.hpp";
 
-#include "absl/log/check.h"
-#include "absl/log/die_if_null.h"
-#include "absl/log/log.h"
-#include "base/not_null.hpp"
-#include "geometry/rp2_point.hpp"
-#include "graphics/colours.hpp"
-#include "graphics/graph.hpp"
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/iterators.hpp"
-#include "ksp_plugin/renderer.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "quantities/quantities.hpp"
+import principia.base.not_null;
+import principia.geometry.rp2_point;
+import principia.graphics.colours;
+import principia.graphics.graph;
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.iterators;
+import principia.ksp_plugin.renderer;
+import principia.ksp_plugin.vessel;
+import principia.physics.discrete_trajectory;
+import principia.quantities.quantities;
 
 namespace principia {
 namespace interface {
@@ -31,6 +31,7 @@ using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_iterators;
 using namespace principia::ksp_plugin::_renderer;
+using namespace principia::ksp_plugin::_vessel_containers;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::quantities::_quantities;
 

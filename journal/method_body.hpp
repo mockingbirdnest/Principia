@@ -1,10 +1,4 @@
-#pragma once
-
-#include "journal/method.hpp"
-
-#include <list>
-
-#include "journal/recorder.hpp"
+// Body of link:journal/method.ixx
 
 namespace principia {
 namespace journal {

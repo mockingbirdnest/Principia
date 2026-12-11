@@ -1,17 +1,17 @@
-#include "base/reanimator.hpp"
+// Test for link:base/reanimator.ixx
 
-#include <chrono>
-#include <cstdint>
-#include <string>
-#include <thread>
-#include <vector>
+import std;
 
-#include "absl/status/status.h"
-#include "absl/synchronization/mutex.h"
-#include "absl/synchronization/notification.h"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
+import "absl/log/check.h";
+import "absl/status/status.h";
+import "absl/synchronization/mutex.h";
+import "absl/synchronization/notification.h";
+import "base/stoppable_thread.hpp";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.base.reanimator;
 
 namespace principia {
 namespace base {

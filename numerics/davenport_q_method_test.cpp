@@ -1,18 +1,19 @@
-#include "numerics/davenport_q_method.hpp"
+// Test for link:numerics/davenport_q_method.ixx
 
-#include <cstdint>
-#include <random>
-#include <vector>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/rotation.hpp"
-#include "gtest/gtest.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.quaternion;
+import principia.geometry.r3_element;
+import principia.geometry.orthogonal_map;
+import principia.numerics.davenport_q_method;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

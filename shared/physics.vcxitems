@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <ItemsProjectGuid>{CA792CA7-7F2F-4C9F-A697-EEC8F82269F2}</ItemsProjectGuid>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectCapability Include="SourceItemsFromImports" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\apsides.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\body.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\body_surface_frame_field.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\checkpointer.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\continuous_trajectory.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\degrees_of_freedom.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\discrete_trajectory_view.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\ephemeris.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\equipotential.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\euler_solver.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\frame_field.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\geopotential.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\harmonic_damping.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\hierarchical_system.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\integration_parameters.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\jacobi_coordinates.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\kepler_orbit.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\lagrange_equipotentials.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\mechanical_system.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\mock_continuous_trajectory.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\mock_ephemeris.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\mock_rigid_reference_frame.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\reference_frame.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\reference_frame_key.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\rigid_motion.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\similar_motion.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\solar_system.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\tensors.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\trajectory.ixx" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)..\physics\trajectory_view.ixx" />
+  </ItemGroup>
+</Project>

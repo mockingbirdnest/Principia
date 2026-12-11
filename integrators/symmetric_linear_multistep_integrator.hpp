@@ -1,28 +1,3 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-//  parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_SYMMETRIC_LINEAR_MULTISTEP_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_SYMMETRIC_LINEAR_MULTISTEP_INTEGRATOR_HPP_
-
-#include <memory>
-#include <vector>
-
-#include "absl/status/status.h"
-#include "base/concepts.hpp"
-#include "base/not_null.hpp"
-#include "base/traits.hpp"
-#include "geometry/instant.hpp"
-#include "integrators/cohen_hubbard_oesterwinter.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "integrators/starter.hpp"  // 🧙 For _starter.
-#include "numerics/double_precision.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "quantities/quantities.hpp"
-
 namespace principia {
 namespace integrators {
 namespace _symmetric_linear_multistep_integrator {
@@ -38,6 +13,8 @@ using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_fixed_arrays;
 using namespace principia::quantities::_quantities;
+
+export {
 
 // This implementation follows [QT90].
 template<typename Method, typename ODE_>
@@ -132,17 +109,13 @@ class SymmetricLinearMultistepIntegrator
   CohenHubbardOesterwinter<order> const& cohen_hubbard_oesterwinter_;
 };
 
+}  // export
 }  // namespace internal
 
-template<typename Method, typename Position>
+export template<typename Method, typename Position>
 internal::SymmetricLinearMultistepIntegrator<Method, Position> const&
 SymmetricLinearMultistepIntegrator();
 
 }  // namespace _symmetric_linear_multistep_integrator
 }  // namespace integrators
 }  // namespace principia
-
-#include "symmetric_linear_multistep_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_SYMMETRIC_LINEAR_MULTISTEP_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

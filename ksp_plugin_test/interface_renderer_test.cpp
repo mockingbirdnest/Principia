@@ -1,20 +1,18 @@
-#include "ksp_plugin/interface.hpp"
+import std;
 
-#include <array>
-#include <cstdint>
-#include <memory>
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "ksp_plugin/interface.hpp";
 
-#include "base/not_null.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/plugin.hpp"
-#include "ksp_plugin_test/mock_plugin.hpp"
-#include "ksp_plugin_test/mock_renderer.hpp"
-#include "physics/mock_rigid_reference_frame.hpp"
-#include "physics/rigid_reference_frame.hpp"
-#include "quantities/si.hpp"
+import principia.base.not_null;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.identification;
+import principia.ksp_plugin.plugin;
+import principia.ksp_plugin_test.mock_plugin;
+import principia.ksp_plugin_test.mock_renderer;
+import principia.physics.mock_rigid_reference_frame;
+import principia.physics.reference_frame;
+import principia.quantities.si;
 
 namespace principia {
 namespace interface {

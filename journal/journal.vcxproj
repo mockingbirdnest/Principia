@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{972E4E09-3B2C-4A23-9338-74D97D589207}</ProjectGuid>
@@ -6,21 +6,29 @@
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
   <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
     <Import Project="..\shared\version.generated.vcxitems" Label="Shared" />
+    <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
+    <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\ksp_plugin.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+    <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
-    <ClInclude Include="concepts.hpp" />
-    <ClInclude Include="method.hpp" />
+    <ClCompile Include="concepts.ixx" />
+    <ClCompile Include="method.ixx" />
     <ClInclude Include="method_body.hpp" />
-    <ClInclude Include="player.hpp" />
+    <ClCompile Include="player.ixx" />
     <ClInclude Include="player_body.hpp" />
     <ClInclude Include="profiles.generated.h">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="profiles.hpp" />
-    <ClInclude Include="recorder.hpp" />
+    <ClCompile Include="profiles.ixx" />
+    <ClCompile Include="recorder.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="player.cpp" />
@@ -34,5 +42,10 @@
     </ClCompile>
     <ClCompile Include="recorder.cpp" />
     <ClCompile Include="recorder_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

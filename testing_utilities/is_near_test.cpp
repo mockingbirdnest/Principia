@@ -1,14 +1,16 @@
-#include "testing_utilities/is_near.hpp"
+// Test for link:testing_utilities/is_near.ixx
 
-#include <cmath>
+import std;
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/bipm.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For e.
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.quantities.bipm;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For e.
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
 
 namespace principia {
 namespace testing_utilities {

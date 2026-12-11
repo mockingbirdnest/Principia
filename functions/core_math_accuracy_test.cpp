@@ -1,20 +1,17 @@
-#include <algorithm>
-#include <cmath>
-#include <cstdint>
-#include <limits>
-#include <random>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/multiprecision.hpp"
-#include "core-math/cos.h"
-#include "core-math/sin.h"
-#include "functions/multiprecision.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "core-math/cos.h";
+import "core-math/sin.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.multiprecision;
+import principia.functions.multiprecision;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
 
 namespace principia {
 namespace functions {

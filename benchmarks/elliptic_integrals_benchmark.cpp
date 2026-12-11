@@ -1,14 +1,14 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.base.tags;
+import principia.numerics.elliptic_integrals;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=10 --benchmark_filter=Elliptic  // NOLINT(whitespace/line_length)
-
-#include <random>
-#include <vector>
-
-#include "base/tags.hpp"
-#include "benchmark/benchmark.h"
-#include "numerics/elliptic_integrals.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
 
 namespace principia {
 namespace numerics {

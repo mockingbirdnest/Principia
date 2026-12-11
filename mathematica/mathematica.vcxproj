@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{83A31DA7-3F62-464D-9F6B-09CCE07A865A}</ProjectGuid>
@@ -6,9 +6,17 @@
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
   <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
     <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
     <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+    <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\ksp_plugin.vcxitems" Label="Shared" />
+    <Import Project="..\shared\journal.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemGroup>
     <ClCompile Include="error_analysis_test.cpp" />
@@ -18,13 +26,13 @@
     <ClCompile Include="retrobop_dynamical_stability.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="integrator_plots.hpp" />
-    <ClInclude Include="local_error_analysis.hpp" />
+    <ClCompile Include="integrator_plots.ixx" />
+    <ClCompile Include="local_error_analysis.ixx" />
     <ClInclude Include="local_error_analysis_body.hpp" />
-    <ClInclude Include="logger.hpp" />
+    <ClCompile Include="logger.ixx" />
     <ClInclude Include="logger_body.hpp" />
-    <ClInclude Include="retrobop_dynamical_stability.hpp" />
-    <ClInclude Include="mathematica.hpp" />
+    <ClCompile Include="retrobop_dynamical_stability.ixx" />
+    <ClCompile Include="mathematica.ixx" />
     <ClInclude Include="mathematica_body.hpp" />
   </ItemGroup>
   <ItemGroup>
@@ -46,5 +54,10 @@
     <None Include="phobos.nb" />
     <None Include="sin_cos.wl" />
     <None Include="solar_systems_convergence.wl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

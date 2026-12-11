@@ -1,15 +1,13 @@
-#include "geometry/instant.hpp"
+module principia.geometry.instant;
 
-#include <limits>
-#include <ostream>
-#include <string>
-#include <string_view>
+import std;
 
-#include "absl/strings/str_format.h"
-#include "astronomy/epoch.hpp"
-#include "astronomy/time_scales.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "absl/strings/str_format.h";
+
+import principia.astronomy.epoch;
+import principia.astronomy.time_scales;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace geometry {

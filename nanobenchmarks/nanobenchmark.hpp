@@ -1,16 +1,18 @@
 #pragma once
 
-#include <regex>
-#include <string>
-#include <string_view>
-#include <vector>
+import std;
 
-#include "absl/container/btree_map.h"
-#include "absl/container/flat_hash_map.h"
-#include "absl/flags/declare.h"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_PRAGMA.
-#include "mathematica/logger.hpp"
-#include "nanobenchmarks/latency_distribution_table.hpp"
+import "absl/container/btree_map.h";
+import "absl/container/flat_hash_map.h";
+import "absl/flags/declare.h";
+import "absl/flags/flag.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_PRAGMA.
+
+import principia.mathematica.logger;
+import principia.nanobenchmarks.dependencies;
+import principia.nanobenchmarks.latency_distribution_table;
 
 ABSL_DECLARE_FLAG(std::size_t, loop_iterations);
 ABSL_DECLARE_FLAG(std::size_t, samples);
@@ -25,6 +27,8 @@ namespace internal {
 
 using namespace principia::mathematica::_logger;
 using namespace principia::nanobenchmarks::_latency_distribution_table;
+
+export {
 
 // A base class for nanobenchmarks, which gathers the behaviour independent
 // from the concrete class.  Used for heterogeneous storage in
@@ -265,11 +269,12 @@ class NanobenchmarkRegistry {
     return f(argument);                                                       \
   }
 
+}  // export
 }  // namespace internal
 
-using internal::Nanobenchmark;
-using internal::NanobenchmarkBase;
-using internal::NanobenchmarkRegistry;
+export using internal::Nanobenchmark;
+export using internal::NanobenchmarkBase;
+export using internal::NanobenchmarkRegistry;
 
 }  // namespace _nanobenchmark
 }  // namespace nanobenchmarks

@@ -1,12 +1,13 @@
-#include "numerics/polynomial_evaluators.hpp"
+// Test for link:numerics/polynomial_evaluators.ixx
 
-#include <cmath>
-#include <cstddef>
-#include <utility>
+import std;
 
-#include "gtest/gtest.h"
-#include "numerics/combinatorics.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.numerics.combinatorics;
+import principia.numerics.polynomial_evaluators;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

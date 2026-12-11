@@ -1,12 +1,4 @@
-#pragma once
-
-#include "ksp_plugin/manœuvre.hpp"
-
-#include <functional>
-#include <memory>
-
-#include "physics/discrete_trajectory.hpp"
-#include "physics/rigid_motion.hpp"
+// Body of link:ksp_plugin/manœuvre.ixx
 
 namespace principia {
 namespace ksp_plugin {

@@ -1,24 +1,26 @@
-#include "physics/body_surface_frame_field.hpp"
+// Test for link:physics/body_surface_frame_field.ixx
 
-#include <memory>
+import std;
 
-#include "astronomy/epoch.hpp"
-#include "astronomy/frames.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/mock_continuous_trajectory.hpp"
-#include "physics/mock_ephemeris.hpp"
-#include "physics/rotating_body.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.astronomy.epoch;
+import principia.astronomy.frames;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.physics.body_surface_frame_field;
+import principia.physics.body;
+import principia.physics.mock_continuous_trajectory;
+import principia.physics.mock_ephemeris;
+import principia.physics.body;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace physics {

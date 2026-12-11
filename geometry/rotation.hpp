@@ -1,19 +1,3 @@
-#pragma once
-
-#include <type_traits>
-
-#include "base/concepts.hpp"
-#include "base/mappable.hpp"
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/linear_map.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/sign.hpp"
-#include "quantities/concepts.hpp"
-#include "quantities/quantities.hpp"
-#include "serialization/geometry.pb.h"
-
 namespace principia {
 namespace geometry {
 
@@ -41,6 +25,8 @@ using namespace principia::geometry::_r3_element;
 using namespace principia::geometry::_sign;
 using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_quantities;
+
+export {
 
 // `EulerAngles` and `CardanoAngles` have values in binary-coded ternary
 // representing the sequence of rotation axes.
@@ -303,13 +289,14 @@ template<typename FromFrame, typename ToFrame>
 std::ostream& operator<<(std::ostream& out,
                          Rotation<FromFrame, ToFrame> const& rotation);
 
+}  // export
 }  // namespace internal
 
-using internal::CardanoAngles;
-using internal::DefinesFrame;
-using internal::Exp;
-using internal::EulerAngles;
-using internal::Rotation;
+export using internal::CardanoAngles;
+export using internal::DefinesFrame;
+export using internal::Exp;
+export using internal::EulerAngles;
+export using internal::Rotation;
 
 }  // namespace _rotation
 }  // namespace geometry

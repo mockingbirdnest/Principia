@@ -1,18 +1,3 @@
-#pragma once
-
-#include <list>
-#include <memory>
-#include <tuple>
-
-#include "absl/container/btree_set.h"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "numerics/hermite3.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "quantities/quantities.hpp"
-
 // An internal header to avoid replicating data structures in multiple places.
 // Doesn't export anything outside of its internal namespace.
 namespace principia {
@@ -32,6 +17,8 @@ using namespace principia::geometry::_space;
 using namespace principia::numerics::_hermite3;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::quantities::_quantities;
+
+export {
 
 struct DownsamplingParameters {
   Length tolerance;
@@ -100,12 +87,13 @@ using Segments = std::list<DiscreteTrajectorySegment<Frame>>;
 template<typename Frame>
 using Timeline = absl::btree_set<value_type<Frame>, Earlier>;
 
+}  // export
 }  // namespace internal
 
-using internal::DownsamplingParameters;
-using internal::Interpolation;
-using internal::Segments;
-using internal::Timeline;
+export using internal::DownsamplingParameters;
+export using internal::Interpolation;
+export using internal::Segments;
+export using internal::Timeline;
 
 }  // namespace _discrete_trajectory_types
 }  // namespace physics

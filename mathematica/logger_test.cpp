@@ -1,11 +1,13 @@
-#include "mathematica/logger.hpp"
+// Test for link:mathematica/logger.ixx
 
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "mathematica/mathematica.hpp"
-#include "quantities/si.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.mathematica.logger;
+import principia.mathematica.mathematica;
+import principia.quantities.si;
 
 namespace principia {
 namespace mathematica {

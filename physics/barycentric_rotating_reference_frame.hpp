@@ -1,34 +1,3 @@
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#include "physics/rigid_reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
-
-#include <memory>
-#include <vector>
-
-#include "absl/container/btree_set.h"
-#include "absl/hash/hash.h"
-#include "base/algebra.hpp"
-#include "base/not_null.hpp"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/rigid_motion.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/tuples.hpp"
-
 namespace principia {
 namespace physics {
 namespace _barycentric_rotating_reference_frame {
@@ -50,6 +19,8 @@ using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;
 using namespace principia::quantities::_tuples;
+
+export {
 
 // The origin of the frame is the barycentre of the system.  The X axis
 // points to the barycentre of the secondaries.  The Y axis is in the direction
@@ -189,15 +160,11 @@ bool operator==(
     BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& left,
     BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& right);
 
+}  // export
 }  // namespace internal
 
-using internal::BarycentricRotatingReferenceFrame;
+export using internal::BarycentricRotatingReferenceFrame;
 
 }  // namespace _barycentric_rotating_reference_frame
 }  // namespace physics
 }  // namespace principia
-
-#include "physics/barycentric_rotating_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_

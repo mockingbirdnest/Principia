@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/differential_geometry.hpp"
-
-#include "geometry/grassmann.hpp"
-#include "geometry/point.hpp"
-#include "geometry/symmetric_bilinear_form.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "quantities/concepts.hpp"
+// Body of link:geometry/differential_geometry.ixx
 
 namespace principia {
 namespace geometry {

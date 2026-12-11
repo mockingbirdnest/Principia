@@ -1,15 +1,4 @@
-#pragma once
-
-#include "nanobenchmarks/dependencies.hpp"
-
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_MSVC.
-#include "quantities/si.hpp"
-
-#if PRINCIPIA_COMPILER_MSVC
-#include <intrin.h>
-#else
-#include <x86intrin.h>
-#endif
+// Body of link:nanobenchmarks/dependencies.ixx
 
 namespace principia {
 namespace nanobenchmarks {

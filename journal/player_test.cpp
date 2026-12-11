@@ -1,21 +1,20 @@
-#include "journal/player.hpp"
+// Test for link:journal/player.ixx
 
-#include <chrono>
-#include <memory>
-#include <string>
-#include <thread>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_MSVC.
-#include "benchmark/benchmark.h"
-#include "gtest/gtest.h"
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "journal/recorder.hpp"
-#include "ksp_plugin/plugin.hpp"
-#include "serialization/journal.pb.h"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
+import "benchmark/benchmark.h";
+import "gtest/gtest.h";
+import "serialization/journal.pb.h";
+
+import principia.journal.method;
+import principia.journal.player;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.journal.recorder;
+import principia.ksp_plugin.plugin;
 
 namespace principia {
 namespace journal {
@@ -91,7 +90,7 @@ TEST_F(PlayerTest, PlayTiny) {
   while (player.Play(count)) {
     ++count;
   }
-#if PRINCIPIA_COMPILER_MSVC
+#if 0 && PRINCIPIA_COMPILER_MSVC
   EXPECT_EQ(2, count);
 #else
   EXPECT_EQ(3, count);

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{9E0AE155-47B1-4090-AF00-038AF87A876D}</ProjectGuid>
@@ -6,10 +6,13 @@
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
   <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
     <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
     <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
-    <Import Project="..\shared\functions\functions.vcxitems" Label="Shared" />
+    <Import Project="..\shared\quantities.vcxitems" Label="Shared" />
+    <Import Project="..\shared\limited_astronomy.vcxitems" Label="Shared" />
+    <Import Project="..\shared\physics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\integrators.vcxitems" Label="Shared" />
+    <Import Project="..\shared\functions.vcxitems" Label="Shared" />
   </ImportGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -37,97 +40,97 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="accurate_tables.mathematica.h" />
-    <ClInclude Include="angle_reduction.hpp" />
+    <ClCompile Include="accurate_tables.mathematica.ixx" />
+    <ClCompile Include="angle_reduction.ixx" />
     <ClInclude Include="angle_reduction_body.hpp" />
-    <ClInclude Include="approximation.hpp" />
+    <ClCompile Include="approximation.ixx" />
     <ClInclude Include="approximation_body.hpp" />
-    <ClInclude Include="concepts.hpp" />
+    <ClCompile Include="concepts.ixx" />
     <ClInclude Include="davenport_q_method_body.hpp" />
-    <ClInclude Include="elementary_functions.hpp" />
+    <ClCompile Include="elementary_functions.ixx" />
     <ClInclude Include="elementary_functions_body.hpp" />
-    <ClInclude Include="finite_difference_coefficients.mathematica.h" />
-    <ClInclude Include="global_optimization.hpp" />
+    <ClCompile Include="finite_difference_coefficients.mathematica.ixx" />
+    <ClCompile Include="gauss_legendre_weights.mathematica.ixx" />
+    <ClCompile Include="global_optimization.ixx" />
     <ClInclude Include="global_optimization_body.hpp" />
-    <ClInclude Include="gradient_descent.hpp" />
+    <ClCompile Include="gradient_descent.ixx" />
     <ClInclude Include="gradient_descent_body.hpp" />
-    <ClInclude Include="hermite2.hpp" />
+    <ClCompile Include="hermite2.ixx" />
     <ClInclude Include="hermite2_body.hpp" />
-    <ClInclude Include="lattices.hpp" />
+    <ClCompile Include="lattices.ixx" />
     <ClInclude Include="lattices_body.hpp" />
-    <ClInclude Include="m128d.hpp" />
+    <ClCompile Include="legendre_normalization_factor.mathematica.ixx" />
+    <ClCompile Include="legendre_roots.mathematica.ixx" />
+    <ClCompile Include="m128d.ixx" />
     <ClInclude Include="m128d_body.hpp" />
-    <ClInclude Include="matrix_computations.hpp" />
+    <ClCompile Include="matrix_computations.ixx" />
     <ClInclude Include="matrix_computations_body.hpp" />
-    <ClInclude Include="combinatorics.hpp" />
+    <ClCompile Include="combinatorics.ixx" />
     <ClInclude Include="combinatorics_body.hpp" />
-    <ClInclude Include="cbrt.hpp" />
-    <ClInclude Include="elliptic_integrals.hpp" />
-    <ClInclude Include="elliptic_functions.hpp" />
-    <ClInclude Include="fast_fourier_transform.hpp" />
+    <ClCompile Include="cbrt.ixx" />
+    <ClCompile Include="elliptic_integrals.ixx" />
+    <ClCompile Include="elliptic_functions.ixx" />
+    <ClCompile Include="fast_fourier_transform.ixx" />
     <ClInclude Include="fast_fourier_transform_body.hpp" />
-    <ClInclude Include="finite_difference.hpp" />
+    <ClCompile Include="finite_difference.ixx" />
     <ClInclude Include="finite_difference_body.hpp" />
-    <ClInclude Include="fixed_arrays.hpp" />
+    <ClCompile Include="fixed_arrays.ixx" />
     <ClInclude Include="fixed_arrays_body.hpp" />
-    <ClInclude Include="fma.hpp" />
+    <ClCompile Include="fma.ixx" />
     <ClInclude Include="fma_body.hpp" />
-    <ClInclude Include="double_precision.hpp" />
+    <ClCompile Include="double_precision.ixx" />
     <ClInclude Include="double_precision_body.hpp" />
-    <ClInclude Include="frequency_analysis.hpp" />
+    <ClCompile Include="frequency_analysis.ixx" />
     <ClInclude Include="frequency_analysis_body.hpp" />
-    <ClInclude Include="gauss_legendre_weights.mathematica.h" />
-    <ClInclude Include="hermite3.hpp" />
+    <ClCompile Include="hermite3.ixx" />
     <ClInclude Include="hermite3_body.hpp" />
-    <ClInclude Include="legendre.hpp" />
+    <ClCompile Include="legendre.ixx" />
     <ClInclude Include="legendre_body.hpp" />
-    <ClInclude Include="legendre_normalization_factor.mathematica.h" />
-    <ClInclude Include="legendre_roots.mathematica.h" />
-    <ClInclude Include="log_b.hpp" />
+    <ClCompile Include="log_b.ixx" />
     <ClInclude Include="log_b_body.hpp" />
-    <ClInclude Include="matrix_views.hpp" />
+    <ClCompile Include="matrix_views.ixx" />
     <ClInclude Include="matrix_views_body.hpp" />
-    <ClInclude Include="max_abs_normalized_associated_legendre_function.mathematica.h" />
-    <ClInclude Include="nearest_neighbour.hpp" />
+    <ClCompile Include="max_abs_normalized_associated_legendre_function.mathematica.ixx" />
+    <ClCompile Include="nearest_neighbour.ixx" />
     <ClInclude Include="nearest_neighbour_body.hpp" />
-    <ClInclude Include="newhall.hpp" />
+    <ClCompile Include="newhall.ixx" />
     <ClInclude Include="newhall_body.hpp" />
-    <ClInclude Include="newhall_matrices.mathematica.h" />
-    <ClInclude Include="next.hpp" />
+    <ClCompile Include="newhall_matrices.mathematica.ixx" />
+    <ClCompile Include="next.ixx" />
     <ClInclude Include="next_body.hpp" />
     <ClInclude Include="osaca.hpp" />
-    <ClInclude Include="payne_hanek.mathematica.h" />
-    <ClInclude Include="piecewise_poisson_series.hpp" />
+    <ClCompile Include="payne_hanek.mathematica.ixx" />
+    <ClCompile Include="piecewise_poisson_series.ixx" />
     <ClInclude Include="piecewise_poisson_series_body.hpp" />
-    <ClInclude Include="poisson_series.hpp" />
-    <ClInclude Include="poisson_series_basis.hpp" />
+    <ClCompile Include="poisson_series.ixx" />
+    <ClCompile Include="poisson_series_basis.ixx" />
     <ClInclude Include="poisson_series_basis_body.hpp" />
     <ClInclude Include="poisson_series_body.hpp" />
-    <ClInclude Include="polynomial.hpp" />
+    <ClCompile Include="polynomial.ixx" />
     <ClInclude Include="polynomial_body.hpp" />
-    <ClInclude Include="polynomial_evaluators.hpp" />
+    <ClCompile Include="polynomial_evaluators.ixx" />
     <ClInclude Include="polynomial_evaluators_body.hpp" />
     <ClInclude Include="polynomial_in_monomial_basis.hpp" />
     <ClInclude Include="polynomial_in_monomial_basis_body.hpp" />
     <ClInclude Include="polynomial_in_чебышёв_basis.hpp" />
     <ClInclude Include="polynomial_in_чебышёв_basis_body.hpp" />
-    <ClInclude Include="quadrature.hpp" />
+    <ClCompile Include="quadrature.ixx" />
     <ClInclude Include="quadrature_body.hpp" />
-    <ClInclude Include="root_finders.hpp" />
+    <ClCompile Include="root_finders.ixx" />
     <ClInclude Include="root_finders_body.hpp" />
-    <ClInclude Include="scale_b.hpp" />
+    <ClCompile Include="scale_b.ixx" />
     <ClInclude Include="scale_b_body.hpp" />
-    <ClInclude Include="sin_cos.hpp" />
-    <ClInclude Include="transposed_view.hpp" />
+    <ClCompile Include="sin_cos.ixx" />
+    <ClCompile Include="transposed_view.ixx" />
     <ClInclude Include="transposed_view_body.hpp" />
-    <ClInclude Include="ulp_distance.hpp" />
+    <ClCompile Include="ulp_distance.ixx" />
     <ClInclude Include="ulp_distance_body.hpp" />
-    <ClInclude Include="apodization.hpp" />
-    <ClInclude Include="unbounded_arrays.hpp" />
+    <ClCompile Include="apodization.ixx" />
+    <ClCompile Include="unbounded_arrays.ixx" />
     <ClInclude Include="unbounded_arrays_body.hpp" />
-    <ClInclude Include="wide.hpp" />
+    <ClCompile Include="wide.ixx" />
     <ClInclude Include="wide_body.hpp" />
-    <ClInclude Include="чебышёв_lobatto.hpp" />
+    <ClCompile Include="чебышёв_lobatto.ixx" />
     <ClInclude Include="чебышёв_lobatto_body.hpp" />
   </ItemGroup>
   <ItemGroup>
@@ -138,7 +141,7 @@
     <ClCompile Include="cbrt.cpp" />
     <ClCompile Include="cbrt_test.cpp" />
     <ClCompile Include="combinatorics_test.cpp" />
-    <ClCompile Include="davenport_q_method.hpp" />
+    <ClCompile Include="davenport_q_method.ixx" />
     <ClCompile Include="davenport_q_method_test.cpp" />
     <ClCompile Include="double_precision_test.cpp" />
     <ClCompile Include="elementary_functions_test.cpp" />
@@ -160,7 +163,7 @@
     <ClCompile Include="m128d_test.cpp" />
     <ClCompile Include="matrix_computations_test.cpp" />
     <ClCompile Include="matrix_views_test.cpp" />
-    <ClCompile Include="max_abs_normalized_associated_legendre_functions_test.cc" />
+    <ClCompile Include="max_abs_normalized_associated_legendre_functions_test.cpp" />
     <ClCompile Include="nearest_neighbour_test.cpp" />
     <ClCompile Include="newhall_test.cpp" />
     <ClCompile Include="next_test.cpp" />
@@ -184,5 +187,10 @@
     <Text Include="trivariate_elliptic_integrals.proto.txt" />
     <Text Include="xelbdj.proto.txt" />
     <Text Include="xgscd.proto.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>
