@@ -1,5 +1,3 @@
-module principia.nanobenchmarks.main;
-
 import std;
 
 import "absl/container/flat_hash_map.h";
@@ -8,6 +6,7 @@ import "absl/flags/flag.h";
 import "absl/flags/parse.h";
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.
 
 import principia.base.cpuid;
 import principia.geometry.instant;
@@ -17,7 +16,6 @@ import principia.nanobenchmarks.dependencies;
 import principia.nanobenchmarks.flag_parsing;  // 🧙 For std::vector-valued flags.
 import principia.nanobenchmarks.latency_distribution_table;
 import principia.nanobenchmarks.microarchitectures;
-import principia.nanobenchmarks.nanobenchmark;
 import principia.nanobenchmarks.performance_settings_controller;
 import principia.physics.degrees_of_freedom;
 import principia.testing_utilities.statistics;

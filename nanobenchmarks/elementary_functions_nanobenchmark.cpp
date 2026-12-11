@@ -1,11 +1,9 @@
-module principia.nanobenchmarks.elementary_functions_nanobenchmark;
-
 import std;
 
 import "core-math/cos.h";
 import "core-math/sin.h";
+import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.
 
-import principia.nanobenchmarks.nanobenchmark;  // 🧙 For NANOBENCHMARK_*.
 import principia.numerics.angle_reduction;
 import principia.numerics.cbrt;
 import principia.numerics.double_precision;

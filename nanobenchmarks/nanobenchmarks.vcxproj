@@ -33,7 +33,7 @@
     <ClCompile Include="flag_parsing.ixx" />
     <ClCompile Include="latency_distribution_table.ixx" />
     <ClInclude Include="microarchitectures_body.hpp" />
-    <ClCompile Include="nanobenchmark.ixx" />
+    <ClInclude Include="nanobenchmark.hpp" />
     <ClInclude Include="nanobenchmark_body.hpp" />
     <ClCompile Include="performance_settings_controller.ixx" />
     <ClCompile Include="microarchitectures.ixx" />
@@ -56,5 +56,6 @@
     <Import Project="..\shared\mathematica.vcxitems" Label="Shared" />
     <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
     <Import Project="..\shared\graphics.vcxitems" Label="Shared" />
+    <Import Project="..\shared\testing_utilities.vcxitems" Label="Shared" />
   </ImportGroup>
 </Project>

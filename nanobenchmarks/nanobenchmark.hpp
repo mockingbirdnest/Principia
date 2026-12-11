@@ -1,4 +1,4 @@
-export module principia.nanobenchmarks.nanobenchmark;
+#pragma once
 
 import std;
 

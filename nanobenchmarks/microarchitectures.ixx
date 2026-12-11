@@ -6,12 +6,12 @@ import "absl/container/btree_map.h";
 import "absl/log/check.h";
 import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_CLANG.
+import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.
 
 import principia.base.cpuid;
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.nanobenchmarks.dependencies;
-import principia.nanobenchmarks.nanobenchmark;
 import principia.physics.degrees_of_freedom;
 import principia.quantities.si;
 
