@@ -2,10 +2,6 @@ export module principia.nanobenchmarks.latency_distribution_table;
 
 import std;
 
-import "absl/flags/declare.h";
-
-ABSL_DECLARE_FLAG(std::vector<double>, quantiles);
-
 namespace principia {
 namespace nanobenchmarks {
 namespace _latency_distribution_table {
