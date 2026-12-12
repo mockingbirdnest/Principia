@@ -12,33 +12,12 @@
 
 #include "absl/container/btree_set.h"
 #include "base/algebra.hpp"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
 #include "base/not_null.hpp"
 #include "numerics/fixed_arrays.hpp"
 #include "quantities/concepts.hpp"
 #include "serialization/numerics.pb.h"
 
 namespace principia {
-namespace numerics {
-FORWARD_DECLARE(
-    TEMPLATE(typename Value, typename Argument, auto degree) class,
-    PolynomialInЧебышёвBasis,
-    FROM(polynomial_in_чебышёв_basis));
-}  // namespace numerics
-
-namespace mathematica {
-FORWARD_DECLARE_FUNCTION(
-    TEMPLATE(typename Value,
-             typename Argument,
-             int degree,
-             typename OptionalExpressIn) std::string,
-    ToMathematicaBody,
-    (numerics::_polynomial_in_чебышёв_basis::
-         PolynomialInЧебышёвBasis<Value, Argument, degree> const& series,
-     OptionalExpressIn express_in),
-    FROM(mathematica));
-}  // namespace mathematica
-
 namespace serialization {
 using PolynomialInЧебышёвBasis = PolynomialInChebyshevBasis;
 using ЧебышёвSeries = ChebyshevSeries;
@@ -153,6 +132,7 @@ class PolynomialInЧебышёвBasis<Value_, Argument_, degree_>
   constexpr int degree() const override;
   bool is_zero() const override;
 
+  Coefficients const& coefficients() const;
   Argument const& lower_bound() const override;
   Argument const& upper_bound() const override;
 
@@ -184,11 +164,6 @@ class PolynomialInЧебышёвBasis<Value_, Argument_, degree_>
   Difference<Argument> width_;
   // Precomputed to save operations at the expense of some accuracy loss.
   Inverse<Difference<Argument>> one_over_width_;
-
-  template<typename V, typename A, int d, typename O>
-  friend std::string mathematica::_mathematica::internal::ToMathematicaBody(
-      PolynomialInЧебышёвBasis<V, A, d> const& series,
-      O express_in);
 };
 
 }  // namespace internal

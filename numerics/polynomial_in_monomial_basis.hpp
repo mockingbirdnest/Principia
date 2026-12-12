@@ -14,7 +14,6 @@
 #include <utility>
 
 #include "base/algebra.hpp"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
 #include "base/not_null.hpp"
 #include "base/traits.hpp"
 #include "geometry/hilbert.hpp"
@@ -54,27 +53,6 @@
 
 namespace principia {
 namespace numerics {
-FORWARD_DECLARE(
-    TEMPLATE(typename Value, typename Argument, int degree,
-             TEMPLATE(typename, typename, int) typename Evaluator) class,
-    PolynomialInMonomialBasis,
-    FROM(polynomial_in_monomial_basis));
-}  // namespace numerics
-
-namespace mathematica {
-FORWARD_DECLARE_FUNCTION(
-    TEMPLATE(typename Value, typename Argument, int degree,
-             TEMPLATE(typename, typename, int) typename Evaluator,
-             typename OptionalExpressIn) std::string,
-    ToMathematicaBody,
-    (numerics::_polynomial_in_monomial_basis::
-        PolynomialInMonomialBasis<Value, Argument, degree, Evaluator> const&
-            polynomial,
-    OptionalExpressIn express_in),
-    FROM(mathematica));
-}  // namespace mathematica
-
-namespace numerics {
 namespace _polynomial_in_monomial_basis {
 namespace internal {
 
@@ -86,6 +64,10 @@ using namespace principia::geometry::_point;
 using namespace principia::numerics::_polynomial;
 using namespace principia::numerics::_polynomial_evaluators;
 using namespace principia::quantities::_tuples;
+
+template<typename Value_, typename Argument_, int degree_,
+         template<typename, typename, int> typename Evaluator_>
+class PolynomialInMonomialBasis;
 
 // Used to decide which evaluator to use for a particular polynomial.
 class Policy {
@@ -332,12 +314,6 @@ class PolynomialInMonomialBasis : public Polynomial<Value_, Argument_> {
   friend std::ostream& operator<<(
       std::ostream& out,
       PolynomialInMonomialBasis<V, A, d, E> const& polynomial);
-  template<typename V, typename A, int d,
-           template<typename, typename, int> typename E,
-           typename O>
-  friend std::string mathematica::_mathematica::internal::ToMathematicaBody(
-      PolynomialInMonomialBasis<V, A, d, E> const& polynomial,
-      O express_in);
 };
 
 // Vector space of polynomials.
