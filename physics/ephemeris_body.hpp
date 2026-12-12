@@ -27,6 +27,7 @@
 #include "numerics/elementary_functions.hpp"
 #include "numerics/hermite3.hpp"
 #include "numerics/root_finders.hpp"
+#include "physics/body_deserialization.hpp"
 #include "physics/oblate_body.hpp"
 #include "quantities/si.hpp"
 
@@ -51,6 +52,7 @@ using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::numerics::_hermite3;
 using namespace principia::numerics::_root_finders;
+using namespace principia::physics::_body_deserialization;
 using namespace principia::physics::_oblate_body;
 using namespace principia::quantities::_si;
 
@@ -799,7 +801,7 @@ not_null<std::unique_ptr<Ephemeris<Frame>>> Ephemeris<Frame>::ReadFromMessage(
 
   std::vector<not_null<std::unique_ptr<MassiveBody const>>> bodies;
   for (auto const& body : message.body()) {
-    bodies.push_back(MassiveBody::ReadFromMessage(body));
+    bodies.push_back(deserialization::ReadMassiveBodyFromMessage(body));
   }
 
   AccuracyParameters accuracy_parameters(

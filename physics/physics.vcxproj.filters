@@ -38,9 +38,6 @@
     <ClInclude Include="oblate_body_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="body_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClInclude Include="frame_field.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -267,6 +264,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="trajectory_view_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="body_deserialization.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="body_deserialization_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>

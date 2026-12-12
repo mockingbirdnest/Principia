@@ -25,17 +25,6 @@ inline void MasslessBody::WriteToMessage(
 inline void MasslessBody::WriteToMessage(
     not_null<serialization::MasslessBody*> const message) const {}
 
-inline not_null<std::unique_ptr<MasslessBody>> MasslessBody::ReadFromMessage(
-    serialization::Body const& message) {
-  CHECK(message.has_massless_body());
-  return ReadFromMessage(message.massless_body());
-}
-
-inline not_null<std::unique_ptr<MasslessBody>> MasslessBody::ReadFromMessage(
-    serialization::MasslessBody const& /*message*/) {
-  return std::make_unique<MasslessBody>();
-}
-
 }  // namespace internal
 }  // namespace _massless_body
 }  // namespace physics

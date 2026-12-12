@@ -15,6 +15,7 @@
 #include "integrators/symmetric_linear_multistep_integrator.hpp"
 #include "numerics/legendre_normalization_factor.mathematica.h"
 #include "numerics/root_finders.hpp"
+#include "physics/body_deserialization.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
 #include "physics/massless_body.hpp"
@@ -45,6 +46,7 @@ using namespace principia::integrators::_symmetric_linear_multistep_integrator;
 using namespace principia::numerics::_legendre_normalization_factor;
 using namespace principia::numerics::_root_finders;
 using namespace principia::physics::_body;
+using namespace principia::physics::_body_deserialization;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
 using namespace principia::physics::_massless_body;
@@ -90,7 +92,7 @@ class BodyTest : public testing::Test {
                     serialization::RotatingBody::extension));
 
     not_null<std::unique_ptr<MassiveBody const>> const massive_body =
-        MassiveBody::ReadFromMessage(message);
+        deserialization::ReadMassiveBodyFromMessage(message);
     EXPECT_EQ(rotating_body.gravitational_parameter(),
               massive_body->gravitational_parameter());
     cast_rotating_body =
@@ -142,12 +144,12 @@ TEST_F(BodyTest, MasslessSerializationSuccess) {
 
   // Direct deserialization.
   // No members to test in this class, we just check that it doesn't crash.
-  massless_body_ = *MasslessBody::ReadFromMessage(message);
+  massless_body_ = *deserialization::ReadMasslessBodyFromMessage(message);
 
   // Dispatching from `Body`.  Need two steps to add const and remove
   // `not_null`.
   not_null<std::unique_ptr<Body const>> const body =
-      Body::ReadFromMessage(message);
+      deserialization::ReadBodyFromMessage(message);
   cast_massless_body = dynamic_cast_not_null<MasslessBody const*>(body.get());
   EXPECT_THAT(cast_massless_body, NotNull());
 }
@@ -165,12 +167,14 @@ TEST_F(BodyTest, MassiveSerializationSuccess) {
   EXPECT_EQ(42, message.massive_body().gravitational_parameter().magnitude());
 
   // Direct deserialization.
-  MassiveBody const massive_body = *MassiveBody::ReadFromMessage(message);
+  MassiveBody const massive_body =
+      *deserialization::ReadMassiveBodyFromMessage(message);
   EXPECT_EQ(massive_body_.gravitational_parameter(),
             massive_body.gravitational_parameter());
 
   // Dispatching from `Body`.
-  not_null<std::unique_ptr<Body>> const body = Body::ReadFromMessage(message);
+  not_null<std::unique_ptr<Body>> const body =
+      deserialization::ReadBodyFromMessage(message);
   cast_massive_body = dynamic_cast_not_null<MassiveBody*>(body.get());
   EXPECT_THAT(cast_massive_body, NotNull());
   EXPECT_EQ(massive_body_.gravitational_parameter(),
@@ -207,7 +211,7 @@ TEST_F(BodyTest, RotatingSerializationSuccess) {
 
   // Dispatching from `MassiveBody`.
   not_null<std::unique_ptr<MassiveBody const>> const massive_body =
-      MassiveBody::ReadFromMessage(message);
+      deserialization::ReadMassiveBodyFromMessage(message);
   EXPECT_EQ(rotating_body_.gravitational_parameter(),
             massive_body->gravitational_parameter());
   cast_rotating_body =
@@ -222,7 +226,7 @@ TEST_F(BodyTest, RotatingSerializationSuccess) {
 
   // Dispatching from `Body`.
   not_null<std::unique_ptr<Body const>> const body =
-      Body::ReadFromMessage(message);
+      deserialization::ReadBodyFromMessage(message);
   cast_rotating_body =
       dynamic_cast_not_null<RotatingBody<World> const*>(body.get());
   EXPECT_THAT(cast_rotating_body, NotNull());
@@ -257,7 +261,7 @@ TEST_F(BodyTest, OblateSerializationSuccess) {
 
   // Dispatching from `MassiveBody`.
   not_null<std::unique_ptr<MassiveBody const>> const massive_body =
-      MassiveBody::ReadFromMessage(message);
+      deserialization::ReadMassiveBodyFromMessage(message);
   EXPECT_EQ(oblate_body_.gravitational_parameter(),
             massive_body->gravitational_parameter());
   cast_oblate_body =
@@ -270,7 +274,7 @@ TEST_F(BodyTest, OblateSerializationSuccess) {
 
   // Dispatching from `Body`.
   not_null<std::unique_ptr<Body const>> const body =
-      Body::ReadFromMessage(message);
+      deserialization::ReadBodyFromMessage(message);
   cast_oblate_body =
       dynamic_cast_not_null<OblateBody<World> const*>(body.get());
   EXPECT_THAT(cast_oblate_body, NotNull());
@@ -299,7 +303,7 @@ TEST_F(BodyTest, OblateSerializationCompatibility) {
       oblate_body_extension->mutable_pre_diophantos_j2());
 
   not_null<std::unique_ptr<Body const>> const body =
-      Body::ReadFromMessage(message);
+      deserialization::ReadBodyFromMessage(message);
   cast_oblate_body =
       dynamic_cast_not_null<OblateBody<World> const*>(body.get());
   Length const reference_radius = 1 * Metre;
