@@ -33,11 +33,6 @@ class Body {
 
   virtual void WriteToMessage(not_null<serialization::Body*> message) const = 0;
 
-  // Dispatches to one of the subclasses depending on the contents of the
-  // message.
-  static not_null<std::unique_ptr<Body>> ReadFromMessage(
-      serialization::Body const& message);
-
  protected:
   Body() = default;
 

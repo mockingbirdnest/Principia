@@ -162,11 +162,6 @@ class RotatingBody : public MassiveBody {
   void WriteToMessage(
       not_null<serialization::MassiveBody*> message) const override;
 
-  // Fails if the `RotatingBody` extension is absent from the message.
-  static not_null<std::unique_ptr<RotatingBody<Frame>>> ReadFromMessage(
-      serialization::RotatingBody const& message,
-      MassiveBody::Parameters const& massive_body_parameters);
-
  private:
   Parameters const parameters_;
   Vector<double, Frame> const polar_axis_;

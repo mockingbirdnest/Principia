@@ -269,6 +269,12 @@
     <ClInclude Include="trajectory_view_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="body_deserialization.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="body_deserialization_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="degrees_of_freedom_test.cpp">

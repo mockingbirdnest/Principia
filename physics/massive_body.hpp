@@ -76,13 +76,6 @@ class MassiveBody : public Body {
   virtual void WriteToMessage(
       not_null<serialization::MassiveBody*> message) const;
 
-  // `message.has_massive_body()` must be true.
-  static not_null<std::unique_ptr<MassiveBody>> ReadFromMessage(
-      serialization::Body const& message);
-
-  static not_null<std::unique_ptr<MassiveBody>> ReadFromMessage(
-      serialization::MassiveBody const& message);
-
  private:
   Parameters const parameters_;
 };

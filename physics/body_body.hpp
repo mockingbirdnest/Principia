@@ -2,37 +2,23 @@
 
 #include "physics/body.hpp"
 
-#include <memory>
-
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
+#include "base/macros.hpp"  // 🧙 for forward declation.
 #include "physics/oblate_body.hpp"
 
 namespace principia {
 namespace physics {
+
+FORWARD_DECLARE(class, OblateBody, FROM(oblate_body), INTO(body));
+
 namespace _body {
 namespace internal {
 
-using namespace principia::physics::_massive_body;
-using namespace principia::physics::_massless_body;
 using namespace principia::physics::_oblate_body;
 
 template<typename Frame>
 bool Body::is_compatible_with() const {
   return CompatibilityHelper<Frame,
                              Frame::is_inertial>::is_compatible_with(this);
-}
-
-inline not_null<std::unique_ptr<Body>> Body::ReadFromMessage(
-    serialization::Body const& message) {
-  if (message.has_massless_body()) {
-    return MasslessBody::ReadFromMessage(message.massless_body());
-  } else if (message.has_massive_body()) {
-    return MassiveBody::ReadFromMessage(message.massive_body());
-  } else {
-    LOG(FATAL) << "Body is neither massive nor massless";
-    std::abort();
-  }
 }
 
 template<typename Frame>
