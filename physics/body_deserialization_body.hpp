@@ -14,8 +14,7 @@
 
 namespace principia {
 namespace physics {
-namespace _body {
-namespace deserialization {
+namespace _body_deserialization {
 namespace internal {
 
 using namespace principia::geometry::_frame;
@@ -272,7 +271,6 @@ not_null<std::unique_ptr<RotatingBody<Frame>>> ReadRotatingBodyFromMessage(
 }
 
 }  // namespace internal
-}  // namespace deserialization
-}  // namespace _body
+}  // namespace _body_deserialization
 }  // namespace physics
 }  // namespace principia

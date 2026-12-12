@@ -15,7 +15,7 @@
 #include "integrators/symmetric_linear_multistep_integrator.hpp"
 #include "numerics/legendre_normalization_factor.mathematica.h"
 #include "numerics/root_finders.hpp"
-#include "physics/body_deserialization.hpp"  // 🧙 For deserialization.
+#include "physics/body_deserialization.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
 #include "physics/massless_body.hpp"
@@ -46,6 +46,7 @@ using namespace principia::integrators::_symmetric_linear_multistep_integrator;
 using namespace principia::numerics::_legendre_normalization_factor;
 using namespace principia::numerics::_root_finders;
 using namespace principia::physics::_body;
+using namespace principia::physics::_body_deserialization;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
 using namespace principia::physics::_massless_body;

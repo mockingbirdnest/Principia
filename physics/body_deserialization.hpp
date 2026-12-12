@@ -12,8 +12,7 @@
 
 namespace principia {
 namespace physics {
-namespace _body {
-namespace deserialization {
+namespace _body_deserialization {
 namespace internal {
 
 using namespace principia::base::_not_null;
@@ -61,9 +60,9 @@ using internal::ReadMassiveBodyFromMessage;
 using internal::ReadMasslessBodyFromMessage;
 using internal::ReadOblateBodyFromMessage;
 using internal::ReadRotatingBodyFromMessage;
+namespace deserialization = _body_deserialization;
 
-}  // namespace deserialization
-}  // namespace _body
+}  // namespace _body_deserialization
 }  // namespace physics
 }  // namespace principia
 
