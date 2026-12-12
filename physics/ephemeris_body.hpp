@@ -52,7 +52,6 @@ using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::numerics::_hermite3;
 using namespace principia::numerics::_root_finders;
-using namespace principia::physics::_body;
 using namespace principia::physics::_body_deserialization;
 using namespace principia::physics::_oblate_body;
 using namespace principia::quantities::_si;
