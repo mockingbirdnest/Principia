@@ -23,7 +23,8 @@ using namespace principia::physics::_massless_body;
 using namespace principia::physics::_oblate_body;
 using namespace principia::physics::_rotating_body;
 
-// Dispatches to one of the subclasses depending on the contents of the message.
+// Dispatches to one of the other methods depending on the contents of the
+// message.
 not_null<std::unique_ptr<Body>> ReadBodyFromMessage(
     serialization::Body const& message);
 
