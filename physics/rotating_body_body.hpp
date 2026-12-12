@@ -8,7 +8,6 @@
 #include <vector>
 
 #include "geometry/r3_element.hpp"
-#include "physics/oblate_body.hpp"
 
 namespace principia {
 namespace physics {
@@ -16,7 +15,6 @@ namespace _rotating_body {
 namespace internal {
 
 using namespace principia::geometry::_r3_element;
-using namespace principia::physics::_oblate_body;
 
 template<typename Frame>
 RotatingBody<Frame>::Parameters::Parameters(

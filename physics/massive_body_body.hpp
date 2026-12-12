@@ -10,7 +10,6 @@
 #include "absl/log/log.h"
 #include "geometry/frame.hpp"
 #include "google/protobuf/descriptor.h"
-#include "physics/rotating_body.hpp"
 #include "quantities/constants.hpp"
 #include "serialization/geometry.pb.h"
 
@@ -20,7 +19,6 @@ namespace _massive_body {
 namespace internal {
 
 using namespace principia::geometry::_frame;
-using namespace principia::physics::_rotating_body;
 using namespace principia::quantities::_constants;
 
 inline MassiveBody::Parameters::Parameters(

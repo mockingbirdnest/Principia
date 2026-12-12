@@ -1,19 +1,10 @@
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_
-#include "physics/rotating_body.hpp"
-#endif  // PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_
-#ifndef PRINCIPIA_PHYSICS_OBLATE_BODY_HPP_
-#define PRINCIPIA_PHYSICS_OBLATE_BODY_HPP_
-
-#include <memory>
-#include <vector>
+#pragma once
 
 #include "base/algebra.hpp"
 #include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
 #include "numerics/fixed_arrays.hpp"
 #include "physics/massive_body.hpp"
+#include "physics/rotating_body.hpp"
 #include "quantities/named_quantities.hpp"
 #include "quantities/quantities.hpp"
 
@@ -23,7 +14,6 @@ namespace _oblate_body {
 namespace internal {
 
 using namespace principia::base::_not_null;
-using namespace principia::geometry::_grassmann;
 using namespace principia::numerics::_fixed_arrays;
 using namespace principia::physics::_massive_body;
 using namespace principia::physics::_rotating_body;
@@ -114,5 +104,3 @@ using internal::OblateBody;
 }  // namespace principia
 
 #include "physics/oblate_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_OBLATE_BODY_HPP_

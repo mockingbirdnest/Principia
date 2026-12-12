@@ -38,9 +38,6 @@
     <ClInclude Include="oblate_body_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="body_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClInclude Include="frame_field.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
