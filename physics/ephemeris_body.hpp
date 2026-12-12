@@ -27,7 +27,7 @@
 #include "numerics/elementary_functions.hpp"
 #include "numerics/hermite3.hpp"
 #include "numerics/root_finders.hpp"
-#include "physics/body_deserialization.hpp"
+#include "physics/body_deserialization.hpp"  // 🧙 For deserialization.
 #include "physics/oblate_body.hpp"
 #include "quantities/si.hpp"
 

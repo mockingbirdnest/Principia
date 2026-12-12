@@ -2,6 +2,7 @@
 
 #include "physics/body_deserialization.hpp"
 
+#include <memory>
 #include <utility>
 
 #include "absl/log/log.h"

@@ -15,7 +15,7 @@
 #include "integrators/symmetric_linear_multistep_integrator.hpp"
 #include "numerics/legendre_normalization_factor.mathematica.h"
 #include "numerics/root_finders.hpp"
-#include "physics/body_deserialization.hpp"
+#include "physics/body_deserialization.hpp"  // 🧙 For deserialization.
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
 #include "physics/massless_body.hpp"
