@@ -86,18 +86,6 @@ WriteToMessage(not_null<serialization::ReferenceFrame*> const message) const {
 }
 
 template<typename InertialFrame, typename ThisFrame>
-not_null<std::unique_ptr<
-    BodySurfaceReferenceFrame<InertialFrame, ThisFrame>>>
-BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-    not_null<Ephemeris<InertialFrame> const*> const ephemeris,
-    serialization::BodySurfaceReferenceFrame const& message) {
-  return std::make_unique<BodySurfaceReferenceFrame>(
-             ephemeris,
-             dynamic_cast_not_null<RotatingBody<InertialFrame> const*>(
-                 ephemeris->body_for_serialization_index(message.centre())));
-}
-
-template<typename InertialFrame, typename ThisFrame>
 Vector<Acceleration, InertialFrame>
 BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::
 GravitationalAcceleration(Instant const& t,

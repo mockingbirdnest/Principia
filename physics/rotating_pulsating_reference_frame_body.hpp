@@ -180,26 +180,6 @@ void RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>::WriteToMessage(
 }
 
 template<typename InertialFrame, typename ThisFrame>
-not_null<
-    std::unique_ptr<RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>>>
-RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-    not_null<Ephemeris<InertialFrame> const*> const ephemeris,
-    serialization::RotatingPulsatingReferenceFrame const& message) {
-  std::vector<not_null<MassiveBody const*>> primaries;
-  primaries.reserve(message.primary().size());
-  for (int const primary : message.primary()) {
-    primaries.push_back(ephemeris->body_for_serialization_index(primary));
-  }
-  std::vector<not_null<MassiveBody const*>> secondaries;
-  secondaries.reserve(message.secondary().size());
-  for (int const secondary : message.secondary()) {
-    secondaries.push_back(ephemeris->body_for_serialization_index(secondary));
-  }
-  return std::make_unique<RotatingPulsatingReferenceFrame>(
-      ephemeris, std::move(primaries), std::move(secondaries));
-}
-
-template<typename InertialFrame, typename ThisFrame>
 template<int degree>
 Derivatives<Length, Instant, degree + 1>
 RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>::r_derivatives(

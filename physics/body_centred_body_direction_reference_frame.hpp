@@ -13,6 +13,7 @@
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
 #include "physics/rigid_motion.hpp"
+#include "physics/rigid_reference_frame.hpp"
 #include "physics/trajectory.hpp"
 #include "quantities/named_quantities.hpp"
 
@@ -127,6 +128,3 @@ using internal::BodyCentredBodyDirectionReferenceFrame;
 }  // namespace principia
 
 #include "physics/body_centred_body_direction_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_

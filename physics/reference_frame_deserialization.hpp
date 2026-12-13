@@ -80,6 +80,18 @@ ReadRotatingPulsatingReferenceFrameFromMessage(
     not_null<Ephemeris<InertialFrame> const*> ephemeris);
 
 }  // namespace internal
+
+using internal::ReadBarycentricRotatingReferenceFrameFromMessage;
+using internal::ReadBodyCentredBodyDirectionReferenceFrameFromMessage;
+using internal::ReadBodyCentredNonRotatingReferenceFrameFromMessage;
+using internal::ReadBodySurfaceReferenceFrameFromMessage;
+using internal::ReadReferenceFrameFromMessage;
+using internal::ReadRigidReferenceFrameFromMessage;
+using internal::ReadRotatingPulsatingReferenceFrameFromMessage;
+namespace deserialization = _reference_frame_deserialization;
+
 }  // namespace _reference_frame_deserialization
 }  // namespace physics
 }  // namespace principia
+
+#include "physics/reference_frame_deserialization_body.hpp"

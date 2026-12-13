@@ -10,6 +10,7 @@
 #include "physics/continuous_trajectory.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/rigid_motion.hpp"
+#include "physics/rigid_reference_frame.hpp"
 #include "physics/rotating_body.hpp"
 #include "quantities/named_quantities.hpp"
 
@@ -58,10 +59,6 @@ class BodySurfaceReferenceFrame : public RigidReferenceFrame<InertialFrame,
 
   void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const override;
-
-  static not_null<std::unique_ptr<BodySurfaceReferenceFrame>> ReadFromMessage(
-      not_null<Ephemeris<InertialFrame> const*> ephemeris,
-      serialization::BodySurfaceReferenceFrame const& message);
 
  private:
   Vector<Acceleration, InertialFrame> GravitationalAcceleration(
