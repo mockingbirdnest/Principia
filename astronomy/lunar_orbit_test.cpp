@@ -552,7 +552,7 @@ TEST_P(LunarOrbitTest, OrbitalElements) {
           /*line_colour=*/xkcd::red,
           /*e_cos_ω_measure=*/GetParam().first_month_e_cos_ω_plot_range);
   first_month_eccentricity_vector_graph.ListPointPlot(
-      first_month_osculating_eccentricity_vector, xkcd::blue);
+      first_month_osculating_eccentricity_vector, xkcd::blue, {.joined = true});
   first_month_eccentricity_vector_graph.AntiAlias();
   // This corresponds to the left-hand side of [RL06] figures 9–11 for orbits
   // A–C, with the addition of the mean elements in red.
