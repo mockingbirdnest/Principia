@@ -2,6 +2,7 @@
 
 #include "physics/reference_frame_deserialization.hpp"
 
+#include <memory>
 #include <utility>
 #include <vector>
 
