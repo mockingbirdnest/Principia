@@ -120,11 +120,23 @@ BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::MotionOfThisFrame(
 }
 
 template<typename InertialFrame, typename ThisFrame>
+bool BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::Equals(
+    ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
+  auto const* body_surface =
+      dynamic_cast_not_null<BodySurfaceReferenceFrame const*>(&right);
+  if (body_surface == nullptr) {
+    // Different types of reference frames.
+    return false;
+  }
+  CHECK_EQ(ephemeris_, body_surface->ephemeris_);
+  return centre_ == body_surface->centre_;
+}
+
+template<typename InertialFrame, typename ThisFrame>
 bool operator==(
     BodySurfaceReferenceFrame<InertialFrame, ThisFrame> const& left,
     BodySurfaceReferenceFrame<InertialFrame, ThisFrame> const& right) {
-  CHECK_EQ(left.ephemeris_, right.ephemeris_);
-  return left.centre_ == right.centre_;
+  return left.Equals(right);
 }
 
 }  // namespace internal

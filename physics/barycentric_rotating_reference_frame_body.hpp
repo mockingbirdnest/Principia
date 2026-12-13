@@ -442,15 +442,27 @@ BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::ToThisFrame(
 }
 
 template<typename InertialFrame, typename ThisFrame>
-bool operator==(
-    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& left,
-    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& right) {
-  CHECK_EQ(left.ephemeris_, right.ephemeris_);
+bool BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::Equals(
+    ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
+  auto const* barycentric_rotating =
+      dynamic_cast_not_null<BarycentricRotatingReferenceFrame const*>(&right);
+  if (barycentric_rotating == nullptr) {
+    // Different types of reference frames.
+    return false;
+  }
+  CHECK_EQ(ephemeris_, barycentric_rotating->ephemeris_);
   // The comparison does not depend on the order of the bodies.  Note that the
   // bodies are pointers to objects held by the ephemeris, so comparing them is
   // legitimate.
-  return left.primary_set_ == right.primary_set_ &&
-         left.secondary_set_ == right.secondary_set_;
+  return primary_set_ == barycentric_rotating->primary_set_ &&
+         secondary_set_ == barycentric_rotating->secondary_set_;
+}
+
+template<typename InertialFrame, typename ThisFrame>
+bool operator==(
+    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& left,
+    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& right) {
+  return left.Equals(right);
 }
 
 }  // namespace internal

@@ -81,6 +81,9 @@ class BodyCentredNonRotatingReferenceFrame
   AcceleratedRigidMotion<InertialFrame, ThisFrame> MotionOfThisFrame(
       Instant const& t) const override;
 
+  bool Equals(
+      ReferenceFrame<InertialFrame, ThisFrame> const& right) const override;
+
   not_null<Ephemeris<InertialFrame> const*> const ephemeris_;
   not_null<MassiveBody const*> const centre_;
   not_null<ContinuousTrajectory<InertialFrame> const*> const centre_trajectory_;

@@ -94,6 +94,9 @@ class RotatingPulsatingReferenceFrame
   SimilarMotion<ThisFrame, RotatingFrame> ToRotatingFrame(
       Derivatives<Length, Instant, 2> const& r_derivatives_1) const;
 
+  bool Equals(
+      ReferenceFrame<InertialFrame, ThisFrame> const& right) const override;
+
   not_null<Ephemeris<InertialFrame> const*> const ephemeris_;
   std::vector<not_null<MassiveBody const*>> const primaries_;
   std::vector<not_null<MassiveBody const*>> const secondaries_;

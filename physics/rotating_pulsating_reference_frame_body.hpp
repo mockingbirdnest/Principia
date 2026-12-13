@@ -219,16 +219,28 @@ auto RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>::ToRotatingFrame(
 }
 
 template<typename InertialFrame, typename ThisFrame>
-bool operator==(
-    RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame> const& left,
-    RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame> const& right) {
-  CHECK_EQ(left.ephemeris_, right.ephemeris_);
+bool RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>::Equals(
+    ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
+  auto const* rotating_pulsating =
+      dynamic_cast_not_null<RotatingPulsatingReferenceFrame const*>(&right);
+  if (rotating_pulsating == nullptr) {
+    // Different types of reference frames.
+    return false;
+  }
+  CHECK_EQ(ephemeris_, rotating_pulsating->ephemeris_);
   // The comparison does not depend on the order of the bodies.  Note that the
   // bodies are pointers to objects held by the ephemeris, so comparing them is
   // legitimate.
-  return left.primary_set_ == right.primary_set_ &&
-         left.secondary_set_ == right.secondary_set_ &&
-         left.rotating_frame_ == right.rotating_frame_;
+  return primary_set_ == rotating_pulsating->primary_set_ &&
+         secondary_set_ == rotating_pulsating->secondary_set_ &&
+         rotating_frame_ == rotating_pulsating->rotating_frame_;
+}
+
+template<typename InertialFrame, typename ThisFrame>
+bool operator==(
+    RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame> const& left,
+    RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame> const& right) {
+  return left.Equals(right);
 }
 
 }  // namespace internal

@@ -12,6 +12,7 @@
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
+#include "physics/reference_frame.hpp"
 #include "physics/rigid_motion.hpp"
 #include "physics/rigid_reference_frame.hpp"
 #include "physics/trajectory.hpp"
@@ -31,6 +32,7 @@ using namespace principia::physics::_continuous_trajectory;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
+using namespace principia::physics::_reference_frame;
 using namespace principia::physics::_rigid_motion;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::physics::_trajectory;
@@ -93,6 +95,9 @@ class BodyCentredBodyDirectionReferenceFrame
       DegreesOfFreedom<InertialFrame> const& secondary_degrees_of_freedom,
       Vector<Acceleration, InertialFrame> const& primary_acceleration,
       Vector<Acceleration, InertialFrame> const& secondary_acceleration);
+
+  bool Equals(
+      ReferenceFrame<InertialFrame, ThisFrame> const& right) const override;
 
   not_null<Ephemeris<InertialFrame> const*> const ephemeris_;
   MassiveBody const* const primary_;

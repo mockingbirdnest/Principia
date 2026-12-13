@@ -121,6 +121,13 @@ class ReferenceFrame {
 
   virtual void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const = 0;
+
+ private:
+  virtual bool Equals(ReferenceFrame const& right) const = 0;
+
+  template<typename IF, typename TF>
+  friend bool operator==(ReferenceFrame<IF, TF> const& left,
+                         ReferenceFrame<IF, TF> const& right);
 };
 
 template<typename InertialFrame, typename ThisFrame>
