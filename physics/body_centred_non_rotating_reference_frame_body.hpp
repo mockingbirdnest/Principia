@@ -124,9 +124,8 @@ MotionOfThisFrame(Instant const& t) const {
 template<typename InertialFrame, typename ThisFrame>
 bool BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>::Equals(
     ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
-  auto const* body_centred_non_rotating =
-      dynamic_cast_not_null<BodyCentredNonRotatingReferenceFrame const*>(
-          &right);
+  auto const* const body_centred_non_rotating =
+      dynamic_cast<BodyCentredNonRotatingReferenceFrame const*>(&right);
   if (body_centred_non_rotating == nullptr) {
     // Different types of reference frames.
     return false;

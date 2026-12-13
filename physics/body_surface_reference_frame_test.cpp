@@ -17,6 +17,7 @@
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
+#include "physics/reference_frame_deserialization.hpp"
 #include "physics/reference_frame_key.hpp"
 #include "physics/rigid_reference_frame.hpp"
 #include "physics/rotating_body.hpp"
@@ -50,6 +51,7 @@ using namespace principia::physics::_body_surface_reference_frame;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
+using namespace principia::physics::_reference_frame_deserialization;
 using namespace principia::physics::_reference_frame_key;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::physics::_rotating_body;
@@ -216,7 +218,7 @@ TEST_F(BodySurfaceReferenceFrameTest, Serialization) {
   EXPECT_EQ(0, extension.centre());
 
   auto const read_big_frame =
-      RigidReferenceFrame<ICRS, BigSmallFrame>::ReadFromMessage(
+      deserialization::ReadRigidReferenceFrameFromMessage<ICRS, BigSmallFrame>(
           message, ephemeris_.get());
   EXPECT_THAT(read_big_frame, Not(IsNull()));
 

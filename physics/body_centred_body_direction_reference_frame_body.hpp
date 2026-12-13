@@ -253,9 +253,8 @@ BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::ToThisFrame(
 template<typename InertialFrame, typename ThisFrame>
 bool BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::Equals(
     ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
-  auto const* body_centred_body_direction =
-      dynamic_cast_not_null<BodyCentredBodyDirectionReferenceFrame const*>(
-          &right);
+  auto const& body_centred_body_direction =
+      dynamic_cast<BodyCentredBodyDirectionReferenceFrame const*>(&right);
   if (body_centred_body_direction == nullptr) {
     // Different types of reference frames.
     return false;

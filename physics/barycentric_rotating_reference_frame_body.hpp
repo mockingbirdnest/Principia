@@ -444,8 +444,8 @@ BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::ToThisFrame(
 template<typename InertialFrame, typename ThisFrame>
 bool BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::Equals(
     ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
-  auto const* barycentric_rotating =
-      dynamic_cast_not_null<BarycentricRotatingReferenceFrame const*>(&right);
+  auto const* const barycentric_rotating =
+      dynamic_cast<BarycentricRotatingReferenceFrame const*>(&right);
   if (barycentric_rotating == nullptr) {
     // Different types of reference frames.
     return false;

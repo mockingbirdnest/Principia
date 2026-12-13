@@ -221,8 +221,8 @@ auto RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>::ToRotatingFrame(
 template<typename InertialFrame, typename ThisFrame>
 bool RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>::Equals(
     ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
-  auto const* rotating_pulsating =
-      dynamic_cast_not_null<RotatingPulsatingReferenceFrame const*>(&right);
+  auto const* const rotating_pulsating =
+      dynamic_cast<RotatingPulsatingReferenceFrame const*>(&right);
   if (rotating_pulsating == nullptr) {
     // Different types of reference frames.
     return false;

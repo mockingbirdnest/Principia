@@ -122,8 +122,8 @@ BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::MotionOfThisFrame(
 template<typename InertialFrame, typename ThisFrame>
 bool BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::Equals(
     ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
-  auto const* body_surface =
-      dynamic_cast_not_null<BodySurfaceReferenceFrame const*>(&right);
+  auto const* const body_surface =
+      dynamic_cast<BodySurfaceReferenceFrame const*>(&right);
   if (body_surface == nullptr) {
     // Different types of reference frames.
     return false;

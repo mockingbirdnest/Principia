@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "physics/massive_body.hpp"
+#include "physics/rotating_body.hpp"
 
 namespace principia {
 namespace physics {
@@ -13,11 +14,12 @@ namespace _reference_frame_deserialization {
 namespace internal {
 
 using namespace principia::physics::_massive_body;
+using namespace principia::physics::_rotating_body;
 
 template<typename InertialFrame, typename ThisFrame>
 not_null<std::unique_ptr<
     BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>>>
-ReadBarycentricRotatingReferenceFrameromMessage(
+ReadBarycentricRotatingReferenceFrameFromMessage(
     serialization::BarycentricRotatingReferenceFrame const& message,
     not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
   std::vector<not_null<MassiveBody const*>> primaries;
@@ -30,7 +32,8 @@ ReadBarycentricRotatingReferenceFrameromMessage(
   for (int const secondary : message.secondary()) {
     secondaries.push_back(ephemeris->body_for_serialization_index(secondary));
   }
-  return std::make_unique<BarycentricRotatingReferenceFrame>(
+  return std::make_unique<
+      BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>>(
       ephemeris, std::move(primaries), std::move(secondaries));
 }
 
@@ -40,7 +43,8 @@ not_null<std::unique_ptr<
 ReadBodyCentredBodyDirectionReferenceFrameFromMessage(
     serialization::BodyCentredBodyDirectionReferenceFrame const& message,
     not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
-  return std::make_unique<BodyCentredBodyDirectionReferenceFrame>(
+  return std::make_unique<
+      BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>>(
       ephemeris,
       ephemeris->body_for_serialization_index(message.primary()),
       ephemeris->body_for_serialization_index(message.secondary()));
@@ -52,7 +56,8 @@ not_null<std::unique_ptr<
 ReadBodyCentredNonRotatingReferenceFrameFromMessage(
     serialization::BodyCentredNonRotatingReferenceFrame const& message,
     not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
-  return std::make_unique<BodyCentredNonRotatingReferenceFrame>(
+  return std::make_unique<
+      BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>>(
       ephemeris, ephemeris->body_for_serialization_index(message.centre()));
 }
 
@@ -61,7 +66,7 @@ not_null<std::unique_ptr<BodySurfaceReferenceFrame<InertialFrame, ThisFrame>>>
 ReadBodySurfaceReferenceFrameFromMessage(
     serialization::BodySurfaceReferenceFrame const& message,
     not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
-  return std::make_unique<BodySurfaceReferenceFrame<InertialFrame, ThisFrame>(
+  return std::make_unique<BodySurfaceReferenceFrame<InertialFrame, ThisFrame>>(
       ephemeris,
       dynamic_cast_not_null<RotatingBody<InertialFrame> const*>(
           ephemeris->body_for_serialization_index(message.centre())));
@@ -75,14 +80,14 @@ ReadReferenceFrameFromMessage(
   if (message.HasExtension(
           serialization::RotatingPulsatingReferenceFrame::extension)) {
     return static_cast<not_null<std::unique_ptr<ReferenceFrame>>>(
-        RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(ephemeris,
-                            message.GetExtension(
-                                serialization::RotatingPulsatingReferenceFrame::
-                                    extension)));
+        ReadRotatingPulsatingReferenceFrameFromMessage<InertialFrame,
+                                                       ThisFrame>(
+            ephemeris,
+            message.GetExtension(
+                serialization::RotatingPulsatingReferenceFrame::extension)));
   } else {
     return static_cast<not_null<std::unique_ptr<ReferenceFrame>>>(
-        RigidReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
+        ReadRigidReferenceFrameFromMessage<InertialFrame, ThisFrame>(
             message, ephemeris));
   }
 }
@@ -92,7 +97,7 @@ not_null<std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>
 ReadRigidReferenceFrameFromMessage(
     serialization::ReferenceFrame const& message,
     not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
-  std::unique_ptr<RigidReferenceFrame> result;
+  std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>> result;
   int extensions_found = 0;
   // NOTE(egg): the `static_cast`ing below is needed on MSVC, because the silly
   // compiler doesn't see the
@@ -100,44 +105,47 @@ ReadRigidReferenceFrameFromMessage(
   if (message.HasExtension(
           serialization::BarycentricRotatingReferenceFrame::extension)) {
     ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BarycentricRotatingReferenceFrame::
-                        extension)));
+    result = static_cast<not_null<
+        std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>>(
+        ReadBarycentricRotatingReferenceFrameFromMessage<InertialFrame,
+                                                         ThisFrame>(
+            message.GetExtension(
+                serialization::BarycentricRotatingReferenceFrame::extension),
+            ephemeris));
   }
   if (message.HasExtension(
           serialization::BodyCentredBodyDirectionReferenceFrame::extension)) {
     ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BodyCentredBodyDirectionReferenceFrame::
-                        extension)));
+    result = static_cast<not_null<
+        std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>>(
+        ReadBodyCentredBodyDirectionReferenceFrameFromMessage<InertialFrame,
+                                                              ThisFrame>(
+            message.GetExtension(
+                serialization::BodyCentredBodyDirectionReferenceFrame::
+                    extension),
+            ephemeris));
   }
   if (message.HasExtension(
           serialization::BodyCentredNonRotatingReferenceFrame::extension)) {
     ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BodyCentredNonRotatingReferenceFrame::
-                        extension)));
+    result = static_cast<not_null<
+        std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>>(
+        ReadBodyCentredNonRotatingReferenceFrameFromMessage<InertialFrame,
+                                                            ThisFrame>(
+            message.GetExtension(
+                serialization::BodyCentredNonRotatingReferenceFrame::
+                    extension),
+            ephemeris));
   }
   if (message.HasExtension(
           serialization::BodySurfaceReferenceFrame::extension)) {
     ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-            ephemeris,
+    result = static_cast<not_null<
+        std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>>(
+        ReadBodySurfaceReferenceFrameFromMessage<InertialFrame, ThisFrame>(
             message.GetExtension(
-                serialization::BodySurfaceReferenceFrame::extension)));
+                serialization::BodySurfaceReferenceFrame::extension),
+            ephemeris));
   }
   CHECK_EQ(extensions_found, 1) << message.DebugString();
   return std::move(result);
@@ -159,7 +167,8 @@ ReadRotatingPulsatingReferenceFrameFromMessage(
   for (int const secondary : message.secondary()) {
     secondaries.push_back(ephemeris->body_for_serialization_index(secondary));
   }
-  return std::make_unique<RotatingPulsatingReferenceFrame>(
+  return std::make_unique<
+      RotatingPulsatingReferenceFrame<InertialFrame, ThisFrame>>(
       ephemeris, std::move(primaries), std::move(secondaries));
 }
 

@@ -222,8 +222,8 @@ TEST_F(BarycentricRotatingReferenceFrameTest, Serialization) {
   EXPECT_EQ(1, extension.secondary()[0]);
 
   auto const read_big_small_frame =
-      deserialization::ReadRigidReferenceFrameFromMessage(message,
-                                                          ephemeris_.get());
+      deserialization::ReadRigidReferenceFrameFromMessage<ICRS, BigSmallFrame>(
+          message, ephemeris_.get());
   EXPECT_THAT(read_big_small_frame, Not(IsNull()));
 
   Instant const t = t0_ + period_;
