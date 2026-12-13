@@ -1,12 +1,4 @@
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#include "physics/rigid_reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
+#pragma once
 
 #include <memory>
 
@@ -77,11 +69,6 @@ class BodyCentredBodyDirectionReferenceFrame
 
   void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const override;
-
-  static not_null<std::unique_ptr<BodyCentredBodyDirectionReferenceFrame>>
-      ReadFromMessage(
-          not_null<Ephemeris<InertialFrame> const*> ephemeris,
-          serialization::BodyCentredBodyDirectionReferenceFrame const& message);
 
  private:
   using Base = RigidReferenceFrame<InertialFrame, ThisFrame>;

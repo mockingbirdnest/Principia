@@ -1,12 +1,4 @@
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#include "physics/rigid_reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
+#pragma once
 
 #include <memory>
 #include <vector>
@@ -94,11 +86,6 @@ class BarycentricRotatingReferenceFrame
 
   void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const override;
-
-  static not_null<std::unique_ptr<BarycentricRotatingReferenceFrame>>
-  ReadFromMessage(
-      not_null<Ephemeris<InertialFrame> const*> ephemeris,
-      serialization::BarycentricRotatingReferenceFrame const& message);
 
  private:
   using Base = RigidReferenceFrame<InertialFrame, ThisFrame>;
@@ -198,6 +185,3 @@ using internal::BarycentricRotatingReferenceFrame;
 }  // namespace principia
 
 #include "physics/barycentric_rotating_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
