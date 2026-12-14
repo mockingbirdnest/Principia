@@ -15,6 +15,7 @@
 #include "numerics/fma.hpp"
 #include "numerics/newhall.hpp"
 #include "numerics/poisson_series.hpp"
+#include "numerics/polynomial_deserialization.hpp"
 #include "numerics/polynomial_in_чебышёв_basis.hpp"
 #include "numerics/ulp_distance.hpp"
 #include "quantities/si.hpp"
@@ -28,6 +29,7 @@ using namespace principia::geometry::_interval;
 using namespace principia::numerics::_fma;
 using namespace principia::numerics::_newhall;
 using namespace principia::numerics::_poisson_series;
+using namespace principia::numerics::_polynomial_deserialization;
 using namespace principia::numerics::_polynomial_in_чебышёв_basis;
 using namespace principia::numerics::_ulp_distance;
 using namespace principia::quantities::_si;
@@ -441,8 +443,10 @@ ContinuousTrajectory<Frame>::ReadFromMessage(
         // though we didn't have FMA when the save was created.
         continuous_trajectory->polynomials_.emplace_back(
             Instant::ReadFromMessage(pair.t_max()),
-            Polynomial<Position<Frame>, Instant>::template ReadFromMessage<
-                EstrinWithoutFMA>(polynomial));
+            deserialization::ReadPolynomialFromMessage<Position<Frame>,
+                                                       Instant,
+                                                       EstrinWithoutFMA>(
+                polynomial));
       } else {
         serialization::Polynomial const& polynomial = pair.polynomial();
         bool const is_pre_καραθεοδωρή =
@@ -456,10 +460,14 @@ ContinuousTrajectory<Frame>::ReadFromMessage(
           continuous_trajectory->polynomials_.emplace_back(
               Instant::ReadFromMessage(pair.t_max()),
               CanUseHardwareFMA
-                  ? Polynomial<Position<Frame>, Instant>::
-                        template ReadFromMessage<Estrin>(polynomial)
-                  : Polynomial<Position<Frame>, Instant>::
-                        template ReadFromMessage<EstrinWithoutFMA>(polynomial));
+                  ? deserialization::ReadPolynomialFromMessage<Position<Frame>,
+                                                               Instant,
+                                                               Estrin>(
+                        polynomial)
+                  : deserialization::ReadPolynomialFromMessage<
+                        Position<Frame>,
+                        Instant,
+                        EstrinWithoutFMA>(polynomial));
         } else {
           auto rewritten_polynomial = polynomial;
           if (!CanUseHardwareFMA) {
@@ -501,7 +509,8 @@ ContinuousTrajectory<Frame>::ReadFromMessage(
           }
           continuous_trajectory->polynomials_.emplace_back(
               Instant::ReadFromMessage(pair.t_max()),
-              Polynomial<Position<Frame>, Instant>::ReadFromMessage(
+              deserialization::ReadPolynomialFromMessage<Position<Frame>,
+                                                         Instant>(
                   rewritten_polynomial));
         }
       }
