@@ -2,6 +2,8 @@
 
 #include "numerics/polynomial_deserialization.hpp"
 
+#include <memory>
+
 #include "base/for_all_of.hpp"
 #include "geometry/serialization.hpp"
 #include "numerics/polynomial_evaluators.hpp"
