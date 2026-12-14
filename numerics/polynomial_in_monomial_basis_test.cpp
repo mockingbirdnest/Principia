@@ -16,6 +16,7 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 #include "numerics/polynomial.hpp"
+#include "numerics/polynomial_deserialization.hpp"
 #include "numerics/polynomial_evaluators.hpp"
 #include "quantities/constants.hpp"
 #include "quantities/named_quantities.hpp"
@@ -46,6 +47,7 @@ using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
 using namespace principia::geometry::_space;
 using namespace principia::numerics::_polynomial;
+using namespace principia::numerics::_polynomial_deserialization;
 using namespace principia::numerics::_polynomial_evaluators;
 using namespace principia::numerics::_polynomial_in_monomial_basis;
 using namespace principia::quantities::_constants;
@@ -610,7 +612,8 @@ TEST_F(PolynomialInMonomialBasisTest, Serialization) {
     EXPECT_TRUE(extension.has_quantity());
 
     auto const polynomial_read =
-        Polynomial<Displacement<World>, Time>::ReadFromMessage(message);
+        deserialization::ReadPolynomialFromMessage<Displacement<World>, Time>(
+            message);
     EXPECT_EQ(2, polynomial_read->degree());
     EXPECT_THAT(
         (*polynomial_read)(0.5 * Second),
@@ -642,7 +645,8 @@ TEST_F(PolynomialInMonomialBasisTest, Serialization) {
         .MutableExtension(serialization::PolynomialInMonomialBasis::extension)
         ->clear_evaluator();
     auto const polynomial_read =
-        Polynomial<Displacement<World>, Instant>::ReadFromMessage<Horner>(
+        deserialization::ReadPolynomialFromMessage<Displacement<World>,
+                                                   Instant>(
             compatibility_message);
     EXPECT_EQ(2, polynomial_read->degree());
     *polynomial_read = dynamic_cast<
@@ -676,7 +680,8 @@ TEST_F(PolynomialInMonomialBasisTest, Serialization) {
               extension.evaluator().kind());
 
     auto const polynomial_read =
-        Polynomial<Displacement<World>, Time>::ReadFromMessage(message);
+        deserialization::ReadPolynomialFromMessage<Displacement<World>, Time>(
+            message);
     EXPECT_EQ(17, polynomial_read->degree());
     *polynomial_read = dynamic_cast<
         PolynomialInMonomialBasis<Displacement<World>, Time, 17, Estrin>&>(
