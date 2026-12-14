@@ -8,7 +8,8 @@ namespace principia {
 namespace benchmark_automation {
 
 internal class BenchmarkAutomation {
-  private const string benchmark_executable = @".\Release\x64\benchmarks.exe";
+  private const string benchmark_executable =
+      @".\Release\x64_AVX_FMA\benchmarks.exe";
 
   private static void Main(string[] args) {
     var benchmark_directory = new DirectoryInfo(args[0]);
