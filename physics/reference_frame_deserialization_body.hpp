@@ -80,14 +80,16 @@ ReadReferenceFrameFromMessage(
     not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
   if (message.HasExtension(
           serialization::RotatingPulsatingReferenceFrame::extension)) {
-    return static_cast<not_null<std::unique_ptr<ReferenceFrame>>>(
+    return static_cast<
+        not_null<std::unique_ptr<ReferenceFrame<InertialFrame, ThisFrame>>>>(
         ReadRotatingPulsatingReferenceFrameFromMessage<InertialFrame,
                                                        ThisFrame>(
-            ephemeris,
             message.GetExtension(
-                serialization::RotatingPulsatingReferenceFrame::extension)));
+                serialization::RotatingPulsatingReferenceFrame::extension),
+            ephemeris));
   } else {
-    return static_cast<not_null<std::unique_ptr<ReferenceFrame>>>(
+    return static_cast<
+        not_null<std::unique_ptr<ReferenceFrame<InertialFrame, ThisFrame>>>>(
         ReadRigidReferenceFrameFromMessage<InertialFrame, ThisFrame>(
             message, ephemeris));
   }
