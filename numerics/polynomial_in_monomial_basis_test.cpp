@@ -644,9 +644,8 @@ TEST_F(PolynomialInMonomialBasisTest, Serialization) {
     compatibility_message
         .MutableExtension(serialization::PolynomialInMonomialBasis::extension)
         ->clear_evaluator();
-    auto const polynomial_read =
-        deserialization::ReadPolynomialFromMessage<Displacement<World>,
-                                                   Instant>(
+    auto const polynomial_read = deserialization::
+        ReadPolynomialFromMessage<Displacement<World>, Instant, Horner>(
             compatibility_message);
     EXPECT_EQ(2, polynomial_read->degree());
     *polynomial_read = dynamic_cast<
