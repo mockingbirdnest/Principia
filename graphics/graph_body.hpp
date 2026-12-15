@@ -78,7 +78,8 @@ void Graph<Abscissa, Ordinate>::Plot(std::function<Ordinate(Abscissa)> const& f,
   for (std::int64_t i = abscissa_to_sample(range.min);
        i <= abscissa_to_sample(range.max);
        ++i) {
-    Interval const sample_range = Intersection(sample_to_abscissa_range(i), range);
+    Interval const sample_range =
+        Intersection(sample_to_abscissa_range(i), range);
     Ordinate const f_x_min = f(sample_range.min);
     Ordinate const f_x_max = f(sample_range.max);
     Ordinate f_min;
@@ -222,7 +223,8 @@ Interval<Abscissa> Graph<Abscissa, Ordinate>::sample_to_abscissa_range(
 }
 
 template<affine Abscissa, affine Ordinate>
-Abscissa Graph<Abscissa, Ordinate>::sample_to_abscissa(std::int64_t const i) const {
+Abscissa Graph<Abscissa, Ordinate>::sample_to_abscissa(
+    std::int64_t const i) const {
   return i * sample_width_ + x_range_.min;
 }
 
