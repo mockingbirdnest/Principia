@@ -9,12 +9,20 @@
 
 namespace principia {
 namespace integrators {
-namespace _integrators_deserialization {
+namespace _integrator_deserialization {
 namespace internal {
 
 using namespace principia::base::_concepts;
 using namespace principia::base::_not_null;
 using namespace principia::integrators::_integrators;
+
+template<typename Equation>
+AdaptiveStepSizeIntegrator<Equation> const&
+ParseAdaptiveStepSizeIntegrator(std::string const& integrator_kind);
+
+template<typename Equation>
+FixedStepSizeIntegrator<Equation> const&
+ParseFixedStepSizeIntegrator(std::string const& integrator_kind);
 
 template<typename ODE>
 AdaptiveStepSizeIntegrator<ODE> const&
@@ -44,7 +52,16 @@ ReadFixedStepSizeIntegratorInstanceFromMessage(
   requires serializable<typename ODE::State>;
 
 }  // namespace internal
-}  // namespace _integrators_deserialization
+
+using internal::ParseAdaptiveStepSizeIntegrator;
+using internal::ParseFixedStepSizeIntegrator;
+using internal::ReadAdaptiveStepSizeIntegratorFromMessage;
+using internal::ReadAdaptiveStepSizeIntegratorInstanceFromMessage;
+using internal::ReadFixedStepSizeIntegratorFromMessage;
+using internal::ReadFixedStepSizeIntegratorInstanceFromMessage;
+namespace deserialization = _integrator_deserialization;
+
+}  // namespace _integrator_deserialization
 }  // namespace integrators
 }  // namespace principia
 

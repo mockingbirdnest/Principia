@@ -1,12 +1,4 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
-#define PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
+#pragma once
 
 #include <functional>
 #include <memory>
@@ -14,8 +6,10 @@
 #include "absl/status/status.h"
 #include "base/concepts.hpp"
 #include "base/not_null.hpp"
+#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
 #include "base/traits.hpp"
 #include "geometry/instant.hpp"
+#include "integrators/integrators.hpp"
 #include "integrators/ordinary_differential_equations.hpp"
 #include "numerics/fixed_arrays.hpp"
 #include "quantities/quantities.hpp"
@@ -153,6 +147,3 @@ EmbeddedExplicitRungeKuttaNyströmIntegrator();
 }  // namespace principia
 
 #include "integrators/embedded_explicit_runge_kutta_nyström_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_EMBEDDED_EXPLICIT_RUNGE_KUTTA_NYSTRÖM_INTEGRATOR_HPP_  // NOLINT(whitespace/line_length)
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

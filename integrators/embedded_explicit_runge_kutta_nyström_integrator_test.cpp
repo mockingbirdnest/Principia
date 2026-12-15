@@ -11,6 +11,7 @@
 #include "geometry/instant.hpp"
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
+#include "integrators/integrator_deserialization.hpp"
 #include "integrators/integrators.hpp"
 #include "integrators/methods.hpp"
 #include "integrators/ordinary_differential_equations.hpp"
@@ -36,6 +37,7 @@ using ::testing::ElementsAreArray;
 using ::testing::Lt;
 using namespace principia::geometry::_instant;
 using namespace principia::integrators::_embedded_explicit_runge_kutta_nyström_integrator;  // NOLINT
+using namespace principia::integrators::_integrator_deserialization;
 using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;
@@ -479,7 +481,7 @@ TEST_F(EmbeddedExplicitRungeKuttaNyströmIntegratorTest, Serialization) {
   serialization::IntegratorInstance message1;
   instance1->WriteToMessage(&message1);
   auto const instance2 =
-      AdaptiveStepSizeIntegrator<ODE>::Instance::ReadFromMessage(
+      deserialization::ReadAdaptiveStepSizeIntegratorInstanceFromMessage<ODE>(
           message1,
           harmonic_oscillator,
           append_state,

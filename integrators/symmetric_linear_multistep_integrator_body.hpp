@@ -7,6 +7,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
 #include "geometry/serialization.hpp"
 #include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"    // 🧙 For _symplectic_runge_kutta_nyström_integrator.  // NOLINT
 

@@ -100,7 +100,6 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
 
     void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const override;
-    static not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
 
    protected:
     Instance(InitialValueProblem<ODE> const& problem,
@@ -123,10 +122,6 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
  protected:
   FixedStepSizeIntegrator() = default;
 };
-
-template<typename Equation>
-FixedStepSizeIntegrator<Equation> const&
-ParseFixedStepSizeIntegrator(std::string const& integrator_kind);
 
 // An integrator using an adaptive step size.
 template<typename ODE_>
@@ -189,7 +184,6 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
 
     void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const override;
-    static not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
 
    protected:
     Instance(InitialValueProblem<ODE> const& problem,
@@ -220,17 +214,11 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
   AdaptiveStepSizeIntegrator() = default;
 };
 
-template<typename Equation>
-AdaptiveStepSizeIntegrator<Equation> const& ParseAdaptiveStepSizeIntegrator(
-    std::string const& integrator_kind);
-
 }  // namespace internal
 
 using internal::AdaptiveStepSizeIntegrator;
 using internal::FixedStepSizeIntegrator;
 using internal::Integrator;
-using internal::ParseAdaptiveStepSizeIntegrator;
-using internal::ParseFixedStepSizeIntegrator;
 
 }  // namespace _integrators
 }  // namespace integrators
