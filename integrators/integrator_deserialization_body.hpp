@@ -786,11 +786,11 @@ ReadFixedStepSizeIntegratorInstanceFromMessage(
 #undef PRINCIPIA_READ_FSS_INTEGRATOR_INSTANCE_SPRK
 #undef PRINCIPIA_READ_FSS_INTEGRATOR_INSTANCE_SRKN
 
+#undef PRINCIPIA_INTEGRATOR_CASE
+#undef PRINCIPIA_ASS_INTEGRATOR_CASES
+#undef PRINCIPIA_FSS_INTEGRATOR_CASES
+
 }  // namespace internal
 }  // namespace _integrator_deserialization
 }  // namespace integrators
 }  // namespace principia
-
-#undef PRINCIPIA_INTEGRATOR_CASE
-#undef PRINCIPIA_ASS_INTEGRATOR_CASES
-#undef PRINCIPIA_FSS_INTEGRATOR_CASES

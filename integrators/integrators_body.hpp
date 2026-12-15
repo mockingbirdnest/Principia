@@ -3,8 +3,6 @@
 #include "integrators/integrators.hpp"
 
 #include <limits>
-#include <memory>
-#include <string>
 #include <utility>
 
 #include "base/traits.hpp"

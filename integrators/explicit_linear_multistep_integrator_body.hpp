@@ -9,8 +9,8 @@
 #include "base/for_all_of.hpp"
 #include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
 #include "geometry/serialization.hpp"
-#include "integrators/methods.hpp"
 #include "integrators/explicit_runge_kutta_integrator.hpp"  // 🧙 For _explicit_runge_kutta_integrator.  // NOLINT
+#include "integrators/methods.hpp"
 
 namespace principia {
 namespace integrators {

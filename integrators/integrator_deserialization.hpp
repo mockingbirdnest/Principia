@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <string>
 
 #include "base/concepts.hpp"
 #include "base/not_null.hpp"

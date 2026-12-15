@@ -1,11 +1,10 @@
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#define PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
+#pragma once
 
 #include <functional>
 #include <memory>
-#include <string>
 
 #include "absl/status/status.h"
+#include "base/concepts.hpp"
 #include "base/not_null.hpp"
 #include "geometry/instant.hpp"
 #include "integrators/ordinary_differential_equations.hpp"
@@ -225,5 +224,3 @@ using internal::Integrator;
 }  // namespace principia
 
 #include "integrators/integrators_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
