@@ -6,7 +6,6 @@
 #include <string>
 
 #include "absl/status/status.h"
-#include "base/concepts.hpp"
 #include "base/not_null.hpp"
 #include "geometry/instant.hpp"
 #include "integrators/ordinary_differential_equations.hpp"
@@ -63,7 +62,6 @@ class Integrator {
     // Performs a copy of this object.
     virtual not_null<std::unique_ptr<Instance>> Clone() const = 0;
 
-    // `ReadFromMessage` is specific to each subclass because of the functions.
     virtual void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const;
 
@@ -103,10 +101,6 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
     void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const override;
     static not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
-    ReadFromMessage(serialization::IntegratorInstance const& message,
-                    ODE const& equation,
-                    AppendState const& append_state)
-      requires serializable<typename ODE_::State>;
 
    protected:
     Instance(InitialValueProblem<ODE> const& problem,
@@ -125,8 +119,6 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
 
   virtual void WriteToMessage(
       not_null<serialization::FixedStepSizeIntegrator*> message) const = 0;
-  static FixedStepSizeIntegrator const& ReadFromMessage(
-      serialization::FixedStepSizeIntegrator const& message);
 
  protected:
   FixedStepSizeIntegrator() = default;
@@ -198,11 +190,6 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
     void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const override;
     static not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
-    ReadFromMessage(serialization::IntegratorInstance const& message,
-                    ODE const& equation,
-                    AppendState const& append_state,
-                    ToleranceToErrorRatio const& tolerance_to_error_ratio)
-      requires serializable<typename ODE_::State>;
 
    protected:
     Instance(InitialValueProblem<ODE> const& problem,
@@ -228,8 +215,6 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
 
   virtual void WriteToMessage(
       not_null<serialization::AdaptiveStepSizeIntegrator*> message) const = 0;
-  static AdaptiveStepSizeIntegrator const& ReadFromMessage(
-      serialization::AdaptiveStepSizeIntegrator const& message);
 
  protected:
   AdaptiveStepSizeIntegrator() = default;

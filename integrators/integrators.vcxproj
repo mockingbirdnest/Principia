@@ -27,6 +27,7 @@
     <ClInclude Include="explicit_runge_kutta_integrator_body.hpp" />
     <ClInclude Include="integrators.hpp" />
     <ClInclude Include="integrators_body.hpp" />
+    <ClInclude Include="integrator_deserialization.hpp" />
     <ClInclude Include="methods.hpp" />
     <ClInclude Include="mock_integrators.hpp" />
     <ClInclude Include="ordinary_differential_equations.hpp" />

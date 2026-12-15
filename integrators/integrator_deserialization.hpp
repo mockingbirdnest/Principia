@@ -1,0 +1,51 @@
+#pragma once
+
+#include <memory>
+
+#include "base/concepts.hpp"
+#include "base/not_null.hpp"
+#include "integrators/integrators.hpp"
+#include "serialization/integrators.pb.h"
+
+namespace principia {
+namespace integrators {
+namespace _integrators_deserialization {
+namespace internal {
+
+using namespace principia::base::_concepts;
+using namespace principia::base::_not_null;
+using namespace principia::integrators::_integrators;
+
+template<typename ODE>
+AdaptiveStepSizeIntegrator<ODE> const&
+ReadAdaptiveStepSizeIntegratorFromMessage(
+    serialization::AdaptiveStepSizeIntegrator const& message);
+
+template<typename ODE>
+not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
+ReadAdaptiveStepSizeIntegratorInstanceFromMessage(
+    serialization::IntegratorInstance const& message,
+    ODE const& equation,
+    typename AdaptiveStepSizeIntegrator<ODE>::AppendState const& append_state,
+    typename AdaptiveStepSizeIntegrator<ODE>::ToleranceToErrorRatio const&
+        tolerance_to_error_ratio)
+  requires serializable<typename ODE::State>;
+
+template<typename ODE>
+FixedStepSizeIntegrator<ODE> const& ReadFixedStepSizeIntegratorFromMessage(
+    serialization::FixedStepSizeIntegrator const& message);
+
+template<typename ODE>
+not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
+ReadFixedStepSizeIntegratorInstanceFromMessage(
+    serialization::IntegratorInstance const& message,
+    ODE const& equation,
+    typename FixedStepSizeIntegrator<ODE>::AppendState const& append_state)
+  requires serializable<typename ODE::State>;
+
+}  // namespace internal
+}  // namespace _integrators_deserialization
+}  // namespace integrators
+}  // namespace principia
+
+#include "integrators/integrator_deserialization_body.hpp"
