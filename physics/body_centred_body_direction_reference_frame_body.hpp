@@ -146,19 +146,6 @@ WriteToMessage(not_null<serialization::ReferenceFrame*> const message) const {
 }
 
 template<typename InertialFrame, typename ThisFrame>
-not_null<std::unique_ptr<
-    BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>>>
-BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::
-ReadFromMessage(
-    not_null<Ephemeris<InertialFrame> const*> const ephemeris,
-    serialization::BodyCentredBodyDirectionReferenceFrame const & message) {
-  return std::make_unique<BodyCentredBodyDirectionReferenceFrame>(
-      ephemeris,
-      ephemeris->body_for_serialization_index(message.primary()),
-      ephemeris->body_for_serialization_index(message.secondary()));
-}
-
-template<typename InertialFrame, typename ThisFrame>
 Vector<Acceleration, InertialFrame>
 BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::
 GravitationalAcceleration(Instant const& t,
@@ -264,20 +251,32 @@ BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::ToThisFrame(
 }
 
 template<typename InertialFrame, typename ThisFrame>
+bool BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::Equals(
+    ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
+  auto const& body_centred_body_direction =
+      dynamic_cast<BodyCentredBodyDirectionReferenceFrame const*>(&right);
+  if (body_centred_body_direction == nullptr) {
+    // Different types of reference frames.
+    return false;
+  }
+  CHECK_EQ(ephemeris_, body_centred_body_direction->ephemeris_);
+  if (primary_ == nullptr || body_centred_body_direction->primary_ == nullptr) {
+    // One of the frames is a target frame.  Target frames, like unhappy
+    // families, are all different.
+    return false;
+  } else {
+    return primary_ == body_centred_body_direction->primary_ &&
+           secondary_ == body_centred_body_direction->secondary_;
+  }
+}
+
+template<typename InertialFrame, typename ThisFrame>
 bool operator==(
     BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame> const&
         left,
     BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame> const&
         right) {
-  CHECK_EQ(left.ephemeris_, right.ephemeris_);
-  if (left.primary_ == nullptr || right.primary_ == nullptr) {
-    // One of the frames is a target frame.  Target frames, like unhappy
-    // families, are all different.
-    return false;
-  } else {
-    return left.primary_ == right.primary_ &&
-           left.secondary_ == right.secondary_;
-  }
+  return left.Equals(right);
 }
 
 }  // namespace internal

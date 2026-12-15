@@ -18,6 +18,7 @@
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
+#include "physics/reference_frame_deserialization.hpp"
 #include "physics/reference_frame_key.hpp"
 #include "physics/rigid_reference_frame.hpp"
 #include "physics/solar_system.hpp"
@@ -50,6 +51,7 @@ using namespace principia::physics::_barycentric_rotating_reference_frame;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
+using namespace principia::physics::_reference_frame_deserialization;
 using namespace principia::physics::_reference_frame_key;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::physics::_solar_system;
@@ -220,7 +222,7 @@ TEST_F(BarycentricRotatingReferenceFrameTest, Serialization) {
   EXPECT_EQ(1, extension.secondary()[0]);
 
   auto const read_big_small_frame =
-      RigidReferenceFrame<ICRS, BigSmallFrame>::ReadFromMessage(
+      deserialization::ReadRigidReferenceFrameFromMessage<ICRS, BigSmallFrame>(
           message, ephemeris_.get());
   EXPECT_THAT(read_big_small_frame, Not(IsNull()));
 

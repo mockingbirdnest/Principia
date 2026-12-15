@@ -185,26 +185,6 @@ WriteToMessage(not_null<serialization::ReferenceFrame*> const message) const {
 }
 
 template<typename InertialFrame, typename ThisFrame>
-not_null<std::unique_ptr<
-    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>>>
-BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-    not_null<Ephemeris<InertialFrame> const*> const ephemeris,
-    serialization::BarycentricRotatingReferenceFrame const& message) {
-  std::vector<not_null<MassiveBody const*>> primaries;
-  primaries.reserve(message.primary().size());
-  for (int const primary : message.primary()) {
-    primaries.push_back(ephemeris->body_for_serialization_index(primary));
-  }
-  std::vector<not_null<MassiveBody const*>> secondaries;
-  secondaries.reserve(message.secondary().size());
-  for (int const secondary : message.secondary()) {
-    secondaries.push_back(ephemeris->body_for_serialization_index(secondary));
-  }
-  return std::make_unique<BarycentricRotatingReferenceFrame>(
-      ephemeris, std::move(primaries), std::move(secondaries));
-}
-
-template<typename InertialFrame, typename ThisFrame>
 template<int degree>
 Derivative<Position<InertialFrame>, Instant, degree>
 BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::
@@ -462,15 +442,27 @@ BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::ToThisFrame(
 }
 
 template<typename InertialFrame, typename ThisFrame>
-bool operator==(
-    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& left,
-    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& right) {
-  CHECK_EQ(left.ephemeris_, right.ephemeris_);
+bool BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::Equals(
+    ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
+  auto const* const barycentric_rotating =
+      dynamic_cast<BarycentricRotatingReferenceFrame const*>(&right);
+  if (barycentric_rotating == nullptr) {
+    // Different types of reference frames.
+    return false;
+  }
+  CHECK_EQ(ephemeris_, barycentric_rotating->ephemeris_);
   // The comparison does not depend on the order of the bodies.  Note that the
   // bodies are pointers to objects held by the ephemeris, so comparing them is
   // legitimate.
-  return left.primary_set_ == right.primary_set_ &&
-         left.secondary_set_ == right.secondary_set_;
+  return primary_set_ == barycentric_rotating->primary_set_ &&
+         secondary_set_ == barycentric_rotating->secondary_set_;
+}
+
+template<typename InertialFrame, typename ThisFrame>
+bool operator==(
+    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& left,
+    BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame> const& right) {
+  return left.Equals(right);
 }
 
 }  // namespace internal

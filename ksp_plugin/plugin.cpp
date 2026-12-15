@@ -46,6 +46,7 @@
 #include "physics/body_surface_reference_frame.hpp"
 #include "physics/discrete_trajectory.hpp"
 #include "physics/reference_frame.hpp"
+#include "physics/reference_frame_deserialization.hpp"
 #include "physics/rotating_pulsating_reference_frame.hpp"
 #include "physics/solar_system.hpp"
 #include "quantities/numbers.hpp"  // 🧙 For π.
@@ -77,6 +78,7 @@ using namespace principia::physics::_body_surface_frame_field;
 using namespace principia::physics::_body_surface_reference_frame;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_reference_frame;
+using namespace principia::physics::_reference_frame_deserialization;
 using namespace principia::physics::_rotating_pulsating_reference_frame;
 using namespace principia::physics::_solar_system;
 using namespace principia::quantities::_parser;
@@ -1657,8 +1659,9 @@ not_null<std::unique_ptr<Plugin>> Plugin::ReadFromMessage(
   if (is_pre_cauchy) {
     plugin->renderer_ = std::make_unique<Renderer>(
         plugin->sun_,
-        NavigationFrame::ReadFromMessage(message.plotting_frame(),
-                                         plugin->ephemeris_.get()));
+        deserialization::ReadRigidReferenceFrameFromMessage<Barycentric,
+                                                            Navigation>(
+            message.plotting_frame(), plugin->ephemeris_.get()));
   } else {
     plugin->renderer_ = Renderer::ReadFromMessage(message.renderer(),
                                                   plugin->sun_,

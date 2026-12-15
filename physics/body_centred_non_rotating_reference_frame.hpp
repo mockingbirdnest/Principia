@@ -1,12 +1,4 @@
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#include "physics/rigid_reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
+#pragma once
 
 #include <memory>
 
@@ -19,7 +11,9 @@
 #include "physics/continuous_trajectory.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
+#include "physics/reference_frame.hpp"
 #include "physics/rigid_motion.hpp"
+#include "physics/rigid_reference_frame.hpp"
 #include "quantities/named_quantities.hpp"
 
 namespace principia {
@@ -35,6 +29,7 @@ using namespace principia::geometry::_space;
 using namespace principia::physics::_continuous_trajectory;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
+using namespace principia::physics::_reference_frame;
 using namespace principia::physics::_rigid_motion;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::quantities::_named_quantities;
@@ -78,11 +73,6 @@ class BodyCentredNonRotatingReferenceFrame
   void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const override;
 
-  static not_null<std::unique_ptr<BodyCentredNonRotatingReferenceFrame>>
-  ReadFromMessage(
-      not_null<Ephemeris<InertialFrame> const*> ephemeris,
-      serialization::BodyCentredNonRotatingReferenceFrame const& message);
-
  private:
   Vector<Acceleration, InertialFrame> GravitationalAcceleration(
       Instant const& t,
@@ -92,6 +82,9 @@ class BodyCentredNonRotatingReferenceFrame
       Position<InertialFrame> const& q) const override;
   AcceleratedRigidMotion<InertialFrame, ThisFrame> MotionOfThisFrame(
       Instant const& t) const override;
+
+  bool Equals(
+      ReferenceFrame<InertialFrame, ThisFrame> const& right) const override;
 
   not_null<Ephemeris<InertialFrame> const*> const ephemeris_;
   not_null<MassiveBody const*> const centre_;
@@ -119,6 +112,3 @@ using internal::BodyCentredNonRotatingReferenceFrame;
 }  // namespace principia
 
 #include "physics/body_centred_non_rotating_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BODY_CENTRED_NON_ROTATING_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
