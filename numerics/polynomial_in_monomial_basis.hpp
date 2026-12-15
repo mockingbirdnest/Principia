@@ -1,10 +1,4 @@
-// The files containing the tree of child classes of `Polynomial` must be
-// included in the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#include "numerics/polynomial.hpp"
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_
-#define PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_
+#pragma once
 
 #include <algorithm>
 #include <memory>
@@ -18,6 +12,7 @@
 #include "base/traits.hpp"
 #include "geometry/hilbert.hpp"
 #include "geometry/point.hpp"
+#include "numerics/polynomial.hpp"
 #include "numerics/polynomial_evaluators.hpp"
 #include "quantities/tuples.hpp"
 #include "serialization/numerics.pb.h"
@@ -191,9 +186,6 @@ class PolynomialInMonomialBasis : public Polynomial<Value_, Argument_> {
 
   void WriteToMessage(
       not_null<serialization::Polynomial*> message) const override;
-
-  static PolynomialInMonomialBasis ReadFromMessage(
-      serialization::Polynomial const& message);
 
  protected:
   // We redefined the good name `Derivative` above, so here we are...
@@ -506,5 +498,3 @@ using internal::PolynomialInMonomialBasis;
 }  // namespace principia
 
 #include "numerics/polynomial_in_monomial_basis_body.hpp"
-
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_IN_MONOMIAL_BASIS_HPP_
