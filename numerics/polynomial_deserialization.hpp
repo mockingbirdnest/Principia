@@ -6,6 +6,7 @@
 #include "base/not_null.hpp"
 #include "numerics/polynomial.hpp"
 #include "numerics/polynomial_in_monomial_basis.hpp"
+#include "numerics/polynomial_in_чебышёв_basis.hpp"
 #include "serialization/numerics.pb.h"
 
 namespace principia {
@@ -17,6 +18,7 @@ using namespace principia::base::_algebra;
 using namespace principia::base::_not_null;
 using namespace principia::numerics::_polynomial;
 using namespace principia::numerics::_polynomial_in_monomial_basis;
+using namespace principia::numerics::_polynomial_in_чебышёв_basis;
 
 template<affine Value, affine Argument>
   requires homogeneous_affine_module<Value, Difference<Argument>>
@@ -36,6 +38,20 @@ template<
     template<typename, typename, int> typename Evaluator = DefaultEvaluator>
 PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>
 ReadPolynomialInMonomialBasisFromMessage(
+    serialization::Polynomial const& message);
+
+// Compatibility deserialization: this is the equivalent of the old
+// ЧебышёвSeries.
+template<affine Value, affine Argument>
+  requires homogeneous_affine_space<Value, Difference<Argument>>
+std::unique_ptr<PolynomialInЧебышёвBasis<Value, Argument>>
+ReadPolynomialInЧебышёвBasisFromMessage(
+    serialization::ЧебышёвSeries const& pre_канторович_message);
+
+template<additive_group Value, affine Argument, int degree>
+  requires homogeneous_vector_space<Value, Difference<Argument>>
+PolynomialInЧебышёвBasis<Value, Argument, degree>
+ReadPolynomialInЧебышёвBasisFromMessage(
     serialization::Polynomial const& message);
 
 }  // namespace internal

@@ -144,6 +144,118 @@ ReadPolynomialInMonomialBasisFromMessage(
       coefficients, origin);
 }
 
+#define PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(degree)  \
+  case (degree):                                                              \
+    return std::make_unique<                                                  \
+        PolynomialInЧебышёвBasis<Value, Argument, (degree)>>(                 \
+        PolynomialInЧебышёвBasis<Value, Argument, (degree)>::ReadFromMessage( \
+            message))
+
+template<affine Value, affine Argument>
+  requires homogeneous_affine_space<Value, Difference<Argument>>
+std::unique_ptr<PolynomialInЧебышёвBasis<Value, Argument>>
+ReadFromMessage(serialization::ЧебышёвSeries const& pre_канторович_message) {
+  LOG(WARNING) << "Reading pre-Канторович PolynomialInЧебышёвBasis";
+  serialization::Polynomial message;
+  message.set_degree(pre_канторович_message.coefficient_size() - 1);
+  auto* const extension = message.MutableExtension(
+      serialization::PolynomialInЧебышёвBasis::extension);
+  for (auto const& coefficient : pre_канторович_message.coefficient()) {
+    switch (coefficient.coefficient_case()) {
+      case serialization::ЧебышёвSeries::Coefficient::kDouble:
+        extension->add_coefficient()->set_double_(coefficient.double_());
+        break;
+      case serialization::ЧебышёвSeries::Coefficient::kQuantity:
+        *extension->add_coefficient()->mutable_quantity() =
+            coefficient.quantity();
+        break;
+      case serialization::ЧебышёвSeries::Coefficient::kMultivector:
+        *extension->add_coefficient()->mutable_multivector() =
+            coefficient.multivector();
+        break;
+      case serialization::ЧебышёвSeries::Coefficient::COEFFICIENT_NOT_SET:
+        LOG(FATAL) << pre_канторович_message.DebugString();
+    };
+  }
+  *extension->mutable_lower_bound()->mutable_point() =
+      pre_канторович_message.lower_bound();
+  *extension->mutable_upper_bound()->mutable_point() =
+      pre_канторович_message.upper_bound();
+  switch (pre_канторович_message.coefficient_size() - 1) {
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(0);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(1);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(2);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(3);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(4);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(5);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(6);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(7);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(8);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(9);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(10);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(11);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(12);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(13);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(14);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(15);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(16);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(17);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(18);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(19);
+    PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(20);
+    default:
+      LOG(FATAL) << "Unexpected degree: "
+                 << pre_канторович_message.DebugString();
+#if PRINCIPIA_COMPILER_MSVC && \
+    (_MSC_FULL_VER == 193'933'523 || \
+     _MSC_FULL_VER == 194'033'813 || \
+     _MSC_FULL_VER == 194'134'120 || \
+     _MSC_FULL_VER == 194'134'123 || \
+     _MSC_FULL_VER == 194'234'435 || \
+     _MSC_FULL_VER == 194'334'809 || \
+     _MSC_FULL_VER == 194'435'211 || \
+     _MSC_FULL_VER == 194'435'213 || \
+     _MSC_FULL_VER == 194'435'221 || \
+     _MSC_FULL_VER == 194'435'222 || \
+     _MSC_FULL_VER == 194'435'224 || \
+     _MSC_FULL_VER == 194'435'228)
+      std::abort();
+#endif
+  }
+}
+
+#undef PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE
+
+template<additive_group Value, affine Argument, int degree>
+  requires homogeneous_vector_space<Value, Difference<Argument>>
+PolynomialInЧебышёвBasis<Value, Argument, degree>
+ReadPolynomialInЧебышёвBasisFromMessage(
+    serialization::Polynomial const& message) {
+  CHECK_EQ(degree, message.degree()) << message.DebugString();
+  CHECK(
+      message.HasExtension(serialization::PolynomialInЧебышёвBasis::extension))
+      << message.DebugString();
+  auto const& extension =
+      message.GetExtension(serialization::PolynomialInЧебышёвBasis::extension);
+
+  using CoefficientSerializer = DoubleOrQuantityOrMultivectorSerializer<
+      Value,
+      serialization::PolynomialInЧебышёвBasis::Coefficient>;
+  using ArgumentSerializer = DoubleOrQuantityOrPointOrMultivectorSerializer<
+      Argument,
+      serialization::PolynomialInЧебышёвBasis::Argument>;
+
+  Coefficients coefficients;
+  for (int i = 0; i < coefficients.size(); ++i) {
+    coefficients[i] =
+        CoefficientSerializer::ReadFromMessage(extension.coefficient(i));
+  }
+  return PolynomialInЧебышёвBasis(
+      coefficients,
+      ArgumentSerializer::ReadFromMessage(extension.lower_bound()),
+      ArgumentSerializer::ReadFromMessage(extension.upper_bound()));
+}
+
 }  // namespace internal
 }  // namespace _polynomial_deserialization
 }  // namespace numerics
