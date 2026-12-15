@@ -1,5 +1,4 @@
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#define PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
+#pragma once
 
 #include <memory>
 #include <string>
@@ -53,14 +52,6 @@ class Polynomial {
   virtual void WriteToMessage(
       not_null<serialization::Polynomial*> message) const = 0;
 
-  static not_null<std::unique_ptr<Polynomial>> ReadFromMessage(
-      serialization::Polynomial const& message);
-  // Compatibility deserialization, when the evaluator is not present in
-  // `message`.
-  template<template<typename, typename, int> typename Evaluator>
-  static not_null<std::unique_ptr<Polynomial>> ReadFromMessage(
-      serialization::Polynomial const& message);
-
  protected:
   virtual Value PRINCIPIA_VECTORCALL
   VirtualEvaluate(Argument argument) const = 0;
@@ -81,5 +72,3 @@ using internal::Polynomial;
 }  // namespace principia
 
 #include "numerics/polynomial_body.hpp"
-
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_

@@ -1,12 +1,4 @@
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#include "physics/rigid_reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
+#pragma once
 
 #include <memory>
 
@@ -20,7 +12,9 @@
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
+#include "physics/reference_frame.hpp"
 #include "physics/rigid_motion.hpp"
+#include "physics/rigid_reference_frame.hpp"
 #include "physics/trajectory.hpp"
 #include "quantities/named_quantities.hpp"
 
@@ -38,6 +32,7 @@ using namespace principia::physics::_continuous_trajectory;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
+using namespace principia::physics::_reference_frame;
 using namespace principia::physics::_rigid_motion;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::physics::_trajectory;
@@ -78,11 +73,6 @@ class BodyCentredBodyDirectionReferenceFrame
   void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const override;
 
-  static not_null<std::unique_ptr<BodyCentredBodyDirectionReferenceFrame>>
-      ReadFromMessage(
-          not_null<Ephemeris<InertialFrame> const*> ephemeris,
-          serialization::BodyCentredBodyDirectionReferenceFrame const& message);
-
  private:
   using Base = RigidReferenceFrame<InertialFrame, ThisFrame>;
 
@@ -105,6 +95,9 @@ class BodyCentredBodyDirectionReferenceFrame
       DegreesOfFreedom<InertialFrame> const& secondary_degrees_of_freedom,
       Vector<Acceleration, InertialFrame> const& primary_acceleration,
       Vector<Acceleration, InertialFrame> const& secondary_acceleration);
+
+  bool Equals(
+      ReferenceFrame<InertialFrame, ThisFrame> const& right) const override;
 
   not_null<Ephemeris<InertialFrame> const*> const ephemeris_;
   MassiveBody const* const primary_;
@@ -140,6 +133,3 @@ using internal::BodyCentredBodyDirectionReferenceFrame;
 }  // namespace principia
 
 #include "physics/body_centred_body_direction_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BODY_CENTRED_BODY_DIRECTION_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_

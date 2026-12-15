@@ -1,7 +1,5 @@
-#ifndef PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
+#pragma once
 
-#include <memory>
 #include <utility>
 
 #include "absl/hash/hash.h"
@@ -12,7 +10,6 @@
 #include "geometry/rotation.hpp"
 #include "geometry/space.hpp"
 #include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
 #include "physics/similar_motion.hpp"
 #include "quantities/named_quantities.hpp"
 #include "serialization/geometry.pb.h"
@@ -30,7 +27,6 @@ using namespace principia::geometry::_instant;
 using namespace principia::geometry::_rotation;
 using namespace principia::geometry::_space;
 using namespace principia::physics::_degrees_of_freedom;
-using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_similar_motion;
 using namespace principia::quantities::_named_quantities;
 
@@ -126,11 +122,12 @@ class ReferenceFrame {
   virtual void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const = 0;
 
-  // Dispatches to one of the subclasses depending on the contents of the
-  // message.
-  static not_null<std::unique_ptr<ReferenceFrame>>
-      ReadFromMessage(serialization::ReferenceFrame const& message,
-                      not_null<Ephemeris<InertialFrame> const*> ephemeris);
+ private:
+  virtual bool Equals(ReferenceFrame const& right) const = 0;
+
+  template<typename IF, typename TF>
+  friend bool operator==(ReferenceFrame<IF, TF> const& left,
+                         ReferenceFrame<IF, TF> const& right);
 };
 
 template<typename InertialFrame, typename ThisFrame>
@@ -148,5 +145,3 @@ using internal::ReferenceFrame;
 }  // namespace principia
 
 #include "physics/reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_

@@ -7,10 +7,6 @@
 
 #include "geometry/r3x3_matrix.hpp"
 #include "numerics/elementary_functions.hpp"
-#include "physics/barycentric_rotating_reference_frame.hpp"
-#include "physics/body_centred_body_direction_reference_frame.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/body_surface_reference_frame.hpp"
 #include "quantities/si.hpp"
 
 namespace principia {
@@ -20,10 +16,6 @@ namespace internal {
 
 using namespace principia::geometry::_r3x3_matrix;
 using namespace principia::numerics::_elementary_functions;
-using namespace principia::physics::_barycentric_rotating_reference_frame;
-using namespace principia::physics::_body_centred_body_direction_reference_frame;  // NOLINT
-using namespace principia::physics::_body_centred_non_rotating_reference_frame;
-using namespace principia::physics::_body_surface_reference_frame;
 using namespace principia::quantities::_si;
 
 template<typename InertialFrame, typename ThisFrame>
@@ -127,63 +119,6 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricPotential(
   SpecificEnergy const centrifugal_potential = -0.5 * (Ω * r / Radian).Norm²();
 
   return gravitational_potential + (linear_potential + centrifugal_potential);
-}
-
-template<typename InertialFrame, typename ThisFrame>
-not_null<std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-    serialization::ReferenceFrame const& message,
-    not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
-  std::unique_ptr<RigidReferenceFrame> result;
-  int extensions_found = 0;
-  // NOTE(egg): the `static_cast`ing below is needed on MSVC, because the silly
-  // compiler doesn't see the
-  // `operator std::unique_ptr<RigidReferenceFrame>() &&`.
-  if (message.HasExtension(
-          serialization::BarycentricRotatingReferenceFrame::extension)) {
-    ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BarycentricRotatingReferenceFrame::
-                        extension)));
-  }
-  if (message.HasExtension(
-          serialization::BodyCentredBodyDirectionReferenceFrame::extension)) {
-    ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BodyCentredBodyDirectionReferenceFrame::
-                        extension)));
-  }
-  if (message.HasExtension(
-          serialization::BodyCentredNonRotatingReferenceFrame::extension)) {
-    ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BodyCentredNonRotatingReferenceFrame::
-                        extension)));
-  }
-  if (message.HasExtension(
-          serialization::BodySurfaceReferenceFrame::extension)) {
-    ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BodySurfaceReferenceFrame::extension)));
-  }
-  CHECK_EQ(extensions_found, 1) << message.DebugString();
-  return std::move(result);
 }
 
 template<typename InertialFrame, typename ThisFrame>
@@ -400,42 +335,7 @@ ComputeGeometricAccelerations(
 template<typename InertialFrame, typename ThisFrame>
 bool operator==(RigidReferenceFrame<InertialFrame, ThisFrame> const& left,
                 RigidReferenceFrame<InertialFrame, ThisFrame> const& right) {
-  if (typeid(left) != typeid(right)) {
-    return false;
-  }
-  {
-    using BarycentricRotating =
-        BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>;
-    if (typeid(left) == typeid(BarycentricRotating)) {
-      return static_cast<BarycentricRotating const&>(left) ==
-             static_cast<BarycentricRotating const&>(right);
-    }
-  }
-  {
-    using BodyCentredBodyDirection =
-        BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>;
-    if (typeid(left) == typeid(BodyCentredBodyDirection)) {
-      return static_cast<BodyCentredBodyDirection const&>(left) ==
-             static_cast<BodyCentredBodyDirection const&>(right);
-    }
-  }
-  {
-    using BodyCentredNonRotating =
-        BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>;
-    if (typeid(left) == typeid(BodyCentredNonRotating)) {
-      return static_cast<BodyCentredNonRotating const&>(left) ==
-             static_cast<BodyCentredNonRotating const&>(right);
-    }
-  }
-  {
-    using BodySurface = BodySurfaceReferenceFrame<InertialFrame, ThisFrame>;
-    if (typeid(left) == typeid(BodySurface)) {
-      return static_cast<BodySurface const&>(left) ==
-             static_cast<BodySurface const&>(right);
-    }
-  }
-  LOG(FATAL) << "Unrecognized reference frame types: " << typeid(left).name()
-             << " and " << typeid(right).name();
+  return left.Equals(right);
 }
 
 }  // namespace internal

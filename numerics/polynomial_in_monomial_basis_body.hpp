@@ -423,52 +423,6 @@ void PolynomialInMonomialBasis<Value_, Argument_, degree_, Evaluator_>::
   }
 }
 
-template<typename Value_, typename Argument_, int degree_,
-         template<typename, typename, int> typename Evaluator_>
-PolynomialInMonomialBasis<Value_, Argument_, degree_, Evaluator_>
-PolynomialInMonomialBasis<Value_, Argument_, degree_, Evaluator_>::
-ReadFromMessage(serialization::Polynomial const& message) {
-  CHECK_EQ(degree_, message.degree()) << message.DebugString();
-  CHECK(message.HasExtension(
-           serialization::PolynomialInMonomialBasis::extension))
-      << message.DebugString();
-  auto const& extension =
-      message.GetExtension(
-          serialization::PolynomialInMonomialBasis::extension);
-
-  bool const is_pre_gröbner = extension.origin_case() ==
-    serialization::PolynomialInMonomialBasis::ORIGIN_NOT_SET;
-  bool const is_pre_καραθεοδωρή = !extension.has_evaluator();
-  LOG_IF(WARNING, is_pre_καραθεοδωρή)
-      << "Reading pre-"
-      << (is_pre_gröbner ? "Gröbner" : "Καραθεοδωρή")
-      << " PolynomialInMonomialBasis";
-
-  if (!is_pre_καραθεοδωρή) {
-    serialization::PolynomialInMonomialBasis::Evaluator evaluator_message;
-    Evaluator<Value, Argument, degree_>::WriteToMessage(&evaluator_message);
-    CHECK(::google::protobuf::util::MessageDifferencer::Equals(
-        extension.evaluator(), evaluator_message))
-        << "Evaluator mismatch for post-Καραθεοδωρή deserialization"
-        << extension.DebugString();
-  }
-
-  Coefficients coefficients;
-  for_all_of(coefficients).loop_indexed([&]<int k>(auto& coefficient) {
-    coefficient = DoubleOrQuantityOrPointOrMultivectorSerializer<
-        std::remove_reference_t<decltype(coefficient)>,
-        serialization::PolynomialInMonomialBasis::Coefficient>::
-        ReadFromMessage(extension.coefficient(k));
-  });
-
-  auto const origin = is_pre_gröbner
-                          ? Argument{}
-                          : DoubleOrQuantityOrPointOrMultivectorSerializer<
-                                Argument,
-                                serialization::PolynomialInMonomialBasis>::
-                                ReadFromMessage(extension);
-  return PolynomialInMonomialBasis(coefficients, origin);
-}
 
 template<typename Value_, typename Argument_, int degree_,
          template<typename, typename, int> typename Evaluator_>
