@@ -2,6 +2,7 @@
 
 #include "integrators/integrator_deserialization.hpp"
 
+#include <memory>
 #include <string>
 
 #include "base/traits.hpp"
