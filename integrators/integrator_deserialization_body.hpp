@@ -2,6 +2,8 @@
 
 #include "integrators/integrator_deserialization.hpp"
 
+#include <string>
+
 #include "base/traits.hpp"
 #include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
 #include "integrators/embedded_explicit_runge_kutta_integrator.hpp"  // 🧙 For the integrator subclass.  // NOLINT

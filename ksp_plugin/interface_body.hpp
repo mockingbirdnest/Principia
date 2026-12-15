@@ -21,6 +21,7 @@
 #include "geometry/sign.hpp"
 #include "geometry/space_transformations.hpp"
 #include "graphics/graph.hpp"
+#include "integrators/integrator_deserialization.hpp"
 #include "integrators/integrators.hpp"
 #include "ksp_plugin/identification.hpp"
 #include "ksp_plugin/orbit_analyser.hpp"
@@ -44,6 +45,7 @@ using namespace principia::geometry::_rotation;
 using namespace principia::geometry::_sign;
 using namespace principia::geometry::_space_transformations;
 using namespace principia::graphics::_graph;
+using namespace principia::integrators::_integrator_deserialization;
 using namespace principia::integrators::_integrators;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_orbit_analyser;
@@ -401,8 +403,8 @@ FromAdaptiveStepParameters(
   message.set_kind(static_cast<serialization::AdaptiveStepSizeIntegrator::Kind>(
       adaptive_step_parameters.integrator_kind));
   return Ephemeris<Barycentric>::AdaptiveStepParameters(
-      AdaptiveStepSizeIntegrator<Ephemeris<
-          Barycentric>::NewtonianMotionEquation>::ReadFromMessage(message),
+      deserialization::ReadAdaptiveStepSizeIntegratorFromMessage<
+          Ephemeris<Barycentric>::NewtonianMotionEquation>(message),
       adaptive_step_parameters.max_steps,
       adaptive_step_parameters.length_integration_tolerance * Metre,
       adaptive_step_parameters.speed_integration_tolerance * (Metre / Second));
@@ -437,15 +439,16 @@ FromFlightPlanAdaptiveStepParameters(FlightPlanAdaptiveStepParameters const&
 
   auto const adaptive_step_parameters =
       Ephemeris<Barycentric>::AdaptiveStepParameters(
-          AdaptiveStepSizeIntegrator<Ephemeris<Barycentric>::
-              NewtonianMotionEquation>::ReadFromMessage(message1),
+          deserialization::ReadAdaptiveStepSizeIntegratorFromMessage<
+              Ephemeris<Barycentric>::NewtonianMotionEquation>(message1),
           max_steps,
           length_integration_tolerance,
           speed_integration_tolerance);
   auto const generalized_adaptive_step_parameters =
       Ephemeris<Barycentric>::GeneralizedAdaptiveStepParameters(
-          AdaptiveStepSizeIntegrator<Ephemeris<Barycentric>::
-              GeneralizedNewtonianMotionEquation>::ReadFromMessage(message2),
+          deserialization::ReadAdaptiveStepSizeIntegratorFromMessage<
+              Ephemeris<Barycentric>::GeneralizedNewtonianMotionEquation>(
+              message2),
           max_steps,
           length_integration_tolerance,
           speed_integration_tolerance);
