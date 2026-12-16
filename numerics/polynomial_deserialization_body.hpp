@@ -245,12 +245,13 @@ ReadPolynomialInЧебышёвBasisFromMessage(
       Argument,
       serialization::PolynomialInЧебышёвBasis::Argument>;
 
-  Coefficients coefficients;
+  typename PolynomialInЧебышёвBasis<Value, Argument, degree>::Coefficients
+      coefficients;
   for (int i = 0; i < coefficients.size(); ++i) {
     coefficients[i] =
         CoefficientSerializer::ReadFromMessage(extension.coefficient(i));
   }
-  return PolynomialInЧебышёвBasis(
+  return PolynomialInЧебышёвBasis<Value, Argument, degree>(
       coefficients,
       ArgumentSerializer::ReadFromMessage(extension.lower_bound()),
       ArgumentSerializer::ReadFromMessage(extension.upper_bound()));

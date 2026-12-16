@@ -9,6 +9,7 @@
 #include "numerics/elementary_functions.hpp"
 #include "numerics/fixed_arrays.hpp"
 #include "numerics/matrix_computations.hpp"
+#include "numerics/polynomial_deserialization.hpp"
 #include "quantities/named_quantities.hpp"
 #include "quantities/quantities.hpp"
 #include "quantities/si.hpp"
@@ -27,6 +28,7 @@ using namespace principia::geometry::_instant;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::numerics::_fixed_arrays;
 using namespace principia::numerics::_matrix_computations;
+using namespace principia::numerics::_polynomial_deserialization;
 using namespace principia::numerics::_polynomial_in_чебышёв_basis;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;
@@ -234,12 +236,15 @@ TEST_F(PolynomialInЧебышёвBasisDeathTest, SerializationError) {
   EXPECT_DEATH({
     serialization::Polynomial message;
     v.WriteToMessage(&message);
-    Series2::ReadFromMessage(message);
+    (deserialization::ReadPolynomialInЧебышёвBasisFromMessage<double,
+                                                              Instant,
+                                                              2>(message));
   }, "has_double");
   EXPECT_DEATH({
     serialization::Polynomial message;
     d.WriteToMessage(&message);
-    Series1::ReadFromMessage(message);
+    (deserialization::
+        ReadPolynomialInЧебышёвBasisFromMessage<Speed, Instant, 2>(message));
   }, "has_quantity");
 }
 
@@ -271,8 +276,8 @@ TEST_F(PolynomialInЧебышёвBasisTest, SerializationSuccess) {
     EXPECT_TRUE(extension.upper_bound().point().scalar().has_dimensions());
     EXPECT_TRUE(extension.upper_bound().point().scalar().has_magnitude());
     EXPECT_EQ(3.0, extension.upper_bound().point().scalar().magnitude());
-    auto const v2 =
-        PolynomialInЧебышёвBasis<Speed, Instant, 2>::ReadFromMessage(message);
+    auto const v2 = deserialization::
+        ReadPolynomialInЧебышёвBasisFromMessage<Speed, Instant, 2>(message);
     EXPECT_EQ(v1, v2);
   }
   {
@@ -300,8 +305,8 @@ TEST_F(PolynomialInЧебышёвBasisTest, SerializationSuccess) {
     EXPECT_TRUE(extension.upper_bound().point().scalar().has_dimensions());
     EXPECT_TRUE(extension.upper_bound().point().scalar().has_magnitude());
     EXPECT_EQ(3.0, extension.upper_bound().point().scalar().magnitude());
-    auto const d2 =
-        PolynomialInЧебышёвBasis<double, Instant, 2>::ReadFromMessage(message);
+    auto const d2 = deserialization::
+        ReadPolynomialInЧебышёвBasisFromMessage<double, Instant, 2>(message);
     EXPECT_EQ(d1, d2);
   }
 }

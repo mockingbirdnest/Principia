@@ -58,6 +58,7 @@ ReadPolynomialInЧебышёвBasisFromMessage(
 
 using internal::ReadPolynomialFromMessage;
 using internal::ReadPolynomialInMonomialBasisFromMessage;
+using internal::ReadPolynomialInЧебышёвBasisFromMessage;
 namespace deserialization = _polynomial_deserialization;
 
 }  // namespace _polynomial_deserialization
