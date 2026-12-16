@@ -175,7 +175,8 @@ ReadPolynomialInMonomialBasisFromMessage(
 template<affine Value, affine Argument>
   requires homogeneous_affine_space<Value, Difference<Argument>>
 std::unique_ptr<PolynomialInЧебышёвBasis<Value, Argument>>
-ReadFromMessage(serialization::ЧебышёвSeries const& pre_канторович_message) {
+ReadPolynomialInЧебышёвBasisFromMessage(
+    serialization::ЧебышёвSeries const& pre_канторович_message) {
   LOG(WARNING) << "Reading pre-Канторович PolynomialInЧебышёвBasis";
   serialization::Polynomial message;
   message.set_degree(pre_канторович_message.coefficient_size() - 1);
