@@ -324,7 +324,7 @@ public partial class PrincipiaPluginAdapter : ScenarioModule,
       } catch {
         string assembly_path = Assembly.GetExecutingAssembly().Location;
         FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly_path);
-        string? file_version = fvi.FileVersion;
+        string file_version = fvi.FileVersion;
         if (file_version != null) {
           version = file_version;
         }
