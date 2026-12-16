@@ -75,7 +75,7 @@ class Graph {
   // abscissa: x_range.min              ...              x_range.max
   //          |_____↓_____|___________| ... |___________|_____↓_____|
   // pixel:         0           1             width - 2   width - 1
-  // With supersampling, the same pixels are retained; this means that 
+  // With supersampling, the same pixels are retained; this means that
   // the outlying ⌊`supersampling` / 2⌋ samples for the edge pixels lie outside
   // `x_range` × `y_range`:
   // abscissa:                      x_range.min
@@ -137,7 +137,7 @@ class Graph {
   // This function is decreasing: `y_range_.max` maps to 0.
   std::int64_t ordinate_to_sample(Ordinate y) const;
   Ordinate sample_to_ordinate(std::int64_t i) const;
-  
+
   // Draws a rectangle with the given dimensions centred at (x, y).
   void DrawRectangle(Abscissa x,
                      Ordinate y,
