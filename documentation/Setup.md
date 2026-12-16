@@ -1,7 +1,7 @@
 # Instructions for building Principia on Windows
 
 Before starting, make sure the following are installed on your machine:
-* Visual Studio 2022 version 17.14.23 or later with C# and C++ support (Visual Studio 2026 won't work);
+* Visual Studio 2026 version 18.12.1 or later with C# and C++ support;
 * Windows SDK 10.0.22621 (more recent SDKs won't work);
 * .NET Framework 4.7.2 SDK (and Targeting Pack).
 
@@ -72,13 +72,13 @@ Before going further, make sure the following are installed on your machine:
 ### Linux
 * Plugin build prerequisites: `unzip` `wget` `binutils` `make` `automake` `libtool` `curl` `cmake`;
 * Adapter build prequisites: `msbuild`
-* Clang version 20, which can be installed thus:
+* Clang version 21, which can be installed thus:
   ```bash
   wget https://apt.llvm.org/llvm.sh
   chmod +x llvm.sh
-  sudo ./llvm.sh 20 all
-  sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-20 200
-  sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-20 200
+  sudo ./llvm.sh 21 all
+  sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-21 200
+  sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-21 200
   ```
 ### macOS
 * Installation prerequisite: `brew`; to install:
@@ -91,10 +91,10 @@ Before going further, make sure the following are installed on your machine:
   arch -x86_64 /usr/local/bin/brew install cmake autoconf automake libtool python
   export PATH="$(brew --prefix python3)/libexec/bin:$PATH"
   ```
-* Clang version 20; to install: 
+* Clang version 21; to install: 
   ```bash
-  arch -x86_64 /usr/local/bin/brew install llvm@20
-  export PATH="/usr/local/opt/llvm@20/bin:$PATH"
+  arch -x86_64 /usr/local/bin/brew install llvm@21
+  export PATH="/usr/local/opt/llvm@21/bin:$PATH"
   ```
 * Adapter build prequisites: `msbuild`. It is included as part of [Mono](https://www.mono-project.com/download/stable/), and can alternatively be installed directly using a package manager.
 You might be able to build it using [Visual Studio for Mac](https://visualstudio.microsoft.com/vs/mac/),
