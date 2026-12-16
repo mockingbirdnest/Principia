@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <type_traits>
 
 #include "base/algebra.hpp"
 #include "base/not_null.hpp"
@@ -19,6 +20,33 @@ using namespace principia::base::_not_null;
 using namespace principia::numerics::_polynomial;
 using namespace principia::numerics::_polynomial_in_monomial_basis;
 using namespace principia::numerics::_polynomial_in_чебышёв_basis;
+
+// Convenience helper for the case where the caller has defined an alias.
+template<typename P>
+  requires std::
+      derived_from<P, Polynomial<typename P::Value, typename P::Argument>>
+struct PolynomialReader;
+
+template<typename Value, typename Argument, int degree,
+         template<typename, typename, int> typename Evaluator>
+struct PolynomialReader<
+    PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>> {
+  static PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>
+  FromMessage(serialization::Polynomial const& message);
+};
+
+template<typename Value, typename Argument, int degree>
+struct PolynomialReader<PolynomialInЧебышёвBasis<Value, Argument, degree>> {
+  static PolynomialInЧебышёвBasis<Value, Argument, degree>
+  FromMessage(serialization::Polynomial const& message);
+};
+
+
+template<typename P>
+  requires std::
+      derived_from<P, Polynomial<typename P::Value, typename P::Argument>>
+not_null<std::unique_ptr<P>> ReadPolynomialFromMessage(
+    serialization::Polynomial const& message);
 
 template<affine Value, affine Argument>
   requires homogeneous_affine_module<Value, Difference<Argument>>
@@ -56,6 +84,7 @@ ReadPolynomialInЧебышёвBasisFromMessage(
 
 }  // namespace internal
 
+using internal::PolynomialReader;
 using internal::ReadPolynomialFromMessage;
 using internal::ReadPolynomialInMonomialBasisFromMessage;
 using internal::ReadPolynomialInЧебышёвBasisFromMessage;

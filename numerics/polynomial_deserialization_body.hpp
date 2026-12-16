@@ -5,6 +5,7 @@
 #include <memory>
 
 #include "base/for_all_of.hpp"
+#include "base/traits.hpp"
 #include "geometry/serialization.hpp"
 #include "numerics/polynomial_evaluators.hpp"
 
@@ -14,8 +15,28 @@ namespace _polynomial_deserialization {
 namespace internal {
 
 using namespace principia::base::_for_all_of;
+using namespace principia::base::_traits;
 using namespace principia::geometry::_serialization;
 using namespace principia::numerics::_polynomial_evaluators;
+
+template<typename Value, typename Argument, int degree,
+         template<typename, typename, int> typename Evaluator>
+PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>
+PolynomialReader<
+    PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>>::
+FromMessage(serialization::Polynomial const& message) {
+  return ReadPolynomialInMonomialBasisFromMessage<Value, Argument, degree,
+                                                  Evaluator>(message);
+}
+
+template<typename Value, typename Argument, int degree>
+PolynomialInЧебышёвBasis<Value, Argument, degree>
+PolynomialReader<PolynomialInЧебышёвBasis<Value, Argument, degree>>::
+FromMessage(serialization::Polynomial const& message) {
+  return ReadPolynomialInЧебышёвBasisFromMessage<Value, Argument, degree>(
+      message);
+}
+
 
 template<affine Value, affine Argument>
   requires homogeneous_affine_module<Value, Difference<Argument>>

@@ -236,15 +236,12 @@ TEST_F(PolynomialInЧебышёвBasisDeathTest, SerializationError) {
   EXPECT_DEATH({
     serialization::Polynomial message;
     v.WriteToMessage(&message);
-    (deserialization::ReadPolynomialInЧебышёвBasisFromMessage<double,
-                                                              Instant,
-                                                              2>(message));
+    deserialization::PolynomialReader<Series2>::FromMessage(message);
   }, "has_double");
   EXPECT_DEATH({
     serialization::Polynomial message;
     d.WriteToMessage(&message);
-    (deserialization::
-        ReadPolynomialInЧебышёвBasisFromMessage<Speed, Instant, 2>(message));
+    deserialization::PolynomialReader<Series1>::FromMessage(message);
   }, "has_quantity");
 }
 
