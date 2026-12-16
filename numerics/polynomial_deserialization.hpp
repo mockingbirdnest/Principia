@@ -42,12 +42,6 @@ struct PolynomialReader<PolynomialInЧебышёвBasis<Value, Argument, degree>
 };
 
 
-template<typename P>
-  requires std::
-      derived_from<P, Polynomial<typename P::Value, typename P::Argument>>
-not_null<std::unique_ptr<P>> ReadPolynomialFromMessage(
-    serialization::Polynomial const& message);
-
 template<affine Value, affine Argument>
   requires homogeneous_affine_module<Value, Difference<Argument>>
 not_null<std::unique_ptr<Polynomial<Value, Argument>>>
