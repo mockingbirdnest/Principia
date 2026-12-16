@@ -165,11 +165,11 @@ ReadPolynomialInMonomialBasisFromMessage(
       coefficients, origin);
 }
 
-#define PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(degree)  \
-  case (degree):                                                              \
-    return std::make_unique<                                                  \
-        PolynomialInЧебышёвBasis<Value, Argument, (degree)>>(                 \
-        PolynomialInЧебышёвBasis<Value, Argument, (degree)>::ReadFromMessage( \
+#define PRINCIPIA_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_DESERIALIZATION_DEGREE(degree) \
+  case (degree):                                                             \
+    return std::make_unique<                                                 \
+        PolynomialInЧебышёвBasis<Value, Argument, (degree)>>(                \
+        ReadPolynomialInЧебышёвBasisFromMessage<Value, Argument, (degree)>(  \
             message))
 
 template<affine Value, affine Argument>
