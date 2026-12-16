@@ -32,13 +32,13 @@ template<typename Value, typename Argument, int degree,
 struct PolynomialReader<
     PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>> {
   static PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>
-  FromMessage(serialization::Polynomial const& message);
+  ReadFromMessage(serialization::Polynomial const& message);
 };
 
 template<typename Value, typename Argument, int degree>
 struct PolynomialReader<PolynomialInЧебышёвBasis<Value, Argument, degree>> {
   static PolynomialInЧебышёвBasis<Value, Argument, degree>
-  FromMessage(serialization::Polynomial const& message);
+  ReadFromMessage(serialization::Polynomial const& message);
 };
 
 
