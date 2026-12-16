@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEngine.Profiling;
 using static principia.ksp_plugin_adapter.FrameType;
@@ -310,9 +312,23 @@ public partial class PrincipiaPluginAdapter : ScenarioModule,
       bad_installation_dialog_.Hide();
     } else {
       is_bad_installation_ = true;
-      Interface.GetVersion(build_date : out string _,
-                           version    : out string version,
-                           platform   : out string _);
+      // It's useful to get some kind of version information to help the
+      // clueless users who just post a screenshot.  We can get the version if
+      // the x64 DLL loaded successfully, but if it didn't we fall back to the
+      // assembly version.
+      string version = "unknown version";
+      try {
+        Interface.GetVersion(build_date : out string _,
+                             version    : out version,
+                             platform   : out string _);
+      } catch {
+        string assembly_path = Assembly.GetExecutingAssembly().Location;
+        FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly_path);
+        string? file_version = fvi.FileVersion;
+        if (file_version != null) {
+          version = file_version;
+        }
+      }
       bad_installation_dialog_.message = L10N.CacheFormat(
           "#Principia_DLLFailedToLoad",
           version,
