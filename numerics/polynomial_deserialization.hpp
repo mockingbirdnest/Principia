@@ -25,18 +25,19 @@ using namespace principia::numerics::_polynomial_in_чебышёв_basis;
 template<typename P>
   requires std::
       derived_from<P, Polynomial<typename P::Value, typename P::Argument>>
-struct PolynomialReader;
+struct PolynomialDeserializer;
 
 template<typename Value, typename Argument, int degree,
          template<typename, typename, int> typename Evaluator>
-struct PolynomialReader<
+struct PolynomialDeserializer<
     PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>> {
   static PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>
   ReadFromMessage(serialization::Polynomial const& message);
 };
 
 template<typename Value, typename Argument, int degree>
-struct PolynomialReader<PolynomialInЧебышёвBasis<Value, Argument, degree>> {
+struct PolynomialDeserializer<
+    PolynomialInЧебышёвBasis<Value, Argument, degree>> {
   static PolynomialInЧебышёвBasis<Value, Argument, degree>
   ReadFromMessage(serialization::Polynomial const& message);
 };
@@ -78,7 +79,7 @@ ReadPolynomialInЧебышёвBasisFromMessage(
 
 }  // namespace internal
 
-using internal::PolynomialReader;
+using internal::PolynomialDeserializer;
 using internal::ReadPolynomialFromMessage;
 using internal::ReadPolynomialInMonomialBasisFromMessage;
 using internal::ReadPolynomialInЧебышёвBasisFromMessage;

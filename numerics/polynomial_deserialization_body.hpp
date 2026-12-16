@@ -22,7 +22,7 @@ using namespace principia::numerics::_polynomial_evaluators;
 template<typename Value, typename Argument, int degree,
          template<typename, typename, int> typename Evaluator>
 PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>
-PolynomialReader<
+PolynomialDeserializer<
     PolynomialInMonomialBasis<Value, Argument, degree, Evaluator>>::
 ReadFromMessage(serialization::Polynomial const& message) {
   return ReadPolynomialInMonomialBasisFromMessage<Value, Argument, degree,
@@ -31,7 +31,7 @@ ReadFromMessage(serialization::Polynomial const& message) {
 
 template<typename Value, typename Argument, int degree>
 PolynomialInЧебышёвBasis<Value, Argument, degree>
-PolynomialReader<PolynomialInЧебышёвBasis<Value, Argument, degree>>::
+PolynomialDeserializer<PolynomialInЧебышёвBasis<Value, Argument, degree>>::
 ReadFromMessage(serialization::Polynomial const& message) {
   return ReadPolynomialInЧебышёвBasisFromMessage<Value, Argument, degree>(
       message);

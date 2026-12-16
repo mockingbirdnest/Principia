@@ -426,17 +426,17 @@ PoissonSeries<Value, aperiodic_degree_, periodic_degree_>
 PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
 ReadFromMessage(serialization::PoissonSeries const& message) {
   auto const aperiodic =
-      deserialization::PolynomialReader<AperiodicPolynomial>::ReadFromMessage(
+      PolynomialDeserializer<AperiodicPolynomial>::ReadFromMessage(
           message.aperiodic());
   PolynomialsByAngularFrequency periodic;
   for (auto const& polynomial_and_angular_frequency : message.periodic()) {
     auto const ω = AngularFrequency::ReadFromMessage(
         polynomial_and_angular_frequency.angular_frequency());
     auto const sin =
-        deserialization::PolynomialReader<PeriodicPolynomial>::ReadFromMessage(
+        PolynomialDeserializer<PeriodicPolynomial>::ReadFromMessage(
             polynomial_and_angular_frequency.sin());
     auto const cos =
-        deserialization::PolynomialReader<PeriodicPolynomial>::ReadFromMessage(
+        PolynomialDeserializer<PeriodicPolynomial>::ReadFromMessage(
             polynomial_and_angular_frequency.cos());
     periodic.emplace_back(ω, Polynomials{.sin = sin, .cos = cos});
   }
