@@ -54,18 +54,20 @@ TEST_F(GraphTest, Frame) {
 }
 
 TEST_F(GraphTest, Sinusoid) {
-  Graph<Angle, double> aliased_graph(std::round(100 * φ),
-                             100,
-                             {-2 * π * Radian, 2 * π * Radian},
-                             {-1.0, 1.0},
-                             /*background=*/Opaque(xkcd::black),
-                             {.anti_aliasing={.supersampling = 1}});
-  Graph<Angle, double> anti_aliased_graph(std::round(100 * φ),
-                             100,
-                             {-2 * π * Radian, 2 * π * Radian},
-                             {-1.0, 1.0},
-                             /*background=*/Opaque(xkcd::black),
-                             {.anti_aliasing={.supersampling = 8}});
+  Graph<Angle, double> aliased_graph(
+      std::round(100 * φ),
+      100,
+      {-2 * π * Radian, 2 * π * Radian},
+      {-1.0, 1.0},
+      /*background=*/Opaque(xkcd::black),
+      {.anti_aliasing = {.supersampling = 1}});
+  Graph<Angle, double> anti_aliased_graph(
+      std::round(100 * φ),
+      100,
+      {-2 * π * Radian, 2 * π * Radian},
+      {-1.0, 1.0},
+      /*background=*/Opaque(xkcd::black),
+      {.anti_aliasing = {.supersampling = 8}});
   for (not_null<Graph<Angle, double>*> const graph :
        {&aliased_graph, &anti_aliased_graph}) {
     graph->PlotHorizontalLine(0, xkcd::white);
