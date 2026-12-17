@@ -171,14 +171,14 @@ void RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeTrihedra(
 }
 
 template<typename InertialFrame_, typename ThisFrame_>
-void RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeTrihedraDerivatives(
-    Displacement<InertialFrame> const& r,
-    Velocity<InertialFrame> const& ṙ,
-    Vector<Acceleration, InertialFrame> const& r̈,
-    Trihedron<Length, ArealSpeed> const& orthogonal,
-    Trihedron<double, double> const& /*orthonormal*/,
-    Trihedron<Length, ArealSpeed, 1>& 𝛛orthogonal,
-    Trihedron<double, double, 1>& 𝛛orthonormal) {
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
+ComputeTrihedraDerivatives(Displacement<InertialFrame> const& r,
+                            Velocity<InertialFrame> const& ṙ,
+                            Vector<Acceleration, InertialFrame> const& r̈,
+                            Trihedron<Length, ArealSpeed> const& orthogonal,
+                            Trihedron<double, double> const& /*orthonormal*/,
+                            Trihedron<Length, ArealSpeed, 1>& 𝛛orthogonal,
+                            Trihedron<double, double, 1>& 𝛛orthonormal) {
   auto const& F = orthogonal.fore;
   auto const& N = orthogonal.normal;
   auto const& B = orthogonal.binormal;
@@ -204,7 +204,8 @@ void RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeTrihedraDerivatives
 }
 
 template<typename InertialFrame_, typename ThisFrame_>
-void RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeTrihedraDerivatives2(
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
+ComputeTrihedraDerivatives2(
     Displacement<InertialFrame> const& r,
     Velocity<InertialFrame> const& ṙ,
     Vector<Acceleration, InertialFrame> const& r̈,
