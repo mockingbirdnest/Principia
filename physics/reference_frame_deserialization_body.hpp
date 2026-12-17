@@ -18,6 +18,24 @@ using namespace principia::physics::_massive_body;
 using namespace principia::physics::_rotating_body;
 
 template<typename InertialFrame, typename ThisFrame>
+not_null<std::unique_ptr<ReferenceFrame<InertialFrame, ThisFrame>>>
+ReferenceFrameDeserializer<ReferenceFrame<InertialFrame, ThisFrame>>::
+ReadFromMessage(serialization::ReferenceFrame const& message,
+                not_null<Ephemeris<InertialFrame> const*> ephemeris) {
+  return ReadReferenceFrameFromMessage<InertialFrame, ThisFrame>(message,
+                                                                 ephemeris);
+}
+
+template<typename InertialFrame, typename ThisFrame>
+not_null<std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>
+ReferenceFrameDeserializer<RigidReferenceFrame<InertialFrame, ThisFrame>>::
+    ReadFromMessage(serialization::ReferenceFrame const& message,
+                    not_null<Ephemeris<InertialFrame> const*> ephemeris) {
+  return ReadRigidReferenceFrameFromMessage<InertialFrame, ThisFrame>(
+      message, ephemeris);
+}
+
+template<typename InertialFrame, typename ThisFrame>
 not_null<std::unique_ptr<
     BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>>>
 ReadBarycentricRotatingReferenceFrameFromMessage(

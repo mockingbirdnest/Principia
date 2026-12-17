@@ -489,8 +489,7 @@ TEST_F(PlanetariumTest, PlotMethod2_RealSolarSystem) {
                              "planetarium_ephemeris.proto.bin")));
 
   auto plotting_frame =
-      deserialization::ReadRigidReferenceFrameFromMessage<Barycentric,
-                                                          Navigation>(
+      ReferenceFrameDeserializer<NavigationFrame>::ReadFromMessage(
           ParseFromBytes<serialization::ReferenceFrame>(
               ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin_test" /
                                  "planetarium_plotting_frame.proto.bin")),

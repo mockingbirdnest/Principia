@@ -17,23 +17,23 @@ using namespace principia::geometry::_r3x3_matrix;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::quantities::_si;
 
-template<typename InertialFrame, typename ThisFrame>
-SimilarMotion<InertialFrame, ThisFrame>
-ReferenceFrame<InertialFrame, ThisFrame>::ToThisFrameAtTimeSimilarly(
+template<typename InertialFrame_, typename ThisFrame_>
+SimilarMotion<InertialFrame_, ThisFrame_>
+ReferenceFrame<InertialFrame_, ThisFrame_>::ToThisFrameAtTimeSimilarly(
     Instant const& t) const {
   return FromThisFrameAtTimeSimilarly(t).Inverse();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-SimilarMotion<ThisFrame, InertialFrame>
-ReferenceFrame<InertialFrame, ThisFrame>::FromThisFrameAtTimeSimilarly(
+template<typename InertialFrame_, typename ThisFrame_>
+SimilarMotion<ThisFrame_, InertialFrame_>
+ReferenceFrame<InertialFrame_, ThisFrame_>::FromThisFrameAtTimeSimilarly(
     Instant const& t) const {
   return ToThisFrameAtTimeSimilarly(t).Inverse();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Rotation<Frenet<ThisFrame>, ThisFrame>
-ReferenceFrame<InertialFrame, ThisFrame>::FrenetFrame(
+template<typename InertialFrame_, typename ThisFrame_>
+Rotation<Frenet<ThisFrame_>, ThisFrame_>
+ReferenceFrame<InertialFrame_, ThisFrame_>::FrenetFrame(
     Instant const& t,
     DegreesOfFreedom<ThisFrame> const& degrees_of_freedom) const {
   Velocity<ThisFrame> const& velocity = degrees_of_freedom.velocity();
