@@ -1,8 +1,41 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text.RegularExpressions;
 using static principia.sourcerer.Parser;
 
 namespace principia {
 namespace sourcerer {
+
+// A comparer for string arrays that's useful for includes.
+public class StringArrayComparer : IComparer<string[]> {
+  public int Compare(string[]? left, string[]? right) {
+    if (left == null) {
+      return right == null ? 0 : -1;
+    } else if (right == null) {
+      return 1;
+    }
+    int i = 0;
+    while (i < left.Length && i < right.Length) {
+      int i_compare = string.CompareOrdinal(left[i], right[i]);
+      if (i_compare != 0) {
+        return i_compare;
+      }
+      ++i;
+    }
+    return left.Length - right.Length;
+  }
+}
+
+public class IncludeComparer : IComparer<Include> {
+  public int Compare(Include? left, Include? right) {
+    if (left == null) {
+      return right == null ? 0 : -1;
+    } else if (right == null) {
+      return 1;
+    }
+    return new StringArrayComparer().Compare(left.path, right.path);
+  }
+}
 
 // A class for extracting information from a syntactic tree.  Does not change
 // the tree.
@@ -47,20 +80,35 @@ public class Analyser {
   }
 
   // Returns the list of top-level includes in `file`.
-  public static List<Include> FindIncludes(File file) {
+  public static List<Include> FindIncludes(File file, Node? stop = null) {
     var includes = new List<Include>();
     bool after_cpp_if = false;
+    bool after_cpp_else = false;
     foreach (Node child in file.children) {
-      if (child is PreprocessorDirective cpp) {
-        after_cpp_if = cpp.is_if;
+      if (child == stop) {
+        break;
+      } else if (child is PreprocessorDirective cpp) {
+        if (cpp.is_if) {
+          after_cpp_if = true;
+          after_cpp_else = false;
+        } else if (cpp.is_else) {
+          after_cpp_if = false;
+          after_cpp_else = true;
+        } else if (cpp.is_endif) {
+          after_cpp_if = false;
+          after_cpp_else = false;
+        } else if (cpp.is_define &&
+                   Regex.IsMatch(cpp.defined_symbol, "PRINCIPIA_.*_HPP_")) {
+          // The #define of the include guard effectively ends the list of
+          // conditional includes.
+          after_cpp_if = false;
+          after_cpp_else = false;
+        }
       } else if (child is Include inc) {
         includes.Add(inc);
-        // Mark the includes that occur immediately after a preprocessor #if as
-        // conditional.
-        inc.is_conditional = after_cpp_if;
-        after_cpp_if = false;
-      } else {
-        after_cpp_if = false;
+        // Mark the includes that occur immediately after a preprocessor #if or
+        // #else as conditional.
+        inc.is_conditional = after_cpp_if || after_cpp_else;
       }
     }
     return includes;
@@ -83,17 +131,15 @@ public class Analyser {
     return innermost_namespaces;
   }
 
-  // Returns the last outermost namespace found in `file`.
-  // TODO(phl): This should probably be changed to return all the outermost
-  // namespaces.
-  public static Namespace? FindLastOutermostNamespace(File file) {
-    Namespace? last_outermost_namespace = null;
+  // Returns the list of outermost namespaces found in `file`.
+  public static List<Namespace> FindOutermostNamespaces(File file) {
+    var outermost_namespaces = new List<Namespace>();
     foreach (Node child in file.children) {
       if (child is Namespace ns) {
-        last_outermost_namespace = ns;
+        outermost_namespaces.Add(ns);
       }
     }
-    return last_outermost_namespace;
+    return outermost_namespaces;
   }
 
   // Returns the legacy internal namespaces found in `node` and it descendants.
@@ -114,15 +160,18 @@ public class Analyser {
   }
 
   // Returns the using declarations found in `node` and its descendants.  If
-  // `internal_only` is true, internal namespaces are ignored (that is, only the
-  // exported using declarations are returned).
+  // `internal_only` is true, only using declarations from internal namespaces
+  // are returned.
   public static List<UsingDeclaration> FindUsingDeclarations(
       Node node,
-      bool internal_only) {
+      bool internal_only,
+      bool external_only = false) {
+    Debug.Assert(!(internal_only && external_only));
     var internal_using_declarations = new List<UsingDeclaration>();
     foreach (Node child in node.children) {
       if (child is Namespace ns) {
-        if (ns.is_internal || !internal_only) {
+        if ((!ns.is_internal && !internal_only) ||
+            (ns.is_internal && !external_only)) {
           foreach (Node grandchild in child.children) {
             if (grandchild is UsingDeclaration ud) {
               internal_using_declarations.Add(ud);
@@ -130,15 +179,15 @@ public class Analyser {
           }
         }
         internal_using_declarations.AddRange(
-            FindUsingDeclarations(child, internal_only));
+            FindUsingDeclarations(child, internal_only, external_only));
       }
     }
     return internal_using_declarations;
   }
 
   // Returns the using directives found in `node` and its descendants.  If
-  // `internal_only` is true, internal namespaces are ignored (that is, only the
-  // exported using directives are returned).
+  // `internal_only` is true, only using declarations from internal namespaces
+  // are returned.
   public static List<UsingDirective> FindUsingDirectives(
       Node node,
       bool internal_only) {
