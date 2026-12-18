@@ -18,37 +18,37 @@ using namespace principia::geometry::_r3x3_matrix;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::quantities::_si;
 
-template<typename InertialFrame, typename ThisFrame>
-SimilarMotion<InertialFrame, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ToThisFrameAtTimeSimilarly(
+template<typename InertialFrame_, typename ThisFrame_>
+SimilarMotion<InertialFrame_, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ToThisFrameAtTimeSimilarly(
     Instant const& t) const {
   return ToThisFrameAtTime(t).template Forget<SimilarMotion>();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-SimilarMotion<ThisFrame, InertialFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::FromThisFrameAtTimeSimilarly(
+template<typename InertialFrame_, typename ThisFrame_>
+SimilarMotion<ThisFrame_, InertialFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::FromThisFrameAtTimeSimilarly(
     Instant const& t) const {
   return FromThisFrameAtTime(t).template Forget<SimilarMotion>();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-RigidMotion<InertialFrame, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ToThisFrameAtTime(
+template<typename InertialFrame_, typename ThisFrame_>
+RigidMotion<InertialFrame_, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ToThisFrameAtTime(
     Instant const& t) const {
   return FromThisFrameAtTime(t).Inverse();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-RigidMotion<ThisFrame, InertialFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::FromThisFrameAtTime(
+template<typename InertialFrame_, typename ThisFrame_>
+RigidMotion<ThisFrame_, InertialFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::FromThisFrameAtTime(
     Instant const& t) const {
   return ToThisFrameAtTime(t).Inverse();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Vector<Acceleration, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricAcceleration(
+template<typename InertialFrame_, typename ThisFrame_>
+Vector<Acceleration, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::GeometricAcceleration(
     Instant const& t,
     DegreesOfFreedom<ThisFrame> const& degrees_of_freedom) const {
   Vector<Acceleration, ThisFrame> gravitational_acceleration;
@@ -69,9 +69,9 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricAcceleration(
           centrifugal_acceleration + euler_acceleration);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Vector<Acceleration, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::
+template<typename InertialFrame_, typename ThisFrame_>
+Vector<Acceleration, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::
 RotationFreeGeometricAccelerationAtRest(
     Instant const& t,
     Position<ThisFrame> const& position) const {
@@ -93,9 +93,9 @@ RotationFreeGeometricAccelerationAtRest(
          (linear_acceleration + centrifugal_acceleration);
 }
 
-template<typename InertialFrame, typename ThisFrame>
+template<typename InertialFrame_, typename ThisFrame_>
 SpecificEnergy
-RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricPotential(
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::GeometricPotential(
     Instant const& t,
     Position<ThisFrame> const& position) const {
   AcceleratedRigidMotion<InertialFrame, ThisFrame> const motion =
@@ -121,8 +121,8 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricPotential(
   return gravitational_potential + (linear_potential + centrifugal_potential);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
 ComputeAngularDegreesOfFreedom(
     DegreesOfFreedom<InertialFrame> const& primary_degrees_of_freedom,
     DegreesOfFreedom<InertialFrame> const& secondary_degrees_of_freedom,
@@ -150,8 +150,8 @@ ComputeAngularDegreesOfFreedom(
   angular_velocity = ComputeAngularVelocity(orthonormal, 𝛛orthonormal);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedra(
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeTrihedra(
     Displacement<InertialFrame> const& r,
     Velocity<InertialFrame> const& ṙ,
     Trihedron<Length, ArealSpeed>& orthogonal,
@@ -170,15 +170,15 @@ void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedra(
   orthonormal = {.fore = f, .normal = n, .binormal = b};
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedraDerivatives(
-    Displacement<InertialFrame> const& r,
-    Velocity<InertialFrame> const& ṙ,
-    Vector<Acceleration, InertialFrame> const& r̈,
-    Trihedron<Length, ArealSpeed> const& orthogonal,
-    Trihedron<double, double> const& /*orthonormal*/,
-    Trihedron<Length, ArealSpeed, 1>& 𝛛orthogonal,
-    Trihedron<double, double, 1>& 𝛛orthonormal) {
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
+ComputeTrihedraDerivatives(Displacement<InertialFrame> const& r,
+                            Velocity<InertialFrame> const& ṙ,
+                            Vector<Acceleration, InertialFrame> const& r̈,
+                            Trihedron<Length, ArealSpeed> const& orthogonal,
+                            Trihedron<double, double> const& /*orthonormal*/,
+                            Trihedron<Length, ArealSpeed, 1>& 𝛛orthogonal,
+                            Trihedron<double, double, 1>& 𝛛orthonormal) {
   auto const& F = orthogonal.fore;
   auto const& N = orthogonal.normal;
   auto const& B = orthogonal.binormal;
@@ -203,8 +203,9 @@ void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedraDerivatives(
   𝛛orthonormal = {.fore = ḟ, .normal = ṅ, .binormal = ḃ};
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedraDerivatives2(
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
+ComputeTrihedraDerivatives2(
     Displacement<InertialFrame> const& r,
     Velocity<InertialFrame> const& ṙ,
     Vector<Acceleration, InertialFrame> const& r̈,
@@ -248,18 +249,18 @@ void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedraDerivatives2(
   𝛛²orthonormal = {.fore = f̈, .normal = n̈, .binormal = b̈};
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Rotation<InertialFrame, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeRotation(
+template<typename InertialFrame_, typename ThisFrame_>
+Rotation<InertialFrame_, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeRotation(
     Trihedron<double, double> const& orthonormal) {
   return Rotation<InertialFrame, ThisFrame>(orthonormal.fore,
                                             orthonormal.normal,
                                             orthonormal.binormal);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-AngularVelocity<InertialFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeAngularVelocity(
+template<typename InertialFrame_, typename ThisFrame_>
+AngularVelocity<InertialFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeAngularVelocity(
     Trihedron<double, double> const& orthonormal,
     Trihedron<double, double, 1> const& 𝛛orthonormal) {
   auto const& f = orthonormal.fore;
@@ -272,9 +273,9 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeAngularVelocity(
   return Radian * (Wedge(ṅ, b) * f + Wedge(ḃ, f) * n + InnerProduct(ḟ, n) * b);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Bivector<AngularAcceleration, InertialFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeAngularAcceleration(
+template<typename InertialFrame_, typename ThisFrame_>
+Bivector<AngularAcceleration, InertialFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeAngularAcceleration(
     Trihedron<double, double> const& orthonormal,
     Trihedron<double, double, 1> const& 𝛛orthonormal,
     Trihedron<double, double, 2> const& 𝛛²orthonormal) {
@@ -294,8 +295,8 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeAngularAcceleration(
       (InnerProduct(f̈, n) + InnerProduct(ḟ, ṅ)) * b + InnerProduct(ḟ, n) * ḃ);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
 ComputeGeometricAccelerations(
     Instant const& t,
     DegreesOfFreedom<ThisFrame> const& degrees_of_freedom,

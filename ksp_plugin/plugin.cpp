@@ -1659,8 +1659,7 @@ not_null<std::unique_ptr<Plugin>> Plugin::ReadFromMessage(
   if (is_pre_cauchy) {
     plugin->renderer_ = std::make_unique<Renderer>(
         plugin->sun_,
-        deserialization::ReadRigidReferenceFrameFromMessage<Barycentric,
-                                                            Navigation>(
+        ReferenceFrameDeserializer<NavigationFrame>::ReadFromMessage(
             message.plotting_frame(), plugin->ephemeris_.get()));
   } else {
     plugin->renderer_ = Renderer::ReadFromMessage(message.renderer(),

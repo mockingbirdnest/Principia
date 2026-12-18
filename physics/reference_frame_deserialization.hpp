@@ -29,6 +29,29 @@ using namespace principia::physics::_reference_frame;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::physics::_rotating_pulsating_reference_frame;
 
+// Convenience helper for the case where the caller has defined an alias.
+template<typename R>
+  requires std::derived_from<
+      R,
+      ReferenceFrame<typename R::InertialFrame, typename R::ThisFrame>>
+struct ReferenceFrameDeserializer;
+
+template<typename InertialFrame, typename ThisFrame>
+struct ReferenceFrameDeserializer<ReferenceFrame<InertialFrame, ThisFrame>> {
+  static not_null<std::unique_ptr<ReferenceFrame<InertialFrame, ThisFrame>>>
+  ReadFromMessage(serialization::ReferenceFrame const& message,
+                  not_null<Ephemeris<InertialFrame> const*> ephemeris);
+};
+
+template<typename InertialFrame, typename ThisFrame>
+struct ReferenceFrameDeserializer<
+    RigidReferenceFrame<InertialFrame, ThisFrame>> {
+  static not_null<
+      std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>
+  ReadFromMessage(serialization::ReferenceFrame const& message,
+                  not_null<Ephemeris<InertialFrame> const*> ephemeris);
+};
+
 template<typename InertialFrame, typename ThisFrame>
 not_null<std::unique_ptr<
     BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>>>
@@ -88,6 +111,7 @@ using internal::ReadBodySurfaceReferenceFrameFromMessage;
 using internal::ReadReferenceFrameFromMessage;
 using internal::ReadRigidReferenceFrameFromMessage;
 using internal::ReadRotatingPulsatingReferenceFrameFromMessage;
+using internal::ReferenceFrameDeserializer;
 namespace deserialization = _reference_frame_deserialization;
 
 }  // namespace _reference_frame_deserialization

@@ -52,13 +52,15 @@ using PermutedFrenet =
                             Handedness::Right,
                             serialization::Frame::PERMUTED_FRENET>;
 
-// The definition of a reference frame `ThisFrame` in arbitrary motion with
-// respect to the inertial reference frame `InertialFrame`.
-template<typename InertialFrame, typename ThisFrame>
+// The definition of a reference frame `ThisFrame_` in arbitrary motion with
+// respect to the inertial reference frame `InertialFrame_`.
+template<typename InertialFrame_, typename ThisFrame_>
 class ReferenceFrame {
+ public:
+  using InertialFrame = InertialFrame_;
+  using ThisFrame = ThisFrame_;
   static_assert(InertialFrame::is_inertial, "InertialFrame must be inertial");
 
- public:
   virtual ~ReferenceFrame() = default;
 
   // The operations that take an `Instant` are valid in the range

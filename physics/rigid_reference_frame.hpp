@@ -41,11 +41,14 @@ using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;
 
-// The definition of a reference frame `ThisFrame` in arbitrary motion with
-// respect to the inertial reference frame `InertialFrame`.
-template<typename InertialFrame, typename ThisFrame>
-class RigidReferenceFrame : public ReferenceFrame<InertialFrame, ThisFrame> {
+// The definition of a reference frame `ThisFrame_` in arbitrary motion with
+// respect to the inertial reference frame `InertialFrame_`.
+template<typename InertialFrame_, typename ThisFrame_>
+class RigidReferenceFrame : public ReferenceFrame<InertialFrame_, ThisFrame_> {
  public:
+  using InertialFrame = InertialFrame_;
+  using ThisFrame = ThisFrame_;
+
   ~RigidReferenceFrame() override = default;
 
   SimilarMotion<InertialFrame, ThisFrame> ToThisFrameAtTimeSimilarly(
