@@ -1,12 +1,4 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_EXPLICIT_RUNGE_KUTTA_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_EXPLICIT_RUNGE_KUTTA_INTEGRATOR_HPP_
+#pragma once
 
 #include <functional>
 #include <memory>
@@ -14,6 +6,7 @@
 #include "absl/status/status.h"
 #include "base/not_null.hpp"
 #include "base/traits.hpp"
+#include "integrators/integrators.hpp"
 #include "integrators/ordinary_differential_equations.hpp"
 #include "numerics/fixed_arrays.hpp"
 #include "serialization/integrators.pb.h"
@@ -113,6 +106,3 @@ ExplicitRungeKuttaIntegrator();
 }  // namespace principia
 
 #include "integrators/explicit_runge_kutta_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_EXPLICIT_RUNGE_KUTTA_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

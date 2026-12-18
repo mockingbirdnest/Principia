@@ -10,6 +10,7 @@
 
 #include "base/for_all_of.hpp"
 #include "base/status_utilities.hpp"  // 🧙 For RETURN_IF_ERROR.
+#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
 #include "base/tags.hpp"
 #include "geometry/sign.hpp"
 #include "numerics/double_precision.hpp"

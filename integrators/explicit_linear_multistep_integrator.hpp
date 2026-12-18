@@ -1,18 +1,12 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_EXPLICIT_LINEAR_MULTISTEP_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_EXPLICIT_LINEAR_MULTISTEP_INTEGRATOR_HPP_
+#pragma once
 
 #include <memory>
 
 #include "absl/status/status.h"
 #include "base/not_null.hpp"
+#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
 #include "base/traits.hpp"
+#include "integrators/integrators.hpp"
 #include "integrators/ordinary_differential_equations.hpp"
 #include "integrators/starter.hpp"  // 🧙 For _starter.
 #include "numerics/double_precision.hpp"
@@ -117,6 +111,3 @@ ExplicitLinearMultistepIntegrator();
 }  // namespace principia
 
 #include "explicit_linear_multistep_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_EXPLICIT_LINEAR_MULTISTEP_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

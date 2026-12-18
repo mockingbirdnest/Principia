@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
 #include "geometry/sign.hpp"
 #include "numerics/double_precision.hpp"
 #include "numerics/elementary_functions.hpp"

@@ -1,9 +1,7 @@
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#define PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
+#pragma once
 
 #include <functional>
 #include <memory>
-#include <string>
 
 #include "absl/status/status.h"
 #include "base/concepts.hpp"
@@ -63,7 +61,6 @@ class Integrator {
     // Performs a copy of this object.
     virtual not_null<std::unique_ptr<Instance>> Clone() const = 0;
 
-    // `ReadFromMessage` is specific to each subclass because of the functions.
     virtual void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const;
 
@@ -102,11 +99,6 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
 
     void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const override;
-    static not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
-    ReadFromMessage(serialization::IntegratorInstance const& message,
-                    ODE const& equation,
-                    AppendState const& append_state)
-      requires serializable<typename ODE_::State>;
 
    protected:
     Instance(InitialValueProblem<ODE> const& problem,
@@ -125,16 +117,10 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
 
   virtual void WriteToMessage(
       not_null<serialization::FixedStepSizeIntegrator*> message) const = 0;
-  static FixedStepSizeIntegrator const& ReadFromMessage(
-      serialization::FixedStepSizeIntegrator const& message);
 
  protected:
   FixedStepSizeIntegrator() = default;
 };
-
-template<typename Equation>
-FixedStepSizeIntegrator<Equation> const&
-ParseFixedStepSizeIntegrator(std::string const& integrator_kind);
 
 // An integrator using an adaptive step size.
 template<typename ODE_>
@@ -197,12 +183,6 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
 
     void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const override;
-    static not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
-    ReadFromMessage(serialization::IntegratorInstance const& message,
-                    ODE const& equation,
-                    AppendState const& append_state,
-                    ToleranceToErrorRatio const& tolerance_to_error_ratio)
-      requires serializable<typename ODE_::State>;
 
    protected:
     Instance(InitialValueProblem<ODE> const& problem,
@@ -228,29 +208,19 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
 
   virtual void WriteToMessage(
       not_null<serialization::AdaptiveStepSizeIntegrator*> message) const = 0;
-  static AdaptiveStepSizeIntegrator const& ReadFromMessage(
-      serialization::AdaptiveStepSizeIntegrator const& message);
 
  protected:
   AdaptiveStepSizeIntegrator() = default;
 };
-
-template<typename Equation>
-AdaptiveStepSizeIntegrator<Equation> const& ParseAdaptiveStepSizeIntegrator(
-    std::string const& integrator_kind);
 
 }  // namespace internal
 
 using internal::AdaptiveStepSizeIntegrator;
 using internal::FixedStepSizeIntegrator;
 using internal::Integrator;
-using internal::ParseAdaptiveStepSizeIntegrator;
-using internal::ParseFixedStepSizeIntegrator;
 
 }  // namespace _integrators
 }  // namespace integrators
 }  // namespace principia
 
 #include "integrators/integrators_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

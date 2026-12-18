@@ -22,6 +22,7 @@
 #include "geometry/sign.hpp"
 #include "geometry/symmetric_bilinear_form.hpp"
 #include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
+#include "integrators/integrator_deserialization.hpp"
 #include "integrators/methods.hpp"
 #include "numerics/double_precision.hpp"
 #include "numerics/elementary_functions.hpp"
@@ -47,6 +48,7 @@ using namespace principia::geometry::_r3_element;
 using namespace principia::geometry::_sign;
 using namespace principia::geometry::_symmetric_bilinear_form;
 using namespace principia::integrators::_embedded_explicit_generalized_runge_kutta_nyström_integrator;  // NOLINT
+using namespace principia::integrators::_integrator_deserialization;
 using namespace principia::integrators::_methods;
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
@@ -801,7 +803,7 @@ not_null<std::unique_ptr<Ephemeris<Frame>>> Ephemeris<Frame>::ReadFromMessage(
 
   std::vector<not_null<std::unique_ptr<MassiveBody const>>> bodies;
   for (auto const& body : message.body()) {
-    bodies.push_back(deserialization::ReadMassiveBodyFromMessage(body));
+    bodies.push_back(ReadMassiveBodyFromMessage(body));
   }
 
   AccuracyParameters accuracy_parameters(
@@ -934,12 +936,12 @@ Ephemeris<Frame>::MakeCheckpointerReader() {
   if constexpr (serializable<Frame>) {
     return [this](serialization::Ephemeris::Checkpoint const& message) {
       absl::MutexLock l(&lock_);
-      instance_ = FixedStepSizeIntegrator<NewtonianMotionEquation>::Instance::
-          ReadFromMessage(
-              message.instance(),
-              MakeMassiveBodiesNewtonianMotionEquation(),
-              /*append_state=*/
-              std::bind(&Ephemeris::AppendMassiveBodiesState, this, _1));
+      instance_ = ReadFixedStepSizeIntegratorInstanceFromMessage<
+          NewtonianMotionEquation>(
+          message.instance(),
+          MakeMassiveBodiesNewtonianMotionEquation(),
+          /*append_state=*/
+          std::bind(&Ephemeris::AppendMassiveBodiesState, this, _1));
       return absl::OkStatus();
     };
   } else {
@@ -1018,10 +1020,11 @@ absl::Status Ephemeris<Frame>::ReanimateOneCheckpoint(
           typename NewtonianMotionEquation::State const& state) {
         AppendMassiveBodiesStateToTrajectories(state, trajectories);
       };
-  auto const instance = FixedStepSizeIntegrator<NewtonianMotionEquation>::
-      Instance::ReadFromMessage(message.instance(),
-                                MakeMassiveBodiesNewtonianMotionEquation(),
-                                append_massive_bodies_state);
+  auto const instance =
+      ReadFixedStepSizeIntegratorInstanceFromMessage<NewtonianMotionEquation>(
+          message.instance(),
+          MakeMassiveBodiesNewtonianMotionEquation(),
+          append_massive_bodies_state);
 
   // Do the integration.  After this step the t_max() of the trajectories may
   // be before t_final because there may be last_points_ that haven't been put
