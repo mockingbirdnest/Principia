@@ -336,8 +336,8 @@ public partial class PrincipiaPluginAdapter : ScenarioModule,
           load_error);
       bad_installation_dialog_.Show();
     }
-    bool is_prerelease = Regex.IsMatch(
-        UnityEngine.Application.version, @"^[0-9.]+[a-zA-Z-]+.*$");
+    bool is_prerelease = !Regex.IsMatch(
+        UnityEngine.Application.version, @"^[0-9]+\.[0-9]+\.[0-9]+$");
     if (is_prerelease ||
         !(Versioning.version_major == 1 &&
          (Versioning.version_minor == 8 && Versioning.Revision == 1) ||
