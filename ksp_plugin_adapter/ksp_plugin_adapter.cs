@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using UnityEngine.Profiling;
 using static principia.ksp_plugin_adapter.FrameType;
 
@@ -335,38 +336,41 @@ public partial class PrincipiaPluginAdapter : ScenarioModule,
           load_error);
       bad_installation_dialog_.Show();
     }
-#if KSP_VERSION_1_12_5
-    if (!(Versioning.version_major == 1 &&
-          (Versioning.version_minor == 8 && Versioning.Revision == 1) ||
-          (Versioning.version_minor == 9 && Versioning.Revision == 1) ||
-          (Versioning.version_minor == 10 && Versioning.Revision == 1) ||
-          (Versioning.version_minor == 11 && Versioning.Revision <= 2) ||
-          (Versioning.version_minor == 12 && (Versioning.Revision >= 2 &&
-                                              Versioning.Revision <= 5)) ||
-          (Versioning.version_minor == 13 && (Versioning.Revision >= 0 &&
-                                              Versioning.Revision <= 1)))) {
+    bool is_prerelease = Regex.IsMatch(
+        UnityEngine.Application.version, @"^[0-9.]+[a-zA-Z-]+.*$");
+    if (is_prerelease ||
+        !(Versioning.version_major == 1 &&
+         (Versioning.version_minor == 8 && Versioning.Revision == 1) ||
+         (Versioning.version_minor == 9 && Versioning.Revision == 1) ||
+         (Versioning.version_minor == 10 && Versioning.Revision == 1) ||
+         (Versioning.version_minor == 11 && Versioning.Revision <= 2) ||
+         (Versioning.version_minor == 12 && (Versioning.Revision >= 2 &&
+                                             Versioning.Revision <= 5)) ||
+         (Versioning.version_minor == 13 && (Versioning.Revision >= 0 &&
+                                             Versioning.Revision <= 1)))) {
       string expected_version =
           "1.8.1, 1.9.1, 1.10.1, 1.11.x, 1.12.2, 1.12.3, 1.12.4, 1.12.5; " +
           "and 1.13.0, 1.13.1 (KSP Retooled)";
-#elif KSP_VERSION_1_7_3
-    if (!(Versioning.version_major == 1 &&
-          (Versioning.version_minor == 5 && Versioning.Revision == 1) ||
-          (Versioning.version_minor == 6 && Versioning.Revision == 1) ||
-          (Versioning.version_minor == 7 && Versioning.Revision <= 3))) {
-      string expected_version = "1.7.3, 1.7.2, 1.7.1, 1.7.0, 1.6.1, and 1.5.1";
-#endif
-      string message = $@"Unexpected KSP version {Versioning.version_major}.{
-            Versioning.version_minor}.{
-            Versioning.Revision}; this build targets {expected_version}.";
+      string message = $@"Unexpected KSP version {
+                          UnityEngine.Application.version} a.k.a. {
+                          Versioning.version_major}.{
+                          Versioning.version_minor}.{
+                          Versioning.Revision}; this build targets {
+                          expected_version}.";
       bool version_check_overridden = false;
       ConfigNode override_version_check =
           GameDatabase.Instance.GetAtMostOneNode(
               principia_override_version_check_config_name);
       if (override_version_check != null) {
         foreach (var version in override_version_check.GetValues("version")) {
-          if (version ==
-              $@"{Versioning.version_major}.{Versioning.version_minor}.{
-                Versioning.Revision}") {
+          if (is_prerelease) {
+            if (version == UnityEngine.Application.version) {
+              version_check_overridden = true;
+              break;
+            }
+          } else if (version == $@"{Versioning.version_major}.{
+                                    Versioning.version_minor}.{
+                                    Versioning.Revision}") {
             version_check_overridden = true;
             break;
           }
