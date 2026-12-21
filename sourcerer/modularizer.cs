@@ -55,8 +55,7 @@ class Modularizer {
     var body_third_party_includes =
         new Dictionary<FileInfo, SortedSet<Include>>();
     foreach (FileInfo body_file in all_body_files) {
-      if (header_units.Contains(body_file.Name) ||
-          !IsBody(body_file, extra_headers)) {
+      if (!IsBody(body_file, extra_headers)) {
         continue;
       }
       Parser.File parser_file = file_info_to_file[body_file];
@@ -147,8 +146,12 @@ class Modularizer {
       Namespace? first_namespace =
           outermost_namespaces.Count > 0 ? outermost_namespaces[0] : null;
 
+      // Header units don't become modules, but other than that they are
+      // modularized like any other header.
       Node? last_export_module =
-          FixPragmaOnce(parser_file, needs_export_module: true);
+          FixPragmaOnce(parser_file,
+                        needs_export_module:
+                            !header_units.Contains(hpp_file.Name));
 
       SplitIncludes(FindIncludes(parser_file, stop: first_namespace),
                     header_units,
@@ -200,9 +203,12 @@ class Modularizer {
 
       // Export everything from the internal namespaces except the using
       // directives.
-      FixInternalNamespacesExportSequence(parser_file);
+      if (!header_units.Contains(hpp_file.Name)) {
+        FixInternalNamespacesExportSequence(parser_file);
+      }
 
-      RewriteFile(hpp_file, parser_file, dry_run, move_to_ixx: true);
+      RewriteFile(hpp_file, parser_file, dry_run,
+                  move_to_ixx: !header_units.Contains(hpp_file.Name));
     }
 
     // Fix the project files to reference the .ixx files.
@@ -355,12 +361,14 @@ class Modularizer {
     Node? last = after;
     foreach (Include inc in third_party_includes) {
       var import =
-          new Import(parent: null,
-                     name: '"' +
-                           string.Join('/', inc.path) +
-                           "."  +
-                           inc.extension +
-                           '"');
+          inc.is_c ? new Import(parent: null,
+                                name: inc.raw_path!)
+                   : new Import(parent: null,
+                                name: '"' +
+                                      string.Join('/', inc.path) +
+                                      "."  +
+                                      inc.extension +
+                                      '"');
       import.comment = inc.comment;
       file.InsertChild(position_in_parent, import);
       ++position_in_parent;
@@ -586,12 +594,13 @@ class Modularizer {
                                new IncludeComparer());
     system_includes =
         new SortedSet<Include>(
-            includes.FindAll(inc => inc.is_system && !inc.is_conditional),
+            includes.FindAll(
+                inc => inc.is_system && !inc.is_c && !inc.is_conditional),
             new IncludeComparer());
     third_party_includes =
         new SortedSet<Include>(
             includes.FindAll(inc =>
-                                 !inc.is_system &&
+                                 (!inc.is_system || inc.is_c) &&
                                  !inc.is_conditional &&
                                  (!inc.is_principia  ||
                                   header_units.Contains(

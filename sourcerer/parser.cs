@@ -401,6 +401,8 @@ public class Parser {
     public bool is_blessed_by_sourcerer =>
         text != null && Regex.IsMatch(text, @"// 🧙 .+$");
 
+    public bool is_c => is_system && text?.EndsWith(".h>") == true;
+
     public bool is_own_body =>
         text?.StartsWith("#include \"" +
                          file_info_.Directory!.Name +
