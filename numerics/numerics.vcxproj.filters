@@ -293,6 +293,12 @@
     <ClInclude Include="wide_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="polynomial_deserialization.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="polynomial_deserialization_body.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="fixed_arrays_test.cpp">

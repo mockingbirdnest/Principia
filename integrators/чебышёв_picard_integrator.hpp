@@ -1,12 +1,4 @@
-// The files containing the tree of of child classes of `Integrator` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_
-#include "integrators/integrators.hpp"
-#else
-#ifndef PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
-#define PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
+#pragma once
 
 #include <functional>
 #include <memory>
@@ -18,6 +10,7 @@
 #include "base/not_null.hpp"
 #include "geometry/direct_sum.hpp"
 #include "geometry/instant.hpp"
+#include "integrators/integrators.hpp"
 #include "integrators/methods.hpp"
 #include "integrators/ordinary_differential_equations.hpp"
 #include "numerics/fixed_arrays.hpp"
@@ -253,6 +246,3 @@ using internal::ЧебышёвPicardIterationParams;
 }  // namespace principia
 
 #include "integrators/чебышёв_picard_integrator_body.hpp"
-
-#endif  // PRINCIPIA_INTEGRATORS_ЧЕБЫШЁВ_PICARD_INTEGRATOR_HPP_
-#endif  // PRINCIPIA_INTEGRATORS_INTEGRATORS_HPP_

@@ -1,6 +1,6 @@
 ﻿param([switch]$strict = $false)
 
-$version = "18.11.3"
+$version = "18.12.0"
 $preview = ""
 
 if ($preview.length -gt 0) {
@@ -34,7 +34,7 @@ foreach ($name in $names) {
 
 function version-tuple($name) {
   $tuple = [double[]]$name.split([char[]]"/+")[1].split(
-      [string[]]@(".", "-pre."), [StringSplitOptions]::none)
+      [string[]]@(".", "-pre.", "-insiders"), [StringSplitOptions]::none)
   if ($tuple.length -lt 5) {
     # Count non-previews as preview ∞.0.
     $tuple = $tuple + @((1.0 / 0.0), 0.0)

@@ -7,10 +7,6 @@
 
 #include "geometry/r3x3_matrix.hpp"
 #include "numerics/elementary_functions.hpp"
-#include "physics/barycentric_rotating_reference_frame.hpp"
-#include "physics/body_centred_body_direction_reference_frame.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/body_surface_reference_frame.hpp"
 #include "quantities/si.hpp"
 
 namespace principia {
@@ -20,43 +16,39 @@ namespace internal {
 
 using namespace principia::geometry::_r3x3_matrix;
 using namespace principia::numerics::_elementary_functions;
-using namespace principia::physics::_barycentric_rotating_reference_frame;
-using namespace principia::physics::_body_centred_body_direction_reference_frame;  // NOLINT
-using namespace principia::physics::_body_centred_non_rotating_reference_frame;
-using namespace principia::physics::_body_surface_reference_frame;
 using namespace principia::quantities::_si;
 
-template<typename InertialFrame, typename ThisFrame>
-SimilarMotion<InertialFrame, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ToThisFrameAtTimeSimilarly(
+template<typename InertialFrame_, typename ThisFrame_>
+SimilarMotion<InertialFrame_, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ToThisFrameAtTimeSimilarly(
     Instant const& t) const {
   return ToThisFrameAtTime(t).template Forget<SimilarMotion>();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-SimilarMotion<ThisFrame, InertialFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::FromThisFrameAtTimeSimilarly(
+template<typename InertialFrame_, typename ThisFrame_>
+SimilarMotion<ThisFrame_, InertialFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::FromThisFrameAtTimeSimilarly(
     Instant const& t) const {
   return FromThisFrameAtTime(t).template Forget<SimilarMotion>();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-RigidMotion<InertialFrame, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ToThisFrameAtTime(
+template<typename InertialFrame_, typename ThisFrame_>
+RigidMotion<InertialFrame_, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ToThisFrameAtTime(
     Instant const& t) const {
   return FromThisFrameAtTime(t).Inverse();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-RigidMotion<ThisFrame, InertialFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::FromThisFrameAtTime(
+template<typename InertialFrame_, typename ThisFrame_>
+RigidMotion<ThisFrame_, InertialFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::FromThisFrameAtTime(
     Instant const& t) const {
   return ToThisFrameAtTime(t).Inverse();
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Vector<Acceleration, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricAcceleration(
+template<typename InertialFrame_, typename ThisFrame_>
+Vector<Acceleration, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::GeometricAcceleration(
     Instant const& t,
     DegreesOfFreedom<ThisFrame> const& degrees_of_freedom) const {
   Vector<Acceleration, ThisFrame> gravitational_acceleration;
@@ -77,9 +69,9 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricAcceleration(
           centrifugal_acceleration + euler_acceleration);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Vector<Acceleration, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::
+template<typename InertialFrame_, typename ThisFrame_>
+Vector<Acceleration, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::
 RotationFreeGeometricAccelerationAtRest(
     Instant const& t,
     Position<ThisFrame> const& position) const {
@@ -101,9 +93,9 @@ RotationFreeGeometricAccelerationAtRest(
          (linear_acceleration + centrifugal_acceleration);
 }
 
-template<typename InertialFrame, typename ThisFrame>
+template<typename InertialFrame_, typename ThisFrame_>
 SpecificEnergy
-RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricPotential(
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::GeometricPotential(
     Instant const& t,
     Position<ThisFrame> const& position) const {
   AcceleratedRigidMotion<InertialFrame, ThisFrame> const motion =
@@ -129,65 +121,8 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::GeometricPotential(
   return gravitational_potential + (linear_potential + centrifugal_potential);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-not_null<std::unique_ptr<RigidReferenceFrame<InertialFrame, ThisFrame>>>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-    serialization::ReferenceFrame const& message,
-    not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
-  std::unique_ptr<RigidReferenceFrame> result;
-  int extensions_found = 0;
-  // NOTE(egg): the `static_cast`ing below is needed on MSVC, because the silly
-  // compiler doesn't see the
-  // `operator std::unique_ptr<RigidReferenceFrame>() &&`.
-  if (message.HasExtension(
-          serialization::BarycentricRotatingReferenceFrame::extension)) {
-    ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BarycentricRotatingReferenceFrame::
-                        extension)));
-  }
-  if (message.HasExtension(
-          serialization::BodyCentredBodyDirectionReferenceFrame::extension)) {
-    ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BodyCentredBodyDirectionReferenceFrame::
-                        extension)));
-  }
-  if (message.HasExtension(
-          serialization::BodyCentredNonRotatingReferenceFrame::extension)) {
-    ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BodyCentredNonRotatingReferenceFrame::
-                        extension)));
-  }
-  if (message.HasExtension(
-          serialization::BodySurfaceReferenceFrame::extension)) {
-    ++extensions_found;
-    result = static_cast<not_null<std::unique_ptr<RigidReferenceFrame>>>(
-        BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::
-            ReadFromMessage(
-                ephemeris,
-                message.GetExtension(
-                    serialization::BodySurfaceReferenceFrame::extension)));
-  }
-  CHECK_EQ(extensions_found, 1) << message.DebugString();
-  return std::move(result);
-}
-
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
 ComputeAngularDegreesOfFreedom(
     DegreesOfFreedom<InertialFrame> const& primary_degrees_of_freedom,
     DegreesOfFreedom<InertialFrame> const& secondary_degrees_of_freedom,
@@ -215,8 +150,8 @@ ComputeAngularDegreesOfFreedom(
   angular_velocity = ComputeAngularVelocity(orthonormal, 𝛛orthonormal);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedra(
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeTrihedra(
     Displacement<InertialFrame> const& r,
     Velocity<InertialFrame> const& ṙ,
     Trihedron<Length, ArealSpeed>& orthogonal,
@@ -235,15 +170,15 @@ void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedra(
   orthonormal = {.fore = f, .normal = n, .binormal = b};
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedraDerivatives(
-    Displacement<InertialFrame> const& r,
-    Velocity<InertialFrame> const& ṙ,
-    Vector<Acceleration, InertialFrame> const& r̈,
-    Trihedron<Length, ArealSpeed> const& orthogonal,
-    Trihedron<double, double> const& /*orthonormal*/,
-    Trihedron<Length, ArealSpeed, 1>& 𝛛orthogonal,
-    Trihedron<double, double, 1>& 𝛛orthonormal) {
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
+ComputeTrihedraDerivatives(Displacement<InertialFrame> const& r,
+                            Velocity<InertialFrame> const& ṙ,
+                            Vector<Acceleration, InertialFrame> const& r̈,
+                            Trihedron<Length, ArealSpeed> const& orthogonal,
+                            Trihedron<double, double> const& /*orthonormal*/,
+                            Trihedron<Length, ArealSpeed, 1>& 𝛛orthogonal,
+                            Trihedron<double, double, 1>& 𝛛orthonormal) {
   auto const& F = orthogonal.fore;
   auto const& N = orthogonal.normal;
   auto const& B = orthogonal.binormal;
@@ -268,8 +203,9 @@ void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedraDerivatives(
   𝛛orthonormal = {.fore = ḟ, .normal = ṅ, .binormal = ḃ};
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedraDerivatives2(
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
+ComputeTrihedraDerivatives2(
     Displacement<InertialFrame> const& r,
     Velocity<InertialFrame> const& ṙ,
     Vector<Acceleration, InertialFrame> const& r̈,
@@ -313,18 +249,18 @@ void RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeTrihedraDerivatives2(
   𝛛²orthonormal = {.fore = f̈, .normal = n̈, .binormal = b̈};
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Rotation<InertialFrame, ThisFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeRotation(
+template<typename InertialFrame_, typename ThisFrame_>
+Rotation<InertialFrame_, ThisFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeRotation(
     Trihedron<double, double> const& orthonormal) {
   return Rotation<InertialFrame, ThisFrame>(orthonormal.fore,
                                             orthonormal.normal,
                                             orthonormal.binormal);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-AngularVelocity<InertialFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeAngularVelocity(
+template<typename InertialFrame_, typename ThisFrame_>
+AngularVelocity<InertialFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeAngularVelocity(
     Trihedron<double, double> const& orthonormal,
     Trihedron<double, double, 1> const& 𝛛orthonormal) {
   auto const& f = orthonormal.fore;
@@ -337,9 +273,9 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeAngularVelocity(
   return Radian * (Wedge(ṅ, b) * f + Wedge(ḃ, f) * n + InnerProduct(ḟ, n) * b);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-Bivector<AngularAcceleration, InertialFrame>
-RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeAngularAcceleration(
+template<typename InertialFrame_, typename ThisFrame_>
+Bivector<AngularAcceleration, InertialFrame_>
+RigidReferenceFrame<InertialFrame_, ThisFrame_>::ComputeAngularAcceleration(
     Trihedron<double, double> const& orthonormal,
     Trihedron<double, double, 1> const& 𝛛orthonormal,
     Trihedron<double, double, 2> const& 𝛛²orthonormal) {
@@ -359,8 +295,8 @@ RigidReferenceFrame<InertialFrame, ThisFrame>::ComputeAngularAcceleration(
       (InnerProduct(f̈, n) + InnerProduct(ḟ, ṅ)) * b + InnerProduct(ḟ, n) * ḃ);
 }
 
-template<typename InertialFrame, typename ThisFrame>
-void RigidReferenceFrame<InertialFrame, ThisFrame>::
+template<typename InertialFrame_, typename ThisFrame_>
+void RigidReferenceFrame<InertialFrame_, ThisFrame_>::
 ComputeGeometricAccelerations(
     Instant const& t,
     DegreesOfFreedom<ThisFrame> const& degrees_of_freedom,
@@ -400,42 +336,7 @@ ComputeGeometricAccelerations(
 template<typename InertialFrame, typename ThisFrame>
 bool operator==(RigidReferenceFrame<InertialFrame, ThisFrame> const& left,
                 RigidReferenceFrame<InertialFrame, ThisFrame> const& right) {
-  if (typeid(left) != typeid(right)) {
-    return false;
-  }
-  {
-    using BarycentricRotating =
-        BarycentricRotatingReferenceFrame<InertialFrame, ThisFrame>;
-    if (typeid(left) == typeid(BarycentricRotating)) {
-      return static_cast<BarycentricRotating const&>(left) ==
-             static_cast<BarycentricRotating const&>(right);
-    }
-  }
-  {
-    using BodyCentredBodyDirection =
-        BodyCentredBodyDirectionReferenceFrame<InertialFrame, ThisFrame>;
-    if (typeid(left) == typeid(BodyCentredBodyDirection)) {
-      return static_cast<BodyCentredBodyDirection const&>(left) ==
-             static_cast<BodyCentredBodyDirection const&>(right);
-    }
-  }
-  {
-    using BodyCentredNonRotating =
-        BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>;
-    if (typeid(left) == typeid(BodyCentredNonRotating)) {
-      return static_cast<BodyCentredNonRotating const&>(left) ==
-             static_cast<BodyCentredNonRotating const&>(right);
-    }
-  }
-  {
-    using BodySurface = BodySurfaceReferenceFrame<InertialFrame, ThisFrame>;
-    if (typeid(left) == typeid(BodySurface)) {
-      return static_cast<BodySurface const&>(left) ==
-             static_cast<BodySurface const&>(right);
-    }
-  }
-  LOG(FATAL) << "Unrecognized reference frame types: " << typeid(left).name()
-             << " and " << typeid(right).name();
+  return left.Equals(right);
 }
 
 }  // namespace internal

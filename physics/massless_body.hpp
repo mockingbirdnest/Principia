@@ -1,15 +1,10 @@
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_BODY_HPP_
-#include "physics/body.hpp"
-#endif  // PRINCIPIA_PHYSICS_BODY_HPP
-#ifndef PRINCIPIA_PHYSICS_MASSLESS_BODY_HPP_
-#define PRINCIPIA_PHYSICS_MASSLESS_BODY_HPP_
+#pragma once
 
 #include <memory>
 #include <vector>
 
 #include "base/not_null.hpp"
+#include "physics/body.hpp"
 #include "serialization/physics.pb.h"
 
 namespace principia {
@@ -34,13 +29,6 @@ class MasslessBody : public Body {
 
   virtual void WriteToMessage(
       not_null<serialization::MasslessBody*> message) const;
-
-  // `message.has_massless_body()` must be true.
-  static not_null<std::unique_ptr<MasslessBody>> ReadFromMessage(
-      serialization::Body const& message);
-
-  static not_null<std::unique_ptr<MasslessBody>> ReadFromMessage(
-      serialization::MasslessBody const& message);
 };
 
 }  // namespace internal
@@ -52,5 +40,3 @@ using internal::MasslessBody;
 }  // namespace principia
 
 #include "physics/massless_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_MASSLESS_BODY_HPP_

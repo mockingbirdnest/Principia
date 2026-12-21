@@ -188,42 +188,6 @@ void OblateBody<Frame>::WriteToMessage(
   parameters_.WriteToMessage(oblate_body->mutable_geopotential());
 }
 
-template<typename Frame>
-not_null<std::unique_ptr<OblateBody<Frame>>> OblateBody<Frame>::ReadFromMessage(
-      serialization::OblateBody const& message,
-      MassiveBody::Parameters const& massive_body_parameters,
-      typename RotatingBody<Frame>::Parameters const&
-          rotating_body_parameters) {
-  std::unique_ptr<Parameters> parameters;
-  switch (message.oblateness_case()) {
-    case serialization::OblateBody::OblatenessCase::kPreDiophantosJ2: {
-      // In the legacy case we didn't record the reference radius, so we use a
-      // dummy value to achieve the right effect.
-      CHECK(!message.has_reference_radius()) << message.DebugString();
-      Length const reference_radius = si::Unit<Length>;
-      parameters = std::make_unique<Parameters>(
-          Degree2SphericalHarmonicCoefficient::ReadFromMessage(
-              message.pre_diophantos_j2()) /
-              (massive_body_parameters.gravitational_parameter() *
-               reference_radius * reference_radius),
-          reference_radius);
-      break;
-    }
-    case serialization::OblateBody::OblatenessCase::kGeopotential:
-      CHECK(message.has_reference_radius()) << message.DebugString();
-      parameters = std::make_unique<Parameters>(Parameters::ReadFromMessage(
-          message.geopotential(),
-          Length::ReadFromMessage(message.reference_radius())));
-      break;
-    case serialization::OblateBody::OblatenessCase::OBLATENESS_NOT_SET:
-      LOG(FATAL) << message.DebugString();
-      std::abort();
-  }
-  return std::make_unique<OblateBody<Frame>>(massive_body_parameters,
-                                             rotating_body_parameters,
-                                             *parameters);
-}
-
 }  // namespace internal
 }  // namespace _oblate_body
 }  // namespace physics

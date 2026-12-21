@@ -1,10 +1,4 @@
-// The files containing the tree of child classes of `Polynomial` must be
-// included in the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#include "numerics/polynomial.hpp"
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_HPP_
-#ifndef PRINCIPIA_NUMERICS_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_HPP_
-#define PRINCIPIA_NUMERICS_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_HPP_
+#pragma once
 
 #include <memory>
 #include <optional>
@@ -12,33 +6,13 @@
 
 #include "absl/container/btree_set.h"
 #include "base/algebra.hpp"
-#include "base/macros.hpp"  // 🧙 For forward declarations.
 #include "base/not_null.hpp"
 #include "numerics/fixed_arrays.hpp"
+#include "numerics/polynomial.hpp"
 #include "quantities/concepts.hpp"
 #include "serialization/numerics.pb.h"
 
 namespace principia {
-namespace numerics {
-FORWARD_DECLARE(
-    TEMPLATE(typename Value, typename Argument, auto degree) class,
-    PolynomialInЧебышёвBasis,
-    FROM(polynomial_in_чебышёв_basis));
-}  // namespace numerics
-
-namespace mathematica {
-FORWARD_DECLARE_FUNCTION(
-    TEMPLATE(typename Value,
-             typename Argument,
-             int degree,
-             typename OptionalExpressIn) std::string,
-    ToMathematicaBody,
-    (numerics::_polynomial_in_чебышёв_basis::
-         PolynomialInЧебышёвBasis<Value, Argument, degree> const& series,
-     OptionalExpressIn express_in),
-    FROM(mathematica));
-}  // namespace mathematica
-
 namespace serialization {
 using PolynomialInЧебышёвBasis = PolynomialInChebyshevBasis;
 using ЧебышёвSeries = ChebyshevSeries;
@@ -101,11 +75,6 @@ class PolynomialInЧебышёвBasis<Value_, Argument_, degree_agnostic>
   absl::btree_set<Argument> RealRoots(double ε) const
     requires convertible_to_quantity<Value_>;
 
-  // Compatibility deserialization: this class is the equivalent of the old
-  // ЧебышёвSeries.
-  static std::unique_ptr<PolynomialInЧебышёвBasis> ReadFromMessage(
-      serialization::ЧебышёвSeries const& pre_канторович_message);
-
  protected:
   // Beware! The concept of real roots is only meaningful for scalar-valued
   // polynomials.  These functions will fail if called on a polynomial that is
@@ -153,6 +122,7 @@ class PolynomialInЧебышёвBasis<Value_, Argument_, degree_>
   constexpr int degree() const override;
   bool is_zero() const override;
 
+  Coefficients const& coefficients() const;
   Argument const& lower_bound() const override;
   Argument const& upper_bound() const override;
 
@@ -162,8 +132,6 @@ class PolynomialInЧебышёвBasis<Value_, Argument_, degree_>
 
   void WriteToMessage(
       not_null<serialization::Polynomial*> message) const override;
-  static PolynomialInЧебышёвBasis ReadFromMessage(
-      serialization::Polynomial const& message);
 
  protected:
   bool MayHaveRealRootsOrDie(Value error_estimate) const override;
@@ -184,11 +152,6 @@ class PolynomialInЧебышёвBasis<Value_, Argument_, degree_>
   Difference<Argument> width_;
   // Precomputed to save operations at the expense of some accuracy loss.
   Inverse<Difference<Argument>> one_over_width_;
-
-  template<typename V, typename A, int d, typename O>
-  friend std::string mathematica::_mathematica::internal::ToMathematicaBody(
-      PolynomialInЧебышёвBasis<V, A, d> const& series,
-      O express_in);
 };
 
 }  // namespace internal
@@ -200,5 +163,3 @@ using internal::PolynomialInЧебышёвBasis;
 }  // namespace principia
 
 #include "numerics/polynomial_in_чебышёв_basis_body.hpp"
-
-#endif  // PRINCIPIA_NUMERICS_POLYNOMIAL_IN_ЧЕБЫШЁВ_BASIS_HPP_

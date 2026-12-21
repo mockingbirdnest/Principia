@@ -1,15 +1,10 @@
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_BODY_HPP_
-#include "physics/body.hpp"
-#endif  // PRINCIPIA_PHYSICS_BODY_HPP_
-#ifndef PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-#define PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
+#pragma once
 
 #include <memory>
 #include <string>
 
 #include "base/not_null.hpp"
+#include "physics/body.hpp"
 #include "quantities/named_quantities.hpp"
 #include "quantities/quantities.hpp"
 
@@ -76,13 +71,6 @@ class MassiveBody : public Body {
   virtual void WriteToMessage(
       not_null<serialization::MassiveBody*> message) const;
 
-  // `message.has_massive_body()` must be true.
-  static not_null<std::unique_ptr<MassiveBody>> ReadFromMessage(
-      serialization::Body const& message);
-
-  static not_null<std::unique_ptr<MassiveBody>> ReadFromMessage(
-      serialization::MassiveBody const& message);
-
  private:
   Parameters const parameters_;
 };
@@ -96,5 +84,3 @@ using internal::MassiveBody;
 }  // namespace principia
 
 #include "physics/massive_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_

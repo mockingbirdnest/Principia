@@ -16,6 +16,7 @@
 #include "geometry/instant.hpp"
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
+#include "integrators/integrator_deserialization.hpp"
 #include "integrators/integrators.hpp"
 #include "integrators/methods.hpp"
 #include "integrators/ordinary_differential_equations.hpp"
@@ -43,6 +44,7 @@ using ::testing::Le;
 using ::testing::Lt;
 using ::testing::ValuesIn;
 using namespace principia::geometry::_instant;
+using namespace principia::integrators::_integrator_deserialization;
 using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;
@@ -411,7 +413,7 @@ TEST_P(SymmetricLinearMultistepIntegratorTest, Serialization) {
   serialization::IntegratorInstance message1;
   instance1->WriteToMessage(&message1);
   auto const instance2 =
-      FixedStepSizeIntegrator<ODE>::Instance::ReadFromMessage(
+      deserialization::ReadFixedStepSizeIntegratorInstanceFromMessage<ODE>(
           message1, harmonic_oscillator, append_state);
   serialization::IntegratorInstance message2;
   instance2->WriteToMessage(&message2);

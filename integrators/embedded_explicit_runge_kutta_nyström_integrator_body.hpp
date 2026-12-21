@@ -12,7 +12,9 @@
 
 #include "absl/log/check.h"
 #include "absl/log/log.h"
+#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
 #include "geometry/sign.hpp"
+#include "integrators/methods.hpp"
 #include "numerics/double_precision.hpp"
 #include "numerics/elementary_functions.hpp"
 
@@ -22,6 +24,7 @@ namespace _embedded_explicit_runge_kutta_nyström_integrator {
 namespace internal {
 
 using namespace principia::geometry::_sign;
+using namespace principia::integrators::_methods;
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
 

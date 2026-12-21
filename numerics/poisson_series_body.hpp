@@ -11,6 +11,7 @@
 
 #include "numerics/double_precision.hpp"
 #include "numerics/elementary_functions.hpp"
+#include "numerics/polynomial_deserialization.hpp"
 #include "quantities/si.hpp"
 
 namespace principia {
@@ -20,6 +21,7 @@ namespace internal {
 
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
+using namespace principia::numerics::_polynomial_deserialization;
 using namespace principia::quantities::_si;
 
 // These parameters have been tuned for approximation of the Moon over 3 months
@@ -259,6 +261,22 @@ origin() const {
 
 template<typename Value,
          int aperiodic_degree_, int periodic_degree_>
+typename PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+AperiodicPolynomial const&
+PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::aperiodic() const {
+  return aperiodic_;
+}
+
+template<typename Value,
+         int aperiodic_degree_, int periodic_degree_>
+typename PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
+PolynomialsByAngularFrequency const&
+PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::periodic() const {
+  return periodic_;
+}
+
+template<typename Value,
+         int aperiodic_degree_, int periodic_degree_>
 AngularFrequency
 PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
 max_ω() const {
@@ -408,15 +426,18 @@ PoissonSeries<Value, aperiodic_degree_, periodic_degree_>
 PoissonSeries<Value, aperiodic_degree_, periodic_degree_>::
 ReadFromMessage(serialization::PoissonSeries const& message) {
   auto const aperiodic =
-      AperiodicPolynomial::ReadFromMessage(message.aperiodic());
+      PolynomialDeserializer<AperiodicPolynomial>::ReadFromMessage(
+          message.aperiodic());
   PolynomialsByAngularFrequency periodic;
   for (auto const& polynomial_and_angular_frequency : message.periodic()) {
     auto const ω = AngularFrequency::ReadFromMessage(
         polynomial_and_angular_frequency.angular_frequency());
-    auto const sin = PeriodicPolynomial::ReadFromMessage(
-        polynomial_and_angular_frequency.sin());
-    auto const cos = PeriodicPolynomial::ReadFromMessage(
-        polynomial_and_angular_frequency.cos());
+    auto const sin =
+        PolynomialDeserializer<PeriodicPolynomial>::ReadFromMessage(
+            polynomial_and_angular_frequency.sin());
+    auto const cos =
+        PolynomialDeserializer<PeriodicPolynomial>::ReadFromMessage(
+            polynomial_and_angular_frequency.cos());
     periodic.emplace_back(ω, Polynomials{.sin = sin, .cos = cos});
   }
   return PoissonSeries(aperiodic, periodic);

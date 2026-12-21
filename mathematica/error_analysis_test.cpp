@@ -13,6 +13,7 @@
 #include "absl/log/log.h"
 #include "base/not_null.hpp"
 #include "gtest/gtest.h"
+#include "integrators/integrator_deserialization.hpp"
 #include "integrators/integrators.hpp"
 #include "ksp_plugin/frames.hpp"
 #include "mathematica/integrator_plots.hpp"
@@ -27,6 +28,7 @@ namespace principia {
 namespace mathematica {
 
 using namespace principia::base::_not_null;
+using namespace principia::integrators::_integrator_deserialization;
 using namespace principia::integrators::_integrators;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::mathematica::_integrator_plots;

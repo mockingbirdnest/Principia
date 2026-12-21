@@ -10,7 +10,6 @@
 #include "absl/log/log.h"
 #include "geometry/frame.hpp"
 #include "google/protobuf/descriptor.h"
-#include "physics/rotating_body.hpp"
 #include "quantities/constants.hpp"
 #include "serialization/geometry.pb.h"
 
@@ -20,7 +19,6 @@ namespace _massive_body {
 namespace internal {
 
 using namespace principia::geometry::_frame;
-using namespace principia::physics::_rotating_body;
 using namespace principia::quantities::_constants;
 
 inline MassiveBody::Parameters::Parameters(
@@ -100,115 +98,6 @@ inline void MassiveBody::WriteToMessage(
   parameters_.gravitational_parameter_.WriteToMessage(
       message->mutable_gravitational_parameter());
 }
-
-inline not_null<std::unique_ptr<MassiveBody>> MassiveBody::ReadFromMessage(
-    serialization::Body const& message) {
-  CHECK(message.has_massive_body());
-  return ReadFromMessage(message.massive_body());
-}
-
-// This macro is a bit ugly, but trust me, it's better than the alternatives.
-#define ROTATING_BODY_TAG_VALUE_CASE(value)                   \
-  case serialization::Frame::value:                           \
-    CHECK(rotating_body_extension != nullptr);                \
-    return RotatingBody<Frame<Tag,                            \
-                              Inertial,                       \
-                              Handedness::Right,              \
-                              serialization::Frame::value>>:: \
-        ReadFromMessage(*rotating_body_extension, parameters)
-
-inline not_null<std::unique_ptr<MassiveBody>> MassiveBody::ReadFromMessage(
-    serialization::MassiveBody const& message) {
-  Parameters const parameters(message.name(),
-                              GravitationalParameter::ReadFromMessage(
-                                  message.gravitational_parameter()));
-
-  // First see if we have an extension that has a frame and if so read the
-  // frame.
-  const google::protobuf::EnumValueDescriptor* enum_value_descriptor = nullptr;
-  bool is_inertial = false;
-  serialization::RotatingBody const* rotating_body_extension = nullptr;
-  if (message.HasExtension(serialization::RotatingBody::extension)) {
-    rotating_body_extension =
-        &message.GetExtension(serialization::RotatingBody::extension);
-    ReadFrameFromMessage(rotating_body_extension->frame(),
-                         enum_value_descriptor,
-                         is_inertial);
-    CHECK(is_inertial);
-  }
-
-  if (rotating_body_extension != nullptr) {
-    const google::protobuf::EnumDescriptor* enum_descriptor =
-        enum_value_descriptor->type();
-    {
-      using Tag = serialization::Frame::PhysicsTag;
-      if (enum_descriptor == google::protobuf::GetEnumDescriptor<Tag>()) {
-        switch (static_cast<Tag>(enum_value_descriptor->number())) {
-          ROTATING_BODY_TAG_VALUE_CASE(FRENET);
-          ROTATING_BODY_TAG_VALUE_CASE(PERMUTED_FRENET);
-          ROTATING_BODY_TAG_VALUE_CASE(PRINCIPAL_AXES);
-        }
-      }
-    }
-    {
-      using Tag = serialization::Frame::PluginTag;
-      if (enum_descriptor == google::protobuf::GetEnumDescriptor<Tag>()) {
-        switch (static_cast<Tag>(enum_value_descriptor->number())) {
-          ROTATING_BODY_TAG_VALUE_CASE(ALICE_SUN);
-          ROTATING_BODY_TAG_VALUE_CASE(ALICE_WORLD);
-          ROTATING_BODY_TAG_VALUE_CASE(APPARENT);
-          ROTATING_BODY_TAG_VALUE_CASE(APPARENT_WORLD);
-          ROTATING_BODY_TAG_VALUE_CASE(BARYCENTRIC);
-          ROTATING_BODY_TAG_VALUE_CASE(BODY_WORLD);
-          ROTATING_BODY_TAG_VALUE_CASE(CAMERA);
-          ROTATING_BODY_TAG_VALUE_CASE(CAMERA_COMPENSATED_REFERENCE);
-          ROTATING_BODY_TAG_VALUE_CASE(CAMERA_REFERENCE);
-          ROTATING_BODY_TAG_VALUE_CASE(CELESTIAL_SPHERE);
-          ROTATING_BODY_TAG_VALUE_CASE(ECCENTRIC_PART);
-          ROTATING_BODY_TAG_VALUE_CASE(MAIN_BODY_CENTRED);
-          ROTATING_BODY_TAG_VALUE_CASE(NAVBALL);
-          ROTATING_BODY_TAG_VALUE_CASE(NAVIGATION);
-          ROTATING_BODY_TAG_VALUE_CASE(NON_ROTATING_PILE_UP);
-          ROTATING_BODY_TAG_VALUE_CASE(PILE_UP_PRINCIPAL_AXES);
-          ROTATING_BODY_TAG_VALUE_CASE(RIGID_PART);
-          ROTATING_BODY_TAG_VALUE_CASE(WORLD);
-          ROTATING_BODY_TAG_VALUE_CASE(WORLD_SUN);
-        }
-      }
-    }
-    {
-      using Tag = serialization::Frame::SolarSystemTag;
-      if (enum_descriptor == google::protobuf::GetEnumDescriptor<Tag>()) {
-        switch (static_cast<Tag>(enum_value_descriptor->number())) {
-          ROTATING_BODY_TAG_VALUE_CASE(GCRS);
-          ROTATING_BODY_TAG_VALUE_CASE(ICRS);
-          ROTATING_BODY_TAG_VALUE_CASE(ITRS);
-          ROTATING_BODY_TAG_VALUE_CASE(SKY);
-        }
-      }
-    }
-    {
-      using Tag = serialization::Frame::TestTag;
-      if (enum_descriptor == google::protobuf::GetEnumDescriptor<Tag>()) {
-        switch (static_cast<Tag>(enum_value_descriptor->number())) {
-          ROTATING_BODY_TAG_VALUE_CASE(TEST);
-          ROTATING_BODY_TAG_VALUE_CASE(TEST1);
-          ROTATING_BODY_TAG_VALUE_CASE(TEST2);
-          ROTATING_BODY_TAG_VALUE_CASE(TEST3);
-          ROTATING_BODY_TAG_VALUE_CASE(FROM);
-          ROTATING_BODY_TAG_VALUE_CASE(THROUGH);
-          ROTATING_BODY_TAG_VALUE_CASE(TO);
-        }
-      }
-    }
-    LOG(FATAL) << enum_descriptor->name();
-    std::abort();
-  } else {
-    return std::make_unique<MassiveBody>(parameters);
-  }
-}
-
-#undef ROTATING_BODY_TAG_VALUE_CASE
 
 }  // namespace internal
 }  // namespace _massive_body

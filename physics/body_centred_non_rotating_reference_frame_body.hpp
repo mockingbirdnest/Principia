@@ -96,17 +96,6 @@ WriteToMessage(not_null<serialization::ReferenceFrame*> const message) const {
 }
 
 template<typename InertialFrame, typename ThisFrame>
-not_null<std::unique_ptr<
-    BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>>>
-BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-    not_null<Ephemeris<InertialFrame> const*> const ephemeris,
-    serialization::BodyCentredNonRotatingReferenceFrame const& message) {
-  return std::make_unique<BodyCentredNonRotatingReferenceFrame>(
-             ephemeris,
-             ephemeris->body_for_serialization_index(message.centre()));
-}
-
-template<typename InertialFrame, typename ThisFrame>
 Vector<Acceleration, InertialFrame>
 BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>::
 GravitationalAcceleration(Instant const& t,
@@ -133,12 +122,24 @@ MotionOfThisFrame(Instant const& t) const {
 }
 
 template<typename InertialFrame, typename ThisFrame>
+bool BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame>::Equals(
+    ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
+  auto const* const body_centred_non_rotating =
+      dynamic_cast<BodyCentredNonRotatingReferenceFrame const*>(&right);
+  if (body_centred_non_rotating == nullptr) {
+    // Different types of reference frames.
+    return false;
+  }
+  CHECK_EQ(ephemeris_, body_centred_non_rotating->ephemeris_);
+  return centre_ == body_centred_non_rotating->centre_;
+}
+
+template<typename InertialFrame, typename ThisFrame>
 bool operator==(
     BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame> const& left,
     BodyCentredNonRotatingReferenceFrame<InertialFrame, ThisFrame> const&
         right) {
-  CHECK_EQ(left.ephemeris_, right.ephemeris_);
-  return left.centre_ == right.centre_;
+  return left.Equals(right);
 }
 
 }  // namespace internal

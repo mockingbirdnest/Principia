@@ -1,8 +1,6 @@
 #pragma once
 
 #include <functional>
-#include <list>
-#include <map>
 #include <memory>
 #include <string>
 
@@ -14,7 +12,7 @@
 #include "geometry/space.hpp"
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/part_subsets.hpp"  // 🧙 For Subset<Part>.
+#include "ksp_plugin/part_subset.hpp"  // 🧙 For PartSubset.
 #include "ksp_plugin/pile_up.hpp"
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/discrete_trajectory.hpp"
@@ -155,6 +153,9 @@ class Part final {
   // be destroyed if this was the last part owning the pile-up.
   void reset_containing_pile_up();
 
+  // Getter for the intrusive `Subset` data structure.
+  not_null<PartSubset::Node*> subset_node() const;
+
   void WriteToMessage(not_null<serialization::Part*> message,
                       PileUp::SerializationIndexForPileUp const&
                           serialization_index_for_pile_up) const;
@@ -225,8 +226,8 @@ class Part final {
   DiscreteTrajectorySegmentIterator<Barycentric> psychohistory_;
 
   // We will use union-find algorithms on `Part`s.
-  not_null<std::unique_ptr<Subset<Part>::Node>> const subset_node_;
-  friend class Subset<Part>::Node;
+  not_null<std::unique_ptr<PartSubset::Node>> const subset_node_;
+  friend class PartSubset::Node;
 
   // Called in the destructor.
   std::function<void()> deletion_callback_;
@@ -245,19 +246,4 @@ using internal::MakeWaterSphereInertiaTensor;
 
 }  // namespace _part
 }  // namespace ksp_plugin
-
-namespace base {
-namespace _disjoint_sets {
-namespace internal {
-
-using namespace principia::ksp_plugin::_part;
-
-template<>
-inline not_null<Subset<Part>::Node*> Subset<Part>::Node::Get(Part& element) {
-  return element.subset_node_.get();
-}
-
-}  // namespace internal
-}  // namespace _disjoint_sets
-}  // namespace base
 }  // namespace principia

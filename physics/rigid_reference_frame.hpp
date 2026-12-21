@@ -1,12 +1,4 @@
-// The files containing the tree of child classes of `ReferenceFrame` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
-#include "physics/reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
+#pragma once
 
 #include <memory>
 
@@ -19,6 +11,7 @@
 #include "geometry/space.hpp"
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/ephemeris.hpp"
+#include "physics/reference_frame.hpp"
 #include "physics/rigid_motion.hpp"
 #include "physics/similar_motion.hpp"
 #include "quantities/concepts.hpp"
@@ -48,11 +41,14 @@ using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;
 
-// The definition of a reference frame `ThisFrame` in arbitrary motion with
-// respect to the inertial reference frame `InertialFrame`.
-template<typename InertialFrame, typename ThisFrame>
-class RigidReferenceFrame : public ReferenceFrame<InertialFrame, ThisFrame> {
+// The definition of a reference frame `ThisFrame_` in arbitrary motion with
+// respect to the inertial reference frame `InertialFrame_`.
+template<typename InertialFrame_, typename ThisFrame_>
+class RigidReferenceFrame : public ReferenceFrame<InertialFrame_, ThisFrame_> {
  public:
+  using InertialFrame = InertialFrame_;
+  using ThisFrame = ThisFrame_;
+
   ~RigidReferenceFrame() override = default;
 
   SimilarMotion<InertialFrame, ThisFrame> ToThisFrameAtTimeSimilarly(
@@ -98,12 +94,6 @@ class RigidReferenceFrame : public ReferenceFrame<InertialFrame, ThisFrame> {
   SpecificEnergy GeometricPotential(
       Instant const& t,
       Position<ThisFrame> const& position) const override;
-
-  // Dispatches to one of the subclasses depending on the contents of the
-  // message.
-  static not_null<std::unique_ptr<RigidReferenceFrame>>
-      ReadFromMessage(serialization::ReferenceFrame const& message,
-                      not_null<Ephemeris<InertialFrame> const*> ephemeris);
 
  protected:
   // A helper function for computing the rotational movement of a frame defined
@@ -190,6 +180,10 @@ class RigidReferenceFrame : public ReferenceFrame<InertialFrame, ThisFrame> {
       Position<InertialFrame> const& q) const = 0;
   virtual AcceleratedRigidMotion<InertialFrame, ThisFrame> MotionOfThisFrame(
       Instant const& t) const = 0;
+
+  template<typename IF, typename TF>
+  friend bool operator==(RigidReferenceFrame<IF, TF> const& left,
+                         RigidReferenceFrame<IF, TF> const& right);
 };
 
 template<typename InertialFrame, typename ThisFrame>
@@ -205,6 +199,3 @@ using internal::RigidReferenceFrame;
 }  // namespace principia
 
 #include "physics/rigid_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_

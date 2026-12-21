@@ -86,18 +86,6 @@ WriteToMessage(not_null<serialization::ReferenceFrame*> const message) const {
 }
 
 template<typename InertialFrame, typename ThisFrame>
-not_null<std::unique_ptr<
-    BodySurfaceReferenceFrame<InertialFrame, ThisFrame>>>
-BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-    not_null<Ephemeris<InertialFrame> const*> const ephemeris,
-    serialization::BodySurfaceReferenceFrame const& message) {
-  return std::make_unique<BodySurfaceReferenceFrame>(
-             ephemeris,
-             dynamic_cast_not_null<RotatingBody<InertialFrame> const*>(
-                 ephemeris->body_for_serialization_index(message.centre())));
-}
-
-template<typename InertialFrame, typename ThisFrame>
 Vector<Acceleration, InertialFrame>
 BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::
 GravitationalAcceleration(Instant const& t,
@@ -132,11 +120,23 @@ BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::MotionOfThisFrame(
 }
 
 template<typename InertialFrame, typename ThisFrame>
+bool BodySurfaceReferenceFrame<InertialFrame, ThisFrame>::Equals(
+    ReferenceFrame<InertialFrame, ThisFrame> const& right) const {
+  auto const* const body_surface =
+      dynamic_cast<BodySurfaceReferenceFrame const*>(&right);
+  if (body_surface == nullptr) {
+    // Different types of reference frames.
+    return false;
+  }
+  CHECK_EQ(ephemeris_, body_surface->ephemeris_);
+  return centre_ == body_surface->centre_;
+}
+
+template<typename InertialFrame, typename ThisFrame>
 bool operator==(
     BodySurfaceReferenceFrame<InertialFrame, ThisFrame> const& left,
     BodySurfaceReferenceFrame<InertialFrame, ThisFrame> const& right) {
-  CHECK_EQ(left.ephemeris_, right.ephemeris_);
-  return left.centre_ == right.centre_;
+  return left.Equals(right);
 }
 
 }  // namespace internal

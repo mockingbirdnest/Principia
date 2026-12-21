@@ -1,12 +1,4 @@
-// The files containing the tree of child classes of `RigidReferenceFrame` must
-// be included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_
-#include "physics/rigid_reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
+#pragma once
 
 #include <memory>
 #include <vector>
@@ -24,7 +16,9 @@
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
+#include "physics/reference_frame.hpp"
 #include "physics/rigid_motion.hpp"
+#include "physics/rigid_reference_frame.hpp"
 #include "quantities/named_quantities.hpp"
 #include "quantities/quantities.hpp"
 #include "quantities/tuples.hpp"
@@ -45,6 +39,7 @@ using namespace principia::physics::_continuous_trajectory;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
+using namespace principia::physics::_reference_frame;
 using namespace principia::physics::_rigid_motion;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::quantities::_named_quantities;
@@ -94,11 +89,6 @@ class BarycentricRotatingReferenceFrame
 
   void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const override;
-
-  static not_null<std::unique_ptr<BarycentricRotatingReferenceFrame>>
-  ReadFromMessage(
-      not_null<Ephemeris<InertialFrame> const*> ephemeris,
-      serialization::BarycentricRotatingReferenceFrame const& message);
 
  private:
   using Base = RigidReferenceFrame<InertialFrame, ThisFrame>;
@@ -161,6 +151,9 @@ class BarycentricRotatingReferenceFrame
       Derivatives<Position<InertialFrame>, Instant, 3> const&
           secondary_derivative) const;
 
+  bool Equals(
+      ReferenceFrame<InertialFrame, ThisFrame> const& right) const override;
+
   not_null<Ephemeris<InertialFrame> const*> const ephemeris_;
   std::vector<not_null<MassiveBody const*>> const primaries_;
   std::vector<not_null<MassiveBody const*>> const secondaries_;
@@ -198,6 +191,3 @@ using internal::BarycentricRotatingReferenceFrame;
 }  // namespace principia
 
 #include "physics/barycentric_rotating_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_BARYCENTRIC_ROTATING_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_RIGID_REFERENCE_FRAME_HPP_

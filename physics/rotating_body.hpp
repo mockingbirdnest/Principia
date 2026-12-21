@@ -1,10 +1,4 @@
-// The files containing the tree of child classes of `Body` must be included in
-// the order of inheritance to avoid circular dependencies.
-#ifndef PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-#include "physics/massive_body.hpp"
-#endif  // PRINCIPIA_PHYSICS_MASSIVE_BODY_HPP_
-#ifndef PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_
-#define PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_
+#pragma once
 
 #include <memory>
 #include <vector>
@@ -15,6 +9,7 @@
 #include "geometry/instant.hpp"
 #include "geometry/rotation.hpp"
 #include "geometry/space.hpp"
+#include "physics/massive_body.hpp"
 #include "quantities/named_quantities.hpp"
 #include "quantities/quantities.hpp"
 #include "quantities/si.hpp"
@@ -162,11 +157,6 @@ class RotatingBody : public MassiveBody {
   void WriteToMessage(
       not_null<serialization::MassiveBody*> message) const override;
 
-  // Fails if the `RotatingBody` extension is absent from the message.
-  static not_null<std::unique_ptr<RotatingBody<Frame>>> ReadFromMessage(
-      serialization::RotatingBody const& message,
-      MassiveBody::Parameters const& massive_body_parameters);
-
  private:
   Parameters const parameters_;
   Vector<double, Frame> const polar_axis_;
@@ -206,5 +196,3 @@ using internal::RotatingBody;
 }  // namespace principia
 
 #include "physics/rotating_body_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_ROTATING_BODY_HPP_

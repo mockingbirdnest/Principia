@@ -38,7 +38,7 @@
 #include "ksp_plugin/equator_relevance_threshold.hpp"
 #include "ksp_plugin/integrators.hpp"
 #include "ksp_plugin/part.hpp"
-#include "ksp_plugin/part_subsets.hpp"  // 🧙 For Subset<Part>.
+#include "ksp_plugin/part_subset.hpp"  // 🧙 For PartSubset.
 #include "physics/barycentric_rotating_reference_frame.hpp"
 #include "physics/body_centred_body_direction_reference_frame.hpp"
 #include "physics/body_centred_non_rotating_reference_frame.hpp"
@@ -46,6 +46,7 @@
 #include "physics/body_surface_reference_frame.hpp"
 #include "physics/discrete_trajectory.hpp"
 #include "physics/reference_frame.hpp"
+#include "physics/reference_frame_deserialization.hpp"
 #include "physics/rotating_pulsating_reference_frame.hpp"
 #include "physics/solar_system.hpp"
 #include "quantities/numbers.hpp"  // 🧙 For π.
@@ -77,6 +78,7 @@ using namespace principia::physics::_body_surface_frame_field;
 using namespace principia::physics::_body_surface_reference_frame;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_reference_frame;
+using namespace principia::physics::_reference_frame_deserialization;
 using namespace principia::physics::_rotating_pulsating_reference_frame;
 using namespace principia::physics::_solar_system;
 using namespace principia::quantities::_parser;
@@ -563,10 +565,10 @@ void Plugin::PrepareToReportCollisions() {
   for (auto const& [_, vessel] : vessels_) {
     // NOTE(egg): The lifetime requirement on the second argument of
     // `MakeSingleton` (which forwards to the argument of the constructor of
-    // `Subset<Part>::Properties`) is that `part` outlives the constructed
+    // `PartSubset::Properties`) is that `part` outlives the constructed
     // `Properties`; since these are owned by `part`, this is true.
     vessel->ForAllParts(
-        [](Part& part) { Subset<Part>::MakeSingleton(part, &part); });
+        [](Part& part) { PartSubset::MakeSingleton(part, &part); });
   }
 }
 
@@ -575,7 +577,7 @@ void Plugin::ReportGroundCollision(PartId const part) const {
   Part& p = *v.part(part);
   LOG(INFO) << "Collision between " << p.ShortDebugString()
             << " and the ground.";
-  Subset<Part>::Find(p).mutable_properties().Ground();
+  PartSubset::Find(p).mutable_properties().Ground();
 }
 
 void Plugin::ReportPartCollision(PartId const part1, PartId const part2) const {
@@ -589,7 +591,7 @@ void Plugin::ReportPartCollision(PartId const part1, PartId const part2) const {
   CHECK(kept_vessels_.contains(&v2)) << v2.ShortDebugString() << " will vanish";
   CHECK(v1.WillKeepPart(part1)) << p1.ShortDebugString() << " will vanish";
   CHECK(v2.WillKeepPart(part2)) << p2.ShortDebugString() << " will vanish";
-  Subset<Part>::Unite(Subset<Part>::Find(p1), Subset<Part>::Find(p2));
+  PartSubset::Unite(PartSubset::Find(p1), PartSubset::Find(p2));
 }
 
 void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
@@ -628,8 +630,7 @@ void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
   for (auto const& [_, vessel] : vessels_) {
     vessel->ForSomePart([&vessel = vessel](Part& first_part) {
       vessel->ForAllParts([&first_part](Part& part) {
-        Subset<Part>::Unite(Subset<Part>::Find(first_part),
-                            Subset<Part>::Find(part));
+        PartSubset::Unite(PartSubset::Find(first_part), PartSubset::Find(part));
       });
     });
   }
@@ -644,7 +645,7 @@ void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
     VesselSet grounded_vessels;
     for (auto const& [_, vessel] : vessels_) {
       vessel->ForSomePart([&vessel = vessel, &grounded_vessels](Part& part) {
-        if (Subset<Part>::Find(part).properties().grounded()) {
+        if (PartSubset::Find(part).properties().grounded()) {
           grounded_vessels.insert(vessel.get());
         }
       });
@@ -665,7 +666,7 @@ void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
     Instant const vessel_time =
         is_loaded(vessel.get()) ? current_time_ - Δt : current_time_;
     vessel->ForSomePart([&vessel_time, this](Part& first_part) {
-      Subset<Part>::Find(first_part).mutable_properties().Collect(
+      PartSubset::Find(first_part).mutable_properties().Collect(
           pile_ups_,
           vessel_time,
           psychohistory_parameters_,
@@ -1658,8 +1659,8 @@ not_null<std::unique_ptr<Plugin>> Plugin::ReadFromMessage(
   if (is_pre_cauchy) {
     plugin->renderer_ = std::make_unique<Renderer>(
         plugin->sun_,
-        NavigationFrame::ReadFromMessage(message.plotting_frame(),
-                                         plugin->ephemeris_.get()));
+        ReferenceFrameDeserializer<NavigationFrame>::ReadFromMessage(
+            message.plotting_frame(), plugin->ephemeris_.get()));
   } else {
     plugin->renderer_ = Renderer::ReadFromMessage(message.renderer(),
                                                   plugin->sun_,

@@ -10,6 +10,7 @@
 #include "geometry/grassmann.hpp"
 #include "geometry/permutation.hpp"
 #include "physics/body_centred_body_direction_reference_frame.hpp"
+#include "physics/reference_frame_deserialization.hpp"
 
 namespace principia {
 namespace ksp_plugin {
@@ -19,6 +20,7 @@ namespace internal {
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_permutation;
 using namespace principia::physics::_body_centred_body_direction_reference_frame;  // NOLINT
+using namespace principia::physics::_reference_frame_deserialization;
 
 Renderer::Renderer(not_null<Celestial const*> const sun,
                    not_null<std::unique_ptr<PlottingFrame>> plotting_frame)
@@ -280,7 +282,8 @@ not_null<std::unique_ptr<Renderer>> Renderer::ReadFromMessage(
     not_null<Ephemeris<Barycentric> const*> const ephemeris) {
   return make_not_null_unique<Renderer>(
       sun,
-      PlottingFrame::ReadFromMessage(message.plotting_frame(), ephemeris));
+      ReferenceFrameDeserializer<NavigationFrame>::ReadFromMessage(
+          message.plotting_frame(), ephemeris));
 }
 
 Renderer::Target::Target(

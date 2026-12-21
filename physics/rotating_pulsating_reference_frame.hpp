@@ -1,12 +1,4 @@
-// The files containing the tree of child classes of `ReferenceFrame` must be
-// included in the order of inheritance to avoid circular dependencies.  This
-// class will end up being reincluded as part of the implementation of its
-// parent.
-#ifndef PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_
-#include "physics/reference_frame.hpp"
-#else
-#ifndef PRINCIPIA_PHYSICS_ROTATING_PULSATING_REFERENCE_FRAME_HPP_
-#define PRINCIPIA_PHYSICS_ROTATING_PULSATING_REFERENCE_FRAME_HPP_
+#pragma once
 
 #include <memory>
 #include <vector>
@@ -22,12 +14,11 @@
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/ephemeris.hpp"
 #include "physics/massive_body.hpp"
+#include "physics/reference_frame.hpp"
 #include "physics/similar_motion.hpp"
 #include "quantities/named_quantities.hpp"
 #include "quantities/quantities.hpp"
 #include "quantities/tuples.hpp"
-
-#include "physics/body_centred_body_direction_reference_frame.hpp"
 
 namespace principia {
 namespace physics {
@@ -92,11 +83,6 @@ class RotatingPulsatingReferenceFrame
   void WriteToMessage(
       not_null<serialization::ReferenceFrame*> message) const override;
 
-  static not_null<std::unique_ptr<RotatingPulsatingReferenceFrame>>
-  ReadFromMessage(
-      not_null<Ephemeris<InertialFrame> const*> ephemeris,
-      serialization::RotatingPulsatingReferenceFrame const& message);
-
  private:
   using RotatingFrame =
       Frame<struct RotatingTag, Arbitrary, ThisFrame::handedness>;
@@ -107,6 +93,9 @@ class RotatingPulsatingReferenceFrame
 
   SimilarMotion<ThisFrame, RotatingFrame> ToRotatingFrame(
       Derivatives<Length, Instant, 2> const& r_derivatives_1) const;
+
+  bool Equals(
+      ReferenceFrame<InertialFrame, ThisFrame> const& right) const override;
 
   not_null<Ephemeris<InertialFrame> const*> const ephemeris_;
   std::vector<not_null<MassiveBody const*>> const primaries_;
@@ -136,6 +125,3 @@ using internal::RotatingPulsatingReferenceFrame;
 }  // namespace principia
 
 #include "physics/rotating_pulsating_reference_frame_body.hpp"
-
-#endif  // PRINCIPIA_PHYSICS_ROTATING_PULSATING_REFERENCE_FRAME_HPP_
-#endif  // PRINCIPIA_PHYSICS_REFERENCE_FRAME_HPP_

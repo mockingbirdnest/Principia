@@ -12,7 +12,9 @@
 #include "absl/log/check.h"
 #include "absl/log/log.h"
 #include "base/for_all_of.hpp"
+#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
 #include "geometry/sign.hpp"
+#include "integrators/methods.hpp"
 #include "numerics/double_precision.hpp"
 #include "numerics/elementary_functions.hpp"
 #include "quantities/quantities.hpp"
@@ -24,6 +26,7 @@ namespace internal {
 
 using namespace principia::base::_for_all_of;
 using namespace principia::geometry::_sign;
+using namespace principia::integrators::_methods;
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::quantities::_quantities;
