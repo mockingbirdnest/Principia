@@ -19,28 +19,17 @@ Push-Location ..\Principia
     --project:quantities `
     --project:testing_utilities `
     --project:tools `
-    --exclude:check_well_formedness.hpp `
-    --exclude:golden_graphs.hpp `
-    --exclude:golden_graphs_body.hpp `
-    --exclude:interface.hpp `
-    --exclude:macros.hpp `
-    --exclude:matchers.hpp `
-    --exclude:optional_serialization.hpp `
-    --exclude:osaca.hpp `
-    --exclude:status_utilities.hpp `
-    --exclude:stoppable_thread.hpp `
-    --exclude:stoppable_thread_body.hpp `
-    --exclude:astronomy.pb.h `
-    --exclude:base.pb.h `
-    --exclude:geometry.pb.h `
-    --exclude:integrators.pb.h `
-    --exclude:journal.pb.h `
-    --exclude:ksp_plugin.pb.h `
-    --exclude:numerics.pb.h `
-    --exclude:options.pb.h `
-    --exclude:physics.pb.h `
-    --exclude:quantities.pb.h `
-    --exclude:testing_utilities.pb.h `
+    --header_unit:check_well_formedness.hpp `
+    --header_unit:golden_graphs.hpp `
+    --header_unit:golden_graphs_body.hpp `
+    --header_unit:interface.hpp `
+    --header_unit:macros.hpp `
+    --header_unit:matchers.hpp `
+    --header_unit:optional_serialization.hpp `
+    --header_unit:osaca.hpp `
+    --header_unit:status_utilities.hpp `
+    --header_unit:stoppable_thread.hpp `
+    --header_unit:stoppable_thread_body.hpp `
     --extra_header:body.hpp `
     --extra_header:massive_body.hpp `
     --extra_header:massless_body.hpp `

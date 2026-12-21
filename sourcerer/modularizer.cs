@@ -13,7 +13,7 @@ namespace sourcerer {
 
 class Modularizer {
   public static void ProcessProject(DirectoryInfo project,
-                                    HashSet<string> excluded,
+                                    HashSet<string> header_units,
                                     HashSet<string> extra_headers,
                                     bool dry_run) {
         // Parse all the files in our project.
@@ -25,9 +25,6 @@ class Modularizer {
     FileInfo[] all_body_files = [.. body_hpp_files.Union(cpp_files)];
     FileInfo[] all_files = [.. hpp_files.Union(cpp_files)];
     foreach (FileInfo input_file in all_files) {
-      if (excluded.Contains(input_file.Name)) {
-        continue;
-      }
       Parser.File parser_file =
           Parser.ParseFile(input_file, IsBody(input_file, extra_headers));
       file_info_to_file.Add(input_file, parser_file);
@@ -58,7 +55,7 @@ class Modularizer {
     var body_third_party_includes =
         new Dictionary<FileInfo, SortedSet<Include>>();
     foreach (FileInfo body_file in all_body_files) {
-      if (excluded.Contains(body_file.Name) ||
+      if (header_units.Contains(body_file.Name) ||
           !IsBody(body_file, extra_headers)) {
         continue;
       }
@@ -81,7 +78,7 @@ class Modularizer {
 
       // Find all the includes and categorize them.
       SplitIncludes(includes,
-                    excluded,
+                    header_units,
                     out SortedSet<Include> principia_includes,
                     out SortedSet<Include> system_includes,
                     out SortedSet<Include> third_party_includes,
@@ -138,7 +135,7 @@ class Modularizer {
     // Fix our non-body header files.  This must come last because we need the
     // information that we collected from the body files.
     foreach (FileInfo hpp_file in hpp_files) {
-      if (excluded.Contains(hpp_file.Name) || IsBody(hpp_file, extra_headers)) {
+      if (IsBody(hpp_file, extra_headers)) {
         continue;
       }
       Parser.File parser_file = file_info_to_file[hpp_file];
@@ -154,7 +151,7 @@ class Modularizer {
           FixPragmaOnce(parser_file, needs_export_module: true);
 
       SplitIncludes(FindIncludes(parser_file, stop: first_namespace),
-                    excluded,
+                    header_units,
                     out SortedSet<Include> principia_includes,
                     out SortedSet<Include> system_includes,
                     out SortedSet<Include> third_party_includes,
@@ -211,13 +208,13 @@ class Modularizer {
     // Fix the project files to reference the .ixx files.
     FixProjectFile(
         new FileInfo(project.FullName + "\\" + project.Name + ".vcxproj"),
-        excluded,
+        header_units,
         extra_headers,
         dry_run);
     FixProjectFile(
         new FileInfo(
             project.FullName + "\\" + project.Name + ".vcxproj.filters"),
-        excluded,
+        header_units,
         extra_headers,
         dry_run);
   }
@@ -506,7 +503,7 @@ class Modularizer {
   }
 
   private static void FixProjectFile(FileInfo input_file,
-                                     HashSet<string> excluded,
+                                     HashSet<string> header_units,
                                      HashSet<string> extra_headers,
                                      bool dry_run) {
     string input_filename = input_file.FullName;
@@ -534,15 +531,15 @@ class Modularizer {
               break;
             }
           }
-          bool is_excluded = false;
-          foreach (string e in excluded) {
-            if (line.Contains('"' + e + '"')) {
-              // Excluded headers are unchanged.
-              is_excluded = true;
+          bool is_header_unit = false;
+          foreach (string h in header_units) {
+            if (line.Contains('"' + h + '"')) {
+              // Header units are unchanged.
+              is_header_unit = true;
               break;
             }
           }
-          if (!is_extra_header && !is_excluded) {
+          if (!is_extra_header && !is_header_unit) {
             if (line.Contains("_body.hpp\">") ||
                 line.Contains("_body.hpp\" />")) {
               // A body, don't change it.
@@ -571,19 +568,18 @@ class Modularizer {
   }
 
   private static void SplitIncludes(List<Include> includes,
-                                    HashSet<string> excluded,
+                                    HashSet<string> header_units,
                                     out SortedSet<Include> principia_includes,
                                     out SortedSet<Include> system_includes,
                                     out SortedSet<Include> third_party_includes,
                                     out SortedSet<Include>
                                         conditional_includes) {
-    // Excluded headers are considered third-party headers, not Principia
-    // headers.
+    // Header units are considered third-party headers, not Principia headers.
     principia_includes =
         new SortedSet<Include>(includes.FindAll(inc =>
                                                     inc.is_principia &&
                                                     !inc.is_conditional &&
-                                                    !excluded.Contains(
+                                                    !header_units.Contains(
                                                         inc.path[^1] +
                                                         "." +
                                                         inc.extension)),
@@ -598,7 +594,7 @@ class Modularizer {
                                  !inc.is_system &&
                                  !inc.is_conditional &&
                                  (!inc.is_principia  ||
-                                  excluded.Contains(
+                                  header_units.Contains(
                                       inc.path[^1] + "." + inc.extension))),
             new IncludeComparer());
     conditional_includes =
@@ -609,7 +605,7 @@ class Modularizer {
   public static void Run(string[] args) {
     // Parse the arguments.
     var projects = new List<DirectoryInfo>();
-    var excluded = new HashSet<string>();
+    var header_units = new HashSet<string>();
     var extra_headers = new HashSet<string>();
     bool dry_run = true;
     foreach (string arg in args) {
@@ -622,8 +618,8 @@ class Modularizer {
           projects.Add(new DirectoryInfo(value));
         } else if (option == "dry_run") {
           dry_run = bool.Parse(value);
-        } else if (option == "exclude") {
-          excluded.Add(value);
+        } else if (option == "header_unit") {
+          header_units.Add(value);
         } else if (option == "extra_header") {
           extra_headers.Add(value);
         } else {
@@ -632,7 +628,7 @@ class Modularizer {
       }
     }
     foreach (DirectoryInfo project in projects) {
-      ProcessProject(project, excluded, extra_headers, dry_run);
+      ProcessProject(project, header_units, extra_headers, dry_run);
     }
   }
 }
