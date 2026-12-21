@@ -51,7 +51,4 @@ using internal::MockPlanetarium;
 namespace _mock_planetarium = _planetarium;
 
 }  // namespace ksp_plugin
-
-namespace ksp_plugin_test = ksp_plugin;
-
 }  // namespace principia
