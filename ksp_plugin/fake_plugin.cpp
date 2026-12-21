@@ -1,4 +1,4 @@
-#include "ksp_plugin_test/fake_plugin.hpp"
+#include "ksp_plugin/fake_plugin.hpp"
 
 #include <optional>
 #include <string>

@@ -1,4 +1,4 @@
-#include "ksp_plugin_test/plugin_io.hpp"
+#include "ksp_plugin/plugin_io.hpp"
 
 #include <cstdint>
 #include <cstring>

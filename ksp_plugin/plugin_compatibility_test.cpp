@@ -31,7 +31,7 @@
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/identification.hpp"
 #include "ksp_plugin/interface.hpp"  // 🧙 For interface functions.
-#include "ksp_plugin_test/plugin_io.hpp"
+#include "ksp_plugin/plugin_io.hpp"
 #include "physics/apsides.hpp"
 #include "physics/discrete_trajectory.hpp"
 #include "physics/discrete_trajectory_view.hpp"

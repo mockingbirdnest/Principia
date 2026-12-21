@@ -33,7 +33,7 @@
 #include "ksp_plugin/part.hpp"
 #include "ksp_plugin/pile_up.hpp"
 #include "ksp_plugin/plugin.hpp"
-#include "ksp_plugin_test/plugin_io.hpp"
+#include "ksp_plugin/plugin_io.hpp"
 #include "physics/body_surface_reference_frame.hpp"
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/discrete_trajectory.hpp"

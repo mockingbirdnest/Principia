@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.4.33403.182
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12224.181
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "quantities", "quantities\quantities.vcxproj", "{273987F9-5E73-43E6-868E-E9D3C137F01A}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -70,11 +72,6 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ksp_plugin", "ksp_plugin\ksp_plugin.vcxproj", "{A3F94607-2666-408F-AF98-0E47D61C98BB}"
 	ProjectSection(ProjectDependencies) = postProject
 		{5C482C18-BBAE-484D-A211-A25C86370061} = {5C482C18-BBAE-484D-A211-A25C86370061}
-		{873680B3-2406-4A30-9EE7-569E9B9DA661} = {873680B3-2406-4A30-9EE7-569E9B9DA661}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ksp_plugin_test", "ksp_plugin_test\ksp_plugin_test.vcxproj", "{A942ADF0-62F4-435C-85B2-934D5B666DB8}"
-	ProjectSection(ProjectDependencies) = postProject
 		{873680B3-2406-4A30-9EE7-569E9B9DA661} = {873680B3-2406-4A30-9EE7-569E9B9DA661}
 	EndProjectSection
 EndProject
@@ -207,6 +204,8 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphics", "graphics\graphics.vcxproj", "{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "version.generated", "shared\version.generated.vcxitems", "{36291755-D6D8-42AE-B40C-C97EE6412A73}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ksp_plugin_tests", "ksp_plugin\ksp_plugin_tests.vcxproj", "{A942ADF0-62F4-435C-85B2-934D5B666DB8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -348,22 +347,6 @@ Global
 		{A3F94607-2666-408F-AF98-0E47D61C98BB}.Release|x64.Build.0 = Release|x64
 		{A3F94607-2666-408F-AF98-0E47D61C98BB}.Release|x64_AVX_FMA.ActiveCfg = Release_AVX_FMA|x64
 		{A3F94607-2666-408F-AF98-0E47D61C98BB}.Release|x64_AVX_FMA.Build.0 = Release_AVX_FMA|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Debug|x64.ActiveCfg = Debug|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Debug|x64.Build.0 = Debug|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Debug|x64_AVX_FMA.ActiveCfg = Debug_AVX_FMA|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Debug|x64_AVX_FMA.Build.0 = Debug_AVX_FMA|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release KSP 1.7.3|x64.ActiveCfg = Release|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release KSP 1.7.3|x64.Build.0 = Release|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release KSP 1.7.3|x64_AVX_FMA.ActiveCfg = Release_LLVM_AVX_FMA|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release KSP 1.7.3|x64_AVX_FMA.Build.0 = Release_LLVM_AVX_FMA|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release_LLVM|x64.ActiveCfg = Release_LLVM|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release_LLVM|x64.Build.0 = Release_LLVM|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release_LLVM|x64_AVX_FMA.ActiveCfg = Release_LLVM_AVX_FMA|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release_LLVM|x64_AVX_FMA.Build.0 = Release_LLVM_AVX_FMA|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64.ActiveCfg = Release|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64.Build.0 = Release|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64_AVX_FMA.ActiveCfg = Release_AVX_FMA|x64
-		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64_AVX_FMA.Build.0 = Release_AVX_FMA|x64
 		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64.ActiveCfg = Debug|x64
 		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64.Build.0 = Debug|x64
 		{7E7CC89A-FC65-409C-A975-9C3A6A50786B}.Debug|x64_AVX_FMA.ActiveCfg = Debug_AVX_FMA|x64
@@ -604,6 +587,22 @@ Global
 		{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}.Release|x64.Build.0 = Release|x64
 		{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}.Release|x64_AVX_FMA.ActiveCfg = Release_AVX_FMA|x64
 		{20C9D292-5155-4E8A-9C6C-FFB761EA2C5D}.Release|x64_AVX_FMA.Build.0 = Release_AVX_FMA|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Debug|x64.ActiveCfg = Debug|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Debug|x64.Build.0 = Debug|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Debug|x64_AVX_FMA.ActiveCfg = Debug|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Debug|x64_AVX_FMA.Build.0 = Debug|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release KSP 1.7.3|x64.ActiveCfg = Release|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release KSP 1.7.3|x64.Build.0 = Release|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release KSP 1.7.3|x64_AVX_FMA.ActiveCfg = Release|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release KSP 1.7.3|x64_AVX_FMA.Build.0 = Release|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release_LLVM|x64.ActiveCfg = Release_LLVM|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release_LLVM|x64.Build.0 = Release_LLVM|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release_LLVM|x64_AVX_FMA.ActiveCfg = Release_LLVM|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release_LLVM|x64_AVX_FMA.Build.0 = Release_LLVM|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64.ActiveCfg = Release|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64.Build.0 = Release|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64_AVX_FMA.ActiveCfg = Release|x64
+		{A942ADF0-62F4-435C-85B2-934D5B666DB8}.Release|x64_AVX_FMA.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

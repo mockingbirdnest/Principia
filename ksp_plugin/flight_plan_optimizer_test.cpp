@@ -32,7 +32,7 @@
 #include "ksp_plugin/flight_plan.hpp"
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/plugin.hpp"
-#include "ksp_plugin_test/plugin_io.hpp"
+#include "ksp_plugin/plugin_io.hpp"
 #include "numerics/transposed_view.hpp"
 #include "physics/apsides.hpp"
 #include "physics/body_centred_non_rotating_reference_frame.hpp"
