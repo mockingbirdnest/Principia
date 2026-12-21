@@ -24,6 +24,8 @@ public class Rewriter {
             "\\" +
             Path.GetFileNameWithoutExtension(input_file.Name) +
             ".ixx";
+        // See https://github.com/dotnet/runtime/issues/114230.
+        System.IO.File.Delete(ixx_filename);
         System.IO.File.Move(input_filename, ixx_filename, overwrite: true);
       }
     }
