@@ -360,6 +360,11 @@ class Modularizer {
     int position_in_parent = (after?.position_in_parent + 1) ?? 0;
     Node? last = after;
     foreach (Include inc in third_party_includes) {
+      if (inc.is_own_header) {
+        // We may find our own header if it was included by our body and this is
+        // a header unit.
+        continue;
+      }
       var import =
           inc.is_c ? new Import(parent: null,
                                 name: inc.raw_path!)
