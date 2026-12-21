@@ -12,7 +12,7 @@ namespace ksp_plugin {
 namespace _renderer {
 namespace internal {
 
-using namespace principia::ksp_plugin_test::_mock_celestial;
+using namespace principia::ksp_plugin::_mock_celestial;
 using namespace principia::physics::_mock_rigid_reference_frame;
 using namespace principia::physics::_rigid_reference_frame;
 

@@ -75,7 +75,7 @@ using namespace principia::ksp_plugin::_flight_plan;
 using namespace principia::ksp_plugin::_flight_plan_optimizer;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_plugin;
-using namespace principia::ksp_plugin_test::_plugin_io;
+using namespace principia::ksp_plugin::_plugin_io;
 using namespace principia::numerics::_transposed_view;
 using namespace principia::physics::_apsides;
 using namespace principia::physics::_body_centred_non_rotating_reference_frame;

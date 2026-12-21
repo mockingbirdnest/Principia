@@ -24,9 +24,9 @@
 #include "journal/recorder.hpp"
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/plugin.hpp"
 #include "ksp_plugin/mock_plugin.hpp"
 #include "ksp_plugin/mock_renderer.hpp"
+#include "ksp_plugin/plugin.hpp"
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/frame_field.hpp"
 #include "physics/massive_body.hpp"
@@ -65,9 +65,9 @@ using namespace principia::geometry::_space;
 using namespace principia::journal::_recorder;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
+using namespace principia::ksp_plugin::_mock_plugin;
+using namespace principia::ksp_plugin::_mock_renderer;
 using namespace principia::ksp_plugin::_plugin;
-using namespace principia::ksp_plugin_test::_mock_plugin;
-using namespace principia::ksp_plugin_test::_mock_renderer;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_frame_field;
 using namespace principia::physics::_massive_body;

@@ -17,12 +17,12 @@
 #include "integrators/methods.hpp"
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/identification.hpp"
-#include "ksp_plugin/plugin.hpp"
 #include "ksp_plugin/mock_flight_plan.hpp"
 #include "ksp_plugin/mock_manœuvre.hpp"
 #include "ksp_plugin/mock_plugin.hpp"
 #include "ksp_plugin/mock_renderer.hpp"
 #include "ksp_plugin/mock_vessel.hpp"
+#include "ksp_plugin/plugin.hpp"
 #include "physics/body_centred_non_rotating_reference_frame.hpp"
 #include "physics/discrete_trajectory.hpp"
 #include "physics/ephemeris.hpp"
@@ -59,12 +59,12 @@ using namespace principia::integrators::_embedded_explicit_runge_kutta_nyström_
 using namespace principia::integrators::_methods;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
+using namespace principia::ksp_plugin::_mock_flight_plan;
+using namespace principia::ksp_plugin::_mock_manœuvre;
+using namespace principia::ksp_plugin::_mock_plugin;
+using namespace principia::ksp_plugin::_mock_renderer;
+using namespace principia::ksp_plugin::_mock_vessel;
 using namespace principia::ksp_plugin::_plugin;
-using namespace principia::ksp_plugin_test::_mock_flight_plan;
-using namespace principia::ksp_plugin_test::_mock_manœuvre;
-using namespace principia::ksp_plugin_test::_mock_plugin;
-using namespace principia::ksp_plugin_test::_mock_renderer;
-using namespace principia::ksp_plugin_test::_mock_vessel;
 using namespace principia::physics::_body_centred_non_rotating_reference_frame;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_ephemeris;

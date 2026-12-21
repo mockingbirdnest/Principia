@@ -10,7 +10,6 @@
     --project:integrators `
     --project:journal `
     --project:ksp_plugin `
-    --project:ksp_plugin_test `
     --project:mathematica `
     --project:nanobenchmarks `
     --project:numerics `
@@ -24,7 +23,6 @@
     --extra_header:oblate_body.hpp `
     --extra_header:rotating_body.hpp `
     --special_own_header:ksp_plugin/interface_*.cpp=ksp_plugin/interface.hpp `
-    --special_own_header:ksp_plugin_test/interface_*.cpp=ksp_plugin/interface.hpp `
-    --special_own_header:ksp_plugin_test/benchmark.cpp=ksp_plugin/plugin.hpp `
-    --special_own_header:ksp_plugin_test/plugin*_test.cpp=ksp_plugin/plugin.hpp `
+    --special_own_header:ksp_plugin/benchmark.cpp=ksp_plugin/plugin.hpp `
+    --special_own_header:ksp_plugin/plugin*_test.cpp=ksp_plugin/plugin.hpp `
     --special_own_header:functions/sin_cos_test.cpp=numerics/sin_cos.hpp
