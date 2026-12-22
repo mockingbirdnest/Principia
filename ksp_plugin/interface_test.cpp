@@ -117,9 +117,9 @@ class InterfaceTestWithoutPlugin : public testing::Test {
   InterfaceTestWithoutPlugin()
       : // Use PluginTest.Serialization to create these files.  // NOLINT
         hexadecimal_simple_plugin_(ReadFromHexadecimalFile(
-            SOLUTION_DIR / "ksp_plugin_test" / "simple_plugin.proto.hex")),
+            SOLUTION_DIR / "ksp_plugin" / "simple_plugin.proto.hex")),
         serialized_simple_plugin_(ReadFromBinaryFile(
-            SOLUTION_DIR / "ksp_plugin_test" / "simple_plugin.proto.bin")) {}
+            SOLUTION_DIR / "ksp_plugin" / "simple_plugin.proto.bin")) {}
 
   MockRenderer renderer_;
   std::string const hexadecimal_simple_plugin_;

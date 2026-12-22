@@ -997,7 +997,7 @@ TEST_F(VesselTest, TailSerialization) {
 TEST_F(VesselTest, Reanimator) {
   absl::SetStderrThreshold(absl::LogSeverityAtLeast::kInfo);
   not_null<std::unique_ptr<Plugin const>> const plugin = ReadPluginFromFile(
-      SOLUTION_DIR / "ksp_plugin_test" / "reanimation test.proto.b64",
+      SOLUTION_DIR / "ksp_plugin" / "reanimation test.proto.b64",
       /*compressor=*/"gipfeli",
       /*encoder=*/"base64");
 

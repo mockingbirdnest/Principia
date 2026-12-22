@@ -165,7 +165,7 @@ class FlightPlanOptimizerTest : public testing::Test {
 
   void ReadReachFlightPlan() {
     plugin_ = ReadPluginFromFile(
-        SOLUTION_DIR / "ksp_plugin_test" / "saves" / "3072.proto.b64",
+        SOLUTION_DIR / "ksp_plugin" / "saves" / "3072.proto.b64",
         /*compressor=*/"gipfeli",
         /*encoder=*/"base64");
 
