@@ -275,7 +275,8 @@ FixedVector<DirectSum<Derivative<DependentVariable, IndependentVariable>...>,
     M,
     ExplicitFirstOrderOrdinaryDifferentialEquation<IndependentVariable,
                                                    DependentVariable...>>::
-UninitializedRightHandSideMatrix(InitialValueProblem<ODE> const& /*problem*/) {
+    UninitializedRightHandSideMatrix(
+        InitialValueProblem<ODE> const& /*problem*/) {
   return FixedVector<
       DirectSum<Derivative<DependentVariable, IndependentVariable>...>,
       M + 1,
@@ -323,6 +324,62 @@ Instant ЧебышёвPicardIterationState<
     ExplicitSecondOrderOrdinaryDifferentialEquation<DependentVariable>>::
     GetIndependentVariable(ODE::State const& state) {
   return state.time.value;
+}
+
+template<std::int64_t M, typename DependentVariable>
+absl::Status ЧебышёвPicardIterationState<
+    M,
+    ExplicitSecondOrderOrdinaryDifferentialEquation<DependentVariable>>::
+    ComputeAcceleration(ODE const& ode,
+                        Instant const& t,
+                        ODE::DependentVariables const& positions,
+                        ODE::DependentVariableDerivatives const& velocities,
+                        ODE::DependentVariableDerivatives2& accelerations) {
+  return ode.compute_acceleration(t, positions, velocities, accelerations);
+}
+
+template<std::int64_t M, typename DependentVariable>
+std::pair<UnboundedMatrix<DependentVariable>,
+          UnboundedMatrix<Derivative<DependentVariable, Instant>>>
+ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>>::
+    UninitializedDependentVariableMatrix(
+        InitialValueProblem<ODE> const& problem) {
+  return {UnboundedMatrix<DependentVariable>(
+              M + 1, problem.initial_state.positions.size(), uninitialized),
+          UnboundedMatrix<Derivative<DependentVariable, Instant>>(
+              M + 1, problem.initial_state.velocities.size(), uninitialized)};
+}
+
+template<std::int64_t M, typename DependentVariable>
+UnboundedMatrix<Derivative<DependentVariable, Instant, 2>>
+ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>>::
+    UninitializedRightHandSideMatrix(InitialValueProblem<ODE> const& problem) {
+  return UnboundedMatrix<Derivative<DependentVariable, Instant, 2>>(
+      M + 1, problem.initial_state.positions.size(), uninitialized);
+}
+
+template<std::int64_t M, typename DependentVariable>
+Instant ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>>::
+    GetIndependentVariable(ODE::State const& state) {
+  return state.time.value;
+}
+
+template<std::int64_t M, typename DependentVariable>
+absl::Status ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>>::
+    ComputeAcceleration(ODE const& ode,
+                        Instant const& t,
+                        ODE::DependentVariables const& positions,
+                        ODE::DependentVariableDerivatives const& /*velocities*/,
+                        ODE::DependentVariableDerivatives2& accelerations) {
+  return ode.compute_acceleration(t, positions, accelerations);
 }
 
 template<ЧебышёвPicardMethod Method, typename ODE_>
@@ -411,7 +468,9 @@ absl::Status ЧебышёвPicardIntegrator<Method, ODE_>::Instance::Solve(
             yʹ.push_back(Xⁱ_.second(i, j));
           }
           typename ODE::DependentVariableDerivatives2 yʺᵢ(Xⁱ_.first.columns());
-          RETURN_IF_ERROR(equation.compute_acceleration(t_[i], y, yʹ, yʺᵢ));
+          RETURN_IF_ERROR(
+              (ЧебышёвPicardIterationState<M, ODE>::ComputeAcceleration(
+                  equation, t_[i], y, yʹ, yʺᵢ)));
           for (std::int64_t j = 0; j < Xⁱ_.first.columns(); ++j) {
             f_(i, j) = yʺᵢ[j];
           }

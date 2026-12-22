@@ -128,6 +128,37 @@ struct ЧебышёвPicardIterationState<
       InitialValueProblem<ODE> const& problem);
 
   static Instant GetIndependentVariable(ODE::State const& state);
+  static absl::Status ComputeAcceleration(
+      ODE const& ode,
+      Instant const& t,
+      ODE::DependentVariables const& positions,
+      ODE::DependentVariableDerivatives const& velocities,
+      ODE::DependentVariableDerivatives2& accelerations);
+};
+
+template<std::int64_t M, typename DependentVariable>
+struct ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>> {
+  using ODE = SpecialSecondOrderDifferentialEquation<DependentVariable>;
+  using DependentVariableMatrix =
+      std::pair<UnboundedMatrix<DependentVariable>,
+                UnboundedMatrix<Derivative<DependentVariable, Instant>>>;
+  using RightHandSideMatrix =
+      UnboundedMatrix<Derivative<DependentVariable, Instant, 2>>;
+
+  static DependentVariableMatrix UninitializedDependentVariableMatrix(
+      InitialValueProblem<ODE> const& problem);
+  static RightHandSideMatrix UninitializedRightHandSideMatrix(
+      InitialValueProblem<ODE> const& problem);
+
+  static Instant GetIndependentVariable(ODE::State const& state);
+  static absl::Status ComputeAcceleration(
+      ODE const& ode,
+      Instant const& t,
+      ODE::DependentVariables const& positions,
+      ODE::DependentVariableDerivatives const& velocities,
+      ODE::DependentVariableDerivatives2& accelerations);
 };
 
 // This class solves ordinary differential equations of the form x′ = f(x, t)

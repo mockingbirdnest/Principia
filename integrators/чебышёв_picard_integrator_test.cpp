@@ -5,8 +5,8 @@
 #include <algorithm>
 #include <cmath>
 #include <concepts>
-#include <limits>
 #include <functional>
+#include <limits>
 #include <vector>
 
 #include "absl/status/status.h"
@@ -61,6 +61,8 @@ using FirstOrderODE =
     ExplicitFirstOrderOrdinaryDifferentialEquation<Instant, Position<World>>;
 using SecondOrderODE =
     ExplicitSecondOrderOrdinaryDifferentialEquation<Position<World>>;
+using SpecialSecondOrderODE =
+    SpecialSecondOrderDifferentialEquation<Position<World>>;
 
 namespace {
 
@@ -145,6 +147,39 @@ SolvedInitialValueProblem<SecondOrderODE> SecondOrderLinearProblem() {
       [](Instant const& /*t*/,
          ODE::DependentVariables const& positions,
          ODE::DependentVariableDerivatives const& /*velocities*/,
+         ODE::DependentVariableDerivatives2& accelerations) {
+        auto const& y = positions[0];
+        auto& yʺ = accelerations[0];
+        yʺ = -(y - World::origin) / (Second * Second);
+        return absl::OkStatus();
+      };
+
+  InitialValueProblem<ODE> problem;
+  problem.equation = ode;
+  problem.initial_state = {
+      Instant(), {World::origin}, {displacement() / Second}};
+
+  return SolvedInitialValueProblem<ODE>{
+      .problem = problem, .solution = [](Instant const& t) -> ODE::State {
+        Angle const θ = (t - Instant()) * Radian / Second;
+        return ODE::State(t,
+                          {Sin(θ) * displacement() + World::origin},
+                          {Cos(θ) * displacement() / Second});
+      }};
+}
+
+// The special second-order ODE y″ = -y with y(0) = 0 and yʹ(0) = 1.
+//
+// The solution is y = sin(t).
+// (Note that this is mathematically the same ODE as in
+// SecondOrderLinearProblem.)
+SolvedInitialValueProblem<SpecialSecondOrderODE>
+SpecialSecondOrderLinearProblem() {
+  using ODE = SpecialSecondOrderODE;
+  ODE ode;
+  ode.compute_acceleration =
+      [](Instant const& /*t*/,
+         ODE::DependentVariables const& positions,
          ODE::DependentVariableDerivatives2& accelerations) {
         auto const& y = positions[0];
         auto& yʺ = accelerations[0];
@@ -360,7 +395,8 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
 
 template<typename T>
 concept ЧебышёвPicardIntegratorTestParameters = requires {
-  // The ODE type, which should be FirstOrderODE or SecondOrderODE.
+  // The ODE type, which should be FirstOrderODE, SecondOrderODE, or
+  // SpecialSecondOrderODE.
   typename T::ODE;
 
   // The ODE (with solution) under test.
@@ -601,6 +637,71 @@ using SecondOrderLinear = Types<SecondOrderLinear1Second,
 INSTANTIATE_TYPED_TEST_SUITE_P(SecondOrderLinear,
                                ЧебышёвPicardIntegratorParameterizedTest,
                                SecondOrderLinear);
+
+struct SpecialSecondOrderLinear1Second : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<32>;
+  static constexpr Time step = 1 * Second;
+  static constexpr Length stopping_criterion = 1e-16 * Metre;
+  static constexpr Length tolerance = 3e-16 * Metre;
+};
+struct SpecialSecondOrderLinear2Seconds : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<32>;
+  static constexpr Time step = 2 * Second;
+  static constexpr Length stopping_criterion = 1e-16 * Metre;
+  static constexpr Length tolerance = 5e-16 * Metre;
+};
+struct SpecialSecondOrderLinear4Seconds : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<32>;
+  static constexpr Time step = 4 * Second;
+  static constexpr Length stopping_criterion = 1e-16 * Metre;
+  static constexpr Length tolerance = 2e-15 * Metre;
+};
+struct SpecialSecondOrderLinear8Seconds : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<32>;
+  static constexpr Time step = 8 * Second;
+  static constexpr Length stopping_criterion = 1e-12 * Metre;
+  static constexpr Length tolerance = 3e-14 * Metre;
+};
+struct SpecialSecondOrderLinearMGreaterThanN : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<64, 32>;
+  static constexpr Time step = 1 * Second;
+  static constexpr Length stopping_criterion = 1e-16 * Metre;
+  static constexpr Length tolerance = 3e-16 * Metre;
+};
+
+using SpecialSecondOrderLinear = Types<SpecialSecondOrderLinear1Second,
+                                       SpecialSecondOrderLinear2Seconds,
+                                       SpecialSecondOrderLinear4Seconds,
+                                       SpecialSecondOrderLinear8Seconds,
+                                       SpecialSecondOrderLinearMGreaterThanN>;
+INSTANTIATE_TYPED_TEST_SUITE_P(SpecialSecondOrderLinear,
+                               ЧебышёвPicardIntegratorParameterizedTest,
+                               SpecialSecondOrderLinear);
 
 // This problem appears in [BL69].
 struct TangentA : not_constructible {
