@@ -3,7 +3,7 @@
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup>
     <OutDir>$(SolutionDir)$(ConfigurationWithoutCPUFeatures)\$(PlatformWithCPUFeatures)\</OutDir>
-    <IntDir>$(SolutionDir)$(MSBuildProjectName)\$(ConfigurationWithoutCPUFeatures)\$(PlatformWithCPUFeatures)\</IntDir>
+    <IntDir>$(ProjectDir)$(ConfigurationWithoutCPUFeatures)\$(PlatformWithCPUFeatures)\$(MSBuildProjectName)\</IntDir>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
