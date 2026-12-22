@@ -3,7 +3,7 @@
 #include <memory>
 
 #include "gmock/gmock.h"
-#include "ksp_plugin_test/mock_celestial.hpp"
+#include "ksp_plugin/mock_celestial.hpp"
 #include "physics/mock_rigid_reference_frame.hpp"
 #include "physics/rigid_reference_frame.hpp"
 
@@ -12,7 +12,7 @@ namespace ksp_plugin {
 namespace _renderer {
 namespace internal {
 
-using namespace principia::ksp_plugin_test::_mock_celestial;
+using namespace principia::ksp_plugin::_mock_celestial;
 using namespace principia::physics::_mock_rigid_reference_frame;
 using namespace principia::physics::_rigid_reference_frame;
 
@@ -62,7 +62,4 @@ using internal::MockRenderer;
 namespace _mock_renderer = _renderer;
 
 }  // namespace ksp_plugin
-
-namespace ksp_plugin_test = ksp_plugin;
-
 }  // namespace principia

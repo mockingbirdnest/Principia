@@ -1,4 +1,4 @@
-#include "ksp_plugin_test/plugin_io.hpp"
+#include "ksp_plugin/plugin_io.hpp"
 
 #include <cstdint>
 #include <cstring>
@@ -19,7 +19,7 @@
 #include "testing_utilities/serialization.hpp"
 
 namespace principia {
-namespace ksp_plugin_test {
+namespace ksp_plugin {
 namespace _plugin_io {
 namespace internal {
 
@@ -120,5 +120,5 @@ void WritePluginToFile(std::filesystem::path const& filename,
 
 }  // namespace internal
 }  // namespace _plugin_io
-}  // namespace ksp_plugin_test
+}  // namespace ksp_plugin
 }  // namespace principia

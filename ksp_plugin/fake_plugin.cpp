@@ -1,4 +1,4 @@
-#include "ksp_plugin_test/fake_plugin.hpp"
+#include "ksp_plugin/fake_plugin.hpp"
 
 #include <optional>
 #include <string>
@@ -11,7 +11,7 @@
 #include "testing_utilities/solar_system_factory.hpp"
 
 namespace principia {
-namespace ksp_plugin_test {
+namespace ksp_plugin {
 namespace _fake_plugin {
 namespace internal {
 
@@ -82,5 +82,5 @@ Vessel& FakePlugin::AddVesselInEarthOrbit(
 
 }  // namespace internal
 }  // namespace _fake_plugin
-}  // namespace ksp_plugin_test
+}  // namespace ksp_plugin
 }  // namespace principia

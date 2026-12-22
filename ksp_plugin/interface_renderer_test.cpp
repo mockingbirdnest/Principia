@@ -9,9 +9,9 @@
 #include "gtest/gtest.h"
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/identification.hpp"
+#include "ksp_plugin/mock_plugin.hpp"
+#include "ksp_plugin/mock_renderer.hpp"
 #include "ksp_plugin/plugin.hpp"
-#include "ksp_plugin_test/mock_plugin.hpp"
-#include "ksp_plugin_test/mock_renderer.hpp"
 #include "physics/mock_rigid_reference_frame.hpp"
 #include "physics/rigid_reference_frame.hpp"
 #include "quantities/si.hpp"
@@ -27,9 +27,9 @@ using ::testing::StrictMock;
 using namespace principia::base::_not_null;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
+using namespace principia::ksp_plugin::_mock_plugin;
+using namespace principia::ksp_plugin::_mock_renderer;
 using namespace principia::ksp_plugin::_plugin;
-using namespace principia::ksp_plugin_test::_mock_plugin;
-using namespace principia::ksp_plugin_test::_mock_renderer;
 using namespace principia::physics::_mock_rigid_reference_frame;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::quantities::_si;

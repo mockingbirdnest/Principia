@@ -222,10 +222,10 @@ class PluginTestWithoutPlugin : public testing::Test {
     plugin.WriteToMessage(&message);
     auto const serialized = SerializeAsBytes(message);
     WriteToBinaryFile(
-        SOLUTION_DIR / "ksp_plugin_test" / "simple_plugin.proto.bin",
+        SOLUTION_DIR / "ksp_plugin" / "simple_plugin.proto.bin",
         serialized.get());
     WriteToHexadecimalFile(
-        SOLUTION_DIR / "ksp_plugin_test" / "simple_plugin.proto.hex",
+        SOLUTION_DIR / "ksp_plugin" / "simple_plugin.proto.hex",
         serialized.get());
   }
 

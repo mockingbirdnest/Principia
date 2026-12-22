@@ -31,7 +31,7 @@
 #include "ksp_plugin/frames.hpp"
 #include "ksp_plugin/identification.hpp"
 #include "ksp_plugin/interface.hpp"  // 🧙 For interface functions.
-#include "ksp_plugin_test/plugin_io.hpp"
+#include "ksp_plugin/plugin_io.hpp"
 #include "physics/apsides.hpp"
 #include "physics/discrete_trajectory.hpp"
 #include "physics/discrete_trajectory_view.hpp"
@@ -68,7 +68,7 @@ using namespace principia::ksp_plugin::_flight_plan;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_plugin;
-using namespace principia::ksp_plugin_test::_plugin_io;
+using namespace principia::ksp_plugin::_plugin_io;
 using namespace principia::physics::_apsides;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_discrete_trajectory_view;
@@ -175,7 +175,7 @@ TEST_F(PluginCompatibilityTest, PreCohen) {
   log.StartCapturingLogs();
 
   CheckSaveCompatibility(
-      SOLUTION_DIR / "ksp_plugin_test" / "saves" / "3039.proto.hex",
+      SOLUTION_DIR / "ksp_plugin" / "saves" / "3039.proto.hex",
       /*compressor=*/"",
       /*encoder=*/"hexadecimal");
 }
@@ -193,7 +193,7 @@ TEST_F(PluginCompatibilityTest, Reach) {
   log.StartCapturingLogs();
 
   not_null<std::unique_ptr<Plugin const>> plugin = ReadPluginFromFile(
-      SOLUTION_DIR / "ksp_plugin_test" / "saves" / "3072.proto.b64",
+      SOLUTION_DIR / "ksp_plugin" / "saves" / "3072.proto.b64",
       /*compressor=*/"gipfeli",
       /*encoder=*/"base64");
   std::int64_t bytes_written;
@@ -527,7 +527,7 @@ TEST_F(PluginCompatibilityTest, PreHardy) {
   log.StartCapturingLogs();
 
   CheckSaveCompatibility(
-      SOLUTION_DIR / "ksp_plugin_test" / "saves" / "3244.proto.b64",
+      SOLUTION_DIR / "ksp_plugin" / "saves" / "3244.proto.b64",
       /*compressor=*/"gipfeli",
       /*encoder=*/"base64");
 }
@@ -535,7 +535,7 @@ TEST_F(PluginCompatibilityTest, PreHardy) {
 #if !_DEBUG
 TEST_F(PluginCompatibilityTest, 3273) {
   not_null<std::unique_ptr<Plugin const>> const plugin = ReadPluginFromFile(
-      SOLUTION_DIR / "ksp_plugin_test" / "saves" / "3273.proto.b64",
+      SOLUTION_DIR / "ksp_plugin" / "saves" / "3273.proto.b64",
       /*compressor=*/"gipfeli",
       /*encoder=*/"base64");
   auto const& vessel =

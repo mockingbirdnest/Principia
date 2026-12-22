@@ -478,27 +478,27 @@ TEST_F(PlanetariumTest, PlotMethod2_RealSolarSystem) {
   auto const discrete_trajectory =
       DiscreteTrajectory<Barycentric>::ReadFromMessage(
           ParseFromBytes<serialization::DiscreteTrajectory>(
-              ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin_test" /
+              ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin" /
                                  "planetarium_trajectory.proto.bin")),
           /*tracked=*/{});
 
   auto ephemeris = Ephemeris<Barycentric>::ReadFromMessage(
       InfiniteFuture,
       ParseFromBytes<serialization::Ephemeris>(
-          ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin_test" /
+          ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin" /
                              "planetarium_ephemeris.proto.bin")));
 
   auto plotting_frame =
       ReferenceFrameDeserializer<NavigationFrame>::ReadFromMessage(
           ParseFromBytes<serialization::ReferenceFrame>(
-              ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin_test" /
+              ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin" /
                                  "planetarium_plotting_frame.proto.bin")),
           ephemeris.get());
 
   auto rigid_transformation =
       RigidTransformation<Navigation, Camera>::ReadFromMessage(
           ParseFromBytes<serialization::AffineMap>(
-              ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin_test" /
+              ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin" /
                                  "planetarium_to_camera.proto.bin")));
 
   EXPECT_EQ(23423, discrete_trajectory.size());

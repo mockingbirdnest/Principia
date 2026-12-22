@@ -11,8 +11,8 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 #include "ksp_plugin/frames.hpp"
-#include "ksp_plugin_test/mock_celestial.hpp"
-#include "ksp_plugin_test/mock_vessel.hpp"
+#include "ksp_plugin/mock_celestial.hpp"
+#include "ksp_plugin/mock_vessel.hpp"
 #include "physics/degrees_of_freedom.hpp"
 #include "physics/discrete_trajectory.hpp"
 #include "physics/discrete_trajectory_view.hpp"
@@ -38,9 +38,9 @@ using namespace principia::geometry::_rotation;
 using namespace principia::geometry::_space;
 using namespace principia::geometry::_space_transformations;
 using namespace principia::ksp_plugin::_frames;
+using namespace principia::ksp_plugin::_mock_celestial;
+using namespace principia::ksp_plugin::_mock_vessel;
 using namespace principia::ksp_plugin::_renderer;
-using namespace principia::ksp_plugin_test::_mock_celestial;
-using namespace principia::ksp_plugin_test::_mock_vessel;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_discrete_trajectory_view;
