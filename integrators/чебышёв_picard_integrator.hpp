@@ -34,20 +34,6 @@ using namespace principia::numerics::_fixed_arrays;
 using namespace principia::numerics::_unbounded_arrays;
 using namespace principia::quantities::_quantities;
 
-template<typename ODE>
-struct ЧебышёвPicardIterationParams {
-  // The maximum allowed number of Picard iterations per step. If iteration has
-  // not stopped (according to the stopping criterion) by the final step, the
-  // iteration will be considered to have diverged.
-  std::int64_t max_iterations;
-
-  // This function will be called on the iteration deltas for each node. If it
-  // returns true for all nodes for two iterations in a row, iteration will be
-  // considered to have converged.
-  std::function<bool(typename ODE::State::Error const&)>
-      stopping_criterion;
-};
-
 // Matrices used in Чебышёв-Picard iteration (specialized by ODE order).
 template<ЧебышёвPicardMethod Method, std::int64_t order>
 struct ЧебышёвPicardMatrices {};
@@ -202,12 +188,12 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
              AppendState const& append_state,
              Time const& step,
              ЧебышёвPicardIntegrator const& integrator,
-             ЧебышёвPicardIterationParams<ODE> const& params);
+             FixedStepSizeIntegrator<ODE>::IterationParams const& params);
 
     static constexpr std::int64_t M = Method::M;
 
     ЧебышёвPicardIntegrator const& integrator_;
-    ЧебышёвPicardIterationParams<ODE> params_;
+    FixedStepSizeIntegrator<ODE>::IterationParams params_;
 
     // Working variables which are stored here so we don't need to reallocate
     // them on each Solve call.
@@ -236,15 +222,15 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
   not_null<std::unique_ptr<typename Integrator<ODE>::Instance>> NewInstance(
       InitialValueProblem<ODE> const& problem,
       AppendState const& append_state,
-      Time const& step) const override;
+      Time const& step)
+      const override;
 
-  // Temporary NewInstance overload taking parameters. This will be removed once
-  // instance parameters are added to FixedStepSizeIntegrator.
   not_null<std::unique_ptr<typename Integrator<ODE>::Instance>> NewInstance(
       InitialValueProblem<ODE> const& problem,
       AppendState const& append_state,
       Time const& step,
-      ЧебышёвPicardIterationParams<ODE> const& params) const;
+      FixedStepSizeIntegrator<ODE>::IterationParams const& iteration_params)
+      const override;
 
   void WriteToMessage(
       not_null<serialization::FixedStepSizeIntegrator*> message) const override;
@@ -257,7 +243,6 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
 }  // namespace internal
 
 using internal::ЧебышёвPicardIntegrator;
-using internal::ЧебышёвPicardIterationParams;
 
 }  // namespace _чебышёв_picard_integrator
 }  // namespace integrators
