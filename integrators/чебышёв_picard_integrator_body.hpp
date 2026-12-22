@@ -625,6 +625,15 @@ void ЧебышёвPicardIntegrator<Method, ODE_>::WriteToMessage(
 }
 
 }  // namespace internal
+
+template<principia::integrators::_methods::ЧебышёвPicardMethod Method,
+         typename ODE_>
+internal::ЧебышёвPicardIntegrator<Method, ODE_> const&
+ЧебышёвPicardIntegrator() {
+  static internal::ЧебышёвPicardIntegrator<Method, ODE_> const integrator;
+  return integrator;
+}
+
 }  // namespace _чебышёв_picard_integrator
 }  // namespace integrators
 }  // namespace principia

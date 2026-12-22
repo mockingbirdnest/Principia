@@ -296,7 +296,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
   };
 
   // Build the integrator and solve the problem.
-  ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE> const integrator;
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
 
   auto const instance = integrator.NewInstance(
       problem.problem,
@@ -335,7 +335,7 @@ TEST(ЧебышёвPicardIntegratorTest, Backwards) {
   };
 
   // Build the integrator and solve the problem.
-  ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE> const integrator;
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
 
   auto const instance = integrator.NewInstance(
       problem.problem,
@@ -374,7 +374,7 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
   };
 
   // Build the integrator and solve the problem.
-  ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE> const integrator;
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
 
   auto const instance =
       integrator.NewInstance(problem.problem,
@@ -438,7 +438,8 @@ TYPED_TEST_P(ЧебышёвPicardIntegratorParameterizedTest, Convergence) {
   };
 
   // Build the integrator and solve the problem.
-  ЧебышёвPicardIntegrator<typename TypeParam::Method, ODE> const integrator;
+  auto const integrator =
+      ЧебышёвPicardIntegrator<typename TypeParam::Method, ODE>();
 
   auto const instance = integrator.NewInstance(
       problem.problem,

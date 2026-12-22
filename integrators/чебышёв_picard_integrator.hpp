@@ -242,7 +242,10 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
 
 }  // namespace internal
 
-using internal::ЧебышёвPicardIntegrator;
+template<principia::integrators::_methods::ЧебышёвPicardMethod Method,
+         typename ODE_>
+internal::ЧебышёвPicardIntegrator<Method, ODE_> const&
+ЧебышёвPicardIntegrator();
 
 }  // namespace _чебышёв_picard_integrator
 }  // namespace integrators
