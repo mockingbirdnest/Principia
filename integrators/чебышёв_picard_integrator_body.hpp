@@ -398,17 +398,21 @@ absl::Status ЧебышёвPicardIntegrator<Method, ODE_>::Instance::Solve(
 
   // Argument checks.
   Sign const integration_direction = Sign(step);
+  auto const t_initial =
+      t_.empty() ? ЧебышёвPicardIterationState<M, ODE>::GetIndependentVariable(
+                       current_state)
+                 : t_[0];
   if (integration_direction.is_positive()) {
     // Integrating forward.
-    CHECK_LT((ЧебышёвPicardIterationState<M, ODE>::GetIndependentVariable(
-                 current_state)),
-             t_final);
+    CHECK_LT(t_initial, t_final);
   } else {
     // Integrating backward.
-    CHECK_GT((ЧебышёвPicardIterationState<M, ODE>::GetIndependentVariable(
-                 current_state)),
-             t_final);
+    CHECK_GT(t_initial, t_final);
   }
+
+  // Note that it is possible that the current t is already past t_final (if
+  // Solve was called earlier and this new t_final is close to the previous
+  // t_final). In that case we do no work.
 
   while (integration_direction.is_positive()
              ? ЧебышёвPicardIterationState<M, ODE>::GetIndependentVariable(

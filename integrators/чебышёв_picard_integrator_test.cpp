@@ -322,6 +322,47 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
   }
 }
 
+TEST(ЧебышёвPicardIntegratorTest, MultipleSolves) {
+  // Set up the initial value problem.
+  using ODE = FirstOrderODE;
+  auto const problem = LinearProblem();
+  Time const step = 1 * Second;
+
+  std::vector<ODE::State> states;
+  auto const append_state = [&states](ODE::State const& state) {
+    states.push_back(state);
+  };
+
+  // Build the integrator and solve the problem.
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
+
+  auto const instance = integrator.NewInstance(
+      problem.problem,
+      append_state,
+      step,
+      ЧебышёвPicardIterationParams<ODE>{
+          .max_iterations = 64,
+          .stopping_criterion =
+              [](auto const& Δ) { return LInfinityNorm(Δ) < 1e-16 * Metre; },
+      });
+  auto const t₁ = problem.t₀() + 0.5 * step;
+  auto const t₂ = problem.t₀() + step;
+
+  EXPECT_OK(instance->Solve(t₁));
+  EXPECT_OK(instance->Solve(t₂));
+
+  // Verify we have reached the desired final time.
+  EXPECT_GE(states.back().s.value, t₂);
+
+  // Verify the results are close to the known solution.
+  for (auto const& state : states) {
+    auto t = state.s.value;
+    auto y = get<0>(state.y).value;
+    EXPECT_THAT(y, AlmostEquals(get<0>(problem.solution(t).y).value, 0, 5))
+        << "t=" << t;
+  }
+}
+
 TEST(ЧебышёвPicardIntegratorTest, Backwards) {
   // Set up the initial value problem.
   using ODE = FirstOrderODE;
@@ -419,6 +460,56 @@ concept ЧебышёвPicardIntegratorTestParameters = requires {
   // solution.
   { T::tolerance } -> std::convertible_to<Length>;
 };
+
+class ЧебышёвPicardIntegratorDeathTest : public testing::Test {};
+
+TEST_F(ЧебышёвPicardIntegratorDeathTest, ForwardsWrongDirection) {
+  // Set up the initial value problem.
+  using ODE = FirstOrderODE;
+  auto const problem = LinearProblem();
+  Time const step = 1 * Second;
+
+  // Build the integrator.
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
+  auto const instance = integrator.NewInstance(
+      problem.problem,
+      [](ODE::State const&) {},
+      step,
+      ЧебышёвPicardIterationParams<ODE>{
+          .max_iterations = 64,
+          .stopping_criterion =
+              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+      });
+
+  // Attempt to solve for t_final < t₀.
+  auto const t_final = problem.t₀() - Second;
+  EXPECT_DEATH(instance->Solve(t_final).IgnoreError(),
+               "Check failed: t_initial < t_final");
+}
+
+TEST_F(ЧебышёвPicardIntegratorDeathTest, BackwardsWrongDirection) {
+  // Set up the initial value problem.
+  using ODE = FirstOrderODE;
+  auto const problem = LinearProblem();
+  Time const step = -1 * Second;  // Backwards!
+
+  // Build the integrator.
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
+  auto const instance = integrator.NewInstance(
+      problem.problem,
+      [](ODE::State const&) {},
+      step,
+      ЧебышёвPicardIterationParams<ODE>{
+          .max_iterations = 64,
+          .stopping_criterion =
+              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+      });
+
+  // Attempt to solve for t_final > t₀ (step is backwards so we can't do this).
+  auto const t_final = problem.t₀() + Second;
+  EXPECT_DEATH(instance->Solve(t_final).IgnoreError(),
+               "Check failed: t_initial > t_final");
+}
 
 template<ЧебышёвPicardIntegratorTestParameters T>
 class ЧебышёвPicardIntegratorParameterizedTest : public Test {};
