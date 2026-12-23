@@ -41,7 +41,7 @@ struct ЧебышёвPicardMatrices {};
 // Matrices for first-order ODEs.
 template<ЧебышёвPicardMethod Method>
 struct ЧебышёвPicardMatrices<Method, 1> {
-  explicit ЧебышёвPicardMatrices();
+  ЧебышёвPicardMatrices();
 
   static constexpr std::int64_t M = Method::M;
   static constexpr std::int64_t N = Method::N;
@@ -53,7 +53,7 @@ struct ЧебышёвPicardMatrices<Method, 1> {
 // Matrices for second-order ODEs.
 template<ЧебышёвPicardMethod Method>
 struct ЧебышёвPicardMatrices<Method, 2> {
-  explicit ЧебышёвPicardMatrices();
+  ЧебышёвPicardMatrices();
 
   static constexpr std::int64_t M = Method::M;
   static constexpr std::int64_t N = Method::N;

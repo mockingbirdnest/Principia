@@ -4,6 +4,7 @@
 
 #include <limits>
 #include <utility>
+#include <memory>
 
 #include "base/traits.hpp"
 #include "quantities/serialization.hpp"
