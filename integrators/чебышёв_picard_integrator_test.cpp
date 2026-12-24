@@ -15,6 +15,7 @@
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/instant.hpp"
+#include "geometry/l_infinity_norm.hpp"
 #include "geometry/space.hpp"
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
@@ -40,6 +41,7 @@ using namespace principia::geometry::_direct_sum;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
+using namespace principia::geometry::_l_infinity_norm;
 using namespace principia::geometry::_space;
 using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;
@@ -71,26 +73,6 @@ namespace {
 // Used to embed one-dimensional problems in the World.
 Displacement<World> displacement() {
   return Displacement<World>({1 * Metre, 0 * Metre, 0 * Metre});
-}
-
-template<quantity Scalar, typename Frame>
-Scalar LInfinityNorm(Vector<Scalar, Frame> const& v) {
-  return std::max(
-      {Abs(v.coordinates().x), Abs(v.coordinates().y), Abs(v.coordinates().z)});
-}
-
-template<affine Scalar>
-auto LInfinityNorm(DirectSum<Scalar> const& v) {
-  return LInfinityNorm(get<0>(v));
-}
-
-template<typename Scalar>
-auto LInfinityNorm(std::vector<Scalar> const& v) {
-  auto norm = decltype(LInfinityNorm(std::declval<Scalar>()))();
-  for (auto const& vᵢ : v) {
-    norm = std::max(norm, LInfinityNorm(vᵢ));
-  }
-  return norm;
 }
 
 // An initial value problem with a known solution.
