@@ -17,6 +17,7 @@ public class Rewriter {
       RewriteNode(writer, file);
     }
     if (!dry_run) {
+      System.IO.File.Delete(input_filename);
       System.IO.File.Move(output_filename, input_filename, overwrite: true);
       if (move_to_ixx) {
         string ixx_filename =

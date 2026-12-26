@@ -11,7 +11,6 @@ Push-Location ..\Principia
     --project:integrators `
     --project:journal `
     --project:ksp_plugin `
-    --project:ksp_plugin_test `
     --project:mathematica `
     --project:nanobenchmarks `
     --project:numerics `

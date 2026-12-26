@@ -16,8 +16,8 @@ class Modularizer {
                                     HashSet<string> header_units,
                                     HashSet<string> extra_headers,
                                     bool dry_run) {
-        // Parse all the files in our project.
-        var file_info_to_file = new Dictionary<FileInfo, Parser.File>();
+    // Parse all the files in our project.
+    var file_info_to_file = new Dictionary<FileInfo, Parser.File>();
     var file_name_to_file_info = new Dictionary<string, FileInfo>();
     FileInfo[] hpp_files = project.GetFiles("*.hpp");
     FileInfo[] cpp_files = project.GetFiles("*.cpp");
@@ -212,17 +212,12 @@ class Modularizer {
     }
 
     // Fix the project files to reference the .ixx files.
-    FixProjectFile(
-        new FileInfo(project.FullName + "\\" + project.Name + ".vcxproj"),
-        header_units,
-        extra_headers,
-        dry_run);
-    FixProjectFile(
-        new FileInfo(
-            project.FullName + "\\" + project.Name + ".vcxproj.filters"),
-        header_units,
-        extra_headers,
-        dry_run);
+    foreach (FileInfo f in project.EnumerateFiles("*.vcxproj")) {
+      FixProjectFile(f, header_units, extra_headers, dry_run);
+    }
+    foreach (FileInfo f in project.EnumerateFiles("*.vcxproj.filters")) {
+      FixProjectFile(f, header_units, extra_headers, dry_run);
+    }
   }
 
   // Ensures that `after` is followed by a blank line, unless it is `null` or
