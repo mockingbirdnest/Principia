@@ -101,9 +101,6 @@
     <ClInclude Include="file_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="optional_serialization.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="version.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -185,9 +182,6 @@
     <ClCompile Include="cpuid.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClInclude Include="status_utilities.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="recurring_thread.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -334,5 +328,13 @@
     <ClCompile Include="reanimator_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="optional_serialization.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="status_utilities.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

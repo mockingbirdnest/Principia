@@ -9,23 +9,8 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
-    <Filter Include="Test Files">
-      <UniqueIdentifier>{6ac38a92-dcb9-4525-ae79-62c233077706}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="astronomy.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="bipm.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="cgs.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="constants.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="named_quantities.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -36,9 +21,6 @@
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClCompile Include="si.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="uk.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="quantities_body.hpp">
@@ -53,12 +35,6 @@
     <ClInclude Include="serialization_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="parser.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClInclude Include="parser_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClCompile Include="dimensions.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -71,28 +47,8 @@
     <ClInclude Include="generators_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="tuples.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClInclude Include="tuples_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClCompile Include="concepts.ixx">
       <Filter>Header Files</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="quantities_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="parser_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="wide_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="concepts_test.cpp">
-      <Filter>Test Files</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -9,21 +9,12 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
-    <Filter Include="Test Files">
-      <UniqueIdentifier>{4b432fe2-1089-42b8-9ed1-a9c1c6991cc5}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="embedded_explicit_runge_kutta_nyström_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="ordinary_differential_equations.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="symplectic_runge_kutta_nyström_integrator.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="symplectic_runge_kutta_nyström_integrator_body.hpp">
@@ -32,9 +23,6 @@
     <ClInclude Include="ordinary_differential_equations_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="symmetric_linear_multistep_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="symmetric_linear_multistep_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -44,9 +32,6 @@
     <ClInclude Include="adams_moulton_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="symplectic_partitioned_runge_kutta_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="symplectic_partitioned_runge_kutta_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -56,9 +41,6 @@
     <ClInclude Include="integrators_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="mock_integrators.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="cohen_hubbard_oesterwinter_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -68,73 +50,53 @@
     <ClCompile Include="methods.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="embedded_explicit_runge_kutta_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="embedded_explicit_runge_kutta_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="explicit_runge_kutta_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="explicit_runge_kutta_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="starter.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="starter_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="explicit_linear_multistep_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="explicit_linear_multistep_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="чебышёв_picard_integrator.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="чебышёв_picard_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="integrator_deserialization.ixx">
+    <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp">
       <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClInclude Include="integrator_deserialization_body.hpp">
-      <Filter>Source Files</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="embedded_explicit_runge_kutta_nyström_integrator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="symplectic_runge_kutta_nyström_integrator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="symmetric_linear_multistep_integrator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="embedded_explicit_generalized_runge_kutta_nyström_integrator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="embedded_explicit_runge_kutta_integrator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="explicit_runge_kutta_integrator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="explicit_linear_multistep_integrator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="чебышёв_picard_integrator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
+    <ClInclude Include="embedded_explicit_runge_kutta_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="explicit_linear_multistep_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="explicit_runge_kutta_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symmetric_linear_multistep_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symplectic_partitioned_runge_kutta_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symplectic_runge_kutta_nyström_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="чебышёв_picard_integrator.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="starter.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

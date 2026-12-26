@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{AFB18669-4AD6-4DFB-84F3-3DF93EF0B7F4}</ProjectGuid>
+    <RootNamespace>physics</RootNamespace>
+    <ProjectName>physics.1</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="degrees_of_freedom.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

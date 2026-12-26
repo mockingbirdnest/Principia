@@ -1,41 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{273987F9-5E73-43E6-868E-E9D3C137F01A}</ProjectGuid>
+    <ProjectGuid>{d735fced-d081-4c4f-b03d-799009f0fc8c}</ProjectGuid>
     <RootNamespace>quantities</RootNamespace>
-    <ProjectName>quantities</ProjectName>
   </PropertyGroup>
-  <Import Project="..\shared\base.vcxitems" Label="Shared" />
-  <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
-    <ClCompile Include="astronomy.ixx" />
-    <ClCompile Include="bipm.ixx" />
-    <ClCompile Include="cgs.ixx" />
     <ClCompile Include="concepts.ixx" />
-    <ClCompile Include="constants.ixx" />
     <ClCompile Include="dimensions.ixx" />
     <ClInclude Include="dimensions_body.hpp" />
     <ClCompile Include="generators.ixx" />
     <ClInclude Include="generators_body.hpp" />
     <ClCompile Include="named_quantities.ixx" />
     <ClCompile Include="numbers.ixx" />
-    <ClCompile Include="parser.ixx" />
-    <ClInclude Include="parser_body.hpp" />
     <ClCompile Include="quantities.ixx" />
     <ClInclude Include="quantities_body.hpp" />
     <ClCompile Include="serialization.ixx" />
     <ClInclude Include="serialization_body.hpp" />
     <ClCompile Include="si.ixx" />
     <ClInclude Include="si_body.hpp" />
-    <ClCompile Include="tuples.ixx" />
-    <ClInclude Include="tuples_body.hpp" />
-    <ClCompile Include="uk.ixx" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="parser_test.cpp" />
-    <ClCompile Include="quantities_test.cpp" />
-    <ClCompile Include="concepts_test.cpp" />
-    <ClCompile Include="wide_test.cpp" />
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\serialization\serialization.vcxproj">
+      <Project>{5c482c18-bbae-484d-a211-a25c86370061}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

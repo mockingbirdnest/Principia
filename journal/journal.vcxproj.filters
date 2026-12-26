@@ -9,18 +9,9 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
-    <Filter Include="Test Files">
-      <UniqueIdentifier>{b39d2db5-c070-4ed4-a0ed-4e61067e2694}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="method.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="player.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="profiles.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClCompile Include="recorder.ixx">
@@ -29,37 +20,37 @@
     <ClInclude Include="method_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="player_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="profiles.generated.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="concepts.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="player.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="profiles.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="player.ixx">
+      <Filter>Header Files</Filter>
     </ClCompile>
     <ClCompile Include="recorder.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="player_test.cpp">
-      <Filter>Test Files</Filter>
+    <ClCompile Include="profiles.ixx">
+      <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="recorder_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="profiles.generated.cc">
+    <ClCompile Include="player.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="player.generated.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="profiles.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="profiles.generated.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="profiles.generated.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="player_body.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

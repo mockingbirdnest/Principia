@@ -5,14 +5,7 @@
     <RootNamespace>ksp_plugin</RootNamespace>
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
-  <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
-    <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
-    <Import Project="..\shared\journal.vcxitems" Label="Shared" />
-    <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
-    <Import Project="..\shared\astronomy.vcxitems" Label="Shared" />
-    <Import Project="..\shared\version.generated.vcxitems" Label="Shared" />
-  </ImportGroup>
+  <ImportGroup Label="Shared" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <Manifest>
@@ -38,28 +31,26 @@
     <ClCompile Include="identification.ixx" />
     <ClCompile Include="integrators.ixx" />
     <ClCompile Include="iterators.ixx" />
+    <ClCompile Include="part_subset.cpp" />
+    <ClCompile Include="part_subset.ixx" />
+    <ClCompile Include="vessel_containers.cpp" />
+    <ClCompile Include="vessel_containers.ixx" />
+    <ClCompile Include="vessel_primary_interface.ixx" />
     <ClInclude Include="iterators_body.hpp" />
     <ClCompile Include="orbit_analyser.ixx" />
-    <ClCompile Include="part_subset.ixx" />
+    <ClCompile Include="part_containers.cpp" />
+    <ClCompile Include="part_containers.ixx" />
     <ClCompile Include="pile_up.ixx" />
     <ClCompile Include="flight_plan.ixx" />
     <ClCompile Include="frames.ixx" />
-    <ClInclude Include="interface.generated.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_LLVM|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_LLVM|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </ClInclude>
     <ClInclude Include="interface_body.hpp" />
     <ClCompile Include="manœuvre.ixx" />
     <ClInclude Include="manœuvre_body.hpp" />
     <ClCompile Include="part.ixx" />
+    <ClCompile Include="pile_up_primary_interface.ixx" />
     <ClCompile Include="planetarium.ixx" />
     <ClInclude Include="planetarium_body.hpp" />
     <ClCompile Include="plugin.ixx" />
-    <ClInclude Include="interface.hpp" />
     <ClCompile Include="plugin_reader.ixx" />
     <ClCompile Include="renderer.ixx" />
     <ClInclude Include="resource.h" />
@@ -72,22 +63,9 @@
     <ClCompile Include="flight_plan_optimization_driver.cpp" />
     <ClCompile Include="flight_plan_optimizer.cpp" />
     <ClCompile Include="geometric_potential_plotter.cpp" />
-    <ClCompile Include="identification.cpp" />
     <ClCompile Include="integrators.cpp" />
-    <ClCompile Include="interface.cpp" />
-    <ClCompile Include="interface_celestial.cpp" />
-    <ClCompile Include="interface_collision.cpp" />
-    <ClCompile Include="interface_flight_plan.cpp" />
-    <ClCompile Include="interface_future.cpp" />
-    <ClCompile Include="interface_iterator.cpp" />
-    <ClCompile Include="interface_monitor.cpp" />
-    <ClCompile Include="interface_part.cpp" />
-    <ClCompile Include="interface_planetarium.cpp" />
-    <ClCompile Include="interface_renderer.cpp" />
-    <ClCompile Include="interface_vessel.cpp" />
     <ClCompile Include="orbit_analyser.cpp" />
     <ClCompile Include="part.cpp" />
-    <ClCompile Include="part_subset.cpp" />
     <ClCompile Include="pile_up.cpp" />
     <ClCompile Include="planetarium.cpp" />
     <ClCompile Include="plugin.cpp" />
@@ -100,5 +78,49 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="ksp_plugin.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\astronomy\astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\astronomy\astronomy.2.vcxproj">
+      <Project>{83d2d2b6-bcc3-45c5-b8e4-52f8c66e5957}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.2.vcxproj">
+      <Project>{c8822054-8570-4756-aa1a-33fd33cc81bb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\graphics\graphics.vcxproj">
+      <Project>{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\integrators\integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.1.vcxproj">
+      <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.1.vcxproj">
+      <Project>{afb18669-4ad6-4dfb-84f3-3df93ef0b7f4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.1.vcxproj">
+      <Project>{02ca6271-57c8-4c94-a452-ab8c88dabf91}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{2705B041-5EF0-40C4-98B1-D0DD180141E9}</ProjectGuid>
+    <RootNamespace>ksp_plugin</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ImportGroup Label="Shared">
+    <Import Project="ksp_plugin_interface.vcxitems" Label="Shared" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Manifest>
+      <AdditionalManifestFiles>$(ProjectDir)principia.manifest %(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Manifest>
+      <AdditionalManifestFiles>$(ProjectDir)principia.manifest %(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_LLVM|x64'">
+    <Manifest>
+      <AdditionalManifestFiles>$(ProjectDir)principia.manifest %(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\astronomy\astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\astronomy\astronomy.2.vcxproj">
+      <Project>{83d2d2b6-bcc3-45c5-b8e4-52f8c66e5957}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\integrators\integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\journal\journal.vcxproj">
+      <Project>{972e4e09-3b2c-4a23-9338-74d97d589207}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="ksp_plugin.vcxproj">
+      <Project>{a3f94607-2666-408f-af98-0e47d61c98bb}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{0FD08CDF-228C-48C6-8690-CF0A72CF6C69}</ProjectGuid>
+    <RootNamespace>geometry</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="barycentre_calculator_test.cpp" />
+    <ClCompile Include="complexification_test.cpp" />
+    <ClCompile Include="conformal_map_test.cpp" />
+    <ClCompile Include="direct_sum_test.cpp" />
+    <ClCompile Include="frame_test.cpp" />
+    <ClCompile Include="grassmann_test.cpp" />
+    <ClCompile Include="hilbert_test.cpp" />
+    <ClCompile Include="homothecy_test.cpp" />
+    <ClCompile Include="identity_test.cpp" />
+    <ClCompile Include="instant_test.cpp" />
+    <ClCompile Include="l∞_norm_test.cpp" />
+    <ClCompile Include="perspective_test.cpp" />
+    <ClCompile Include="plane_test.cpp" />
+    <ClCompile Include="point_test.cpp" />
+    <ClCompile Include="affine_map_test.cpp" />
+    <ClCompile Include="orthogonal_map_test.cpp" />
+    <ClCompile Include="permutation_test.cpp" />
+    <ClCompile Include="quaternion_test.cpp" />
+    <ClCompile Include="r3x3_matrix_test.cpp" />
+    <ClCompile Include="r3_element_test.cpp" />
+    <ClCompile Include="rotation_test.cpp" />
+    <ClCompile Include="rp2_point_test.cpp" />
+    <ClCompile Include="signature_test.cpp" />
+    <ClCompile Include="sign_test.cpp" />
+    <ClCompile Include="symmetric_bilinear_form_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\astronomy\astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\serialization\serialization.vcxproj">
+      <Project>{5c482c18-bbae-484d-a211-a25c86370061}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.1.vcxproj">
+      <Project>{02ca6271-57c8-4c94-a452-ab8c88dabf91}</Project>
+    </ProjectReference>
+    <ProjectReference Include="geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="geometry.2.vcxproj">
+      <Project>{c8822054-8570-4756-aa1a-33fd33cc81bb}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

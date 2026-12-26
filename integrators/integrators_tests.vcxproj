@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{86AFF67D-38CD-487E-B4C1-B93984A9ED0D}</ProjectGuid>
+    <RootNamespace>integrators</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="embedded_explicit_generalized_runge_kutta_nyström_integrator_test.cpp" />
+    <ClCompile Include="embedded_explicit_runge_kutta_integrator_test.cpp" />
+    <ClCompile Include="embedded_explicit_runge_kutta_nyström_integrator_test.cpp" />
+    <ClCompile Include="explicit_linear_multistep_integrator_test.cpp" />
+    <ClCompile Include="explicit_runge_kutta_integrator_test.cpp" />
+    <ClCompile Include="symmetric_linear_multistep_integrator_test.cpp" />
+    <ClCompile Include="symplectic_runge_kutta_nyström_integrator_test.cpp" />
+    <ClCompile Include="чебышёв_picard_integrator_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mathematica\mathematica.vcxproj">
+      <Project>{83a31da7-3f62-464d-9f6b-09cce07a865a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.1.vcxproj">
+      <Project>{02ca6271-57c8-4c94-a452-ab8c88dabf91}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.2.vcxproj">
+      <Project>{c0a8ef7d-4048-44d1-8b44-61ee06405dda}</Project>
+    </ProjectReference>
+    <ProjectReference Include="integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="integrators_mocks.vcxproj">
+      <Project>{48932796-66f9-4011-8253-524c453a6ef6}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

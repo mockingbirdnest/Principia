@@ -24,9 +24,4 @@
       <Filter>Header Files</Filter>
     </ClCompile>
   </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="graph_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-  </ItemGroup>
 </Project>

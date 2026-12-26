@@ -12,52 +12,14 @@
     <Filter Include="Scripts">
       <UniqueIdentifier>{4e3369e9-9c33-43ea-8662-581a7f97470b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Test Files">
-      <UniqueIdentifier>{148dae9a-4f1b-44c1-892c-dd534b1cee4f}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="integrator_plots.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="retrobop_dynamical_stability.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="mathematica_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="error_analysis_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="logger_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="mathematica.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClInclude Include="mathematica_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClCompile Include="integrator_plots.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="retrobop_dynamical_stability.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="local_error_analysis.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClInclude Include="local_error_analysis_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClCompile Include="logger.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClInclude Include="logger_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
+    <ClCompile Include="mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="generate_graphs.wl">
@@ -114,5 +76,13 @@
     <None Include="gauss_legendre.wl">
       <Filter>Scripts</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="logger_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="mathematica_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

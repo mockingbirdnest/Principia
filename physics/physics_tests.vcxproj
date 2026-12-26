@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{41332E9A-729C-45C4-BDE1-A567608DADF2}</ProjectGuid>
+    <RootNamespace>physics</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="analytical_series_test.cpp" />
+    <ClCompile Include="apsides_test.cpp" />
+    <ClCompile Include="barycentric_rotating_reference_frame_test.cpp" />
+    <ClCompile Include="body_centred_body_direction_reference_frame_test.cpp" />
+    <ClCompile Include="body_centred_non_rotating_reference_frame_test.cpp" />
+    <ClCompile Include="body_surface_frame_field_test.cpp" />
+    <ClCompile Include="body_surface_reference_frame_test.cpp" />
+    <ClCompile Include="body_test.cpp" />
+    <ClCompile Include="checkpointer_test.cpp" />
+    <ClCompile Include="discrete_trajectory_iterator_test.cpp" />
+    <ClCompile Include="discrete_trajectory_segment_iterator_test.cpp" />
+    <ClCompile Include="discrete_trajectory_segment_test.cpp" />
+    <ClCompile Include="discrete_trajectory_test.cpp" />
+    <ClCompile Include="discrete_trajectory_view_test.cpp" />
+    <ClCompile Include="equipotential_test.cpp" />
+    <ClCompile Include="harmonic_damping_test.cpp" />
+    <ClCompile Include="lagrange_equipotentials_test.cpp" />
+    <ClCompile Include="mechanical_system_test.cpp" />
+    <ClCompile Include="continuous_trajectory_test.cpp" />
+    <ClCompile Include="degrees_of_freedom_test.cpp" />
+    <ClCompile Include="euler_solver_test.cpp" />
+    <ClCompile Include="geopotential_test.cpp" />
+    <ClCompile Include="hierarchical_system_test.cpp" />
+    <ClCompile Include="jacobi_coordinates_test.cpp" />
+    <ClCompile Include="kepler_orbit_test.cpp" />
+    <ClCompile Include="protector_test.cpp" />
+    <ClCompile Include="rigid_motion_test.cpp" />
+    <ClCompile Include="ephemeris_test.cpp" />
+    <ClCompile Include="rigid_reference_frame_test.cpp" />
+    <ClCompile Include="rotating_pulsating_reference_frame_test.cpp" />
+    <ClCompile Include="similar_motion_test.cpp" />
+    <ClCompile Include="solar_system_test.cpp" />
+    <ClCompile Include="trajectory_view_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\astronomy\astronomy.2.vcxproj">
+      <Project>{83d2d2b6-bcc3-45c5-b8e4-52f8c66e5957}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\integrators\integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mathematica\mathematica.vcxproj">
+      <Project>{83a31da7-3f62-464d-9f6b-09cce07a865a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.1.vcxproj">
+      <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.1.vcxproj">
+      <Project>{02ca6271-57c8-4c94-a452-ab8c88dabf91}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.2.vcxproj">
+      <Project>{c0a8ef7d-4048-44d1-8b44-61ee06405dda}</Project>
+    </ProjectReference>
+    <ProjectReference Include="physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="physics_mocks.vcxproj">
+      <Project>{0650d9f4-0975-4942-9ab8-6a1fff51135d}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

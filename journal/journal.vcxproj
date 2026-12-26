@@ -5,34 +5,49 @@
     <RootNamespace>journal</RootNamespace>
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
-  <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
-    <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
-    <Import Project="..\shared\version.generated.vcxitems" Label="Shared" />
-  </ImportGroup>
+  <ImportGroup Label="Shared" />
   <ItemGroup>
     <ClCompile Include="concepts.ixx" />
     <ClCompile Include="method.ixx" />
     <ClInclude Include="method_body.hpp" />
-    <ClCompile Include="player.ixx" />
-    <ClInclude Include="player_body.hpp" />
-    <ClInclude Include="profiles.generated.h">
-      <ExcludedFromBuild>true</ExcludedFromBuild>
-    </ClInclude>
-    <ClCompile Include="profiles.ixx" />
-    <ClCompile Include="recorder.ixx" />
-  </ItemGroup>
-  <ItemGroup>
     <ClCompile Include="player.cpp" />
     <ClCompile Include="player.generated.cc">
-      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_LLVM_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_LLVM|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="player_test.cpp" />
+    <ClCompile Include="player.ixx" />
     <ClCompile Include="profiles.cpp" />
     <ClCompile Include="profiles.generated.cc">
-      <ExcludedFromBuild>true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_LLVM_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_LLVM|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="profiles.ixx" />
     <ClCompile Include="recorder.cpp" />
-    <ClCompile Include="recorder_test.cpp" />
+    <ClCompile Include="recorder.ixx" />
+    <ClInclude Include="player_body.hpp" />
+    <ClInclude Include="profiles.generated.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_LLVM_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_LLVM|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release_AVX_FMA|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

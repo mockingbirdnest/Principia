@@ -17,9 +17,6 @@
     <ClCompile Include="grassmann.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="rotation.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="sign.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -122,9 +119,6 @@
     <ClInclude Include="sphere_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="symmetric_bilinear_form.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="symmetric_bilinear_form_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -134,9 +128,6 @@
     <ClInclude Include="interval_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="signature.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="signature_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -158,12 +149,6 @@
     <ClInclude Include="plane_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClCompile Include="homothecy.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="conformal_map.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClInclude Include="conformal_map_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -176,17 +161,11 @@
     <ClCompile Include="space_transformations.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClInclude Include="homothecy_body.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClCompile Include="direct_sum.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="direct_sum_body.hpp">
       <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="space_body.hpp">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClCompile Include="differential_geometry.ixx">
       <Filter>Header Files</Filter>
@@ -286,5 +265,31 @@
     <ClCompile Include="l∞_norm_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="rotation.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="signature.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symmetric_bilinear_form.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="space_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="homothecy_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="differential_geometry_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="homothecy.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="conformal_map.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

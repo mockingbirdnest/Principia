@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{0FD08CDF-228C-48C6-8690-CF0A72CF6C69}</ProjectGuid>
+    <ProjectGuid>{5792B304-F492-47AF-9729-76D213521D3E}</ProjectGuid>
     <RootNamespace>geometry</RootNamespace>
+    <ProjectName>geometry.1</ProjectName>
   </PropertyGroup>
-  <Import Project="..\shared\base.vcxitems" Label="Shared" />
-  <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="affine_map.ixx" />
@@ -14,7 +13,7 @@
     <ClInclude Include="barycentre_calculator_body.hpp" />
     <ClCompile Include="complexification.ixx" />
     <ClInclude Include="complexification_body.hpp" />
-    <ClCompile Include="conformal_map.ixx" />
+    <ClInclude Include="conformal_map.hpp" />
     <ClInclude Include="conformal_map_body.hpp" />
     <ClCompile Include="diagonalization.ixx" />
     <ClInclude Include="diagonalization_body.hpp" />
@@ -25,7 +24,7 @@
     <ClInclude Include="frame_body.hpp" />
     <ClCompile Include="hilbert.ixx" />
     <ClInclude Include="hilbert_body.hpp" />
-    <ClCompile Include="homothecy.ixx" />
+    <ClInclude Include="homothecy.hpp" />
     <ClCompile Include="identity.ixx" />
     <ClInclude Include="identity_body.hpp" />
     <ClCompile Include="instant.ixx" />
@@ -34,8 +33,6 @@
     <ClInclude Include="linear_map_body.hpp" />
     <ClCompile Include="l∞_norm.ixx" />
     <ClInclude Include="l∞_norm_body.hpp" />
-    <ClCompile Include="perspective.ixx" />
-    <ClInclude Include="perspective_body.hpp" />
     <ClCompile Include="plane.ixx" />
     <ClInclude Include="plane_body.hpp" />
     <ClCompile Include="point.ixx" />
@@ -56,49 +53,29 @@
     <ClInclude Include="space_body.hpp" />
     <ClCompile Include="space_transformations.ixx" />
     <ClInclude Include="rotation_body.hpp" />
-    <ClCompile Include="rotation.ixx" />
-    <ClCompile Include="rp2_point.ixx" />
-    <ClInclude Include="rp2_point_body.hpp" />
+    <ClInclude Include="rotation.hpp" />
     <ClCompile Include="serialization.ixx" />
     <ClInclude Include="serialization_body.hpp" />
-    <ClCompile Include="signature.ixx" />
+    <ClInclude Include="signature.hpp" />
     <ClInclude Include="signature_body.hpp" />
     <ClInclude Include="sign_body.hpp" />
     <ClCompile Include="sign.ixx" />
     <ClCompile Include="space.ixx" />
     <ClCompile Include="sphere.ixx" />
     <ClInclude Include="sphere_body.hpp" />
-    <ClCompile Include="symmetric_bilinear_form.ixx" />
+    <ClInclude Include="symmetric_bilinear_form.hpp" />
     <ClInclude Include="symmetric_bilinear_form_body.hpp" />
     <ClInclude Include="homothecy_body.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="barycentre_calculator_test.cpp" />
-    <ClCompile Include="complexification_test.cpp" />
-    <ClCompile Include="conformal_map_test.cpp" />
-    <ClCompile Include="differential_geometry_body.hpp" />
-    <ClCompile Include="direct_sum_test.cpp" />
-    <ClCompile Include="frame_test.cpp" />
-    <ClCompile Include="grassmann_test.cpp" />
-    <ClCompile Include="hilbert_test.cpp" />
-    <ClCompile Include="homothecy_test.cpp" />
-    <ClCompile Include="identity_test.cpp" />
-    <ClCompile Include="instant.cpp" />
-    <ClCompile Include="instant_test.cpp" />
-    <ClCompile Include="l∞_norm_test.cpp" />
-    <ClCompile Include="perspective_test.cpp" />
-    <ClCompile Include="plane_test.cpp" />
-    <ClCompile Include="point_test.cpp" />
-    <ClCompile Include="affine_map_test.cpp" />
-    <ClCompile Include="orthogonal_map_test.cpp" />
-    <ClCompile Include="permutation_test.cpp" />
-    <ClCompile Include="quaternion_test.cpp" />
-    <ClCompile Include="r3x3_matrix_test.cpp" />
-    <ClCompile Include="r3_element_test.cpp" />
-    <ClCompile Include="rotation_test.cpp" />
-    <ClCompile Include="rp2_point_test.cpp" />
-    <ClCompile Include="signature_test.cpp" />
-    <ClCompile Include="sign_test.cpp" />
-    <ClCompile Include="symmetric_bilinear_form_test.cpp" />
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.1.vcxproj">
+      <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

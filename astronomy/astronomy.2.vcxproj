@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{5EEA5210-0FA9-4B44-8466-C40B22D24E8E}</ProjectGuid>
+    <ProjectGuid>{83D2D2B6-BCC3-45C5-B8E4-52F8C66E5957}</ProjectGuid>
     <RootNamespace>astronomy</RootNamespace>
   </PropertyGroup>
   <Import Project="$(SolutionDir)principia.props" />
-  <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
-    <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
-    <Import Project="..\shared\geometry.vcxitems" Label="Shared" />
-  </ImportGroup>
   <ItemGroup>
     <None Include="eop_c04.awk" />
     <None Include="experimental_eop_c02.awk" />
@@ -76,8 +71,6 @@
     <Text Include="trappist_preoptimization_initial_state_jd_2457000_000000000.proto.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="date_time.ixx" />
-    <ClInclude Include="date_time_body.hpp" />
     <ClCompile Include="fortran_astrodynamics_toolkit.ixx" />
     <ClCompile Include="orbital_elements.ixx" />
     <ClInclude Include="orbital_elements_body.hpp" />
@@ -89,35 +82,38 @@
     <ClCompile Include="standard_product_3.ixx" />
     <ClCompile Include="stabilize_ksp.ixx" />
     <ClInclude Include="stabilize_ksp_body.hpp" />
-    <ClCompile Include="time_scales.ixx" />
-    <ClInclude Include="time_scales_body.hpp" />
-    <ClInclude Include="eop_c04.generated.h" />
-    <ClCompile Include="epoch.ixx" />
-    <ClInclude Include="experimental_eop_c02.generated.h" />
-    <ClCompile Include="frames.ixx" />
     <ClInclude Include="fortran_astrodynamics_toolkit_body.hpp" />
     <ClCompile Include="mercury_orbiter.ixx" />
     <ClCompile Include="лидов.ixx" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="date_time_test.cpp" />
-    <ClCompile Include="ksp_fingerprint_test.cpp" />
-    <ClCompile Include="ksp_resonance_test.cpp" />
-    <ClCompile Include="ksp_system_test.cpp" />
-    <ClCompile Include="geodesy_test.cpp" />
-    <ClCompile Include="lunar_orbit_test.cpp" />
-    <ClCompile Include="orbital_elements_test.cpp" />
-    <ClCompile Include="orbit_analysis_test.cpp" />
-    <ClCompile Include="orbit_recurrence_test.cpp" />
-    <ClCompile Include="solar_system_dynamics_test.cpp" />
     <ClCompile Include="standard_product_3.cpp" />
-    <ClCompile Include="standard_product_3_test.cpp" />
-    <ClCompile Include="time_scales_test.cpp" />
-    <ClCompile Include="lunar_eclipse_test.cpp" />
-    <ClCompile Include="mercury_perihelion_test.cpp" />
-    <ClCompile Include="trappist_dynamics_test.cpp" />
     <ClCompile Include="лидов.cpp" />
-    <ClCompile Include="лидов_古在_test.cpp" />
-    <ClCompile Include="молния_orbit_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\graphics\graphics.vcxproj">
+      <Project>{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\integrators\integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.1.vcxproj">
+      <Project>{afb18669-4ad6-4dfb-84f3-3df93ef0b7f4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
   </ItemGroup>
 </Project>

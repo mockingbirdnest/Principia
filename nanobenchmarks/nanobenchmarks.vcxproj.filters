@@ -39,6 +39,12 @@
     <ClCompile Include="hermite3_nanobenchmark.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="flags.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="flags.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="performance_settings_controller.ixx">
@@ -51,9 +57,6 @@
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClCompile Include="flag_parsing.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="nanobenchmark.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClInclude Include="nanobenchmark_body.hpp">
@@ -73,5 +76,10 @@
     <MASM Include="reference_functions.asm">
       <Filter>Source Files</Filter>
     </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="nanobenchmark.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

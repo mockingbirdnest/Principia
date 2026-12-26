@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{EACE4F50-54F2-40A6-9E1D-324DDFD76AED}</ProjectGuid>
+    <RootNamespace>journal</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ImportGroup Label="Shared" />
+  <ItemGroup>
+    <ClCompile Include="player_test.cpp" />
+    <ClCompile Include="recorder_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ksp_plugin\ksp_plugin.2.vcxproj">
+      <Project>{a11b893f-19ce-41e9-a96e-5f12f19bb643}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ksp_plugin\ksp_plugin.vcxproj">
+      <Project>{a3f94607-2666-408f-af98-0e47d61c98bb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="journal.vcxproj">
+      <Project>{972e4e09-3b2c-4a23-9338-74d97d589207}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

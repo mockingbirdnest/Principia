@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B3AA9EA8-6F1D-4E29-8D57-D2B402FE642A}</ProjectGuid>
+    <RootNamespace>quantities</RootNamespace>
+    <ProjectName>quantities.2</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="astronomy.ixx" />
+    <ClCompile Include="bipm.ixx" />
+    <ClCompile Include="cgs.ixx" />
+    <ClCompile Include="constants.ixx" />
+    <ClCompile Include="parser.ixx" />
+    <ClCompile Include="uk.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="parser_body.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.1.vcxproj">
+      <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>
