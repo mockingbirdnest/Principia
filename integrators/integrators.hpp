@@ -85,6 +85,19 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
   using ODE = ODE_;
   using typename Integrator<ODE>::AppendState;
 
+  // Parameters for iterative integrators such as ЧебышёвPicardIntegrator.
+  struct IterationParams {
+    // The maximum allowed number of iterations per step. If iteration has not
+    // stopped (according to the stopping criterion) by the final step, the
+    // iteration will be considered to have diverged.
+    std::int64_t max_iterations;
+
+    // This function will be called on the iteration deltas for each node. If it
+    // returns true for all nodes for two iterations in a row, iteration will be
+    // considered to have converged.
+    std::function<bool(typename ODE::State::Error const&)> stopping_criterion;
+  };
+
   // The last call to `append_state` has a `state.time.value` equal to the
   // unique `Instant` of the form `t_final + n * step` in
   // ]t_final - step, t_final].  `append_state` will be called with
@@ -111,9 +124,19 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
   // The factory function for `Instance`, above.  It ensures that the instance
   // has a back-pointer to its integrator.
   virtual not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
-  NewInstance(InitialValueProblem<ODE> const& problem,
-              AppendState const& append_state,
-              Time const& step) const = 0;
+  NewInstance(
+      InitialValueProblem<ODE> const& problem,
+      AppendState const& append_state,
+      Time const& step) const = 0;
+
+  // Factory function for `Instance` which takes `IterationParams`.
+  // Non-iterative integrators need not override this function.
+  virtual not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
+  NewInstance(
+      InitialValueProblem<ODE> const& problem,
+      AppendState const& append_state,
+      Time const& step,
+      IterationParams const& iteration_params) const;
 
   virtual void WriteToMessage(
       not_null<serialization::FixedStepSizeIntegrator*> message) const = 0;

@@ -50,14 +50,27 @@ DirectSum<DoublePrecision<T>...> WrapInDoublePrecision(
   return out;
 }
 
-// Constructs a FixedVector of Чебышёв nodes of the second kind.
+// Returns a reference to a static FixedVector of Чебышёв nodes of the second
+// kind.
 template<std::int64_t M>
-FixedVector<double, M + 1> Nodes() {
-  FixedVector<double, M + 1> nodes(uninitialized);
-  for (std::int64_t i = 0; i <= M; ++i) {
-    nodes[i] = -Cos(π / M * i * Radian);
-  }
-  return nodes;
+FixedVector<double, M + 1> const& Nodes() {
+  static FixedVector<double, M + 1> const* nodes = []() {
+    auto nodes = std::make_unique<FixedVector<double, M + 1>>(uninitialized);
+    for (std::int64_t i = 0; i <= M; ++i) {
+      (*nodes)[i] = -Cos(π / M * i * Radian);
+    }
+    return nodes.release();
+  }();
+  return *nodes;
+}
+
+// Returns a reference to a static ЧебышёвPicardMatrices for the given method
+// and order.
+template<ЧебышёвPicardMethod Method, std::int64_t order>
+ЧебышёвPicardMatrices<Method, order> const& StaticMatrices() {
+  static ЧебышёвPicardMatrices<Method, order> const* matrices =
+      std::make_unique<ЧебышёвPicardMatrices<Method, order>>().release();
+  return *matrices;
 }
 
 // Constructs an N×N diagonal matrix defined by a function.
@@ -102,9 +115,9 @@ FixedMatrix<double, M + 1, M + 1, /*use_heap=*/true> V() {
 }
 
 template<ЧебышёвPicardMethod Method>
-ЧебышёвPicardMatrices<Method, 1>::ЧебышёвPicardMatrices(
-    FixedVector<double, Method::M + 1> const& nodes)
+ЧебышёвPicardMatrices<Method, 1>::ЧебышёвPicardMatrices()
     : CₓCα(uninitialized) {
+  FixedVector<double, M + 1> const& nodes = Nodes<M>();
   // We use the notation from [Mac15], section 1.4.3.
 
   // ᵝT is a (M + 1)×(N + 1) matrix of Чебышёв polynomials evaluated at nodes.
@@ -160,9 +173,9 @@ template<ЧебышёвPicardMethod Method>
 }
 
 template<ЧебышёвPicardMethod Method>
-ЧебышёвPicardMatrices<Method, 2>::ЧебышёвPicardMatrices(
-    FixedVector<double, Method::M + 1> const& nodes)
+ЧебышёвPicardMatrices<Method, 2>::ЧебышёвPicardMatrices()
     : vCₓᵝCα(uninitialized), xCₓᵅCᵧᵝCα(uninitialized) {
+  FixedVector<double, M + 1> const& nodes = Nodes<M>();
   // We use the notation from [Mac15], section 1.4.4.
 
   // ᵅT is a (M + 1)×(N + 1) matrix of Чебышёв polynomials evaluated at nodes.
@@ -262,7 +275,8 @@ FixedVector<DirectSum<Derivative<DependentVariable, IndependentVariable>...>,
     M,
     ExplicitFirstOrderOrdinaryDifferentialEquation<IndependentVariable,
                                                    DependentVariable...>>::
-UninitializedRightHandSideMatrix(InitialValueProblem<ODE> const& /*problem*/) {
+    UninitializedRightHandSideMatrix(
+        InitialValueProblem<ODE> const& /*problem*/) {
   return FixedVector<
       DirectSum<Derivative<DependentVariable, IndependentVariable>...>,
       M + 1,
@@ -312,6 +326,62 @@ Instant ЧебышёвPicardIterationState<
   return state.time.value;
 }
 
+template<std::int64_t M, typename DependentVariable>
+absl::Status ЧебышёвPicardIterationState<
+    M,
+    ExplicitSecondOrderOrdinaryDifferentialEquation<DependentVariable>>::
+    ComputeAcceleration(ODE const& ode,
+                        Instant const& t,
+                        ODE::DependentVariables const& positions,
+                        ODE::DependentVariableDerivatives const& velocities,
+                        ODE::DependentVariableDerivatives2& accelerations) {
+  return ode.compute_acceleration(t, positions, velocities, accelerations);
+}
+
+template<std::int64_t M, typename DependentVariable>
+std::pair<UnboundedMatrix<DependentVariable>,
+          UnboundedMatrix<Derivative<DependentVariable, Instant>>>
+ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>>::
+    UninitializedDependentVariableMatrix(
+        InitialValueProblem<ODE> const& problem) {
+  return {UnboundedMatrix<DependentVariable>(
+              M + 1, problem.initial_state.positions.size(), uninitialized),
+          UnboundedMatrix<Derivative<DependentVariable, Instant>>(
+              M + 1, problem.initial_state.velocities.size(), uninitialized)};
+}
+
+template<std::int64_t M, typename DependentVariable>
+UnboundedMatrix<Derivative<DependentVariable, Instant, 2>>
+ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>>::
+    UninitializedRightHandSideMatrix(InitialValueProblem<ODE> const& problem) {
+  return UnboundedMatrix<Derivative<DependentVariable, Instant, 2>>(
+      M + 1, problem.initial_state.positions.size(), uninitialized);
+}
+
+template<std::int64_t M, typename DependentVariable>
+Instant ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>>::
+    GetIndependentVariable(ODE::State const& state) {
+  return state.time.value;
+}
+
+template<std::int64_t M, typename DependentVariable>
+absl::Status ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>>::
+    ComputeAcceleration(ODE const& ode,
+                        Instant const& t,
+                        ODE::DependentVariables const& positions,
+                        ODE::DependentVariableDerivatives const& /*velocities*/,
+                        ODE::DependentVariableDerivatives2& accelerations) {
+  return ode.compute_acceleration(t, positions, accelerations);
+}
+
 template<ЧебышёвPicardMethod Method, typename ODE_>
 absl::Status ЧебышёвPicardIntegrator<Method, ODE_>::Instance::Solve(
     ODE::IndependentVariable const& t_final) {
@@ -324,6 +394,7 @@ absl::Status ЧебышёвPicardIntegrator<Method, ODE_>::Instance::Solve(
   auto& current_state = this->current_state_;
   auto const& equation = this->equation_;
   auto const& step = this->step_;
+  auto const& matrices = StaticMatrices<Method, ODE::order>();
 
   // Argument checks.
   Sign const integration_direction = Sign(step);
@@ -350,7 +421,7 @@ absl::Status ЧебышёвPicardIntegrator<Method, ODE_>::Instance::Solve(
 
     // Rescale the nodes for feeding into the compute_derivative function.
     t_.clear();
-    for (double const node : integrator_.nodes_) {
+    for (double const node : Nodes<M>()) {
       t_.push_back(t_initial + (0.5 * node + 0.5) * step);
     }
 
@@ -397,7 +468,9 @@ absl::Status ЧебышёвPicardIntegrator<Method, ODE_>::Instance::Solve(
             yʹ.push_back(Xⁱ_.second(i, j));
           }
           typename ODE::DependentVariableDerivatives2 yʺᵢ(Xⁱ_.first.columns());
-          RETURN_IF_ERROR(equation.compute_acceleration(t_[i], y, yʹ, yʺᵢ));
+          RETURN_IF_ERROR(
+              (ЧебышёвPicardIterationState<M, ODE>::ComputeAcceleration(
+                  equation, t_[i], y, yʹ, yʺᵢ)));
           for (std::int64_t j = 0; j < Xⁱ_.first.columns(); ++j) {
             f_(i, j) = yʺᵢ[j];
           }
@@ -406,13 +479,11 @@ absl::Status ЧебышёвPicardIntegrator<Method, ODE_>::Instance::Solve(
 
       // Compute new x.
       if constexpr (ODE::order == 1) {
-        Xⁱ⁺¹_ = integrator_.matrices_.CₓCα * (0.5 * step * f_) + boundary_;
+        Xⁱ⁺¹_ = matrices.CₓCα * (0.5 * step * f_) + boundary_;
       } else {
-        Xⁱ⁺¹_.second =
-            integrator_.matrices_.vCₓᵝCα * (0.5 * step * f_) + boundary_.second;
+        Xⁱ⁺¹_.second = matrices.vCₓᵝCα * (0.5 * step * f_) + boundary_.second;
         Xⁱ⁺¹_.first =
-            integrator_.matrices_.xCₓᵅCᵧᵝCα * (0.25 * step * step * f_) +
-            boundary_.first;
+            matrices.xCₓᵅCᵧᵝCα * (0.25 * step * step * f_) + boundary_.first;
       }
 
       // Check for convergence by applying the stopping criterion.
@@ -502,7 +573,7 @@ template<ЧебышёвPicardMethod Method, typename ODE_>
     AppendState const& append_state,
     Time const& step,
     ЧебышёвPicardIntegrator const& integrator,
-    ЧебышёвPicardIterationParams<ODE> const& params)
+    FixedStepSizeIntegrator<ODE>::IterationParams const& params)
     : FixedStepSizeIntegrator<ODE>::Instance(problem, append_state, step),
       integrator_(integrator),
       params_(params),
@@ -518,17 +589,18 @@ template<ЧебышёвPicardMethod Method, typename ODE_>
 }
 
 template<ЧебышёвPicardMethod Method, typename ODE_>
-ЧебышёвPicardIntegrator<Method, ODE_>::ЧебышёвPicardIntegrator()
-    : nodes_(Nodes<M>()), matrices_(nodes_) {}
-
-template<ЧебышёвPicardMethod Method, typename ODE_>
 not_null<std::unique_ptr<typename Integrator<ODE_>::Instance>>
 ЧебышёвPicardIntegrator<Method, ODE_>::NewInstance(
     InitialValueProblem<ODE_> const& problem,
     AppendState const& append_state,
-    Time const& step) const {
-  return NewInstance(
-      problem, append_state, step, ЧебышёвPicardIterationParams<ODE>());
+    Time const& step)
+    const {
+  LOG(WARNING) << "Constructing a ЧебышёвPicardIntegrator with no "
+                  "IterationParams; the integrator will probably not be useful";
+  return NewInstance(problem,
+                     append_state,
+                     step,
+                     typename FixedStepSizeIntegrator<ODE>::IterationParams());
 }
 
 template<ЧебышёвPicardMethod Method, typename ODE_>
@@ -537,11 +609,12 @@ not_null<std::unique_ptr<typename Integrator<ODE_>::Instance>>
     InitialValueProblem<ODE_> const& problem,
     AppendState const& append_state,
     Time const& step,
-    ЧебышёвPicardIterationParams<ODE> const& params) const {
+    FixedStepSizeIntegrator<ODE>::IterationParams const& iteration_params)
+    const {
   // Cannot use `make_not_null_unique` because the constructor of `Instance` is
   // private.
   return std::unique_ptr<Instance>(
-      new Instance(problem, append_state, step, *this, params));
+      new Instance(problem, append_state, step, *this, iteration_params));
 }
 
 template<ЧебышёвPicardMethod Method, typename ODE_>
@@ -552,6 +625,15 @@ void ЧебышёвPicardIntegrator<Method, ODE_>::WriteToMessage(
 }
 
 }  // namespace internal
+
+template<principia::integrators::_methods::ЧебышёвPicardMethod Method,
+         typename ODE_>
+internal::ЧебышёвPicardIntegrator<Method, ODE_> const&
+ЧебышёвPicardIntegrator() {
+  static internal::ЧебышёвPicardIntegrator<Method, ODE_> const integrator;
+  return integrator;
+}
+
 }  // namespace _чебышёв_picard_integrator
 }  // namespace integrators
 }  // namespace principia

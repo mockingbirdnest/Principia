@@ -4,6 +4,7 @@
 
 #include <limits>
 #include <utility>
+#include <memory>
 
 #include "base/traits.hpp"
 #include "quantities/serialization.hpp"
@@ -63,6 +64,16 @@ Integrator<ODE_>::Instance::Instance() : equation_() {}
 template<typename ODE_>
 Time const& FixedStepSizeIntegrator<ODE_>::Instance::step() const {
   return step_;
+}
+
+template<typename ODE_>
+not_null<std::unique_ptr<typename Integrator<ODE_>::Instance>>
+FixedStepSizeIntegrator<ODE_>::NewInstance(
+    InitialValueProblem<ODE> const& problem,
+    AppendState const& append_state,
+    Time const& step,
+    IterationParams const& /*iteration_params*/) const {
+  return NewInstance(problem, append_state, step);
 }
 
 template<typename ODE_>
