@@ -22,18 +22,18 @@ import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.graphics.colours;
 import principia.integrators.methods;
-import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.integrators;
 import principia.numerics.angle_reduction;
 import principia.numerics.elementary_functions;
 import principia.physics.apsides;
-import principia.physics.body_surface_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
 import principia.physics.ephemeris;
 import principia.physics.kepler_orbit;
-import principia.physics.massless_body;
-import principia.physics.oblate_body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.physics.rigid_motion;
 import principia.physics.solar_system;
 import principia.quantities.astronomy;
@@ -545,8 +545,7 @@ TEST_P(LunarOrbitTest, OrbitalElements) {
           /*line_colour=*/xkcd::red,
           /*e_cos_ω_measure=*/GetParam().first_month_e_cos_ω_plot_range);
   first_month_eccentricity_vector_graph.ListPointPlot(
-      first_month_osculating_eccentricity_vector, xkcd::blue, {.joined = true});
-  first_month_eccentricity_vector_graph.AntiAlias();
+      first_month_osculating_eccentricity_vector, xkcd::blue);
   // This corresponds to the left-hand side of [RL06] figures 9–11 for orbits
   // A–C, with the addition of the mean elements in red.
   EXPECT_GOLDEN_GRAPH(first_month_eccentricity_vector_graph,
@@ -642,7 +641,6 @@ TEST_P(LunarOrbitTest, OrbitalElements) {
   // This corresponds to the right-hand side of [RL06] figures 9–11 for orbits
   // A–C, with the addition of the mean elements in red, and with the points at
   // the end of each ground track cycle shown in green instead of black.
-  long_term_eccentricity_vector_graph.AntiAlias();
   EXPECT_GOLDEN_GRAPH(long_term_eccentricity_vector_graph,
                       "long_term");
 

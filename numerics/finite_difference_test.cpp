@@ -7,6 +7,7 @@ import "gtest/gtest.h";
 
 import principia.numerics.elementary_functions;
 import principia.numerics.finite_difference;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.testing_utilities.almost_equals;
 import principia.testing_utilities.is_near;

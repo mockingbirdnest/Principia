@@ -2,6 +2,7 @@
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
 
 import principia.astronomy.time_scales;
 import principia.base.algebra;
@@ -13,6 +14,7 @@ import principia.numerics.elementary_functions;
 import principia.numerics.fma;
 import principia.numerics.wide;
 import principia.physics.degrees_of_freedom;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;

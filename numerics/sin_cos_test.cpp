@@ -6,6 +6,7 @@ import "absl/log/check.h";
 import "absl/log/log.h";
 import "absl/strings/str_cat.h";
 import "absl/synchronization/mutex.h";
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 
 import principia.base.bundle;

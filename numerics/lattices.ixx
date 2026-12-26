@@ -2,6 +2,8 @@ export module principia.numerics.lattices;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.algebra;
 import principia.base.multiprecision;
 import principia.base.tags;

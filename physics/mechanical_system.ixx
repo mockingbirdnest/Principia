@@ -8,7 +8,7 @@ import principia.geometry.grassmann;
 import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.physics.degrees_of_freedom;
 import principia.physics.rigid_motion;
 import principia.physics.tensors;

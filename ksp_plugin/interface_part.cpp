@@ -1,5 +1,3 @@
-module principia.ksp_plugin.interface_part;
-
 import std;
 
 import "absl/log/check.h";
@@ -8,12 +6,13 @@ import "absl/log/log.h";
 import "ksp_plugin/interface.hpp";
 
 import principia.base.algebra;
+import principia.geometry.orthogonal_map;
 import principia.geometry.grassmann;
 import principia.geometry.r3x3_matrix;
 import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
 import principia.ksp_plugin.identification;
-import principia.ksp_plugin.part;
+import principia.ksp_plugin.pile_up;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;
 import principia.quantities.si;

@@ -2,6 +2,7 @@
 
 import std;
 
+import "absl/log/check.h";
 import "absl/strings/str_cat.h";
 import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 import "gmock/gmock.h";
@@ -14,20 +15,20 @@ import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.plane;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
-import principia.integrators.embedded_explicit_runge_kutta_integrator;
+import principia.integrators.integrators;
 import principia.integrators.methods;
-import principia.integrators.symmetric_linear_multistep_integrator;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
+import principia.integrators.integrators;
 import principia.mathematica.logger;
 import principia.mathematica.mathematica;
-import principia.physics.body_centred_body_direction_reference_frame;
-import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.ephemeris;
 import principia.physics.equipotential;
 import principia.physics.reference_frame;
-import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

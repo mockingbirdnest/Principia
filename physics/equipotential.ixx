@@ -2,6 +2,8 @@ export module principia.physics.equipotential;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/status.h";
 
 import principia.base.algebra;
@@ -22,6 +24,7 @@ import principia.physics.discrete_trajectory;
 import principia.physics.integration_parameters;
 import principia.physics.reference_frame;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 
@@ -40,7 +43,6 @@ using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory;
-using namespace principia::physics::_integration_parameters;
 using namespace principia::physics::_reference_frame;
 using namespace principia::quantities::_named_quantities;
 using namespace principia::quantities::_quantities;

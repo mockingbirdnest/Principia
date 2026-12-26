@@ -10,7 +10,7 @@ import principia.astronomy.frames;
 import principia.geometry.grassmann;
 import principia.physics.degrees_of_freedom;
 import principia.physics.kepler_orbit;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.quantities;
 import principia.testing_utilities.numerics_matchers;

@@ -5,7 +5,7 @@ import std;
 import principia.base.algebra;
 import principia.geometry.sign;
 import principia.numerics.elementary_functions;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.physics.similar_motion;
 
 namespace principia {

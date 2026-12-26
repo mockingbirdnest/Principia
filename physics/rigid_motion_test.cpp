@@ -1,5 +1,6 @@
 // Test for link:physics/rigid_motion.ixx
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 import "serialization/physics.pb.h";
 
@@ -8,8 +9,7 @@ import principia.geometry.grassmann;
 import principia.geometry.orthogonal_map;
 import principia.geometry.permutation;
 import principia.geometry.quaternion;
-import principia.geometry.rotation;
-import principia.geometry.signature;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.physics.degrees_of_freedom;

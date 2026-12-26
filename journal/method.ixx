@@ -2,6 +2,8 @@ export module principia.journal.method;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.not_constructible;
 import principia.base.not_null;
 import principia.journal.concepts;

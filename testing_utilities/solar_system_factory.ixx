@@ -2,6 +2,9 @@ export module principia.testing_utilities.solar_system_factory;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For FUNCTION_SIGNATURE.
 import "serialization/geometry.pb.h";
 
 import principia.astronomy.frames;

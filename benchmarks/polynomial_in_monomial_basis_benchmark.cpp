@@ -10,7 +10,7 @@ import principia.geometry.grassmann;
 import principia.geometry.r3_element;
 import principia.geometry.space;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.quantities.concepts;
 import principia.quantities.quantities;
 import principia.quantities.si;

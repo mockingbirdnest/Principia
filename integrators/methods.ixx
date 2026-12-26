@@ -1463,7 +1463,7 @@ export using internal::吉田1990Order8C;
 export using internal::吉田1990Order8D;
 export using internal::吉田1990Order8E;
 export using internal::鈴木1990;
-namespace methods = _methods;
+export namespace methods = _methods;
 
 }  // namespace _methods
 }  // namespace integrators

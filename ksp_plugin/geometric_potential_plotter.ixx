@@ -2,13 +2,15 @@ export module principia.ksp_plugin.geometric_potential_plotter;
 
 import std;
 
+import "absl/base/thread_annotations.h";
+
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.ksp_plugin.frames;
 import principia.physics.ephemeris;
 import principia.physics.equipotential;
 import principia.physics.lagrange_equipotentials;
-import principia.physics.massive_body;
+import principia.physics.body;
 
 namespace principia {
 namespace ksp_plugin {

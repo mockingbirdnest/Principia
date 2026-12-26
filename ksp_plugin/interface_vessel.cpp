@@ -1,5 +1,3 @@
-module principia.ksp_plugin.interface_vessel;
-
 import std;
 
 import "absl/log/check.h";

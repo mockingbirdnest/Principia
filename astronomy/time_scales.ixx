@@ -2,6 +2,7 @@ export module principia.astronomy.time_scales;
 
 import std;
 
+import "base/macros.hpp";  // 🧙 For CONSTEXPR_CHECK.
 import "absl/log/check.h";
 import "absl/log/log.h";
 
@@ -10,6 +11,7 @@ import principia.astronomy.epoch;
 import principia.geometry.instant;
 import principia.numerics.double_precision;
 import principia.numerics.elementary_functions;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

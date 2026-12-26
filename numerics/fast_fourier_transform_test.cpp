@@ -4,6 +4,7 @@ import std;
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
 
 import principia.base.algebra;
 import principia.geometry.complexification;
@@ -13,6 +14,7 @@ import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.numerics.fast_fourier_transform;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 import principia.testing_utilities.almost_equals;

@@ -1,5 +1,6 @@
 // Test for link:physics/degrees_of_freedom.ixx
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 
 import principia.geometry.barycentre_calculator;

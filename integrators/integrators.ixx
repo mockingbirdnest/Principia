@@ -5,14 +5,148 @@ import std;
 import "absl/status/status.h";
 import "serialization/integrators.pb.h";
 
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
+import "serialization/integrators.pb.h";
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+
+import "absl/status/status.h";
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+
+import "absl/status/status.h";
+
+import "absl/status/status.h";
+
+import "absl/status/status.h";
+
+import "absl/status/status.h";
+import "serialization/integrators.pb.h";
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
+
 import principia.base.concepts;
 import principia.base.not_null;
 import principia.base.traits;
 import principia.geometry.instant;
-import principia.integrators.ordinary_differential_equations;
+import principia.integrators.methods;
 import principia.numerics.double_precision;
 import principia.quantities.quantities;
 import principia.quantities.serialization;
+
+import principia.base.concepts;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.methods;  // 🧙 For _methods.
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.concepts;
+import principia.base.for_all_of;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.sign;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.concepts;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.for_all_of;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.serialization;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.fixed_arrays;
+
+import principia.base.for_all_of;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.sign;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.concepts;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.geometry.serialization;
+import principia.integrators.cohen_hubbard_oesterwinter;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.fixed_arrays;
+import principia.quantities.quantities;
+
+import principia.base.mod;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.integrators.ordinary_differential_equations;
+import principia.quantities.quantities;
+
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.ulp_distance;
+import principia.quantities.quantities;
+
+import principia.base.algebra;
+import principia.base.for_all_of;
+import principia.base.not_null;
+import principia.base.tags;
+import principia.geometry.direct_sum;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.matrix_views;
+import principia.numerics.unbounded_arrays;
+import principia.quantities.quantities;
+import principia.quantities.si;
+
+import principia.base.not_null;
+import principia.quantities.numbers;  // 🧙 For π.
 
 namespace principia {
 namespace integrators {
@@ -65,6 +199,7 @@ class Integrator {
     // Performs a copy of this object.
     virtual not_null<std::unique_ptr<Instance>> Clone() const = 0;
 
+    // `ReadFromMessage` is specific to each subclass because of the functions.
     virtual void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const;
 
@@ -103,6 +238,11 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
 
     void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const override;
+    static not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
+    ReadFromMessage(serialization::IntegratorInstance const& message,
+                    ODE const& equation,
+                    AppendState const& append_state)
+      requires serializable<typename ODE_::State>;
 
    protected:
     Instance(InitialValueProblem<ODE> const& problem,
@@ -121,10 +261,16 @@ class FixedStepSizeIntegrator : public Integrator<ODE_> {
 
   virtual void WriteToMessage(
       not_null<serialization::FixedStepSizeIntegrator*> message) const = 0;
+  static FixedStepSizeIntegrator const& ReadFromMessage(
+      serialization::FixedStepSizeIntegrator const& message);
 
  protected:
   FixedStepSizeIntegrator() = default;
 };
+
+template<typename Equation>
+FixedStepSizeIntegrator<Equation> const&
+ParseFixedStepSizeIntegrator(std::string const& integrator_kind);
 
 // An integrator using an adaptive step size.
 template<typename ODE_>
@@ -187,6 +333,12 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
 
     void WriteToMessage(
         not_null<serialization::IntegratorInstance*> message) const override;
+    static not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
+    ReadFromMessage(serialization::IntegratorInstance const& message,
+                    ODE const& equation,
+                    AppendState const& append_state,
+                    ToleranceToErrorRatio const& tolerance_to_error_ratio)
+      requires serializable<typename ODE_::State>;
 
    protected:
     Instance(InitialValueProblem<ODE> const& problem,
@@ -212,10 +364,16 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
 
   virtual void WriteToMessage(
       not_null<serialization::AdaptiveStepSizeIntegrator*> message) const = 0;
+  static AdaptiveStepSizeIntegrator const& ReadFromMessage(
+      serialization::AdaptiveStepSizeIntegrator const& message);
 
  protected:
   AdaptiveStepSizeIntegrator() = default;
 };
+
+template<typename Equation>
+AdaptiveStepSizeIntegrator<Equation> const& ParseAdaptiveStepSizeIntegrator(
+    std::string const& integrator_kind);
 
 }  // export
 }  // namespace internal
@@ -223,9 +381,34 @@ class AdaptiveStepSizeIntegrator : public Integrator<ODE_> {
 export using internal::AdaptiveStepSizeIntegrator;
 export using internal::FixedStepSizeIntegrator;
 export using internal::Integrator;
+export using internal::ParseAdaptiveStepSizeIntegrator;
+export using internal::ParseFixedStepSizeIntegrator;
 
 }  // namespace _integrators
 }  // namespace integrators
 }  // namespace principia
+
+// Must come first.
+#include "integrators/starter.hpp"
+
+#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
+#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
+#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
+#include "integrators/explicit_linear_multistep_integrator.hpp"
+#include "integrators/explicit_runge_kutta_integrator.hpp"
+#include "integrators/symmetric_linear_multistep_integrator.hpp"
+#include "integrators/symplectic_partitioned_runge_kutta_integrator.hpp"
+#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
+#include "integrators/чебышёв_picard_integrator.hpp"
+
+#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp"
+#include "integrators/embedded_explicit_runge_kutta_integrator_body.hpp"
+#include "integrators/embedded_explicit_runge_kutta_nyström_integrator_body.hpp"
+#include "integrators/explicit_linear_multistep_integrator_body.hpp"
+#include "integrators/explicit_runge_kutta_integrator_body.hpp"
+#include "integrators/symmetric_linear_multistep_integrator_body.hpp"
+#include "integrators/symplectic_partitioned_runge_kutta_integrator_body.hpp"
+#include "integrators/symplectic_runge_kutta_nyström_integrator_body.hpp"
+#include "integrators/чебышёв_picard_integrator_body.hpp"
 
 #include "integrators/integrators_body.hpp"

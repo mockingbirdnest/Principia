@@ -9,10 +9,7 @@ import principia.base.not_null;
 import principia.geometry.frame;
 import principia.geometry.instant;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_iterator;
-import principia.physics.discrete_trajectory_segment;
-import principia.physics.discrete_trajectory_segment_iterator;
-import principia.physics.discrete_trajectory_types;
+import principia.physics.discrete_trajectory;
 import principia.quantities.si;
 
 namespace principia {

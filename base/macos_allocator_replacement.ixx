@@ -15,6 +15,8 @@
 
 export module principia.base.macos_allocator_replacement;
 
+#if OS_MACOSX
+
 import std;
 
 import "absl/container/btree_map.h";
@@ -28,10 +30,6 @@ import "absl/container/node_hash_set.h";
 import "base/macros.hpp";  // 🧙 For OS_MACOSX.
 
 import principia.base.malloc_allocator;
-
-#if !OS_MACOSX
-#error Only include this file for macOS
-#endif
 
 namespace principia {
 namespace std {
@@ -116,3 +114,5 @@ using InlinedVector = ::absl::InlinedVector<T, N, Allocator>;
 
 }  // namespace absl
 }  // namespace principia
+
+#endif

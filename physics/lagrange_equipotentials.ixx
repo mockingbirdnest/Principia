@@ -2,21 +2,23 @@ export module principia.physics.lagrange_equipotentials;
 
 import std;
 
+import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
+
 import principia.base.not_null;
 import principia.geometry.barycentre_calculator;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.plane;
 import principia.geometry.space;
-import principia.integrators.embedded_explicit_runge_kutta_integrator;
+import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.numerics.elementary_functions;
 import principia.numerics.global_optimization;
 import principia.numerics.root_finders;
 import principia.physics.ephemeris;
 import principia.physics.equipotential;
-import principia.physics.massive_body;
-import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.body;
+import principia.physics.reference_frame;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 import principia.quantities.si;

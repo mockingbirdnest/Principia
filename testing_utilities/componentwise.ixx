@@ -16,7 +16,8 @@ namespace testing_utilities {
 namespace _componentwise {
 namespace internal {
 
-using ::testing::Matcher;
+// Somehow without this export the operator Matcher below is not found.
+export using ::testing::Matcher;
 using ::testing::MatcherInterface;
 using ::testing::MatchResultListener;
 using namespace principia::geometry::_grassmann;

@@ -23,9 +23,9 @@ std::array<double, 3> 𝛁Hartmann3(double x₁, double x₂, double x₃);
 }  // export
 }  // namespace internal
 
-using internal::𝛁Branin;
-using internal::𝛁GoldsteinPrice;
-using internal::𝛁Hartmann3;
+export using internal::𝛁Branin;
+export using internal::𝛁GoldsteinPrice;
+export using internal::𝛁Hartmann3;
 export using internal::Branin;
 export using internal::GoldsteinPrice;
 export using internal::Hartmann3;

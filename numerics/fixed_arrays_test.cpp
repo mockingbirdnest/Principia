@@ -4,6 +4,7 @@ import std;
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
 
 import principia.base.algebra;
 import principia.geometry.complexification;

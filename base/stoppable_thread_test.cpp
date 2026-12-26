@@ -2,6 +2,7 @@
 
 import std;
 
+import "base/stoppable_thread.hpp";
 import "gtest/gtest.h";
 
 namespace principia {

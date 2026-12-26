@@ -10,11 +10,9 @@ import "gtest/gtest.h";
 import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
 
 import principia.geometry.instant;
-import principia.integrators.integrator_deserialization;
 import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
 import principia.numerics.elementary_functions;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
@@ -38,7 +36,6 @@ using ::testing::Le;
 using ::testing::Lt;
 using ::testing::ValuesIn;
 using namespace principia::geometry::_instant;
-using namespace principia::integrators::_integrator_deserialization;
 using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;
@@ -669,7 +666,7 @@ TEST_P(SymplecticRungeKuttaNyströmIntegratorTest, Serialization) {
   serialization::IntegratorInstance message1;
   instance1->WriteToMessage(&message1);
   auto const instance2 =
-      deserialization::ReadFixedStepSizeIntegratorInstanceFromMessage<ODE>(
+      FixedStepSizeIntegrator<ODE>::Instance::ReadFromMessage(
           message1, harmonic_oscillator, append_state);
   serialization::IntegratorInstance message2;
   instance2->WriteToMessage(&message2);

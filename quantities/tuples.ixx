@@ -45,10 +45,10 @@ struct DerivativesGenerator;
 export using internal::is_tuple;
 export using internal::is_tuple_v;
 
-template<template<typename...> typename Transform, typename... Tuples>
+export template<template<typename...> typename Transform, typename... Tuples>
 using Apply = typename internal::ApplyGenerator<Transform, Tuples...>::Type;
 
-template<typename Value, typename Argument, int n>
+export template<typename Value, typename Argument, int n>
 using Derivatives =
     typename internal::DerivativesGenerator<Value, Argument, n>::Type;
 

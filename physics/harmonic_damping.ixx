@@ -4,7 +4,7 @@ import principia.base.algebra;
 import principia.geometry.grassmann;
 import principia.numerics.elementary_functions;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.quantities.quantities;
 
 namespace principia {

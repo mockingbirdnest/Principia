@@ -2,6 +2,9 @@ export module principia.numerics.global_optimization;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
+
 import principia.base.algebra;
 import principia.base.not_null;
 import principia.geometry.barycentre_calculator;
@@ -11,6 +14,7 @@ import principia.geometry.hilbert;
 import principia.numerics.elementary_functions;
 import principia.numerics.gradient_descent;
 import principia.numerics.nearest_neighbour;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 
 namespace principia {

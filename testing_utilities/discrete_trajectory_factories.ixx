@@ -2,7 +2,9 @@ export module principia.testing_utilities.discrete_trajectory_factories;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/status/status.h";
+import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 
 import principia.base.not_null;
 import principia.geometry.grassmann;
@@ -11,10 +13,8 @@ import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment;
-import principia.physics.discrete_trajectory_segment_iterator;
-import principia.physics.discrete_trajectory_types;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

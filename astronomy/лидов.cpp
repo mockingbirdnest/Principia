@@ -1,5 +1,7 @@
 module principia.astronomy.лидов;
 
+import "absl/log/check.h";
+
 namespace principia {
 namespace astronomy {
 namespace _лидов {
@@ -245,8 +247,7 @@ Graph<double, double> ЛидовGraph(OrbitalElements const& elements,
                 return std::pair{c₂, c₁};
               }),
       лидов_parameter_colour,
-      {.joined = true, .thickness_in_pixels = 3.5});
-  graph.AntiAlias();
+      {.joined = true});
   return graph;
 }
 

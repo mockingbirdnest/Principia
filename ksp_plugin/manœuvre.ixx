@@ -2,6 +2,9 @@ export module principia.ksp_plugin.manœuvre;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
 import "serialization/ksp_plugin.pb.h";
 
 import principia.base.not_null;
@@ -14,12 +17,11 @@ import principia.geometry.r3_element;
 import principia.geometry.space;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.reference_frame;
-import principia.physics.reference_frame_deserialization;
 import principia.physics.rigid_motion;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 
@@ -165,7 +167,7 @@ class Manœuvre {
   // Returns true if ‖Δv‖ is NaN or infinite.
   bool IsSingular() const;
 
-  // Returrns true if and only if time < initial_time;
+  // Returns true if and only if time < initial_time;
   bool IsAfter(Instant const& time) const;
 
   // Returns true if and only if [initial_time, final_time] ⊆ ]begin, end[.

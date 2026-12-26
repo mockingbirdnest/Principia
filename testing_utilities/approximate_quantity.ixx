@@ -2,6 +2,7 @@ export module principia.testing_utilities.approximate_quantity;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/strings/str_replace.h";
 
 import principia.base.algebra;

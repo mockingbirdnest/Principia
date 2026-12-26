@@ -1,6 +1,36 @@
 export module principia.geometry.orthogonal_map;
 
+import std;
+
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "serialization/geometry.pb.h";
+
+import "base/macros.hpp";  // 🧙 For FORWARD_DECLARE.
+
+import principia.base.algebra;
+import principia.base.concepts;
+import principia.base.mappable;
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.linear_map;
+import principia.geometry.quaternion;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.quantities.concepts;
+import principia.quantities.serialization;
+
+import principia.base.algebra;
+import principia.base.concepts;
+import principia.base.mappable;
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.geometry.linear_map;
+import principia.geometry.quaternion;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.quantities.concepts;
 
 import principia.base.concepts;
 import principia.base.mappable;
@@ -10,11 +40,24 @@ import principia.geometry.grassmann;
 import principia.geometry.linear_map;
 import principia.geometry.permutation;
 import principia.geometry.quaternion;
-import principia.geometry.rotation;
+import principia.geometry.sign;
+import principia.quantities.concepts;
+
+import principia.base.concepts;
+import principia.base.mappable;
+import principia.base.not_null;
+import principia.base.traits;
+import principia.geometry.grassmann;
+import principia.geometry.linear_map;
+import principia.geometry.quaternion;
+import principia.geometry.r3_element;
+import principia.geometry.r3x3_matrix;
 import principia.geometry.sign;
 import principia.geometry.signature;
 import principia.geometry.symmetric_bilinear_form;
 import principia.quantities.concepts;
+import principia.quantities.quantities;
+
 
 namespace principia {
 namespace geometry {
@@ -156,5 +199,10 @@ export using internal::OrthogonalMap;
 }  // namespace _orthogonal_map
 }  // namespace geometry
 }  // namespace principia
+
+#include "geometry/conformal_map.hpp"
+#include "geometry/rotation.hpp"
+#include "geometry/signature.hpp"
+#include "geometry/symmetric_bilinear_form.hpp"
 
 #include "geometry/orthogonal_map_body.hpp"

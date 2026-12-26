@@ -4,11 +4,12 @@ import std;
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
 
 import principia.geometry.frame;
 import principia.geometry.orthogonal_map;
 import principia.geometry.perspective;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.geometry.sphere;

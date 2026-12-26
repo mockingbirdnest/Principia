@@ -1,5 +1,3 @@
-module principia.ksp_plugin.interface_renderer;
-
 import std;
 
 import "absl/log/check.h";

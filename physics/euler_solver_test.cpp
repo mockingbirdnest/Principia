@@ -16,7 +16,7 @@ import principia.geometry.instant;
 import principia.geometry.permutation;
 import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.physics.euler_solver;

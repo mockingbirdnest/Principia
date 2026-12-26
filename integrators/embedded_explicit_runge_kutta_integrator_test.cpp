@@ -8,7 +8,6 @@ import "gtest/gtest.h";
 import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
 
 import principia.geometry.instant;
-import principia.integrators.embedded_explicit_runge_kutta_integrator;
 import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;

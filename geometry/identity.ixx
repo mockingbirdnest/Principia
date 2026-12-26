@@ -1,5 +1,7 @@
 export module principia.geometry.identity;
 
+import "absl/log/check.h";
+import "base/macros.hpp";  // 🧙 For FORWARD_DECLARE.
 import "serialization/geometry.pb.h";
 
 import principia.base.concepts;

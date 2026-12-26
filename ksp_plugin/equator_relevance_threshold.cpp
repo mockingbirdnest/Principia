@@ -4,7 +4,7 @@ import std;
 
 import principia.numerics.elementary_functions;
 import principia.physics.geopotential;
-import principia.physics.oblate_body;
+import principia.physics.body;
 import principia.quantities.si;
 
 namespace principia {

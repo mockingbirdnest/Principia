@@ -164,7 +164,7 @@ export using internal::Yocto;
 export using internal::Yotta;
 export using internal::Zepto;
 export using internal::Zetta;
-namespace si = _si;
+export namespace si = _si;
 
 }  // namespace _si
 }  // namespace quantities

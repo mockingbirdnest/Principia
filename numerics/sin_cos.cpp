@@ -2,7 +2,6 @@ module principia.numerics.sin_cos;
 
 import std;
 
-import <immintrin.h>;
 import "absl/log/check.h";
 import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For FORCE_INLINE.

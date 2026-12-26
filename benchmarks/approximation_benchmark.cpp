@@ -6,7 +6,7 @@ import principia.base.not_null;
 import principia.geometry.instant;
 import principia.numerics.approximation;
 import principia.numerics.elementary_functions;
-import principia.numerics.polynomial_in_чебышёв_basis;
+import principia.numerics.polynomial;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 import principia.quantities.si;

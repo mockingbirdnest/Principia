@@ -1,4 +1,4 @@
-export module principia.ksp_plugin.vessel;
+export module principia.ksp_plugin.vessel:vessel;
 
 import std;
 
@@ -23,16 +23,15 @@ import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.manœuvre;
 import principia.ksp_plugin.orbit_analyser;
-import principia.ksp_plugin.part;
 import principia.ksp_plugin.pile_up;
 import principia.physics.checkpointer;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment;
-import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
-import principia.physics.massless_body;
-import principia.physics.rotating_body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.quantities.quantities;
 
 namespace principia {

@@ -12,17 +12,16 @@ import principia.astronomy.frames;
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.geometry.space;
 import principia.integrators.methods;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.numerics.elementary_functions;
-import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.ephemeris;
-import principia.physics.reference_frame_deserialization;
 import principia.physics.reference_frame_key;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.named_quantities;
 import principia.quantities.numbers;  // 🧙 For π.
@@ -51,7 +50,6 @@ using namespace principia::numerics::_elementary_functions;
 using namespace principia::physics::_body_centred_non_rotating_reference_frame;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_ephemeris;
-using namespace principia::physics::_reference_frame_deserialization;
 using namespace principia::physics::_reference_frame_key;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::physics::_solar_system;
@@ -222,8 +220,8 @@ TEST_F(BodyCentredNonRotatingReferenceFrameTest, Serialization) {
   EXPECT_EQ(1, extension.centre());
 
   auto const read_small_frame =
-      deserialization::ReadRigidReferenceFrameFromMessage<ICRS, Small>(
-          message, ephemeris_.get());
+      RigidReferenceFrame<ICRS, Small>::ReadFromMessage(message,
+                                                        ephemeris_.get());
   EXPECT_THAT(read_small_frame, Not(IsNull()));
 
   Instant const t = t0_ + period_;

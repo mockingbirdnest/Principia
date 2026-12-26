@@ -1,5 +1,3 @@
-module principia.ksp_plugin.interface_iterator;
-
 import std;
 
 import "absl/log/check.h";
@@ -17,6 +15,7 @@ import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.iterators;
 import principia.ksp_plugin.renderer;
+import principia.ksp_plugin.vessel;
 import principia.physics.discrete_trajectory;
 import principia.quantities.quantities;
 
@@ -32,6 +31,7 @@ using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_iterators;
 using namespace principia::ksp_plugin::_renderer;
+using namespace principia::ksp_plugin::_vessel_containers;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::quantities::_quantities;
 

@@ -2,6 +2,8 @@ export module principia.geometry.perspective;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.algebra;
 import principia.base.array;
 import principia.geometry.barycentre_calculator;

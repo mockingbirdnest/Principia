@@ -1,6 +1,7 @@
 import std;
 
-import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
+import "absl/log/check.h";
+import "absl/status/status.h";
 import "benchmark/benchmark.h";
 
 import principia.base.not_null;
@@ -8,20 +9,20 @@ import principia.geometry.frame;
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.integrators.methods;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.ksp_plugin.frames;
-import principia.physics.barycentric_rotating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.body;
-import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
 import principia.physics.ephemeris;
-import principia.physics.massive_body;
-import principia.physics.massless_body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.physics.reference_frame;
-import principia.physics.rigid_reference_frame;
-import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.astronomy;
 import principia.quantities.named_quantities;

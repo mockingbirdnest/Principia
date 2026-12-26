@@ -7,7 +7,6 @@ import "serialization/physics.pb.h";
 import principia.base.not_null;
 import principia.physics.ephemeris;
 import principia.physics.reference_frame;
-import principia.physics.reference_frame_deserialization;
 
 namespace principia {
 namespace physics {

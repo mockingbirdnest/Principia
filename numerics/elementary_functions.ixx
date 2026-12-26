@@ -2,9 +2,9 @@ export module principia.numerics.elementary_functions;
 
 import std;
 
-import <immintrin.h>;
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_USE_SSE3_INTRINSICS.
 
 import principia.base.algebra;
 import principia.base.multiprecision;
@@ -15,6 +15,7 @@ import principia.numerics.next;
 import principia.numerics.sin_cos;
 import principia.quantities.concepts;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

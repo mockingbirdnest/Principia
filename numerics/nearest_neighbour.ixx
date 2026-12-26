@@ -10,7 +10,7 @@ import principia.geometry.barycentre_calculator;
 import principia.geometry.diagonalization;
 import principia.geometry.grassmann;
 import principia.geometry.hilbert;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.numerics.elementary_functions;
 import principia.quantities.quantities;
 

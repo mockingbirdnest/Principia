@@ -1,8 +1,6 @@
-module principia.nanobenchmarks.examples_nanobenchmark;
+import std;
 
-import <immintrin.h>;
-
-import principia.nanobenchmarks.nanobenchmark;  // 🧙 For NANOBENCHMARK_*.
+import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.
 
 namespace principia {
 namespace nanobenchmarks {

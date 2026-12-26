@@ -2,12 +2,14 @@ export module principia.numerics.angle_reduction;
 
 import std;
 
+import "absl/log/check.h";
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_USE_SSE3_INTRINSICS.
 
 import principia.numerics.double_precision;
 import principia.numerics.elementary_functions;
 import principia.numerics.payne_hanek;
 import principia.numerics.sin_cos;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

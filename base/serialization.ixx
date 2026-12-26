@@ -1,5 +1,6 @@
 export module principia.base.serialization;
 
+import "absl/log/check.h";
 import "google/protobuf/message_lite.h";
 
 import principia.base.array;

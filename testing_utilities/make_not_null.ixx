@@ -1,5 +1,7 @@
 export module principia.testing_utilities.make_not_null;
 
+import "base/macros.hpp";  // 🧙 For ARCH_CPU....
+
 import principia.base.not_null;
 
 namespace principia {

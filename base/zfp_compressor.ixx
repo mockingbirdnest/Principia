@@ -2,6 +2,7 @@ export module principia.base.zfp_compressor;
 
 import std;
 
+import "absl/log/check.h";
 import "zfp/zfp.h";
 
 import principia.base.not_null;

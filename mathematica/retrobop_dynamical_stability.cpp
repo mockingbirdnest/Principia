@@ -6,7 +6,6 @@ import "absl/container/flat_hash_map.h";
 import "absl/log/check.h";
 import "absl/log/log.h";
 import "absl/status/status.h";
-import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 
 import principia.astronomy.stabilize_ksp;
 import principia.base.bundle;
@@ -19,7 +18,7 @@ import principia.geometry.sign;
 import principia.geometry.space;
 import principia.integrators.integrators;
 import principia.integrators.methods;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.ksp_plugin.frames;
 import principia.mathematica.mathematica;
 import principia.numerics.elementary_functions;
@@ -27,8 +26,8 @@ import principia.physics.degrees_of_freedom;
 import principia.physics.ephemeris;
 import principia.physics.hierarchical_system;
 import principia.physics.kepler_orbit;
-import principia.physics.massive_body;
-import principia.physics.massless_body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.astronomy;
 import principia.quantities.named_quantities;

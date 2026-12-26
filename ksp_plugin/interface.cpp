@@ -1,5 +1,3 @@
-module principia.ksp_plugin.interface;
-
 import std;
 
 import "absl/hash/internal/city.h";
@@ -38,7 +36,6 @@ import principia.geometry.orthogonal_map;
 import principia.geometry.quaternion;
 import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
-import principia.geometry.rotation;
 import principia.integrators.integrators;
 import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
@@ -46,14 +43,15 @@ import principia.journal.recorder;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.iterators;
+import principia.ksp_plugin.vessel;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_segment;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.frame_field;
-import principia.physics.massive_body;
-import principia.physics.oblate_body;
-import principia.physics.rotating_body;
-import principia.physics.rotating_pulsating_reference_frame;
+import principia.physics.body;
+import principia.physics.body;
+import principia.physics.body;
+import principia.physics.reference_frame;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;
 import principia.quantities.parser;
@@ -91,6 +89,7 @@ using namespace principia::journal::_recorder;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_iterators;
+using namespace principia::ksp_plugin::_vessel_containers;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory_segment;
 using namespace principia::physics::_ephemeris;

@@ -1,6 +1,7 @@
 export module principia.numerics.fma;
 
-import <immintrin.h>;
+import std;
+
 import "absl/log/check.h";
 import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_USE_FMA_IF_AVAILABLE.

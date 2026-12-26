@@ -1,5 +1,6 @@
 import std;
 
+import "absl/log/check.h";
 import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 import "benchmark/benchmark.h";
 
@@ -7,7 +8,7 @@ import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.space;
-import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;
 import principia.numerics.elementary_functions;

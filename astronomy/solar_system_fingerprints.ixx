@@ -2,6 +2,8 @@ export module principia.astronomy.solar_system_fingerprints;
 
 import std;
 
+import <cstdint>;
+
 namespace principia {
 namespace astronomy {
 namespace _solar_system_fingerprints {

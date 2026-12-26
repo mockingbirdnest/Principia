@@ -2,16 +2,14 @@ export module principia.physics.discrete_trajectory_view;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.geometry.interval;
 import principia.geometry.space;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_iterator;
-import principia.physics.discrete_trajectory_segment;
-import principia.physics.discrete_trajectory_segment_iterator;
-import principia.physics.discrete_trajectory_types;
 import principia.physics.trajectory_view;
 
 namespace principia {

@@ -1,3 +1,11 @@
+module;
+
+#ifdef _WIN32
+#include <windows.h>
+#include <powersetting.h>
+#include <powrprof.h>
+#endif
+
 module principia.nanobenchmarks.performance_settings_controller;
 
 import std;
@@ -8,10 +16,6 @@ import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For OS_WIN.
 
 #if OS_WIN
-import <windows.h>;
-import <powersetting.h>;
-import <powrprof.h>;
-
 ABSL_FLAG(bool,
           keep_perf_boost,
           false,

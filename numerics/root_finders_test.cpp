@@ -12,7 +12,7 @@ import principia.geometry.instant;
 import principia.geometry.point;
 import principia.numerics.elementary_functions;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.numerics.root_finders;
 import principia.numerics.scale_b;
 import principia.quantities.named_quantities;

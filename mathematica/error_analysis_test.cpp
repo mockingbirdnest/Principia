@@ -6,7 +6,6 @@ import "absl/log/log.h";
 import "gtest/gtest.h";
 
 import principia.base.not_null;
-import principia.integrators.integrator_deserialization;
 import principia.integrators.integrators;
 import principia.ksp_plugin.frames;
 import principia.mathematica.integrator_plots;
@@ -21,7 +20,6 @@ namespace principia {
 namespace mathematica {
 
 using namespace principia::base::_not_null;
-using namespace principia::integrators::_integrator_deserialization;
 using namespace principia::integrators::_integrators;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::mathematica::_integrator_plots;

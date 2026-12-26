@@ -1,10 +1,8 @@
-module principia.ksp_plugin.interface_monitor;
-
 import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
-import "ksp_plugin/interface.hpp";
+import "ksp_plugin/interface.hpp";  // 🧙 For the declarations.
 
 import principia.quantities.quantities;
 import principia.quantities.si;

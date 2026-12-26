@@ -1,8 +1,13 @@
-export module principia.ksp_plugin.part;
+export module principia.ksp_plugin.pile_up:part;
 
 import std;
 
+import "absl/log/check.h";
+import "base/macros.hpp";  // 🧙 For forward declations.
 import "serialization/ksp_plugin.pb.h";
+
+import :part_subset;
+import :pile_up;
 
 import principia.base.algebra;
 import principia.base.disjoint_sets;
@@ -12,11 +17,10 @@ import principia.geometry.instant;
 import principia.geometry.space;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
-import principia.ksp_plugin.part_subset;  // 🧙 For PartSubset.
-import principia.ksp_plugin.pile_up;
 import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory;
 import principia.physics.rigid_motion;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;

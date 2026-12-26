@@ -1,9 +1,8 @@
-module principia.nanobenchmarks.hermite3_nanobenchmark;
+import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.
 
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.nanobenchmarks.dependencies;
-import principia.nanobenchmarks.nanobenchmark;  // 🧙 For NANOBENCHMARK_*.
 import principia.numerics.hermite3;
 import principia.physics.degrees_of_freedom;
 import principia.quantities.si;

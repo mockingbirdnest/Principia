@@ -2,6 +2,8 @@ export module principia.numerics.gradient_descent;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/status.h";
 import "absl/status/statusor.h";
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
@@ -9,7 +11,7 @@ import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
 import principia.base.algebra;
 import principia.geometry.differential_geometry;
 import principia.geometry.hilbert;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.numerics.elementary_functions;
 import principia.numerics.hermite2;
 import principia.quantities.quantities;

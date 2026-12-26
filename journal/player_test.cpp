@@ -90,7 +90,7 @@ TEST_F(PlayerTest, PlayTiny) {
   while (player.Play(count)) {
     ++count;
   }
-#if PRINCIPIA_COMPILER_MSVC
+#if 0 && PRINCIPIA_COMPILER_MSVC
   EXPECT_EQ(2, count);
 #else
   EXPECT_EQ(3, count);

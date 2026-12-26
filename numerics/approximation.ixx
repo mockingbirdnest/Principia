@@ -11,8 +11,9 @@ import principia.base.tags;
 import principia.geometry.barycentre_calculator;
 import principia.numerics.elementary_functions;
 import principia.numerics.fixed_arrays;
-import principia.numerics.polynomial_in_чебышёв_basis;
+import principia.numerics.polynomial;
 import principia.numerics.чебышёв_lobatto;
+import principia.quantities.numbers;
 import principia.quantities.si;
 
 namespace principia {

@@ -4,6 +4,7 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
 import "serialization/geometry.pb.h";
 
 import principia.base.algebra;

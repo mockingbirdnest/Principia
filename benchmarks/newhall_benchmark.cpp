@@ -10,7 +10,7 @@ import principia.geometry.space;
 import principia.numerics.newhall;
 import principia.numerics.polynomial;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.quantities.named_quantities;
 import principia.quantities.si;
 

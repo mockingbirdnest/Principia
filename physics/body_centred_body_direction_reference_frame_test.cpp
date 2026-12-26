@@ -16,17 +16,15 @@ import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.integrators.methods;
-import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.numerics.elementary_functions;
-import principia.physics.barycentric_rotating_reference_frame;
-import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
-import principia.physics.massive_body;
-import principia.physics.reference_frame_deserialization;
+import principia.physics.body;
 import principia.physics.reference_frame_key;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.named_quantities;
 import principia.quantities.numbers;  // 🧙 For π.
@@ -57,7 +55,6 @@ using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massive_body;
-using namespace principia::physics::_reference_frame_deserialization;
 using namespace principia::physics::_reference_frame_key;
 using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::physics::_solar_system;
@@ -213,7 +210,7 @@ TEST_F(BodyCentredBodyDirectionReferenceFrameTest, Serialization) {
   EXPECT_EQ(1, extension.secondary());
 
   auto const read_big_small_frame =
-      deserialization::ReadRigidReferenceFrameFromMessage<ICRS, BigSmallFrame>(
+      RigidReferenceFrame<ICRS, BigSmallFrame>::ReadFromMessage(
           message, ephemeris_.get());
   EXPECT_THAT(read_big_small_frame, Not(IsNull()));
 

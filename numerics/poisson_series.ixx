@@ -2,6 +2,8 @@ export module principia.numerics.poisson_series;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "serialization/numerics.pb.h";
 
 import principia.base.algebra;
@@ -12,9 +14,10 @@ import principia.geometry.instant;
 import principia.geometry.interval;
 import principia.numerics.double_precision;
 import principia.numerics.elementary_functions;
-import principia.numerics.polynomial_deserialization;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
+import principia.numerics.quadrature;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 
@@ -277,6 +280,11 @@ PointwiseInnerProduct(
                   aperiodic_ldegree, periodic_ldegree> const& left,
     PoissonSeries<RValue,
                   aperiodic_rdegree, periodic_rdegree> const& right);
+
+template<typename L, typename R, int al, int pl, int ar, int pr, typename P>
+auto Multiply(PoissonSeries<L, al, pl> const& left,
+              PoissonSeries<R, ar, pr> const& right,
+              P const& product);
 
 // Output.
 

@@ -2,7 +2,6 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
-import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 import "benchmark/benchmark.h";
 
 import principia.astronomy.time_scales;
@@ -11,15 +10,15 @@ import principia.geometry.frame;
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.integrators.methods;
-import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.integrators;
 import principia.ksp_plugin.frames;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment;
-import principia.physics.discrete_trajectory_types;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.kepler_orbit;
-import principia.physics.massless_body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.quantities;

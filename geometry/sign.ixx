@@ -2,6 +2,8 @@ export module principia.geometry.sign;
 
 import std;
 
+import "absl/log/check.h";
+import "base/macros.hpp";  // 🧙 For CONSTEXPR_CHECK.
 import "serialization/geometry.pb.h";
 
 import principia.base.not_null;

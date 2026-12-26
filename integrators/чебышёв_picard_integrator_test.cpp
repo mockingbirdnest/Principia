@@ -1,36 +1,28 @@
 // Test for link:integrators/чебышёв_picard_integrator.ixx
 
-#if !_DEBUG
-
-import "integrators/чебышёв_picard_integrator.hpp";
-
-import <algorithm>;
-import <cmath>;
-import <concepts>;
-import <functional>;
-import <limits>;
-import <vector>;
+import std;
 
 import "absl/status/status.h";
-import "base/algebra.hpp";
-import "geometry/direct_sum.hpp";
-import "geometry/frame.hpp";
-import "geometry/grassmann.hpp";
-import "geometry/instant.hpp";
-import "geometry/l∞_norm.hpp";
-import "geometry/space.hpp";
 import "gmock/gmock.h";
 import "gtest/gtest.h";
-import "integrators/methods.hpp";
-import "integrators/ordinary_differential_equations.hpp";
-import "numerics/elementary_functions.hpp";
-import "quantities/concepts.hpp";
-import "quantities/numbers.hpp";  // 🧙 For π.
-import "quantities/quantities.hpp";
-import "quantities/si.hpp";
-import "testing_utilities/almost_equals.hpp";
 import "testing_utilities/matchers.hpp";
-import "testing_utilities/numerics_matchers.hpp";
+
+import principia.base.algebra;
+import principia.geometry.direct_sum;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.numerics.elementary_functions;
+import principia.quantities.concepts;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace integrators {
@@ -266,6 +258,8 @@ SolvedInitialValueProblem<FirstOrderODE> PerturbedSinusoidProblem(
                 World::origin);
       }};
 }
+
+#if !_DEBUG
 
 TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
   // Set up the initial value problem.
@@ -843,9 +837,9 @@ INSTANTIATE_TYPED_TEST_SUITE_P(PerturbedSinusoid,
                                ЧебышёвPicardIntegratorParameterizedTest,
                                PerturbedSinusoid);
 
+#endif
+
 }  // namespace
 
 }  // namespace integrators
 }  // namespace principia
-
-#endif

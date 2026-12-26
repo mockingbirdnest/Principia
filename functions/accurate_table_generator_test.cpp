@@ -8,7 +8,6 @@ import "absl/log/log.h";
 import "absl/status/statusor.h";
 import "absl/strings/str_cat.h";
 import "absl/strings/strip.h";
-import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 import "gmock/gmock.h";
 import "gtest/gtest.h";
 import "testing_utilities/matchers.hpp";

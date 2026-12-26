@@ -2,6 +2,7 @@ export module principia.numerics.polynomial_evaluators;
 
 import std;
 
+import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
 import "serialization/numerics.pb.h";
 
 import principia.base.algebra;
@@ -89,20 +90,20 @@ class HornerEvaluator {
 }  // export
 }  // namespace internal
 
-template<typename Value, typename Argument, int degree>
+export template<typename Value, typename Argument, int degree>
 using Estrin = internal::EstrinEvaluator<Value, Argument, degree,
                                          internal::FMAPolicy::Auto,
                                          internal::FMAPresence::Unknown>;
-template<typename Value, typename Argument, int degree>
+export template<typename Value, typename Argument, int degree>
 using EstrinWithoutFMA =
     internal::EstrinEvaluator<Value, Argument, degree,
                               internal::FMAPolicy::Disallow,
                               internal::FMAPresence::Unknown>;
-template<typename Value, typename Argument, int degree>
+export template<typename Value, typename Argument, int degree>
 using Horner = internal::HornerEvaluator<Value, Argument, degree,
                                          internal::FMAPolicy::Auto,
                                          internal::FMAPresence::Unknown>;
-template<typename Value, typename Argument, int degree>
+export template<typename Value, typename Argument, int degree>
 using HornerWithoutFMA =
     internal::HornerEvaluator<Value, Argument, degree,
                               internal::FMAPolicy::Disallow,

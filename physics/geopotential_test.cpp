@@ -2,6 +2,7 @@
 
 import std;
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 import "serialization/geometry.pb.h";
 
@@ -18,9 +19,9 @@ import principia.numerics.fixed_arrays;
 import principia.numerics.legendre_normalization_factor;
 import principia.physics.geopotential;
 import principia.physics.harmonic_damping;
-import principia.physics.massive_body;
-import principia.physics.oblate_body;
-import principia.physics.rotating_body;
+import principia.physics.body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.named_quantities;
 import principia.quantities.parser;

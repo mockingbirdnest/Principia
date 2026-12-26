@@ -1,5 +1,6 @@
 import std;
 
+import "absl/log/check.h";
 import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 import "benchmark/benchmark.h";
 
@@ -9,15 +10,15 @@ import principia.astronomy.orbital_elements;
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.integrators.methods;
-import principia.integrators.symmetric_linear_multistep_integrator;
-import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.integrators.integrators;
+import principia.physics.reference_frame;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.kepler_orbit;
-import principia.physics.massless_body;
-import principia.physics.oblate_body;
+import principia.physics.body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.quantities;
 import principia.quantities.si;

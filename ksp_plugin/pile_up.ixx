@@ -1,10 +1,13 @@
-export module principia.ksp_plugin.pile_up;
+export module principia.ksp_plugin.pile_up:pile_up;
 
 import std;
 
 import "absl/status/status.h";
 import "absl/synchronization/mutex.h";
+import "base/macros.hpp";  // 🧙 For forward declations.
 import "serialization/ksp_plugin.pb.h";
+
+import :part_containers;
 
 import principia.base.not_null;
 import principia.geometry.frame;
@@ -16,10 +19,10 @@ import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment_iterator;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.euler_solver;
-import principia.physics.massless_body;
+import principia.physics.body;
 import principia.physics.mechanical_system;
 import principia.physics.rigid_motion;
 import principia.physics.tensors;
@@ -29,7 +32,7 @@ import principia.quantities.quantities;
 namespace principia {
 namespace ksp_plugin {
 
-FORWARD_DECLARE(class, Part, FROM(part), INTO(pile_up));
+FORWARD_DECLARE(export class, Part, FROM(part), INTO(pile_up));
 
 class TestablePileUp;
 
@@ -44,6 +47,7 @@ using namespace principia::geometry::_space_transformations;
 using namespace principia::integrators::_integrators;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
+using namespace principia::ksp_plugin::_part_containers;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_discrete_trajectory_segment_iterator;

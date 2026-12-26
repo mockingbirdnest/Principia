@@ -2,6 +2,7 @@ export module principia.mathematica.mathematica;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/strings/str_cat.h";
 import "absl/strings/str_replace.h";
 
@@ -21,14 +22,13 @@ import principia.geometry.point;
 import principia.geometry.quaternion;
 import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
-import principia.geometry.symmetric_bilinear_form;
+import principia.geometry.orthogonal_map;
 import principia.numerics.double_precision;
 import principia.numerics.elementary_functions;
 import principia.numerics.fixed_arrays;
 import principia.numerics.piecewise_poisson_series;
 import principia.numerics.poisson_series;
-import principia.numerics.polynomial_in_monomial_basis;
-import principia.numerics.polynomial_in_чебышёв_basis;
+import principia.numerics.polynomial;
 import principia.numerics.unbounded_arrays;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
@@ -131,7 +131,8 @@ constexpr auto ExpressInSIUnits = ExpressIn(si::Unit<Length>,
                                             si::Unit<Amount>,
                                             si::Unit<LuminousIntensity>,
                                             si::Unit<Angle>);
-constexpr struct {} PreserveUnits;
+struct PreserveUnitsType {};
+inline constexpr PreserveUnitsType PreserveUnits{};
 
 class Symbol {
  public:

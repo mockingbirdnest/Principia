@@ -19,7 +19,7 @@ import principia.numerics.fixed_arrays;
 import principia.numerics.lattices;
 import principia.numerics.matrix_views;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.quantities.quantities;
 
 namespace principia {

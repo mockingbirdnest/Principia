@@ -1,5 +1,3 @@
-module principia.ksp_plugin.interface_flight_plan;
-
 import std;
 
 import "absl/log/check.h";
@@ -21,13 +19,13 @@ import principia.ksp_plugin.iterators;
 import principia.ksp_plugin.renderer;
 import principia.ksp_plugin.vessel;
 import principia.physics.apsides;
-import principia.physics.barycentric_rotating_reference_frame;
-import principia.physics.body_centred_body_direction_reference_frame;
-import principia.physics.body_centred_non_rotating_reference_frame;
-import principia.physics.body_surface_reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
-import principia.physics.rigid_reference_frame;
+import principia.physics.reference_frame;
 import principia.quantities.constants;
 import principia.quantities.si;
 

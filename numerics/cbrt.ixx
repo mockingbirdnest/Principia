@@ -4,6 +4,7 @@ namespace principia {
 namespace numerics {
 namespace _cbrt {
 namespace internal {
+export {
 
 // Computes ∛y, correctly rounded to nearest.
 double Cbrt(double y);
@@ -19,13 +20,10 @@ enum class Rounding {
 };
 
 namespace method_3²ᴄZ5¹ {
-export {
-
 template<Rounding rounding>
 double Cbrt(double y);
 extern template double Cbrt<Rounding::Faithful>(double y);
 extern template double Cbrt<Rounding::Correct>(double y);
-}  // export
 }  // namespace method_3²ᴄZ5¹
 
 namespace method_5²Z4¹FMA {
@@ -45,6 +43,7 @@ extern template double Cbrt<Rounding::Correct>(double y);
 // binary expansion of ∛y.
 bool CbrtOneBit(double y, double a, double b);
 
+}  // export
 }  // namespace internal
 
 export using internal::Cbrt;

@@ -4,6 +4,7 @@ import std;
 
 import principia.numerics.elementary_functions;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.si;
 
 namespace principia {

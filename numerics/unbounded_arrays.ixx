@@ -2,6 +2,8 @@ export module principia.numerics.unbounded_arrays;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.algebra;
 import principia.base.tags;
 import principia.geometry.hilbert;

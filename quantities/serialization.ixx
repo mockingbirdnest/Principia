@@ -1,5 +1,7 @@
 export module principia.quantities.serialization;
 
+import "absl/log/check.h";
+
 import principia.base.not_constructible;
 import principia.base.not_null;
 import principia.quantities.quantities;

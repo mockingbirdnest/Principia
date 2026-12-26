@@ -2,6 +2,7 @@ export module principia.testing_utilities.almost_equals;
 
 import std;
 
+import "absl/log/check.h";
 import "gmock/gmock.h";
 
 import principia.geometry.complexification;
@@ -10,7 +11,7 @@ import principia.geometry.point;
 import principia.geometry.quaternion;
 import principia.geometry.r3_element;
 import principia.geometry.r3x3_matrix;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.numerics.double_precision;
 import principia.numerics.fixed_arrays;
 import principia.numerics.ulp_distance;

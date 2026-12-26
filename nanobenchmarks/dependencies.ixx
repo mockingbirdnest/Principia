@@ -1,6 +1,13 @@
 export module principia.nanobenchmarks.dependencies;
 
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
+import "serialization/geometry.pb.h";
+
+#if PRINCIPIA_COMPILER_MSVC
+import <intrin.h>;
+#else
+import <x86intrin.h>;
+#endif
 
 import principia.geometry.frame;
 import principia.geometry.instant;

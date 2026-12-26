@@ -11,7 +11,7 @@ import principia.numerics.angle_reduction;
 import principia.numerics.combinatorics;
 import principia.numerics.elementary_functions;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.si;
 

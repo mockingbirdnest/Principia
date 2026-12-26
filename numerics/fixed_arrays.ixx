@@ -4,6 +4,7 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For CONSTEXPR_DCHECK.
 
 import principia.base.algebra;
 import principia.base.not_null;
@@ -116,9 +117,9 @@ class FixedVector final {
   template<affine S, std::int64_t s, bool luh, bool ruh>
   friend bool operator==(FixedVector<S, s, luh> const& left,
                          FixedVector<S, s, ruh> const& right);
-  template<typename L, affine R, std::int64_t s, bool ruh>
+  template<affine L, affine R, std::int64_t s, bool ruh>
   friend constexpr Product<L, R> operator*(
-      L* left,
+      L const* left,
       FixedVector<R, s, ruh> const& right);
   template<affine L, affine R, std::int64_t s, bool luh, bool ruh>
   friend constexpr Product<L, R> operator*(
@@ -673,7 +674,7 @@ operator/(FixedMatrix<LScalar, rows, columns, luh> const& left,
 // TODO(phl): We should have a RowView.
 template<affine LScalar, affine RScalar, std::int64_t size, bool ruh>
 constexpr Product<LScalar, RScalar> operator*(
-    LScalar* left,
+    LScalar const* left,
     FixedVector<RScalar, size, ruh> const& right);
 
 template<affine LScalar, affine RScalar, std::int64_t size,
@@ -746,6 +747,7 @@ export using internal::FixedStrictlyLowerTriangularMatrix;
 export using internal::FixedStrictlyUpperTriangularMatrix;
 export using internal::FixedUpperTriangularMatrix;
 export using internal::FixedVector;
+export using internal::operator*;
 
 }  // namespace _fixed_arrays
 }  // namespace numerics

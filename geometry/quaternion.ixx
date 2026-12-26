@@ -2,6 +2,7 @@ export module principia.geometry.quaternion;
 
 import std;
 
+import "absl/log/check.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.not_null;

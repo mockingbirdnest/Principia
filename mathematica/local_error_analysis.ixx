@@ -2,6 +2,9 @@ export module principia.mathematica.local_error_analysis;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
+
 import principia.astronomy.solar_system_fingerprints;
 import principia.astronomy.stabilize_ksp;
 import principia.base.file;
@@ -11,7 +14,7 @@ import principia.integrators.integrators;
 import principia.mathematica.mathematica;
 import principia.physics.degrees_of_freedom;
 import principia.physics.ephemeris;
-import principia.physics.massive_body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.quantities;
 import principia.quantities.si;

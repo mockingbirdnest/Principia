@@ -2,7 +2,6 @@ import std;
 
 import "absl/log/check.h";
 import "absl/log/log.h";
-import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 import "benchmark/benchmark.h";
 
 import principia.astronomy.frames;
@@ -10,17 +9,17 @@ import principia.astronomy.standard_product_3;
 import principia.base.not_null;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
-import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.integrators;
 import principia.integrators.methods;
-import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.integrators;
 import principia.physics.apsides;
-import principia.physics.body_centred_non_rotating_reference_frame;
-import principia.physics.body_surface_reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.reference_frame;
 import principia.physics.continuous_trajectory;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
 import principia.physics.ephemeris;
-import principia.physics.oblate_body;
+import principia.physics.body;
 import principia.physics.solar_system;
 import principia.quantities.astronomy;
 import principia.quantities.si;

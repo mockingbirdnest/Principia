@@ -2,13 +2,14 @@
 
 import std;
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.quaternion;
 import principia.geometry.r3_element;
-import principia.geometry.rotation;
+import principia.geometry.orthogonal_map;
 import principia.numerics.davenport_q_method;
 import principia.quantities.quantities;
 import principia.quantities.si;

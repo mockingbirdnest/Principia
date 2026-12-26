@@ -2,6 +2,8 @@ export module principia.physics.trajectory_view;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.geometry.interval;

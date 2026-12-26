@@ -2,6 +2,7 @@ export module principia.geometry.grassmann;
 
 import std;
 
+import "absl/log/check.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.algebra;
@@ -187,11 +188,13 @@ Bivector<Product<LScalar, RScalar>, Frame> Commutator(
 
 // Returns multivector / ‖multivector‖.
 template<quantity Scalar, typename Frame, int rank>
+  requires (rank >= 1 && rank <= 3)
 Multivector<double, Frame, rank> Normalize(
     Multivector<Scalar, Frame, rank> const& multivector);
 
 // Same as above, but returns the zero multivector if its argument is zero.
 template<quantity Scalar, typename Frame, int rank>
+  requires (rank >= 1 && rank <= 3)
 Multivector<double, Frame, rank> NormalizeOrZero(
     Multivector<Scalar, Frame, rank> const& multivector);
 

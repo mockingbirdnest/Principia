@@ -7,7 +7,7 @@ import "gtest/gtest.h";
 import principia.base.algebra;
 import principia.base.multiprecision;
 import principia.geometry.instant;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.quantities.quantities;
 
 namespace principia {

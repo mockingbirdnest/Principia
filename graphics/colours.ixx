@@ -5,6 +5,7 @@ import std;
 namespace principia {
 namespace graphics {
 namespace _colours {
+export {
 
 struct RGB24 {
   std::uint8_t red;
@@ -30,7 +31,6 @@ constexpr RGBA32 Opaque(RGB24 const colour) {
 }
 
 namespace xkcd {
-export {
 
 // From https://xkcd.com/color/rgb.txt, with the following substitutions:
 // " " ↦ "_";
@@ -988,9 +988,9 @@ constexpr RGB24 yellowish_orange{0xff, 0xab, 0x0f};
 constexpr RGB24 yellowish_tan{0xfc, 0xfc, 0x81};
 constexpr RGB24 yellowy_brown{0xae, 0x8b, 0x0c};
 constexpr RGB24 yellowy_green{0xbf, 0xf1, 0x28};
-}  // export
 }  // namespace xkcd
 
+}  // export
 }  // namespace _colours
 }  // namespace graphics
 }  // namespace principia

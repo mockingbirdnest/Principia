@@ -2,10 +2,12 @@ export module principia.numerics.legendre;
 
 import std;
 
+import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
+
 import principia.geometry.direct_sum;
 import principia.numerics.combinatorics;
 import principia.numerics.elementary_functions;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 
 namespace principia {
 namespace numerics {

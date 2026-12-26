@@ -1,5 +1,6 @@
 // Test for link:numerics/matrix_views.ixx
 
+import "gmock/gmock.h";
 import "gtest/gtest.h";
 
 import principia.numerics.elementary_functions;

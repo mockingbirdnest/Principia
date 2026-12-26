@@ -20,9 +20,8 @@ import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.numerics.polynomial;
-import principia.numerics.polynomial_deserialization;
 import principia.numerics.polynomial_evaluators;
-import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial;
 import principia.quantities.constants;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
@@ -48,7 +47,6 @@ using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
 using namespace principia::geometry::_space;
 using namespace principia::numerics::_polynomial;
-using namespace principia::numerics::_polynomial_deserialization;
 using namespace principia::numerics::_polynomial_evaluators;
 using namespace principia::numerics::_polynomial_in_monomial_basis;
 using namespace principia::quantities::_constants;
@@ -613,8 +611,7 @@ TEST_F(PolynomialInMonomialBasisTest, Serialization) {
     EXPECT_TRUE(extension.has_quantity());
 
     auto const polynomial_read =
-        deserialization::ReadPolynomialFromMessage<Displacement<World>, Time>(
-            message);
+        Polynomial<Displacement<World>, Time>::ReadFromMessage(message);
     EXPECT_EQ(2, polynomial_read->degree());
     EXPECT_THAT(
         (*polynomial_read)(0.5 * Second),
@@ -645,8 +642,8 @@ TEST_F(PolynomialInMonomialBasisTest, Serialization) {
     compatibility_message
         .MutableExtension(serialization::PolynomialInMonomialBasis::extension)
         ->clear_evaluator();
-    auto const polynomial_read = deserialization::
-        ReadPolynomialFromMessage<Displacement<World>, Instant, Horner>(
+    auto const polynomial_read =
+        Polynomial<Displacement<World>, Instant>::ReadFromMessage<Horner>(
             compatibility_message);
     EXPECT_EQ(2, polynomial_read->degree());
     *polynomial_read = dynamic_cast<
@@ -680,8 +677,7 @@ TEST_F(PolynomialInMonomialBasisTest, Serialization) {
               extension.evaluator().kind());
 
     auto const polynomial_read =
-        deserialization::ReadPolynomialFromMessage<Displacement<World>, Time>(
-            message);
+        Polynomial<Displacement<World>, Time>::ReadFromMessage(message);
     EXPECT_EQ(17, polynomial_read->degree());
     *polynomial_read = dynamic_cast<
         PolynomialInMonomialBasis<Displacement<World>, Time, 17, Estrin>&>(

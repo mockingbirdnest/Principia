@@ -1,7 +1,6 @@
-module principia.ksp_plugin.interface_celestial;
-
 import std;
 
+import "absl/log/check.h";
 import "ksp_plugin/interface.hpp";
 
 import principia.journal.method;
