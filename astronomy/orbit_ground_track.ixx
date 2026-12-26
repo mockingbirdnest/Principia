@@ -15,7 +15,7 @@ import principia.numerics.elementary_functions;
 import principia.physics.apsides;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
-import principia.physics.body;
+import principia.physics.rotating_body;
 import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;

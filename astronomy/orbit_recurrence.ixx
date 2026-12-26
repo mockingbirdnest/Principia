@@ -10,7 +10,7 @@ import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
 import principia.base.mod;
 import principia.geometry.sign;
 import principia.numerics.elementary_functions;
-import principia.physics.body;
+import principia.physics.rotating_body;
 import principia.quantities.named_quantities;
 import principia.quantities.numbers;
 import principia.quantities.quantities;
