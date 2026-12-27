@@ -8,12 +8,13 @@
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="affine_map.ixx" />
+    <ClCompile Include="conformal_map.ixx" />
+    <ClCompile Include="symmetric_bilinear_form.ixx" />
     <ClInclude Include="affine_map_body.hpp" />
     <ClCompile Include="barycentre_calculator.ixx" />
     <ClInclude Include="barycentre_calculator_body.hpp" />
     <ClCompile Include="complexification.ixx" />
     <ClInclude Include="complexification_body.hpp" />
-    <ClInclude Include="conformal_map.hpp" />
     <ClInclude Include="conformal_map_body.hpp" />
     <ClCompile Include="diagonalization.ixx" />
     <ClInclude Include="diagonalization_body.hpp" />
@@ -24,7 +25,7 @@
     <ClInclude Include="frame_body.hpp" />
     <ClCompile Include="hilbert.ixx" />
     <ClInclude Include="hilbert_body.hpp" />
-    <ClInclude Include="homothecy.hpp" />
+    <ClCompile Include="homothecy.ixx" />
     <ClCompile Include="identity.ixx" />
     <ClInclude Include="identity_body.hpp" />
     <ClCompile Include="instant.ixx" />
@@ -51,19 +52,18 @@
     <ClInclude Include="r3_element_body.hpp" />
     <ClCompile Include="r3_element.ixx" />
     <ClInclude Include="space_body.hpp" />
+    <ClCompile Include="rotation.ixx" />
+    <ClCompile Include="signature.ixx" />
     <ClCompile Include="space_transformations.ixx" />
     <ClInclude Include="rotation_body.hpp" />
-    <ClInclude Include="rotation.hpp" />
     <ClCompile Include="serialization.ixx" />
     <ClInclude Include="serialization_body.hpp" />
-    <ClInclude Include="signature.hpp" />
     <ClInclude Include="signature_body.hpp" />
     <ClInclude Include="sign_body.hpp" />
     <ClCompile Include="sign.ixx" />
     <ClCompile Include="space.ixx" />
     <ClCompile Include="sphere.ixx" />
     <ClInclude Include="sphere_body.hpp" />
-    <ClInclude Include="symmetric_bilinear_form.hpp" />
     <ClInclude Include="symmetric_bilinear_form_body.hpp" />
     <ClInclude Include="homothecy_body.hpp" />
   </ItemGroup>

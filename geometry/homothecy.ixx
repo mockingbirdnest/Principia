@@ -1,5 +1,7 @@
 export module principia.geometry.homothecy;
 
+import "absl/log/check.h";
+
 import principia.base.algebra;
 import principia.base.concepts;
 import principia.base.mappable;
