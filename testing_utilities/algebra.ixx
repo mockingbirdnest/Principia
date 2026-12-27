@@ -5,8 +5,8 @@ import std;
 import "absl/log/check.h";
 import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For CONSTEXPR_CHECK.
-import "gtest/gtest.h";
 import "gmock/gmock.h";
+import "gtest/gtest.h";
 
 import principia.testing_utilities.almost_equals;
 
