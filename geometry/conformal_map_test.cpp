@@ -7,12 +7,14 @@ import "gtest/gtest.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.algebra;
-import principia.geometry.orthogonal_map;
+import principia.geometry.conformal_map;
 import principia.geometry.frame;
 import principia.geometry.grassmann;
+import principia.geometry.homothecy;
 import principia.geometry.identity;
 import principia.geometry.r3_element;
-import principia.geometry.orthogonal_map;
+import principia.geometry.rotation;
+import principia.geometry.signature;
 import principia.numerics.elementary_functions;
 import principia.quantities.quantities;
 import principia.quantities.si;
