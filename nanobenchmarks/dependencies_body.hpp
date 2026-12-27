@@ -1,11 +1,5 @@
 // Body of link:nanobenchmarks/dependencies.ixx
 
-#if PRINCIPIA_COMPILER_MSVC
-#include <intrin.h>
-#else
-#include <x86intrin.h>
-#endif
-
 namespace principia {
 namespace nanobenchmarks {
 namespace _dependencies {

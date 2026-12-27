@@ -6,7 +6,6 @@ namespace _embedded_explicit_runge_kutta_nyström_integrator {
 namespace internal {
 
 using namespace principia::geometry::_sign;
-using namespace principia::integrators::_methods;
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
 

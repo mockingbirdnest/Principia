@@ -5,24 +5,24 @@ namespace base {
 namespace _disjoint_sets {
 namespace internal {
 
-template<typename T, properties Properties_>
-typename Subset<T, Properties_>::Properties const&
-Subset<T, Properties_>::properties() const {
+template<typename T, typename Properties>
+typename Subset<T, Properties>::Properties const&
+Subset<T, Properties>::properties() const {
   return *node_->properties_;
 }
 
-template<typename T, properties Properties_>
-typename Subset<T, Properties_>::Properties&
-Subset<T, Properties_>::mutable_properties() {
+template<typename T, typename Properties>
+typename Subset<T, Properties>::Properties&
+Subset<T, Properties>::mutable_properties() {
   return *node_->properties_;
 }
 
-template<typename T, properties Properties_>
-Subset<T, Properties_>::Subset(not_null<Node*> node) : node_(std::move(node)) {}
+template<typename T, typename Properties>
+Subset<T, Properties>::Subset(not_null<Node*> node) : node_(std::move(node)) {}
 
-template<typename T, properties Properties_>
+template<typename T, typename Properties>
 template<typename... SubsetPropertiesArgs>
-Subset<T, Properties_> Subset<T, Properties_>::MakeSingleton(
+Subset<T, Properties> Subset<T, Properties>::MakeSingleton(
     T& element,
     SubsetPropertiesArgs... subset_properties_args) {
   not_null<Node*> const node = element.subset_node();
@@ -33,9 +33,8 @@ Subset<T, Properties_> Subset<T, Properties_>::MakeSingleton(
   return Subset(node);
 }
 
-template<typename T, properties Properties_>
-Subset<T, Properties_> Subset<T, Properties_>::Unite(Subset left,
-                                                     Subset right) {
+template<typename T, typename Properties>
+Subset<T, Properties> Subset<T, Properties>::Unite(Subset left, Subset right) {
   not_null<Node*> const left_root = left.node_;
   not_null<Node*> const right_root = right.node_;
   if (left_root == right_root) {
@@ -56,17 +55,17 @@ Subset<T, Properties_> Subset<T, Properties_>::Unite(Subset left,
   }
 }
 
-template<typename T, properties Properties_>
-Subset<T, Properties_> Subset<T, Properties_>::Find(T& element) {
+template<typename T, typename Properties>
+Subset<T, Properties> Subset<T, Properties>::Find(T& element) {
   return Subset(element.subset_node()->Root());
 }
 
-template<typename T, properties Properties_>
-Subset<T, Properties_>::Node::Node() : parent_(this) {}
+template<typename T, typename Properties>
+Subset<T, Properties>::Node::Node() : parent_(this) {}
 
-template<typename T, properties Properties_>
-not_null<typename Subset<T, Properties_>::Node*>
-Subset<T, Properties_>::Node::Root() {
+template<typename T, typename Properties>
+not_null<typename Subset<T, Properties>::Node*>
+Subset<T, Properties>::Node::Root() {
   if (parent_ != this) {
     // Path compression.
     parent_ = parent_->Root();

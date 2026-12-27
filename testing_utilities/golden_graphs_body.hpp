@@ -1,5 +1,3 @@
-// Body of link:testing_utilities/golden_graphs.ixx
-
 namespace principia {
 namespace testing_utilities {
 namespace _golden_graphs {

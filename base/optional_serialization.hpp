@@ -1,4 +1,7 @@
-import std;
+#pragma once
+
+#include <functional>
+#include <type_traits>
 
 #define SET_OPTIONAL(message_expression, value_identifier)        \
   [&value = (value_identifier), message = (message_expression)] { \

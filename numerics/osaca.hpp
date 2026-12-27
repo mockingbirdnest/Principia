@@ -1,3 +1,5 @@
+#pragma once
+
 #define PRINCIPIA_USE_OSACA 0
 
 // The macros OSACA_FUNCTION_BEGIN and OSACA_RETURN are used to analyse the
@@ -117,7 +119,7 @@
 
 #if PRINCIPIA_USE_OSACA
 
-import "intel/iacaMarks.h";
+#include "intel/iacaMarks.h"
 
 #ifdef _WIN64
 #define OSACA_START IACA_VC64_START

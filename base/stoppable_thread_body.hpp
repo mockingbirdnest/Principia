@@ -1,4 +1,12 @@
-// Body of link:base/stoppable_thread.ixx
+#pragma once
+
+#include "base/stoppable_thread.hpp"
+
+#include <memory>
+#include <set>
+#include <stop_token>
+#include <thread>
+#include <utility>
 
 namespace principia {
 namespace base {

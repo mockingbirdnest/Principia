@@ -7,7 +7,6 @@ namespace internal {
 
 using namespace principia::base::_for_all_of;
 using namespace principia::geometry::_serialization;
-using namespace principia::integrators::_methods;
 
 int const startup_step_divisor = 16;
 

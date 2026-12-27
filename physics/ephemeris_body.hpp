@@ -16,13 +16,11 @@ using namespace principia::geometry::_r3_element;
 using namespace principia::geometry::_sign;
 using namespace principia::geometry::_symmetric_bilinear_form;
 using namespace principia::integrators::_embedded_explicit_generalized_runge_kutta_nyström_integrator;  // NOLINT
-using namespace principia::integrators::_integrator_deserialization;
 using namespace principia::integrators::_methods;
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::numerics::_hermite3;
 using namespace principia::numerics::_root_finders;
-using namespace principia::physics::_body_deserialization;
 using namespace principia::physics::_oblate_body;
 using namespace principia::quantities::_si;
 
@@ -194,8 +192,8 @@ absl::Status Ephemeris<Frame>::last_severe_integration_status() const {
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToPositions Ephemeris<Frame>::EvaluateAllPositions(
-    Instant const& t) const {
+typename Ephemeris<Frame>::BodiesToPositions
+Ephemeris<Frame>::EvaluateAllPositions(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToPositions all_positions;
   all_positions.reserve(bodies_.size());
@@ -207,8 +205,8 @@ Ephemeris<Frame>::BodiesToPositions Ephemeris<Frame>::EvaluateAllPositions(
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToVelocities Ephemeris<Frame>::EvaluateAllVelocities(
-    Instant const& t) const {
+typename Ephemeris<Frame>::BodiesToVelocities
+Ephemeris<Frame>::EvaluateAllVelocities(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToVelocities all_velocities;
   all_velocities.reserve(bodies_.size());
@@ -220,7 +218,7 @@ Ephemeris<Frame>::BodiesToVelocities Ephemeris<Frame>::EvaluateAllVelocities(
 }
 
 template<typename Frame>
-Ephemeris<Frame>::BodiesToDegreesOfFreedom
+typename Ephemeris<Frame>::BodiesToDegreesOfFreedom
 Ephemeris<Frame>::EvaluateAllDegreesOfFreedom(Instant const& t) const {
   absl::ReaderMutexLock l(&lock_);
   BodiesToDegreesOfFreedom all_degrees_of_freedom;
@@ -771,7 +769,7 @@ not_null<std::unique_ptr<Ephemeris<Frame>>> Ephemeris<Frame>::ReadFromMessage(
 
   std::vector<not_null<std::unique_ptr<MassiveBody const>>> bodies;
   for (auto const& body : message.body()) {
-    bodies.push_back(ReadMassiveBodyFromMessage(body));
+    bodies.push_back(MassiveBody::ReadFromMessage(body));
   }
 
   AccuracyParameters accuracy_parameters(
@@ -904,12 +902,12 @@ Ephemeris<Frame>::MakeCheckpointerReader() {
   if constexpr (serializable<Frame>) {
     return [this](serialization::Ephemeris::Checkpoint const& message) {
       absl::MutexLock l(&lock_);
-      instance_ = ReadFixedStepSizeIntegratorInstanceFromMessage<
-          NewtonianMotionEquation>(
-          message.instance(),
-          MakeMassiveBodiesNewtonianMotionEquation(),
-          /*append_state=*/
-          std::bind(&Ephemeris::AppendMassiveBodiesState, this, _1));
+      instance_ = FixedStepSizeIntegrator<NewtonianMotionEquation>::Instance::
+          ReadFromMessage(
+              message.instance(),
+              MakeMassiveBodiesNewtonianMotionEquation(),
+              /*append_state=*/
+              std::bind(&Ephemeris::AppendMassiveBodiesState, this, _1));
       return absl::OkStatus();
     };
   } else {
@@ -988,11 +986,10 @@ absl::Status Ephemeris<Frame>::ReanimateOneCheckpoint(
           typename NewtonianMotionEquation::State const& state) {
         AppendMassiveBodiesStateToTrajectories(state, trajectories);
       };
-  auto const instance =
-      ReadFixedStepSizeIntegratorInstanceFromMessage<NewtonianMotionEquation>(
-          message.instance(),
-          MakeMassiveBodiesNewtonianMotionEquation(),
-          append_massive_bodies_state);
+  auto const instance = FixedStepSizeIntegrator<NewtonianMotionEquation>::
+      Instance::ReadFromMessage(message.instance(),
+                                MakeMassiveBodiesNewtonianMotionEquation(),
+                                append_massive_bodies_state);
 
   // Do the integration.  After this step the t_max() of the trajectories may
   // be before t_final because there may be last_points_ that haven't been put
