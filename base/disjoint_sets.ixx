@@ -13,6 +13,9 @@ using namespace principia::base::_not_null;
 
 export {
 
+template<typename T>
+concept properties = requires(T x, T y) { x.MergeWith(y); };
+
 // For the purposes of this class, `T` represents the set of its values, and
 // a single globally unique partition is being built.  If `MakeSingleton` is
 // called on an element `e` of type `T`, all properties of the subset previously
@@ -22,21 +25,20 @@ export {
 // constant time thus:
 //   class T {
 //    public:
-//     not_null<PartSubset::Node*> subset_node() const;
+//     not_null<Subset<T, ...>::Node*> subset_node() const;
 //   };
 //
+// (This cannot be expressed as a concept because `T` is typically an
+// incomplete type when `Subset` is instantiated.)
+//
 // `Properties` holds any properties about a subset of `T` that can be
-// efficiently maintained when merging (e.g. a list of elements).  It must
-// export a method to do the merge thus:
-//   class MyProperties final {
-//    public:
-//     void MergeWith(MyProperties& other) {}
-//   };
+// efficiently maintained when merging (e.g., a list of elements).  It must
+// export a method `MergeWith` to do the merging (see the `properties` concept).
 //
 // To use an union-find algorithm on elements of `T`, run
 // `Subset<T>::MakeSingleton` on all elements involved, and proceed with calls
 // to `Subset<T>::Unite` and `Subset<T>::Find`.
-template<typename T, typename Properties_>
+template<typename T, properties Properties_>
 class Subset final {
  public:
   using Properties = Properties_;
@@ -47,7 +49,7 @@ class Subset final {
   template<typename... SubsetPropertiesArgs>
   static Subset MakeSingleton(
       T& element,
-      SubsetPropertiesArgs... subset_properties_args);
+      SubsetPropertiesArgs... properties_args);
 
   // The arguments are invalidated; the result may be used to get information
   // about the united subset.
@@ -78,7 +80,7 @@ class Subset final {
   // of `not_null<Node*>` which itself would force instantiation of
   // `std::optional<Properties>` which itself would force instantiation of
   // `Properties`, thereby preventing further specialization in
-  // `part_subsets.hpp`.
+  // `part_subset.hpp`.
   friend bool operator==(Subset left, Subset right) {
     return left.node_ == right.node_;
   }
