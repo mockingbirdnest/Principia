@@ -83,9 +83,6 @@
     <ClCompile Include="plugin_reader.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="pile_up_primary_interface.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="part_containers.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -98,14 +95,17 @@
     <ClCompile Include="vessel_containers.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="vessel_primary_interface.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="part_subset.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
     <ClCompile Include="part_subset.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="pile_up.primary.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="vessel.primary.ixx">
+      <Filter>Header Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

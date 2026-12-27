@@ -33,9 +33,10 @@
     <ClCompile Include="iterators.ixx" />
     <ClCompile Include="part_subset.cpp" />
     <ClCompile Include="part_subset.ixx" />
+    <ClCompile Include="pile_up.primary.ixx" />
+    <ClCompile Include="vessel.primary.ixx" />
     <ClCompile Include="vessel_containers.cpp" />
     <ClCompile Include="vessel_containers.ixx" />
-    <ClCompile Include="vessel_primary_interface.ixx" />
     <ClInclude Include="iterators_body.hpp" />
     <ClCompile Include="orbit_analyser.ixx" />
     <ClCompile Include="part_containers.cpp" />
@@ -47,7 +48,6 @@
     <ClCompile Include="manœuvre.ixx" />
     <ClInclude Include="manœuvre_body.hpp" />
     <ClCompile Include="part.ixx" />
-    <ClCompile Include="pile_up_primary_interface.ixx" />
     <ClCompile Include="planetarium.ixx" />
     <ClInclude Include="planetarium_body.hpp" />
     <ClCompile Include="plugin.ixx" />
