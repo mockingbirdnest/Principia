@@ -17,6 +17,8 @@ import principia.numerics.elementary_functions;
 import principia.numerics.fixed_arrays;
 import principia.numerics.newhall_matrices;
 import principia.numerics.polynomial;
+import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial_in_чебышёв_basis;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 

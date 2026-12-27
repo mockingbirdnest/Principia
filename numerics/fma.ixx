@@ -1,6 +1,6 @@
 export module principia.numerics.fma;
 
-import std;
+import <immintrin.h>;
 
 import "absl/log/check.h";
 import "absl/log/log.h";

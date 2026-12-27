@@ -1,7 +1,5 @@
 export module principia.numerics.wide;
 
-import std;
-
 import <immintrin.h>;
 
 import "absl/log/log.h";

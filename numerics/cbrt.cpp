@@ -2,6 +2,8 @@ module principia.numerics.cbrt;
 
 import std;
 
+import <immintrin.h>;
+
 import "absl/log/check.h";
 import "absl/log/log.h";
 import "numerics/osaca.hpp";  // 🧙 For OSACA_*.
