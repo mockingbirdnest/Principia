@@ -1,5 +1,7 @@
 import std;
 
+import <immintrin.h>;
+
 import "core-math/cos.h";
 import "core-math/sin.h";
 import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.

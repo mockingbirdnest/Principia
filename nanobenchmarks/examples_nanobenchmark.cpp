@@ -1,5 +1,7 @@
 import std;
 
+import <immintrin.h>;
+
 import "nanobenchmarks/nanobenchmark.hpp";  // 🧙 For NANOBENCHMARK_*.
 
 namespace principia {
