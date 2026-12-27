@@ -25,14 +25,15 @@ import principia.geometry.space_transformations;
 import principia.ksp_plugin.equator_relevance_threshold;
 import principia.ksp_plugin.integrators;
 import principia.ksp_plugin.pile_up;
-import principia.physics.reference_frame;
-import principia.physics.reference_frame;
-import principia.physics.reference_frame;
+import principia.physics.barycentric_rotating_reference_frame;
+import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.body_centred_non_rotating_reference_frame;
 import principia.physics.body_surface_frame_field;
-import principia.physics.reference_frame;
+import principia.physics.body_surface_reference_frame;
 import principia.physics.discrete_trajectory;
 import principia.physics.reference_frame;
-import principia.physics.reference_frame;
+import principia.physics.reference_frame_deserialization;
+import principia.physics.rotating_pulsating_reference_frame;
 import principia.physics.solar_system;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.parser;
@@ -63,6 +64,7 @@ using namespace principia::physics::_body_surface_frame_field;
 using namespace principia::physics::_body_surface_reference_frame;
 using namespace principia::physics::_discrete_trajectory;
 using namespace principia::physics::_reference_frame;
+using namespace principia::physics::_reference_frame_deserialization;
 using namespace principia::physics::_rotating_pulsating_reference_frame;
 using namespace principia::physics::_solar_system;
 using namespace principia::quantities::_parser;
@@ -614,8 +616,7 @@ void Plugin::FreeVesselsAndPartsAndCollectPileUps(Time const& Δt) {
   for (auto const& [_, vessel] : vessels_) {
     vessel->ForSomePart([&vessel = vessel](Part& first_part) {
       vessel->ForAllParts([&first_part](Part& part) {
-        PartSubset::Unite(PartSubset::Find(first_part),
-                            PartSubset::Find(part));
+        PartSubset::Unite(PartSubset::Find(first_part), PartSubset::Find(part));
       });
     });
   }
@@ -1644,8 +1645,8 @@ not_null<std::unique_ptr<Plugin>> Plugin::ReadFromMessage(
   if (is_pre_cauchy) {
     plugin->renderer_ = std::make_unique<Renderer>(
         plugin->sun_,
-        NavigationFrame::ReadFromMessage(message.plotting_frame(),
-                                         plugin->ephemeris_.get()));
+        ReferenceFrameDeserializer<NavigationFrame>::ReadFromMessage(
+            message.plotting_frame(), plugin->ephemeris_.get()));
   } else {
     plugin->renderer_ = Renderer::ReadFromMessage(message.renderer(),
                                                   plugin->sun_,

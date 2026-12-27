@@ -9,7 +9,7 @@ import principia.geometry.permutation;
 import principia.ksp_plugin.manœuvre;
 import principia.physics.reference_frame;
 import principia.physics.reference_frame_key;
-import principia.physics.reference_frame;
+import principia.physics.rigid_reference_frame;
 
 namespace principia {
 namespace ksp_plugin {

@@ -2,11 +2,11 @@ module principia.ksp_plugin.integrators;
 
 import std;
 
-import principia.integrators.integrators;
-import principia.integrators.integrators;
+import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
 import principia.integrators.methods;
-import principia.integrators.integrators;
-import principia.integrators.integrators;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
 
 namespace principia {
 namespace ksp_plugin {

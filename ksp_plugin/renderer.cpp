@@ -6,9 +6,9 @@ import "absl/log/check.h";
 import "absl/log/log.h";
 
 import principia.geometry.grassmann;
-import principia.geometry.orthogonal_map;
 import principia.geometry.permutation;
-import principia.physics.reference_frame;
+import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.reference_frame_deserialization;
 
 namespace principia {
 namespace ksp_plugin {
@@ -18,6 +18,7 @@ namespace internal {
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_permutation;
 using namespace principia::physics::_body_centred_body_direction_reference_frame;  // NOLINT
+using namespace principia::physics::_reference_frame_deserialization;
 
 Renderer::Renderer(not_null<Celestial const*> const sun,
                    not_null<std::unique_ptr<PlottingFrame>> plotting_frame)
@@ -279,7 +280,8 @@ not_null<std::unique_ptr<Renderer>> Renderer::ReadFromMessage(
     not_null<Ephemeris<Barycentric> const*> const ephemeris) {
   return make_not_null_unique<Renderer>(
       sun,
-      PlottingFrame::ReadFromMessage(message.plotting_frame(), ephemeris));
+      ReferenceFrameDeserializer<PlottingFrame>::ReadFromMessage(
+          message.plotting_frame(), ephemeris));
 }
 
 Renderer::Target::Target(

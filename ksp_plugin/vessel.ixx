@@ -27,11 +27,11 @@ import principia.ksp_plugin.pile_up;
 import principia.physics.checkpointer;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_segment;
+import principia.physics.discrete_trajectory_segment_iterator;
 import principia.physics.ephemeris;
-import principia.physics.body;
-import principia.physics.body;
+import principia.physics.massless_body;
+import principia.physics.rotating_body;
 import principia.quantities.quantities;
 
 namespace principia {

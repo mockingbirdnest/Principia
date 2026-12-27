@@ -10,7 +10,7 @@ import principia.ksp_plugin.frames;
 import principia.physics.ephemeris;
 import principia.physics.equipotential;
 import principia.physics.lagrange_equipotentials;
-import principia.physics.body;
+import principia.physics.massive_body;
 
 namespace principia {
 namespace ksp_plugin {

@@ -9,8 +9,8 @@ import "absl/strings/str_cat.h";
 import "base/stoppable_thread.hpp";
 
 import principia.base.algebra;
-import principia.integrators.integrators;
-import principia.integrators.integrators;
+import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
 import principia.integrators.methods;
 import principia.ksp_plugin.integrators;
 import principia.quantities.named_quantities;

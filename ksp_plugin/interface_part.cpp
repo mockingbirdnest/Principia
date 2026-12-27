@@ -6,7 +6,6 @@ import "absl/log/log.h";
 import "ksp_plugin/interface.hpp";
 
 import principia.base.algebra;
-import principia.geometry.orthogonal_map;
 import principia.geometry.grassmann;
 import principia.geometry.r3x3_matrix;
 import principia.journal.method;

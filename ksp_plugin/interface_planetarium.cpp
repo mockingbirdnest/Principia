@@ -9,7 +9,7 @@ import principia.geometry.affine_map;
 import principia.geometry.grassmann;
 import principia.geometry.orthogonal_map;
 import principia.geometry.perspective;
-import principia.geometry.orthogonal_map;
+import principia.geometry.rotation;
 import principia.geometry.space_transformations;
 import principia.journal.method;
 import principia.journal.profiles;  // 🧙 For generated profiles.
