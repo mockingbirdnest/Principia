@@ -1,10 +1,6 @@
-#pragma once
+import std;
 
-#include <functional>
-#include <stop_token>
-#include <thread>
-
-#include "absl/status/status.h"
+import "absl/status/status.h";
 
 namespace principia {
 namespace base {

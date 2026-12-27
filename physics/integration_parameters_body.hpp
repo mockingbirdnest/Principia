@@ -5,6 +5,8 @@ namespace physics {
 namespace _integration_parameters {
 namespace internal {
 
+using namespace principia::integrators::_integrator_deserialization;
+
 template<typename ODE>
 template<typename E>
   requires(E::order == 1)
@@ -108,7 +110,8 @@ AdaptiveStepParameters<ODE> AdaptiveStepParameters<ODE>::ReadFromMessage(
     CHECK(message.has_speed_integration_tolerance())
         << "Unable to read from message " << message.DebugString();
     return AdaptiveStepParameters(
-        AdaptiveStepSizeIntegrator<ODE>::ReadFromMessage(message.integrator()),
+        deserialization::ReadAdaptiveStepSizeIntegratorFromMessage<ODE>(
+            message.integrator()),
         message.max_steps(),
         Length::ReadFromMessage(message.length_integration_tolerance()),
         Speed::ReadFromMessage(message.speed_integration_tolerance()));
@@ -145,7 +148,8 @@ template<typename ODE>
 FixedStepParameters<ODE> FixedStepParameters<ODE>::ReadFromMessage(
     serialization::FixedStepParameters const& message) {
   return FixedStepParameters(
-      FixedStepSizeIntegrator<ODE>::ReadFromMessage(message.integrator()),
+      deserialization::ReadFixedStepSizeIntegratorFromMessage<ODE>(
+          message.integrator()),
       Time::ReadFromMessage(message.step()));
 }
 

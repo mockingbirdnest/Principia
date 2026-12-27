@@ -7,6 +7,7 @@ namespace internal {
 
 using namespace principia::base::_for_all_of;
 using namespace principia::geometry::_sign;
+using namespace principia::integrators::_methods;
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::quantities::_quantities;

@@ -5,6 +5,8 @@ namespace physics {
 namespace _reference_frame_key {
 namespace internal {
 
+using namespace principia::physics::_reference_frame_deserialization;
+
 template<typename InertialFrame, typename ThisFrame>
 ReferenceFrameKey<InertialFrame, ThisFrame>::ReferenceFrameKey(
     not_null<std::unique_ptr<ReferenceFrame<InertialFrame, ThisFrame> const>>
@@ -22,8 +24,9 @@ ReferenceFrameKey<InertialFrame, ThisFrame>
 ReferenceFrameKey<InertialFrame, ThisFrame>::ReadFromMessage(
     serialization::ReferenceFrame const& message,
     not_null<Ephemeris<InertialFrame> const*> const ephemeris) {
-  auto frame = ReferenceFrame<InertialFrame, ThisFrame>::ReadFromMessage(
-      message, ephemeris);
+  auto frame =
+      deserialization::ReadReferenceFrameFromMessage<InertialFrame, ThisFrame>(
+          message, ephemeris);
   return ReferenceFrameKey(std::move(frame));
 }
 

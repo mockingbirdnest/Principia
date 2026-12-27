@@ -1,7 +1,5 @@
-#pragma once
-
-#include "absl/status/status.h"
-#include "absl/status/statusor.h"
+import "absl/status/status.h";
+import "absl/status/statusor.h";
 
 namespace principia {
 namespace base {

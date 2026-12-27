@@ -7,6 +7,7 @@ namespace internal {
 
 using std::placeholders::_1;
 using namespace principia::physics::_discrete_trajectory;
+using namespace principia::physics::_reference_frame_deserialization;
 using namespace principia::physics::_rigid_motion;
 
 template<typename InertialFrame, typename Frame>
@@ -130,7 +131,8 @@ Manœuvre<InertialFrame, Frame>::Intensity::ReadFromMessage(
      _MSC_FULL_VER == 194'435'228 || \
      _MSC_FULL_VER == 195'236'725 || \
      _MSC_FULL_VER == 195'236'815 || \
-     _MSC_FULL_VER == 195'336'930)
+     _MSC_FULL_VER == 195'336'930 || \
+     _MSC_FULL_VER == 195'337'101)
   std::abort();
 #endif
 }
@@ -378,14 +380,15 @@ Manœuvre<InertialFrame, Frame> Manœuvre<InertialFrame, Frame>::ReadFromMessage
       is_pre_lichnerowicz ? serialization::Actuator::ACTIVE_ENGINES
                           : message.actuator();
 
-  Burn const burn{*intensity,
-                  timing,
-                  actuator,
-                  thrust,
-                  specific_impulse,
-                  RigidReferenceFrame<InertialFrame, Frame>::ReadFromMessage(
-                      message.frame(), ephemeris),
-                  message.is_inertially_fixed()};
+  Burn const burn{
+      *intensity,
+      timing,
+      actuator,
+      thrust,
+      specific_impulse,
+      deserialization::ReadRigidReferenceFrameFromMessage<InertialFrame, Frame>(
+          message.frame(), ephemeris),
+      message.is_inertially_fixed()};
   return Manœuvre(Mass::ReadFromMessage(message.initial_mass()), burn);
 }
 
