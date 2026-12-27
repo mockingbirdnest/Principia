@@ -6,6 +6,7 @@ import "absl/log/check.h";
 import "serialization/physics.pb.h";
 
 import principia.base.not_null;
+import principia.integrators.integrator_deserialization;
 import principia.integrators.integrators;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

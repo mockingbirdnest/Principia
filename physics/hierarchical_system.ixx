@@ -13,7 +13,7 @@ import principia.geometry.identity;
 import principia.physics.degrees_of_freedom;
 import principia.physics.jacobi_coordinates;
 import principia.physics.kepler_orbit;
-import principia.physics.body;
+import principia.physics.massive_body;
 
 namespace principia {
 namespace physics {

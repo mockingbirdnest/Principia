@@ -26,7 +26,7 @@ import principia.numerics.root_finders;
 import principia.physics.degrees_of_freedom;
 import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
-import principia.physics.body;
+import principia.physics.rotating_body;
 import principia.physics.trajectory;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;

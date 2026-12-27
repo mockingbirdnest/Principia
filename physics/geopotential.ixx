@@ -19,7 +19,7 @@ import principia.numerics.legendre_normalization_factor;
 import principia.numerics.max_abs_normalized_associated_legendre_function;
 import principia.numerics.polynomial;
 import principia.physics.harmonic_damping;
-import principia.physics.body;
+import principia.physics.oblate_body;
 import principia.quantities.named_quantities;
 import principia.quantities.quantities;
 

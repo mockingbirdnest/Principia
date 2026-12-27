@@ -9,8 +9,8 @@ import principia.base.not_null;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.space;
-import principia.physics.reference_frame;
 import principia.physics.rigid_motion;
+import principia.physics.rigid_reference_frame;
 import principia.quantities.named_quantities;
 
 namespace principia {
@@ -22,8 +22,8 @@ using namespace principia::base::_not_null;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
 using namespace principia::geometry::_space;
-using namespace principia::physics::_reference_frame;
 using namespace principia::physics::_rigid_motion;
+using namespace principia::physics::_rigid_reference_frame;
 using namespace principia::quantities::_named_quantities;
 
 export {
@@ -67,6 +67,10 @@ class
   MOCK_METHOD((AcceleratedRigidMotion<InertialFrame, ThisFrame>),
               MotionOfThisFrame,
               (Instant const& t),
+              (const, override));
+  MOCK_METHOD(bool,
+              Equals,
+              ((ReferenceFrame<InertialFrame, ThisFrame>) const& right),
               (const, override));
 };
 

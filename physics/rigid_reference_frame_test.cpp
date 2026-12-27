@@ -7,7 +7,7 @@ import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
-import principia.geometry.orthogonal_map;
+import principia.geometry.rotation;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.numerics.elementary_functions;
@@ -15,7 +15,7 @@ import principia.physics.degrees_of_freedom;
 import principia.physics.mock_rigid_reference_frame;
 import principia.physics.reference_frame;
 import principia.physics.rigid_motion;
-import principia.physics.reference_frame;
+import principia.physics.rigid_reference_frame;
 import principia.quantities.named_quantities;
 import principia.quantities.numbers;  // 🧙 For π.
 import principia.quantities.quantities;

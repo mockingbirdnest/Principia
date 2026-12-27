@@ -9,7 +9,7 @@ import principia.geometry.identity;
 import principia.geometry.instant;
 import principia.physics.degrees_of_freedom;
 import principia.physics.kepler_orbit;
-import principia.physics.body;
+import principia.physics.massive_body;
 import principia.quantities.named_quantities;
 
 namespace principia {

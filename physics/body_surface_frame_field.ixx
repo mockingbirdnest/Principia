@@ -3,12 +3,12 @@ export module principia.physics.body_surface_frame_field;
 import principia.base.not_null;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
-import principia.geometry.orthogonal_map;
+import principia.geometry.rotation;
 import principia.geometry.space;
 import principia.numerics.elementary_functions;
 import principia.physics.ephemeris;
 import principia.physics.frame_field;
-import principia.physics.body;
+import principia.physics.rotating_body;
 import principia.quantities.quantities;
 
 namespace principia {
