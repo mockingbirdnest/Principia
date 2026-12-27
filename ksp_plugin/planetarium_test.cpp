@@ -5,7 +5,6 @@ import std;
 import "absl/log/check.h";
 import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
-import "base/status_utilities.hpp";  // 🧙 For CHECK_OK.
 import "gmock/gmock.h";
 import "gtest/gtest.h";
 
@@ -63,7 +62,7 @@ import principia.testing_utilities.vanishes_before;
                                 _MSC_FULL_VER == 194'435'224)
 
 #if PRINCIPIA_COMPILER_MSVC_HANDLES_SOLAR_SYSTEM_FACTORY
-import "testing_utilities/solar_system_factory.hpp";
+import principia.testing_utilities.solar_system_factory;
 #endif
 
 namespace principia {
@@ -487,10 +486,10 @@ TEST_F(PlanetariumTest, PlotMethod2_RealSolarSystem) {
 
   auto plotting_frame =
       ReferenceFrameDeserializer<NavigationFrame>::ReadFromMessage(
-          ParseFromBytes<serialization::ReferenceFrame>(
-              ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin" /
-                                 "planetarium_plotting_frame.proto.bin")),
-          ephemeris.get());
+      ParseFromBytes<serialization::ReferenceFrame>(
+          ReadFromBinaryFile(SOLUTION_DIR / "ksp_plugin" /
+                             "planetarium_plotting_frame.proto.bin")),
+      ephemeris.get());
 
   auto rigid_transformation =
       RigidTransformation<Navigation, Camera>::ReadFromMessage(

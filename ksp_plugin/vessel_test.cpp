@@ -8,6 +8,7 @@ import "absl/log/log.h";
 import "absl/status/status.h";
 import "gmock/gmock.h";
 import "gtest/gtest.h";
+import "testing_utilities/discrete_trajectory_actions.hpp";
 import "testing_utilities/matchers.hpp";
 
 import principia.astronomy.time_scales;
@@ -23,7 +24,6 @@ import principia.ksp_plugin.flight_plan;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.integrators;
-import principia.ksp_plugin.part;
 import principia.ksp_plugin.pile_up;
 import principia.ksp_plugin.plugin;
 import principia.ksp_plugin.plugin_io;

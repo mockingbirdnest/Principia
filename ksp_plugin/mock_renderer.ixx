@@ -4,16 +4,31 @@ import std;
 
 import "gmock/gmock.h";
 
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.ksp_plugin.frames;
 import principia.ksp_plugin.mock_celestial;
+import principia.ksp_plugin.renderer;  // 🧙 For Renderer.
 import principia.physics.mock_rigid_reference_frame;
 import principia.physics.rigid_reference_frame;
 
 namespace principia {
 namespace ksp_plugin {
-namespace _renderer {
+namespace _mock_renderer {
 namespace internal {
 
+using namespace principia::base::_not_null;
+using namespace principia::geometry::_instant;
+using namespace principia::geometry::_orthogonal_map;
+using namespace principia::geometry::_rotation;
+using namespace principia::geometry::_space;
+using namespace principia::geometry::_space_transformations;
+using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_mock_celestial;
+using namespace principia::ksp_plugin::_renderer;
 using namespace principia::physics::_mock_rigid_reference_frame;
 using namespace principia::physics::_rigid_reference_frame;
 
@@ -61,9 +76,6 @@ class MockRenderer : public Renderer {
 
 export using internal::MockRenderer;
 
-}  // namespace _renderer
-
-namespace _mock_renderer = _renderer;
-
+}  // namespace _mock_renderer
 }  // namespace ksp_plugin
 }  // namespace principia

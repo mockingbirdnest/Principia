@@ -2,12 +2,24 @@ export module principia.ksp_plugin.mock_manœuvre;
 
 import "gmock/gmock.h";
 
+import principia.geometry.grassmann;
+import principia.geometry.orthogonal_map;
+import principia.geometry.space;
 import principia.ksp_plugin.manœuvre;  // 🧙 For Manœuvre.
+import principia.physics.reference_frame;
+import principia.quantities.quantities;
 
 namespace principia {
 namespace ksp_plugin {
-namespace _manœuvre {
+namespace _mock_manœuvre {
 namespace internal {
+
+using namespace principia::geometry::_grassmann;
+using namespace principia::geometry::_orthogonal_map;
+using namespace principia::geometry::_space;
+using namespace principia::physics::_reference_frame;
+using namespace principia::quantities::_quantities;
+
 export {
 
 template<typename InertialFrame, typename Frame>
@@ -37,9 +49,6 @@ class MockManœuvre : public Manœuvre<InertialFrame, Frame>{
 
 export using internal::MockManœuvre;
 
-}  // namespace _manœuvre
-
-namespace _mock_manœuvre = _manœuvre;
-
+}  // namespace _mock_manœuvre
 }  // namespace ksp_plugin
 }  // namespace principia

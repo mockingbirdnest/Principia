@@ -7,6 +7,7 @@ import "absl/log/log.h";
 import "gmock/gmock.h";
 import "google/protobuf/text_format.h";
 import "gtest/gtest.h";
+import "ksp_plugin/interface.hpp";
 import "testing_utilities/matchers.hpp";
 
 import principia.astronomy.time_scales;
