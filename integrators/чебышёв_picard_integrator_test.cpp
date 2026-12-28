@@ -42,7 +42,6 @@ using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
 using namespace principia::geometry::_space;
-using namespace principia::integrators::_integrators;
 using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::integrators::_чебышёв_picard_integrator;
@@ -303,7 +302,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
       problem.problem,
       append_state,
       step,
-      FixedStepSizeIntegrator<ODE>::IterationParams{
+      ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) { return LInfinityNorm(Δ) < 1e-16 * Metre; },
@@ -342,7 +341,7 @@ TEST(ЧебышёвPicardIntegratorTest, Backwards) {
       problem.problem,
       append_state,
       step,
-      FixedStepSizeIntegrator<ODE>::IterationParams{
+      ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
@@ -381,7 +380,7 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
       integrator.NewInstance(problem.problem,
                              append_state,
                              step,
-                             FixedStepSizeIntegrator<ODE>::IterationParams{
+                             ЧебышёвPicardIterationParams<ODE>{
                                  .max_iterations = 64,
                                  .stopping_criterion =
                                      [](auto const& Δ) {
@@ -446,7 +445,7 @@ TYPED_TEST_P(ЧебышёвPicardIntegratorParameterizedTest, Convergence) {
       problem.problem,
       append_state,
       step,
-      typename FixedStepSizeIntegrator<ODE>::IterationParams{
+      ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) {

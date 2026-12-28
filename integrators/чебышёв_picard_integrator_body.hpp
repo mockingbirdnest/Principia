@@ -573,7 +573,7 @@ template<ЧебышёвPicardMethod Method, typename ODE_>
     AppendState const& append_state,
     Time const& step,
     ЧебышёвPicardIntegrator const& integrator,
-    FixedStepSizeIntegrator<ODE>::IterationParams const& params)
+    ЧебышёвPicardIterationParams<ODE> const& params)
     : FixedStepSizeIntegrator<ODE>::Instance(problem, append_state, step),
       integrator_(integrator),
       params_(params),
@@ -593,14 +593,10 @@ not_null<std::unique_ptr<typename Integrator<ODE_>::Instance>>
 ЧебышёвPicardIntegrator<Method, ODE_>::NewInstance(
     InitialValueProblem<ODE_> const& problem,
     AppendState const& append_state,
-    Time const& step)
-    const {
-  LOG(WARNING) << "Constructing a ЧебышёвPicardIntegrator with no "
-                  "IterationParams; the integrator will probably not be useful";
-  return NewInstance(problem,
-                     append_state,
-                     step,
-                     typename FixedStepSizeIntegrator<ODE>::IterationParams());
+    Time const& step) const {
+  LOG(FATAL) << "Constructing a ЧебышёвPicardIntegrator without "
+                "ЧебышёвPicardIterationParams is not supported";
+  std::abort();
 }
 
 template<ЧебышёвPicardMethod Method, typename ODE_>
@@ -609,12 +605,11 @@ not_null<std::unique_ptr<typename Integrator<ODE_>::Instance>>
     InitialValueProblem<ODE_> const& problem,
     AppendState const& append_state,
     Time const& step,
-    FixedStepSizeIntegrator<ODE>::IterationParams const& iteration_params)
-    const {
+    ЧебышёвPicardIterationParams<ODE> const& params) const {
   // Cannot use `make_not_null_unique` because the constructor of `Instance` is
   // private.
   return std::unique_ptr<Instance>(
-      new Instance(problem, append_state, step, *this, iteration_params));
+      new Instance(problem, append_state, step, *this, params));
 }
 
 template<ЧебышёвPicardMethod Method, typename ODE_>
