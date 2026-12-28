@@ -55,8 +55,7 @@ struct ЧебышёвPicardMatrices {};
 // Matrices for first-order ODEs.
 template<ЧебышёвPicardMethod Method>
 struct ЧебышёвPicardMatrices<Method, 1> {
-  explicit ЧебышёвPicardMatrices(
-      FixedVector<double, Method::M + 1> const& nodes);
+  ЧебышёвPicardMatrices();
 
   static constexpr std::int64_t M = Method::M;
   static constexpr std::int64_t N = Method::N;
@@ -68,8 +67,7 @@ struct ЧебышёвPicardMatrices<Method, 1> {
 // Matrices for second-order ODEs.
 template<ЧебышёвPicardMethod Method>
 struct ЧебышёвPicardMatrices<Method, 2> {
-  explicit ЧебышёвPicardMatrices(
-      FixedVector<double, Method::M + 1> const& nodes);
+  ЧебышёвPicardMatrices();
 
   static constexpr std::int64_t M = Method::M;
   static constexpr std::int64_t N = Method::N;
@@ -130,6 +128,37 @@ struct ЧебышёвPicardIterationState<
       InitialValueProblem<ODE> const& problem);
 
   static Instant GetIndependentVariable(ODE::State const& state);
+  static absl::Status ComputeAcceleration(
+      ODE const& ode,
+      Instant const& t,
+      ODE::DependentVariables const& positions,
+      ODE::DependentVariableDerivatives const& velocities,
+      ODE::DependentVariableDerivatives2& accelerations);
+};
+
+template<std::int64_t M, typename DependentVariable>
+struct ЧебышёвPicardIterationState<
+    M,
+    SpecialSecondOrderDifferentialEquation<DependentVariable>> {
+  using ODE = SpecialSecondOrderDifferentialEquation<DependentVariable>;
+  using DependentVariableMatrix =
+      std::pair<UnboundedMatrix<DependentVariable>,
+                UnboundedMatrix<Derivative<DependentVariable, Instant>>>;
+  using RightHandSideMatrix =
+      UnboundedMatrix<Derivative<DependentVariable, Instant, 2>>;
+
+  static DependentVariableMatrix UninitializedDependentVariableMatrix(
+      InitialValueProblem<ODE> const& problem);
+  static RightHandSideMatrix UninitializedRightHandSideMatrix(
+      InitialValueProblem<ODE> const& problem);
+
+  static Instant GetIndependentVariable(ODE::State const& state);
+  static absl::Status ComputeAcceleration(
+      ODE const& ode,
+      Instant const& t,
+      ODE::DependentVariables const& positions,
+      ODE::DependentVariableDerivatives const& velocities,
+      ODE::DependentVariableDerivatives2& accelerations);
 };
 
 // This class solves ordinary differential equations of the form x′ = f(x, t)
@@ -204,9 +233,6 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
     friend class ЧебышёвPicardIntegrator;
   };
 
-  // Constructs a ЧебышёвPicardIntegrator.
-  ЧебышёвPicardIntegrator();
-
   not_null<std::unique_ptr<typename Integrator<ODE>::Instance>> NewInstance(
       InitialValueProblem<ODE> const& problem,
       AppendState const& append_state,
@@ -226,19 +252,14 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
  private:
   static constexpr std::int64_t M = Method::M;
   static constexpr std::int64_t N = Method::N;
-
-  // The nodes used for function evaluation.
-  //
-  // These are Чебышёв nodes of the second kind.
-  FixedVector<double, M + 1> nodes_;
-
-  // The matrices used for iteration (which depend on the ODE order).
-  ЧебышёвPicardMatrices<Method, ODE::order> matrices_;
 };
 
 }  // namespace internal
 
-using internal::ЧебышёвPicardIntegrator;
+template<principia::integrators::_methods::ЧебышёвPicardMethod Method,
+         typename ODE_>
+internal::ЧебышёвPicardIntegrator<Method, ODE_> const&
+ЧебышёвPicardIntegrator();
 using internal::ЧебышёвPicardIterationParams;
 
 }  // namespace _чебышёв_picard_integrator

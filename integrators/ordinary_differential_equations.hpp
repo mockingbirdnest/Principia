@@ -198,6 +198,7 @@ struct SpecialSecondOrderDifferentialEquation final {
       Derivative<DependentVariable, IndependentVariable, 2>;
   using DependentVariables = std::vector<DependentVariable>;
   using DependentVariableDifferences = std::vector<DependentVariableDifference>;
+  using DependentVariableDerivatives = std::vector<DependentVariableDerivative>;
   using DependentVariableDerivatives2 =
       std::vector<DependentVariableDerivative2>;
 
