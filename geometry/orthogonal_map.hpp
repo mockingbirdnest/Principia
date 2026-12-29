@@ -6,6 +6,7 @@
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/linear_map.hpp"
+#include "geometry/permutation.hpp"
 #include "geometry/quaternion.hpp"
 #include "geometry/rotation.hpp"
 #include "geometry/sign.hpp"
@@ -29,6 +30,7 @@ using namespace principia::base::_not_null;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_linear_map;
+using namespace principia::geometry::_permutation;
 using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_rotation;
 using namespace principia::geometry::_sign;
@@ -103,6 +105,13 @@ class OrthogonalMap : public LinearMap<OrthogonalMap<FromFrame, ToFrame>,
   static constexpr Sign determinant_ =
       FromFrame::handedness == ToFrame::handedness ? Sign::Positive()
                                                    : Sign::Negative();
+
+  template<typename From, typename To>
+  friend class OrthogonalMap;
+  template<typename From, typename To>
+  friend class Permutation;
+  template<typename From, typename To>
+  friend class Rotation;
 
   template<typename From, typename Through, typename To>
   friend OrthogonalMap<From, To> operator*(

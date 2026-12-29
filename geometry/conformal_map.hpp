@@ -25,8 +25,10 @@ using namespace principia::base::_concepts;
 using namespace principia::base::_mappable;
 using namespace principia::base::_not_null;
 using namespace principia::geometry::_frame;
+using namespace principia::geometry::_homothecy;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_linear_map;
+using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_rotation;
 using namespace principia::geometry::_signature;
@@ -91,6 +93,17 @@ class ConformalMap : public LinearMap<ConformalMap<Scalar, FromFrame, ToFrame>,
 
   Scalar scale_;
   Quaternion quaternion_;
+
+  template<convertible_to_quantity S, typename From, typename To>
+  friend class ConformalMap;
+  template<convertible_to_quantity S, typename From, typename To>
+  friend class Homothecy;
+  template<typename From, typename To>
+  friend class OrthogonalMap;
+  template<typename From, typename To>
+  friend class Rotation;
+  template<typename From, typename To>
+  friend class Signature;
 
   template<convertible_to_quantity L, convertible_to_quantity R,
            typename From, typename Through, typename To>

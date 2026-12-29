@@ -7,7 +7,6 @@
 #include <utility>
 
 #include "base/traits.hpp"
-#include "geometry/orthogonal_map.hpp"
 #include "geometry/quaternion.hpp"
 #include "geometry/rotation.hpp"
 #include "numerics/elementary_functions.hpp"
@@ -18,7 +17,6 @@ namespace _permutation {
 namespace internal {
 
 using namespace principia::base::_traits;
-using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_rotation;
 using namespace principia::numerics::_elementary_functions;
@@ -87,29 +85,14 @@ Permutation<FromFrame, ToFrame>::operator()(T const& t) const {
 template<typename FromFrame, typename ToFrame>
 template<template<typename, typename> typename LinearMap>
 LinearMap<FromFrame, ToFrame> Permutation<FromFrame, ToFrame>::Forget() const {
-  static_assert(is_same_template_v<LinearMap, OrthogonalMap> ||
-                is_same_template_v<LinearMap, Rotation>,
-                "Unable to forget permutation");
-  Quaternion quaternion;
-  static double const sqrt_half = Sqrt(0.5);
-  static std::array<Quaternion, 6> const quaternions = {
-      /*XYZ*/ Quaternion(1),
-      /*YZX*/ Quaternion(0.5, {-0.5, -0.5, -0.5}),
-      /*ZXY*/ Quaternion(0.5, {0.5, 0.5, 0.5}),
-      /*XZY*/ Quaternion(0, {0, -sqrt_half, sqrt_half}),
-      /*ZYX*/ Quaternion(0, {-sqrt_half, 0, sqrt_half}),
-      /*YXZ*/ Quaternion(0, {-sqrt_half, sqrt_half, 0})};
-  quaternion =
-      quaternions[INDEX_MASK &
-                  (static_cast<int>(coordinate_permutation_) >> INDEX)];
-  return LinearMap<FromFrame, ToFrame>(quaternion);
+  return LinearMap<FromFrame, ToFrame>(MakeQuaternion());
 }
 
 template<typename FromFrame, typename ToFrame>
 template<template<typename, typename, typename> typename ConformalMap>
 ConformalMap<double, FromFrame, ToFrame>
 Permutation<FromFrame, ToFrame>::Forget() const {
-  return this->Forget<OrthogonalMap>().template Forget<ConformalMap>();
+  return ConformalMap<double, FromFrame, ToFrame>(1, MakeQuaternion());
 }
 
 template<typename FromFrame, typename ToFrame>
@@ -151,6 +134,20 @@ Permutation<FromFrame, ToFrame>::ReadFromMessage(
   requires serializable<FromFrame> && serializable<ToFrame> {
   return Permutation(static_cast<CoordinatePermutation>(
       message.coordinate_permutation()));
+}
+
+template<typename FromFrame, typename ToFrame>
+Quaternion Permutation<FromFrame, ToFrame>::MakeQuaternion() const {
+  static double const sqrt_half = Sqrt(0.5);
+  static std::array<Quaternion, 6> const quaternions = {
+      /*XYZ*/ Quaternion(1),
+      /*YZX*/ Quaternion(0.5, {-0.5, -0.5, -0.5}),
+      /*ZXY*/ Quaternion(0.5, {0.5, 0.5, 0.5}),
+      /*XZY*/ Quaternion(0, {0, -sqrt_half, sqrt_half}),
+      /*ZYX*/ Quaternion(0, {-sqrt_half, 0, sqrt_half}),
+      /*YXZ*/ Quaternion(0, {-sqrt_half, sqrt_half, 0})};
+  return quaternions[INDEX_MASK &
+                     (static_cast<int>(coordinate_permutation_) >> INDEX)];
 }
 
 template<typename FromFrame, typename ToFrame>
