@@ -1,5 +1,7 @@
 #include "geometry/l_infinity_norm.hpp"
 
+#include <vector>
+
 #include "geometry/direct_sum.hpp"
 #include "geometry/frame.hpp"
 #include "geometry/space.hpp"
