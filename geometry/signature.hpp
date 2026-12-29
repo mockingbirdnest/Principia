@@ -10,14 +10,6 @@
 
 namespace principia {
 namespace geometry {
-
-FORWARD_DECLARE(TEMPLATE(quantities::_concepts::quantity Scalar,
-                         typename Tag,
-                         typename... Parameters) class,
-                SymmetricBilinearForm,
-                FROM(symmetric_bilinear_form),
-                INTO(signature));
-
 namespace _signature {
 namespace internal {
 

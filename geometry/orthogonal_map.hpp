@@ -14,34 +14,6 @@
 namespace principia {
 namespace geometry {
 
-FORWARD_DECLARE(TEMPLATE(quantities::_concepts::convertible_to_quantity Scalar,
-                         typename FromFrame,
-                         typename ToFrame) class,
-                ConformalMap,
-                FROM(conformal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Identity,
-                FROM(identity),
-                INTO(orthogonal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Permutation,
-                FROM(permutation),
-                INTO(orthogonal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Rotation,
-                FROM(rotation),
-                INTO(orthogonal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Signature,
-                FROM(signature),
-                INTO(orthogonal_map));
-FORWARD_DECLARE(TEMPLATE(quantities::_concepts::quantity Scalar,
-                         typename Tag,
-                         typename... Parameters) class,
-                SymmetricBilinearForm,
-                FROM(symmetric_bilinear_form),
-                INTO(orthogonal_map));
-
 class ConformalMapTest;
 class OrthogonalMapTest;
 
@@ -125,19 +97,6 @@ class OrthogonalMap : public LinearMap<OrthogonalMap<FromFrame, ToFrame>,
   static constexpr Sign determinant_ =
       FromFrame::handedness == ToFrame::handedness ? Sign::Positive()
                                                    : Sign::Negative();
-
-  template<typename From, typename To>
-  friend class OrthogonalMap;
-  template<convertible_to_quantity Scalar, typename From, typename To>
-  friend class _conformal_map::ConformalMap;
-  template<typename From, typename To>
-  friend class _identity::Identity;
-  template<typename From, typename To>
-  friend class _permutation::Permutation;
-  template<typename From, typename To>
-  friend class _rotation::Rotation;
-  template<typename From, typename To>
-  friend class _signature::Signature;
 
   template<typename From, typename Through, typename To>
   friend OrthogonalMap<From, To> operator*(

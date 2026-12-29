@@ -6,7 +6,9 @@
 #include "base/not_null.hpp"
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
+#include "geometry/homothecy.hpp"
 #include "geometry/linear_map.hpp"
+#include "geometry/orthogonal_map.hpp"
 #include "geometry/quaternion.hpp"
 #include "geometry/rotation.hpp"
 #include "geometry/signature.hpp"
@@ -15,18 +17,6 @@
 
 namespace principia {
 namespace geometry {
-
-FORWARD_DECLARE(TEMPLATE(quantities::_concepts::convertible_to_quantity Scalar,
-                         typename FromFrame,
-                         typename ToFrame) class,
-                Homothecy,
-                FROM(homothecy),
-                INTO(conformal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                OrthogonalMap,
-                FROM(orthogonal_map),
-                INTO(conformal_map));
-
 namespace _conformal_map {
 namespace internal {
 
@@ -101,13 +91,6 @@ class ConformalMap : public LinearMap<ConformalMap<Scalar, FromFrame, ToFrame>,
 
   Scalar scale_;
   Quaternion quaternion_;
-
-  template<convertible_to_quantity S, typename From, typename To>
-  friend class ConformalMap;
-  template<convertible_to_quantity S, typename From, typename To>
-  friend class _homothecy::Homothecy;
-  template<typename From, typename To>
-  friend class _orthogonal_map::OrthogonalMap;
 
   template<convertible_to_quantity L, convertible_to_quantity R,
            typename From, typename Through, typename To>

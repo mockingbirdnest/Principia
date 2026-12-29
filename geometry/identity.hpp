@@ -7,19 +7,12 @@
 #include "geometry/linear_map.hpp"
 #include "geometry/r3_element.hpp"
 #include "geometry/sign.hpp"
+#include "geometry/symmetric_bilinear_form.hpp"
 #include "quantities/concepts.hpp"
 #include "serialization/geometry.pb.h"
 
 namespace principia {
 namespace geometry {
-
-FORWARD_DECLARE(TEMPLATE(quantities::_concepts::quantity Scalar,
-                         typename Tag,
-                         typename... Parameters) class,
-                SymmetricBilinearForm,
-                FROM(symmetric_bilinear_form),
-                INTO(identity));
-
 namespace _identity {
 namespace internal {
 
