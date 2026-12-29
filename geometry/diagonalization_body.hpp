@@ -2,6 +2,7 @@
 
 #include "geometry/diagonalization.hpp"
 
+#include "geometry/frame.hpp"
 #include "geometry/r3x3_matrix.hpp"
 
 namespace principia {
@@ -9,6 +10,7 @@ namespace geometry {
 namespace _diagonalization {
 namespace internal {
 
+using namespace principia::geometry::_frame;
 using namespace principia::geometry::_r3x3_matrix;
 using namespace principia::numerics::_elementary_functions;
 
@@ -150,7 +152,7 @@ PrincipalAxis(
     SymmetricBilinearForm<Scalar, MultivectorTag, Frame, Rank<rank>> const&
         form) {
   using Eigenframe = geometry::_frame::Frame<struct EigenframeTag>;
-  auto const eigensystem = Diagonalize(form);
+  auto const eigensystem = Diagonalize<Eigenframe>(form);
   // The last eigenvalue is the largest one.
   return eigensystem.rotation(Multivector<double, Eigenframe, rank>({0, 0, 1}));
 }
