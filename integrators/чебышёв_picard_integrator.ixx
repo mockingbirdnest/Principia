@@ -2,6 +2,7 @@ export module principia.integrators.чебышёв_picard_integrator;
 
 import std;
 
+import "absl/log/log.h";
 import "absl/status/status.h";
 import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
@@ -22,6 +23,7 @@ import principia.numerics.elementary_functions;
 import principia.numerics.fixed_arrays;
 import principia.numerics.matrix_views;
 import principia.numerics.unbounded_arrays;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 

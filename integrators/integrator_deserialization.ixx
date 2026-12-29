@@ -2,6 +2,8 @@ export module principia.integrators.integrator_deserialization;
 
 import std;
 
+import "absl/log/log.h";
+import "absl/log/check.h";
 import "serialization/integrators.pb.h";
 
 import principia.base.concepts;

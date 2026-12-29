@@ -2,6 +2,7 @@ export module principia.integrators.symplectic_partitioned_runge_kutta_integrato
 
 import std;
 
+import "absl/log/log.h";
 import "absl/status/status.h";
 
 import principia.base.mod;
@@ -9,6 +10,7 @@ import principia.base.not_null;
 import principia.base.traits;
 import principia.geometry.instant;
 import principia.integrators.integrators;
+import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;
 import principia.quantities.quantities;
 
@@ -113,7 +115,7 @@ class SymplecticPartitionedRungeKuttaIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename Position>
+export template<typename Method, typename Position>
 internal::SymplecticPartitionedRungeKuttaIntegrator<Method, Position> const&
 SymplecticPartitionedRungeKuttaIntegrator();
 

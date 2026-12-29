@@ -2,6 +2,8 @@ export module principia.integrators.integrators;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/status.h";
 import "serialization/integrators.pb.h";
 

@@ -7,33 +7,35 @@
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
     <ClCompile Include="adams_moulton_integrator.ixx" />
+    <ClCompile Include="starter.ixx" />
+    <ClCompile Include="symmetric_linear_multistep_integrator.ixx" />
+    <ClCompile Include="symplectic_partitioned_runge_kutta_integrator.ixx" />
+    <ClCompile Include="symplectic_runge_kutta_nyström_integrator.ixx" />
+    <ClCompile Include="чебышёв_picard_integrator.ixx" />
     <ClInclude Include="adams_moulton_integrator_body.hpp" />
     <ClCompile Include="cohen_hubbard_oesterwinter.ixx" />
     <ClInclude Include="cohen_hubbard_oesterwinter_body.hpp" />
-    <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp" />
     <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator_body.hpp" />
-    <ClInclude Include="embedded_explicit_runge_kutta_integrator.hpp" />
     <ClInclude Include="embedded_explicit_runge_kutta_integrator_body.hpp" />
-    <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator.hpp" />
     <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator_body.hpp" />
-    <ClInclude Include="explicit_linear_multistep_integrator.hpp" />
     <ClInclude Include="explicit_linear_multistep_integrator_body.hpp" />
-    <ClInclude Include="explicit_runge_kutta_integrator.hpp" />
     <ClInclude Include="explicit_runge_kutta_integrator_body.hpp" />
+    <ClCompile Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.ixx" />
+    <ClCompile Include="embedded_explicit_runge_kutta_integrator.ixx" />
+    <ClCompile Include="embedded_explicit_runge_kutta_nyström_integrator.ixx" />
+    <ClCompile Include="explicit_linear_multistep_integrator.ixx" />
+    <ClCompile Include="explicit_runge_kutta_integrator.ixx" />
     <ClCompile Include="integrators.ixx" />
     <ClInclude Include="integrators_body.hpp" />
+    <ClCompile Include="integrator_deserialization.ixx" />
     <ClCompile Include="methods.ixx" />
     <ClCompile Include="ordinary_differential_equations.ixx" />
+    <ClInclude Include="integrator_deserialization_body.hpp" />
     <ClInclude Include="ordinary_differential_equations_body.hpp" />
-    <ClInclude Include="starter.hpp" />
     <ClInclude Include="starter_body.hpp" />
-    <ClInclude Include="symmetric_linear_multistep_integrator.hpp" />
     <ClInclude Include="symmetric_linear_multistep_integrator_body.hpp" />
-    <ClInclude Include="symplectic_partitioned_runge_kutta_integrator.hpp" />
     <ClInclude Include="symplectic_partitioned_runge_kutta_integrator_body.hpp" />
-    <ClInclude Include="symplectic_runge_kutta_nyström_integrator.hpp" />
     <ClInclude Include="symplectic_runge_kutta_nyström_integrator_body.hpp" />
-    <ClInclude Include="чебышёв_picard_integrator.hpp" />
     <ClInclude Include="чебышёв_picard_integrator_body.hpp" />
   </ItemGroup>
   <ItemGroup>

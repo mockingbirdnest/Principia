@@ -12,6 +12,7 @@ import principia.geometry.instant;
 import principia.geometry.serialization;
 import principia.integrators.cohen_hubbard_oesterwinter;
 import principia.integrators.integrators;
+import principia.integrators.methods;
 import principia.integrators.ordinary_differential_equations;
 import principia.integrators.starter;  // 🧙 For _starter.
 import principia.integrators.symplectic_runge_kutta_nyström_integrator;  // NOLINT
@@ -133,7 +134,7 @@ class SymmetricLinearMultistepIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename Position>
+export template<typename Method, typename Position>
 internal::SymmetricLinearMultistepIntegrator<Method, Position> const&
 SymmetricLinearMultistepIntegrator();
 

@@ -2,8 +2,11 @@ export module principia.integrators.symplectic_runge_kutta_nyström_integrator;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/status.h";
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
+import "serialization/integrators.pb.h";
 
 import principia.base.not_null;
 import principia.base.traits;
@@ -138,11 +141,11 @@ class SymplecticRungeKuttaNyströmIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename ODE_>
+export template<typename Method, typename ODE_>
 internal::SymplecticRungeKuttaNyströmIntegrator<Method, ODE_> const&
 SymplecticRungeKuttaNyströmIntegrator();
 
-template<typename Method,
+export template<typename Method,
          serialization::FixedStepSizeIntegrator::CompositionMethod composition,
          typename ODE_>
 internal::SymplecticRungeKuttaNyströmIntegrator<

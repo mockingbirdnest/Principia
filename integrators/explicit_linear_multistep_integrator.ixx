@@ -4,6 +4,7 @@ import std;
 
 import "absl/status/status.h";
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
+import "serialization/integrators.pb.h";
 
 import principia.base.for_all_of;
 import principia.base.not_null;
@@ -110,7 +111,7 @@ class ExplicitLinearMultistepIntegrator
 }  // export
 }  // namespace internal
 
-template<typename Method, typename Position>
+export template<typename Method, typename Position>
 internal::ExplicitLinearMultistepIntegrator<Method, Position> const&
 ExplicitLinearMultistepIntegrator();
 

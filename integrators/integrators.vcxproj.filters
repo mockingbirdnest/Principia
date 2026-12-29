@@ -68,35 +68,43 @@
     <ClInclude Include="чебышёв_picard_integrator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="integrator_deserialization_body.hpp">
+      <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="embedded_explicit_runge_kutta_integrator.hpp">
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="integrator_deserialization.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="embedded_explicit_runge_kutta_nyström_integrator.hpp">
+    </ClCompile>
+    <ClCompile Include="embedded_explicit_generalized_runge_kutta_nyström_integrator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="explicit_linear_multistep_integrator.hpp">
+    </ClCompile>
+    <ClCompile Include="embedded_explicit_runge_kutta_integrator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="explicit_runge_kutta_integrator.hpp">
+    </ClCompile>
+    <ClCompile Include="embedded_explicit_runge_kutta_nyström_integrator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="symmetric_linear_multistep_integrator.hpp">
+    </ClCompile>
+    <ClCompile Include="explicit_linear_multistep_integrator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="symplectic_partitioned_runge_kutta_integrator.hpp">
+    </ClCompile>
+    <ClCompile Include="explicit_runge_kutta_integrator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="symplectic_runge_kutta_nyström_integrator.hpp">
+    </ClCompile>
+    <ClCompile Include="starter.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="чебышёв_picard_integrator.hpp">
+    </ClCompile>
+    <ClCompile Include="symmetric_linear_multistep_integrator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="starter.hpp">
+    </ClCompile>
+    <ClCompile Include="symplectic_partitioned_runge_kutta_integrator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
+    <ClCompile Include="symplectic_runge_kutta_nyström_integrator.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="чебышёв_picard_integrator.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
