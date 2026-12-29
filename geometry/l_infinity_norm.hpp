@@ -18,20 +18,20 @@ using namespace principia::geometry::_grassmann;
 using namespace principia::quantities::_concepts;
 
 template<quantity Scalar>
-Scalar LInfinityNorm(Scalar const& v);
+Scalar L∞Norm(Scalar const& v);
 
 template<quantity Scalar, typename Frame>
-Scalar LInfinityNorm(Vector<Scalar, Frame> const& v);
+Scalar L∞Norm(Vector<Scalar, Frame> const& v);
 
 template<affine... Scalar>
-auto LInfinityNorm(DirectSum<Scalar...> const& v);
+auto L∞Norm(DirectSum<Scalar...> const& v);
 
 template<typename Scalar>
-auto LInfinityNorm(std::vector<Scalar> const& v);
+auto L∞Norm(std::vector<Scalar> const& v);
 
 }  // namespace internal
 
-using internal::LInfinityNorm;
+using internal::L∞Norm;
 
 }  // namespace _l_infinity_norm
 }  // namespace geometry

@@ -286,7 +286,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 1e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 1e-16 * Metre; },
       });
   auto const t_final = problem.t₀() + 2.5 * step;
 
@@ -325,7 +325,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSolves) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 1e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 1e-16 * Metre; },
       });
   auto const t₁ = problem.t₀() + 0.5 * step;
   auto const t₂ = problem.t₀() + step;
@@ -366,7 +366,7 @@ TEST(ЧебышёвPicardIntegratorTest, Backwards) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
       });
   auto const t_final = problem.t₀() + 2.5 * step;
 
@@ -407,7 +407,7 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
                                  .stopping_criterion =
                                      [](auto const& Δ) {
                                        // Differences never even get this low!
-                                       return LInfinityNorm(Δ) <= 0.1 * Metre;
+                                       return L∞Norm(Δ) <= 0.1 * Metre;
                                      },
                              });
   auto const t_final = problem.t₀() + step;
@@ -460,7 +460,7 @@ TEST_F(ЧебышёвPicardIntegratorDeathTest, ForwardsWrongDirection) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
       });
 
   // Attempt to solve for t_final < t₀.
@@ -484,7 +484,7 @@ TEST_F(ЧебышёвPicardIntegratorDeathTest, BackwardsWrongDirection) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
       });
 
   // Attempt to solve for t_final > t₀ (step is backwards so we can't do this).
@@ -522,11 +522,11 @@ TYPED_TEST_P(ЧебышёвPicardIntegratorParameterizedTest, Convergence) {
           .stopping_criterion =
               [](auto const& Δ) {
                 if constexpr (ODE::order == 1) {
-                  return LInfinityNorm(Δ) < TypeParam::stopping_criterion;
+                  return L∞Norm(Δ) < TypeParam::stopping_criterion;
                 } else {
-                  return LInfinityNorm(Δ.position_error) <
+                  return L∞Norm(Δ.position_error) <
                              TypeParam::stopping_criterion &&
-                         LInfinityNorm(Δ.velocity_error) <
+                         L∞Norm(Δ.velocity_error) <
                              TypeParam::stopping_criterion / Second;
                 }
               },

@@ -24,38 +24,37 @@ using World = Frame<serialization::Frame::TestTag,
 
 namespace {
 
-TEST(LInfinityNormTest, Double) {
-  EXPECT_EQ(LInfinityNorm(4.2), 4.2);
-  EXPECT_EQ(LInfinityNorm(-9.0), 9.0);
+TEST(L∞NormTest, Double) {
+  EXPECT_EQ(L∞Norm(4.2), 4.2);
+  EXPECT_EQ(L∞Norm(-9.0), 9.0);
 }
 
-TEST(LInfinityNorm, Quantity) {
-  EXPECT_EQ(LInfinityNorm(4.2 * Metre), 4.2 * Metre);
-  EXPECT_EQ(LInfinityNorm(-3 * Second), 3 * Second);
+TEST(L∞Norm, Quantity) {
+  EXPECT_EQ(L∞Norm(4.2 * Metre), 4.2 * Metre);
+  EXPECT_EQ(L∞Norm(-3 * Second), 3 * Second);
 }
 
-TEST(LInfinityNormTest, Vector) {
-  EXPECT_EQ(
-      LInfinityNorm(Displacement<World>({1 * Metre, 0 * Metre, 0 * Metre})),
-      1 * Metre);
+TEST(L∞NormTest, Vector) {
+  EXPECT_EQ(L∞Norm(Displacement<World>({1 * Metre, 0 * Metre, 0 * Metre})),
+            1 * Metre);
 
-  EXPECT_EQ(LInfinityNorm(Velocity<World>(
+  EXPECT_EQ(L∞Norm(Velocity<World>(
                 {1 * Metre / Second, 2 * Metre / Second, -3 * Metre / Second})),
             3 * Metre / Second);
 }
 
-TEST(LInfinityNormTest, DirectSum) {
-  EXPECT_EQ(LInfinityNorm(DirectSum<double>(-4)), 4);
-  EXPECT_EQ(LInfinityNorm(DirectSum<Displacement<World>>(
+TEST(L∞NormTest, DirectSum) {
+  EXPECT_EQ(L∞Norm(DirectSum<double>(-4)), 4);
+  EXPECT_EQ(L∞Norm(DirectSum<Displacement<World>>(
                 Displacement<World>({1 * Metre, 0 * Metre, 0 * Metre}))),
             1 * Metre);
 
-  EXPECT_EQ(LInfinityNorm(DirectSum<double, double>(-2, 8)), 8);
+  EXPECT_EQ(L∞Norm(DirectSum<double, double>(-2, 8)), 8);
 }
 
-TEST(LInfinityNormTest, StdVector) {
-  EXPECT_EQ(LInfinityNorm(std::vector<double>{1, 2, -3}), 3);
-  EXPECT_EQ(LInfinityNorm(std::vector<Displacement<World>>{
+TEST(L∞NormTest, StdVector) {
+  EXPECT_EQ(L∞Norm(std::vector<double>{1, 2, -3}), 3);
+  EXPECT_EQ(L∞Norm(std::vector<Displacement<World>>{
                 Displacement<World>({1 * Metre, 0 * Metre, 0 * Metre}),
                 Displacement<World>({0 * Metre, 0 * Metre, -2 * Metre})}),
             2 * Metre);
