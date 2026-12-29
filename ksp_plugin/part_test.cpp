@@ -3,6 +3,7 @@
 #include "astronomy/epoch.hpp"
 #include "base/algebra.hpp"
 #include "base/not_null.hpp"
+#include "geometry/diagonalization.hpp"
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/identity.hpp"
@@ -44,6 +45,7 @@ using ::testing::MockFunction;
 using namespace principia::astronomy::_epoch;
 using namespace principia::base::_algebra;
 using namespace principia::base::_not_null;
+using namespace principia::geometry::_diagonalization;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_identity;
@@ -144,7 +146,7 @@ TEST(PartTestWithoutFixture, PhysXExponentialDecay) {
            7.0e3 * si::Unit<MomentOfInertia>,
        }});
 
-  auto const eigensystem = inertia_tensor.Diagonalize<PartPrincipalAxes>();
+  auto const eigensystem = Diagonalize<PartPrincipalAxes>(inertia_tensor);
   EXPECT_THAT(
       eigensystem.form.coordinates().Diagonal(),
       AlmostEquals(R3Element<MomentOfInertia>(

@@ -16,6 +16,8 @@
     <ClInclude Include="complexification_body.hpp" />
     <ClInclude Include="conformal_map.hpp" />
     <ClInclude Include="conformal_map_body.hpp" />
+    <ClInclude Include="diagonalization.hpp" />
+    <ClInclude Include="diagonalization_body.hpp" />
     <ClInclude Include="differential_geometry.hpp" />
     <ClInclude Include="direct_sum.hpp" />
     <ClInclude Include="direct_sum_body.hpp" />
@@ -30,6 +32,8 @@
     <ClInclude Include="interval.hpp" />
     <ClInclude Include="interval_body.hpp" />
     <ClInclude Include="linear_map_body.hpp" />
+    <ClInclude Include="l∞_norm.hpp" />
+    <ClInclude Include="l∞_norm_body.hpp" />
     <ClInclude Include="perspective.hpp" />
     <ClInclude Include="perspective_body.hpp" />
     <ClInclude Include="plane.hpp" />
@@ -81,6 +85,7 @@
     <ClCompile Include="identity_test.cpp" />
     <ClCompile Include="instant.cpp" />
     <ClCompile Include="instant_test.cpp" />
+    <ClCompile Include="l∞_norm_test.cpp" />
     <ClCompile Include="perspective_test.cpp" />
     <ClCompile Include="plane_test.cpp" />
     <ClCompile Include="point_test.cpp" />

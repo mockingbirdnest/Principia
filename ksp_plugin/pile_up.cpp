@@ -13,6 +13,7 @@
 #include "absl/log/log.h"
 #include "absl/synchronization/mutex.h"
 #include "base/map_util.hpp"
+#include "geometry/diagonalization.hpp"
 #include "geometry/identity.hpp"
 #include "geometry/orthogonal_map.hpp"
 #include "geometry/quaternion.hpp"
@@ -30,6 +31,7 @@ namespace _pile_up {
 namespace internal {
 
 using namespace principia::base::_map_util;
+using namespace principia::geometry::_diagonalization;
 using namespace principia::geometry::_identity;
 using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_quaternion;
@@ -410,7 +412,7 @@ PileUp::PileUp(
 void PileUp::MakeEulerSolver(
     InertiaTensor<NonRotatingPileUp> const& inertia_tensor,
     Instant const& t) {
-  auto const eigensystem = inertia_tensor.Diagonalize<PileUpPrincipalAxes>();
+  auto const eigensystem = Diagonalize<PileUpPrincipalAxes>(inertia_tensor);
   euler_solver_.emplace(eigensystem.form,
                         angular_momentum_,
                         eigensystem.rotation,
@@ -465,7 +467,7 @@ void PileUp::DeformPileUpIfNeeded(Instant const& t) {
   auto const apparent_angular_momentum = apparent_system.AngularMomentum();
   auto const apparent_inertia_tensor = apparent_system.InertiaTensor();
   auto const apparent_inertia_eigensystem =
-      apparent_inertia_tensor.Diagonalize<PileUpPrincipalAxes>();
+      Diagonalize<PileUpPrincipalAxes>(apparent_inertia_tensor);
 
   Rotation<PileUpPrincipalAxes, ApparentPileUp> const apparent_attitude =
       apparent_inertia_eigensystem.rotation;

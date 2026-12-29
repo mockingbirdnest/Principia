@@ -5,6 +5,7 @@
 #include <algorithm>
 
 #include "base/algebra.hpp"
+#include "geometry/diagonalization.hpp"
 #include "geometry/orthogonal_map.hpp"
 #include "geometry/quaternion.hpp"
 #include "geometry/r3x3_matrix.hpp"
@@ -21,6 +22,7 @@ namespace _euler_solver {
 namespace internal {
 
 using namespace principia::base::_algebra;
+using namespace principia::geometry::_diagonalization;
 using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_r3x3_matrix;
@@ -45,7 +47,7 @@ EulerSolver<InertialFrame, PrincipalAxesFrame>::EulerSolver(
       ℛ_(Rotation<ℬʹ, InertialFrame>::Identity()),
       𝒮_(Signature<PrincipalAxesFrame,
                    PreferredPrincipalAxesFrame>::Identity()) {
-  CHECK(inertia_tensor.IsDiagonalized()) << inertia_tensor;
+  CHECK(IsDiagonalized(inertia_tensor)) << inertia_tensor;
 
   // Do not use `initial_angular_momentum` after this point.
   auto const initial_angular_momentum_in_principal_axes =

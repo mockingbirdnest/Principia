@@ -5,8 +5,8 @@
 #include <algorithm>
 #include <cmath>
 #include <concepts>
-#include <limits>
 #include <functional>
+#include <limits>
 #include <vector>
 
 #include "absl/status/status.h"
@@ -15,6 +15,7 @@
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/instant.hpp"
+#include "geometry/l∞_norm.hpp"
 #include "geometry/space.hpp"
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
@@ -40,6 +41,7 @@ using namespace principia::geometry::_direct_sum;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
+using namespace principia::geometry::_l∞_norm;
 using namespace principia::geometry::_space;
 using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;
@@ -61,6 +63,8 @@ using FirstOrderODE =
     ExplicitFirstOrderOrdinaryDifferentialEquation<Instant, Position<World>>;
 using SecondOrderODE =
     ExplicitSecondOrderOrdinaryDifferentialEquation<Position<World>>;
+using SpecialSecondOrderODE =
+    SpecialSecondOrderDifferentialEquation<Position<World>>;
 
 namespace {
 
@@ -69,26 +73,6 @@ namespace {
 // Used to embed one-dimensional problems in the World.
 Displacement<World> displacement() {
   return Displacement<World>({1 * Metre, 0 * Metre, 0 * Metre});
-}
-
-template<quantity Scalar, typename Frame>
-Scalar LInfinityNorm(Vector<Scalar, Frame> const& v) {
-  return std::max(
-      {Abs(v.coordinates().x), Abs(v.coordinates().y), Abs(v.coordinates().z)});
-}
-
-template<affine Scalar>
-auto LInfinityNorm(DirectSum<Scalar> const& v) {
-  return LInfinityNorm(get<0>(v));
-}
-
-template<typename Scalar>
-auto LInfinityNorm(std::vector<Scalar> const& v) {
-  auto norm = decltype(LInfinityNorm(std::declval<Scalar>()))();
-  for (auto const& vᵢ : v) {
-    norm = std::max(norm, LInfinityNorm(vᵢ));
-  }
-  return norm;
 }
 
 // An initial value problem with a known solution.
@@ -145,6 +129,39 @@ SolvedInitialValueProblem<SecondOrderODE> SecondOrderLinearProblem() {
       [](Instant const& /*t*/,
          ODE::DependentVariables const& positions,
          ODE::DependentVariableDerivatives const& /*velocities*/,
+         ODE::DependentVariableDerivatives2& accelerations) {
+        auto const& y = positions[0];
+        auto& yʺ = accelerations[0];
+        yʺ = -(y - World::origin) / (Second * Second);
+        return absl::OkStatus();
+      };
+
+  InitialValueProblem<ODE> problem;
+  problem.equation = ode;
+  problem.initial_state = {
+      Instant(), {World::origin}, {displacement() / Second}};
+
+  return SolvedInitialValueProblem<ODE>{
+      .problem = problem, .solution = [](Instant const& t) -> ODE::State {
+        Angle const θ = (t - Instant()) * Radian / Second;
+        return ODE::State(t,
+                          {Sin(θ) * displacement() + World::origin},
+                          {Cos(θ) * displacement() / Second});
+      }};
+}
+
+// The special second-order ODE y″ = -y with y(0) = 0 and yʹ(0) = 1.
+//
+// The solution is y = sin(t).
+// (Note that this is mathematically the same ODE as in
+// SecondOrderLinearProblem.)
+SolvedInitialValueProblem<SpecialSecondOrderODE>
+SpecialSecondOrderLinearProblem() {
+  using ODE = SpecialSecondOrderODE;
+  ODE ode;
+  ode.compute_acceleration =
+      [](Instant const& /*t*/,
+         ODE::DependentVariables const& positions,
          ODE::DependentVariableDerivatives2& accelerations) {
         auto const& y = positions[0];
         auto& yʺ = accelerations[0];
@@ -260,7 +277,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
   };
 
   // Build the integrator and solve the problem.
-  ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE> const integrator;
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
 
   auto const instance = integrator.NewInstance(
       problem.problem,
@@ -269,7 +286,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 1e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 1e-16 * Metre; },
       });
   auto const t_final = problem.t₀() + 2.5 * step;
 
@@ -277,6 +294,47 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
 
   // Verify we have reached the desired final time.
   EXPECT_GE(states.back().s.value, t_final);
+
+  // Verify the results are close to the known solution.
+  for (auto const& state : states) {
+    auto t = state.s.value;
+    auto y = get<0>(state.y).value;
+    EXPECT_THAT(y, AlmostEquals(get<0>(problem.solution(t).y).value, 0, 5))
+        << "t=" << t;
+  }
+}
+
+TEST(ЧебышёвPicardIntegratorTest, MultipleSolves) {
+  // Set up the initial value problem.
+  using ODE = FirstOrderODE;
+  auto const problem = LinearProblem();
+  Time const step = 1 * Second;
+
+  std::vector<ODE::State> states;
+  auto const append_state = [&states](ODE::State const& state) {
+    states.push_back(state);
+  };
+
+  // Build the integrator and solve the problem.
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
+
+  auto const instance = integrator.NewInstance(
+      problem.problem,
+      append_state,
+      step,
+      ЧебышёвPicardIterationParams<ODE>{
+          .max_iterations = 64,
+          .stopping_criterion =
+              [](auto const& Δ) { return L∞Norm(Δ) < 1e-16 * Metre; },
+      });
+  auto const t₁ = problem.t₀() + 0.5 * step;
+  auto const t₂ = problem.t₀() + step;
+
+  EXPECT_OK(instance->Solve(t₁));
+  EXPECT_OK(instance->Solve(t₂));
+
+  // Verify we have reached the desired final time.
+  EXPECT_GE(states.back().s.value, t₂);
 
   // Verify the results are close to the known solution.
   for (auto const& state : states) {
@@ -299,7 +357,7 @@ TEST(ЧебышёвPicardIntegratorTest, Backwards) {
   };
 
   // Build the integrator and solve the problem.
-  ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE> const integrator;
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
 
   auto const instance = integrator.NewInstance(
       problem.problem,
@@ -308,7 +366,7 @@ TEST(ЧебышёвPicardIntegratorTest, Backwards) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
       });
   auto const t_final = problem.t₀() + 2.5 * step;
 
@@ -338,7 +396,7 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
   };
 
   // Build the integrator and solve the problem.
-  ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE> const integrator;
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
 
   auto const instance =
       integrator.NewInstance(problem.problem,
@@ -349,7 +407,7 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
                                  .stopping_criterion =
                                      [](auto const& Δ) {
                                        // Differences never even get this low!
-                                       return LInfinityNorm(Δ) <= 0.1 * Metre;
+                                       return L∞Norm(Δ) <= 0.1 * Metre;
                                      },
                              });
   auto const t_final = problem.t₀() + step;
@@ -360,7 +418,8 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
 
 template<typename T>
 concept ЧебышёвPicardIntegratorTestParameters = requires {
-  // The ODE type, which should be FirstOrderODE or SecondOrderODE.
+  // The ODE type, which should be FirstOrderODE, SecondOrderODE, or
+  // SpecialSecondOrderODE.
   typename T::ODE;
 
   // The ODE (with solution) under test.
@@ -384,6 +443,56 @@ concept ЧебышёвPicardIntegratorTestParameters = requires {
   { T::tolerance } -> std::convertible_to<Length>;
 };
 
+class ЧебышёвPicardIntegratorDeathTest : public testing::Test {};
+
+TEST_F(ЧебышёвPicardIntegratorDeathTest, ForwardsWrongDirection) {
+  // Set up the initial value problem.
+  using ODE = FirstOrderODE;
+  auto const problem = LinearProblem();
+  Time const step = 1 * Second;
+
+  // Build the integrator.
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
+  auto const instance = integrator.NewInstance(
+      problem.problem,
+      [](ODE::State const&) {},
+      step,
+      ЧебышёвPicardIterationParams<ODE>{
+          .max_iterations = 64,
+          .stopping_criterion =
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
+      });
+
+  // Attempt to solve for t_final < t₀.
+  auto const t_final = problem.t₀() - Second;
+  EXPECT_DEATH(instance->Solve(t_final).IgnoreError(),
+               "Check failed: t_initial < t_final");
+}
+
+TEST_F(ЧебышёвPicardIntegratorDeathTest, BackwardsWrongDirection) {
+  // Set up the initial value problem.
+  using ODE = FirstOrderODE;
+  auto const problem = LinearProblem();
+  Time const step = -1 * Second;  // Backwards!
+
+  // Build the integrator.
+  auto const integrator = ЧебышёвPicardIntegrator<ЧебышёвPicard<64, 64>, ODE>();
+  auto const instance = integrator.NewInstance(
+      problem.problem,
+      [](ODE::State const&) {},
+      step,
+      ЧебышёвPicardIterationParams<ODE>{
+          .max_iterations = 64,
+          .stopping_criterion =
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
+      });
+
+  // Attempt to solve for t_final > t₀ (step is backwards so we can't do this).
+  auto const t_final = problem.t₀() + Second;
+  EXPECT_DEATH(instance->Solve(t_final).IgnoreError(),
+               "Check failed: t_initial > t_final");
+}
+
 template<ЧебышёвPicardIntegratorTestParameters T>
 class ЧебышёвPicardIntegratorParameterizedTest : public Test {};
 
@@ -401,7 +510,8 @@ TYPED_TEST_P(ЧебышёвPicardIntegratorParameterizedTest, Convergence) {
   };
 
   // Build the integrator and solve the problem.
-  ЧебышёвPicardIntegrator<typename TypeParam::Method, ODE> const integrator;
+  auto const integrator =
+      ЧебышёвPicardIntegrator<typename TypeParam::Method, ODE>();
 
   auto const instance = integrator.NewInstance(
       problem.problem,
@@ -412,11 +522,11 @@ TYPED_TEST_P(ЧебышёвPicardIntegratorParameterizedTest, Convergence) {
           .stopping_criterion =
               [](auto const& Δ) {
                 if constexpr (ODE::order == 1) {
-                  return LInfinityNorm(Δ) < TypeParam::stopping_criterion;
+                  return L∞Norm(Δ) < TypeParam::stopping_criterion;
                 } else {
-                  return LInfinityNorm(Δ.position_error) <
+                  return L∞Norm(Δ.position_error) <
                              TypeParam::stopping_criterion &&
-                         LInfinityNorm(Δ.velocity_error) <
+                         L∞Norm(Δ.velocity_error) <
                              TypeParam::stopping_criterion / Second;
                 }
               },
@@ -601,6 +711,71 @@ using SecondOrderLinear = Types<SecondOrderLinear1Second,
 INSTANTIATE_TYPED_TEST_SUITE_P(SecondOrderLinear,
                                ЧебышёвPicardIntegratorParameterizedTest,
                                SecondOrderLinear);
+
+struct SpecialSecondOrderLinear1Second : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<32>;
+  static constexpr Time step = 1 * Second;
+  static constexpr Length stopping_criterion = 1e-16 * Metre;
+  static constexpr Length tolerance = 3e-16 * Metre;
+};
+struct SpecialSecondOrderLinear2Seconds : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<32>;
+  static constexpr Time step = 2 * Second;
+  static constexpr Length stopping_criterion = 1e-16 * Metre;
+  static constexpr Length tolerance = 5e-16 * Metre;
+};
+struct SpecialSecondOrderLinear4Seconds : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<32>;
+  static constexpr Time step = 4 * Second;
+  static constexpr Length stopping_criterion = 1e-16 * Metre;
+  static constexpr Length tolerance = 2e-15 * Metre;
+};
+struct SpecialSecondOrderLinear8Seconds : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<32>;
+  static constexpr Time step = 8 * Second;
+  static constexpr Length stopping_criterion = 1e-12 * Metre;
+  static constexpr Length tolerance = 3e-14 * Metre;
+};
+struct SpecialSecondOrderLinearMGreaterThanN : not_constructible {
+  using ODE = SpecialSecondOrderODE;
+  static SolvedInitialValueProblem<ODE> problem() {
+    return SpecialSecondOrderLinearProblem();
+  }
+
+  using Method = ЧебышёвPicard<64, 32>;
+  static constexpr Time step = 1 * Second;
+  static constexpr Length stopping_criterion = 1e-16 * Metre;
+  static constexpr Length tolerance = 3e-16 * Metre;
+};
+
+using SpecialSecondOrderLinear = Types<SpecialSecondOrderLinear1Second,
+                                       SpecialSecondOrderLinear2Seconds,
+                                       SpecialSecondOrderLinear4Seconds,
+                                       SpecialSecondOrderLinear8Seconds,
+                                       SpecialSecondOrderLinearMGreaterThanN>;
+INSTANTIATE_TYPED_TEST_SUITE_P(SpecialSecondOrderLinear,
+                               ЧебышёвPicardIntegratorParameterizedTest,
+                               SpecialSecondOrderLinear);
 
 // This problem appears in [BL69].
 struct TangentA : not_constructible {

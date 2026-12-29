@@ -8,7 +8,6 @@
 #include "base/traits.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/r3x3_matrix.hpp"
-#include "geometry/rotation.hpp"
 #include "quantities/concepts.hpp"
 #include "quantities/quantities.hpp"
 #include "serialization/geometry.pb.h"
@@ -24,7 +23,6 @@ using namespace principia::base::_not_null;
 using namespace principia::base::_traits;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_r3x3_matrix;
-using namespace principia::geometry::_rotation;
 using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_quantities;
 
@@ -93,31 +91,6 @@ class SymmetricBilinearForm<Scalar, MultivectorTag, Frame, Rank<rank>> {
   SymmetricBilinearForm<Scalar, MultivectorTag, Frame, Rank<1>>
   AnticommutatorInverse() const requires(rank == 2);
 
-  // The eigensystem for a form is described by (1) the form in its eigenbasis,
-  // which gives the eigenvalues; and (2) a rotation from the current basis to
-  // the eigenbasis, which gives the eigenvectors.  The eigenvalues are in
-  // increasing order.
-  template<typename Eigenframe>
-  struct Eigensystem {
-    SymmetricBilinearForm<Scalar, MultivectorTag, Eigenframe, Rank<rank>> form;
-    Rotation<Eigenframe, Frame> rotation;
-  };
-
-  // Computes a form equivalent to the current one but diagonalized with
-  // increasing eigenvalues.
-  template<typename Eigenframe>
-  Eigensystem<Eigenframe> Diagonalize() const;
-
-  // Returns true if the form is the result of a diagonalization: its matrix is
-  // diagonal and the diagonal elements are increasing.
-  bool IsDiagonalized() const;
-
-  // Returns a normalized multivector in the direction of the principal axis of
-  // the form, i.e., the eigenvector with the largest eigenvalue.  If this
-  // operation is executed many times, it is more efficient to call
-  // `Diagonalize` and use the resulting `Eigensystem`.
-  Multivector<double, Frame, rank> PrincipalAxis() const;
-
   void WriteToMessage(
       not_null<serialization::SymmetricBilinearForm*> message) const;
   static SymmetricBilinearForm ReadFromMessage(
@@ -169,15 +142,6 @@ class SymmetricBilinearForm<Scalar, QuantityTag> {
   template<quantity RScalar>
   Product<Scalar, RScalar> operator()(MathematicalParameterPlaceholder,
                                       RScalar const& right) const;
-
-  // Returns a copy of this object.
-  SymmetricBilinearForm<Scalar, QuantityTag> Diagonalize() const;
-
-  // Always returns true.
-  bool IsDiagonalized() const;
-
-  // Always returns 1.
-  double PrincipalAxis() const;
 
   // No serialization support for now.
 
