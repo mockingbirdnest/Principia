@@ -7,7 +7,6 @@
 #include <utility>
 
 #include "base/traits.hpp"
-#include "geometry/quaternion.hpp"
 #include "geometry/rotation.hpp"
 #include "numerics/elementary_functions.hpp"
 
@@ -17,7 +16,6 @@ namespace _permutation {
 namespace internal {
 
 using namespace principia::base::_traits;
-using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_rotation;
 using namespace principia::numerics::_elementary_functions;
 

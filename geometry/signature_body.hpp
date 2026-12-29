@@ -3,7 +3,6 @@
 #include "geometry/signature.hpp"
 
 #include "base/traits.hpp"
-#include "geometry/quaternion.hpp"
 #include "geometry/r3_element.hpp"
 #include "geometry/rotation.hpp"
 
@@ -13,7 +12,6 @@ namespace _signature {
 namespace internal {
 
 using namespace principia::base::_traits;
-using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_r3_element;
 using namespace principia::geometry::_rotation;
 

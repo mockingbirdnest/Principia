@@ -3,7 +3,7 @@
 #include "astronomy/epoch.hpp"
 #include "base/algebra.hpp"
 #include "base/not_null.hpp"
-#include "geometry/diagonalize.hpp"
+#include "geometry/diagonalization.hpp"
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/identity.hpp"
