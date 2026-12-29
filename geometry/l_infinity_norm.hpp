@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+
 #include "base/algebra.hpp"
 #include "geometry/direct_sum.hpp"
 #include "geometry/grassmann.hpp"
