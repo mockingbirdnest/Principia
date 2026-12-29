@@ -195,7 +195,7 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="diagonalization_body.hpp">
-      <Filter>Header Files</Filter>
+      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
