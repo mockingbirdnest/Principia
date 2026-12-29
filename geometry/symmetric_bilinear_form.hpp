@@ -93,31 +93,6 @@ class SymmetricBilinearForm<Scalar, MultivectorTag, Frame, Rank<rank>> {
   SymmetricBilinearForm<Scalar, MultivectorTag, Frame, Rank<1>>
   AnticommutatorInverse() const requires(rank == 2);
 
-  // The eigensystem for a form is described by (1) the form in its eigenbasis,
-  // which gives the eigenvalues; and (2) a rotation from the current basis to
-  // the eigenbasis, which gives the eigenvectors.  The eigenvalues are in
-  // increasing order.
-  template<typename Eigenframe>
-  struct Eigensystem {
-    SymmetricBilinearForm<Scalar, MultivectorTag, Eigenframe, Rank<rank>> form;
-    Rotation<Eigenframe, Frame> rotation;
-  };
-
-  // Computes a form equivalent to the current one but diagonalized with
-  // increasing eigenvalues.
-  template<typename Eigenframe>
-  Eigensystem<Eigenframe> Diagonalize() const;
-
-  // Returns true if the form is the result of a diagonalization: its matrix is
-  // diagonal and the diagonal elements are increasing.
-  bool IsDiagonalized() const;
-
-  // Returns a normalized multivector in the direction of the principal axis of
-  // the form, i.e., the eigenvector with the largest eigenvalue.  If this
-  // operation is executed many times, it is more efficient to call
-  // `Diagonalize` and use the resulting `Eigensystem`.
-  Multivector<double, Frame, rank> PrincipalAxis() const;
-
   void WriteToMessage(
       not_null<serialization::SymmetricBilinearForm*> message) const;
   static SymmetricBilinearForm ReadFromMessage(
