@@ -6,41 +6,17 @@
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/linear_map.hpp"
+#include "geometry/permutation.hpp"
 #include "geometry/quaternion.hpp"
+#include "geometry/rotation.hpp"
 #include "geometry/sign.hpp"
+#include "geometry/signature.hpp"
+#include "geometry/symmetric_bilinear_form.hpp"
 #include "quantities/concepts.hpp"
 #include "serialization/geometry.pb.h"
 
 namespace principia {
 namespace geometry {
-
-FORWARD_DECLARE(TEMPLATE(quantities::_concepts::convertible_to_quantity Scalar,
-                         typename FromFrame,
-                         typename ToFrame) class,
-                ConformalMap,
-                FROM(conformal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Identity,
-                FROM(identity),
-                INTO(orthogonal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Permutation,
-                FROM(permutation),
-                INTO(orthogonal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Rotation,
-                FROM(rotation),
-                INTO(orthogonal_map));
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Signature,
-                FROM(signature),
-                INTO(orthogonal_map));
-FORWARD_DECLARE(TEMPLATE(quantities::_concepts::quantity Scalar,
-                         typename Tag,
-                         typename... Parameters) class,
-                SymmetricBilinearForm,
-                FROM(symmetric_bilinear_form),
-                INTO(orthogonal_map));
 
 class ConformalMapTest;
 class OrthogonalMapTest;
@@ -54,8 +30,12 @@ using namespace principia::base::_not_null;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_linear_map;
+using namespace principia::geometry::_permutation;
 using namespace principia::geometry::_quaternion;
+using namespace principia::geometry::_rotation;
 using namespace principia::geometry::_sign;
+using namespace principia::geometry::_signature;
+using namespace principia::geometry::_symmetric_bilinear_form;
 using namespace principia::quantities::_concepts;
 
 // An orthogonal map between the inner product spaces `FromFrame` and
@@ -128,16 +108,12 @@ class OrthogonalMap : public LinearMap<OrthogonalMap<FromFrame, ToFrame>,
 
   template<typename From, typename To>
   friend class OrthogonalMap;
-  template<convertible_to_quantity Scalar, typename From, typename To>
-  friend class _conformal_map::ConformalMap;
   template<typename From, typename To>
-  friend class _identity::Identity;
+  friend class Permutation;
   template<typename From, typename To>
-  friend class _permutation::Permutation;
+  friend class Rotation;
   template<typename From, typename To>
-  friend class _rotation::Rotation;
-  template<typename From, typename To>
-  friend class _signature::Signature;
+  friend class Signature;
 
   template<typename From, typename Through, typename To>
   friend OrthogonalMap<From, To> operator*(

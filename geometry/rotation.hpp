@@ -10,24 +10,13 @@
 #include "geometry/quaternion.hpp"
 #include "geometry/r3_element.hpp"
 #include "geometry/sign.hpp"
+#include "geometry/symmetric_bilinear_form.hpp"
 #include "quantities/concepts.hpp"
 #include "quantities/quantities.hpp"
 #include "serialization/geometry.pb.h"
 
 namespace principia {
 namespace geometry {
-
-FORWARD_DECLARE(TEMPLATE(typename FromFrame, typename ToFrame) class,
-                Permutation,
-                FROM(permutation),
-                INTO(rotation));
-FORWARD_DECLARE(TEMPLATE(quantities::_concepts::quantity Scalar,
-                         typename Tag,
-                         typename... Parameters) class,
-                SymmetricBilinearForm,
-                FROM(symmetric_bilinear_form),
-                INTO(rotation));
-
 namespace _rotation {
 namespace internal {
 
@@ -39,6 +28,7 @@ using namespace principia::geometry::_linear_map;
 using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_r3_element;
 using namespace principia::geometry::_sign;
+using namespace principia::geometry::_symmetric_bilinear_form;
 using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_quantities;
 
@@ -270,10 +260,6 @@ class Rotation : public LinearMap<Rotation<FromFrame, ToFrame>,
   R3Element<Scalar> operator()(R3Element<Scalar> const& r3_element) const;
 
   Quaternion quaternion_;
-
-  // For constructing a rotation using a quaternion.
-  template<typename From, typename To>
-  friend class _permutation::Permutation;
 
   template<typename From, typename Through, typename To>
   friend Rotation<From, To> operator*(Rotation<Through, To> const& left,

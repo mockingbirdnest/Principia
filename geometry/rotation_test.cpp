@@ -2,6 +2,7 @@
 
 #include "geometry/frame.hpp"
 #include "geometry/identity.hpp"
+#include "geometry/orthogonal_map.hpp"
 #include "geometry/permutation.hpp"
 #include "geometry/space.hpp"
 #include "geometry/symmetric_bilinear_form.hpp"
@@ -26,6 +27,7 @@ using ::testing::Gt;
 using ::testing::Lt;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_identity;
+using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_permutation;
 using namespace principia::geometry::_space;
 using namespace principia::geometry::_symmetric_bilinear_form;
