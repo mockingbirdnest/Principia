@@ -41,7 +41,7 @@ using namespace principia::geometry::_direct_sum;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
-using namespace principia::geometry::_l_infinity_norm;
+using namespace principia::geometry::_l∞_norm;
 using namespace principia::geometry::_space;
 using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;

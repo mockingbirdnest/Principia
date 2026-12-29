@@ -10,7 +10,7 @@
 
 namespace principia {
 namespace geometry {
-namespace _l_infinity_norm {
+namespace _l∞_norm {
 namespace internal {
 
 using namespace principia::base::_for_all_of;
@@ -47,6 +47,6 @@ auto L∞Norm(std::vector<Scalar> const& v) {
 }
 
 }  // namespace internal
-}  // namespace _l_infinity_norm
+}  // namespace _l∞_norm
 }  // namespace geometry
 }  // namespace principia
