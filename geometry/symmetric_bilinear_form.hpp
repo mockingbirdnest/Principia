@@ -145,15 +145,6 @@ class SymmetricBilinearForm<Scalar, QuantityTag> {
   Product<Scalar, RScalar> operator()(MathematicalParameterPlaceholder,
                                       RScalar const& right) const;
 
-  // Returns a copy of this object.
-  SymmetricBilinearForm<Scalar, QuantityTag> Diagonalize() const;
-
-  // Always returns true.
-  bool IsDiagonalized() const;
-
-  // Always returns 1.
-  double PrincipalAxis() const;
-
   // No serialization support for now.
 
  private:

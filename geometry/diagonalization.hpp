@@ -55,6 +55,13 @@ template<quantity Scalar>
 double PrincipalAxis(SymmetricBilinearForm<Scalar, QuantityTag> const& form);
 
 }  // namespace internal
+
+using internal::Diagonalize;
+using internal::IsDiagonalized;
+using internal::PrincipalAxis;
+
 }  // namespace _diagonalization
 }  // namespace geometry
 }  // namespace principia
+
+#include "geometry/diagonalization_body.hpp"
