@@ -15,6 +15,7 @@
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/instant.hpp"
+#include "geometry/l∞_norm.hpp"
 #include "geometry/space.hpp"
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
@@ -40,6 +41,7 @@ using namespace principia::geometry::_direct_sum;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
+using namespace principia::geometry::_l∞_norm;
 using namespace principia::geometry::_space;
 using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;
@@ -71,26 +73,6 @@ namespace {
 // Used to embed one-dimensional problems in the World.
 Displacement<World> displacement() {
   return Displacement<World>({1 * Metre, 0 * Metre, 0 * Metre});
-}
-
-template<quantity Scalar, typename Frame>
-Scalar LInfinityNorm(Vector<Scalar, Frame> const& v) {
-  return std::max(
-      {Abs(v.coordinates().x), Abs(v.coordinates().y), Abs(v.coordinates().z)});
-}
-
-template<affine Scalar>
-auto LInfinityNorm(DirectSum<Scalar> const& v) {
-  return LInfinityNorm(get<0>(v));
-}
-
-template<typename Scalar>
-auto LInfinityNorm(std::vector<Scalar> const& v) {
-  auto norm = decltype(LInfinityNorm(std::declval<Scalar>()))();
-  for (auto const& vᵢ : v) {
-    norm = std::max(norm, LInfinityNorm(vᵢ));
-  }
-  return norm;
 }
 
 // An initial value problem with a known solution.
@@ -304,7 +286,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 1e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 1e-16 * Metre; },
       });
   auto const t_final = problem.t₀() + 2.5 * step;
 
@@ -343,7 +325,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSolves) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 1e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 1e-16 * Metre; },
       });
   auto const t₁ = problem.t₀() + 0.5 * step;
   auto const t₂ = problem.t₀() + step;
@@ -384,7 +366,7 @@ TEST(ЧебышёвPicardIntegratorTest, Backwards) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
       });
   auto const t_final = problem.t₀() + 2.5 * step;
 
@@ -425,7 +407,7 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
                                  .stopping_criterion =
                                      [](auto const& Δ) {
                                        // Differences never even get this low!
-                                       return LInfinityNorm(Δ) <= 0.1 * Metre;
+                                       return L∞Norm(Δ) <= 0.1 * Metre;
                                      },
                              });
   auto const t_final = problem.t₀() + step;
@@ -478,7 +460,7 @@ TEST_F(ЧебышёвPicardIntegratorDeathTest, ForwardsWrongDirection) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
       });
 
   // Attempt to solve for t_final < t₀.
@@ -502,7 +484,7 @@ TEST_F(ЧебышёвPicardIntegratorDeathTest, BackwardsWrongDirection) {
       ЧебышёвPicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
-              [](auto const& Δ) { return LInfinityNorm(Δ) < 2e-16 * Metre; },
+              [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
       });
 
   // Attempt to solve for t_final > t₀ (step is backwards so we can't do this).
@@ -540,11 +522,11 @@ TYPED_TEST_P(ЧебышёвPicardIntegratorParameterizedTest, Convergence) {
           .stopping_criterion =
               [](auto const& Δ) {
                 if constexpr (ODE::order == 1) {
-                  return LInfinityNorm(Δ) < TypeParam::stopping_criterion;
+                  return L∞Norm(Δ) < TypeParam::stopping_criterion;
                 } else {
-                  return LInfinityNorm(Δ.position_error) <
+                  return L∞Norm(Δ.position_error) <
                              TypeParam::stopping_criterion &&
-                         LInfinityNorm(Δ.velocity_error) <
+                         L∞Norm(Δ.velocity_error) <
                              TypeParam::stopping_criterion / Second;
                 }
               },
