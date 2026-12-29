@@ -7,10 +7,14 @@
 #include <string>
 #include <utility>
 
+#include "numerics/elementary_functions.hpp"
+
 namespace principia {
 namespace geometry {
 namespace _symmetric_bilinear_form {
 namespace internal {
+
+using namespace principia::numerics::_elementary_functions;
 
 template<quantity Scalar, typename Frame, int rank>
 SymmetricBilinearForm<Scalar, MultivectorTag, Frame, Rank<rank>>::
