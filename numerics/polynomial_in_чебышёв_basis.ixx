@@ -3,6 +3,8 @@ export module principia.numerics.polynomial_in_чебышёв_basis;
 import std;
 
 import "absl/container/btree_set.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_VECTORCALL.
 import "serialization/numerics.pb.h";
 
 import principia.base.algebra;
@@ -24,8 +26,10 @@ import principia.quantities.si;
 
 namespace principia {
 namespace serialization {
+export {
 using PolynomialInЧебышёвBasis = PolynomialInChebyshevBasis;
 using ЧебышёвSeries = ChebyshevSeries;
+}  // export
 }  // namespace serialization
 
 namespace numerics {

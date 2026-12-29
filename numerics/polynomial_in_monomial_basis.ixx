@@ -2,8 +2,11 @@ export module principia.numerics.polynomial_in_monomial_basis;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/strings/str_cat.h";
 import "absl/strings/str_join.h";
+import "base/macros.hpp";  // 🧙 For FORCE_INLINE.
 import "google/protobuf/util/message_differencer.h";
 import "serialization/numerics.pb.h";
 

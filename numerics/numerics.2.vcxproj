@@ -92,12 +92,14 @@
     <ClInclude Include="poisson_series_body.hpp" />
     <ClCompile Include="polynomial.ixx" />
     <ClInclude Include="polynomial_body.hpp" />
+    <ClCompile Include="polynomial_deserialization.ixx" />
     <ClCompile Include="polynomial_evaluators.ixx" />
+    <ClInclude Include="polynomial_deserialization_body.hpp" />
     <ClInclude Include="polynomial_evaluators_body.hpp" />
-    <ClInclude Include="polynomial_in_monomial_basis.hpp" />
     <ClInclude Include="polynomial_in_monomial_basis_body.hpp" />
-    <ClInclude Include="polynomial_in_чебышёв_basis.hpp" />
     <ClInclude Include="polynomial_in_чебышёв_basis_body.hpp" />
+    <ClCompile Include="polynomial_in_monomial_basis.ixx" />
+    <ClCompile Include="polynomial_in_чебышёв_basis.ixx" />
     <ClCompile Include="quadrature.ixx" />
     <ClInclude Include="quadrature_body.hpp" />
     <ClCompile Include="root_finders.ixx" />

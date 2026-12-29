@@ -2,6 +2,8 @@ export module principia.numerics.polynomial_deserialization;
 
 import std;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "serialization/numerics.pb.h";
 
 import principia.base.algebra;

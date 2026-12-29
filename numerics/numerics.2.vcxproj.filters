@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="accurate_tables.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="angle_reduction.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="apodization.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="approximation.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="combinatorics.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="concepts.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="double_precision.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="elliptic_functions.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="elliptic_integrals.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="finite_difference.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="fixed_arrays.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frequency_analysis.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="hermite2.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="hermite3.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="gauss_legendre_weights.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="lattices.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="legendre.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="legendre_normalization_factor.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="legendre_roots.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="m128d.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="matrix_computations.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="matrix_views.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="max_abs_normalized_associated_legendre_function.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="nearest_neighbour.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="newhall.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="newhall_matrices.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="payne_hanek.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="piecewise_poisson_series.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="poisson_series.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="poisson_series_basis.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="polynomial.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="polynomial_deserialization.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="polynomial_evaluators.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="polynomial_in_monomial_basis.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="polynomial_in_чебышёв_basis.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="quadrature.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="root_finders.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="transposed_view.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ulp_distance.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="unbounded_arrays.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="wide.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="чебышёв_lobatto.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="davenport_q_method.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="fast_fourier_transform.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="apodization.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cbrt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="elliptic_functions.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="elliptic_integrals.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sin_cos.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="finite_difference_coefficients.mathematica.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="osaca.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="angle_reduction_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="approximation_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="combinatorics_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="davenport_q_method_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="double_precision_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="fast_fourier_transform_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="finite_difference_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="fixed_arrays_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="frequency_analysis_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="hermite2_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="hermite3_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="lattices_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="legendre_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="m128d_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="matrix_computations_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="matrix_views_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="nearest_neighbour_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="newhall_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="piecewise_poisson_series_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="poisson_series_basis_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="poisson_series_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="polynomial_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="polynomial_deserialization_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="polynomial_evaluators_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="polynomial_in_monomial_basis_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="polynomial_in_чебышёв_basis_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="quadrature_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="root_finders_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="transposed_view_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ulp_distance_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="unbounded_arrays_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="wide_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="чебышёв_lobatto_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{472d7386-88b6-49fc-802d-41b4670edef5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{e4e9552b-16f2-4b66-8a6c-374ce0eee70a}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
