@@ -5,6 +5,7 @@
 #include "base/not_null.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/linear_map.hpp"
+#include "geometry/quaternion.hpp"
 #include "geometry/r3_element.hpp"
 #include "geometry/sign.hpp"
 #include "quantities/concepts.hpp"
@@ -20,6 +21,7 @@ using namespace principia::base::_mappable;
 using namespace principia::base::_not_null;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_linear_map;
+using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_r3_element;
 using namespace principia::geometry::_sign;
 using namespace principia::quantities::_concepts;
@@ -115,6 +117,8 @@ class Permutation : public LinearMap<Permutation<FromFrame, ToFrame>,
   R3Element<Scalar> operator()(R3Element<Scalar> const& r3_element) const;
 
  private:
+  Quaternion MakeQuaternion() const;
+
   CoordinatePermutation coordinate_permutation_;
 
   template<typename From, typename Through, typename To>

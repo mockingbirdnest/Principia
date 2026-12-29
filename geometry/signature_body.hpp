@@ -3,8 +3,6 @@
 #include "geometry/signature.hpp"
 
 #include "base/traits.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/quaternion.hpp"
 #include "geometry/r3_element.hpp"
 #include "geometry/rotation.hpp"
 
@@ -14,8 +12,6 @@ namespace _signature {
 namespace internal {
 
 using namespace principia::base::_traits;
-using namespace principia::geometry::_orthogonal_map;
-using namespace principia::geometry::_quaternion;
 using namespace principia::geometry::_r3_element;
 using namespace principia::geometry::_rotation;
 
@@ -119,30 +115,14 @@ Signature<FromFrame, ToFrame>::operator()(
 template<typename FromFrame, typename ToFrame>
 template<template<typename, typename> typename LinearMap>
 LinearMap<FromFrame, ToFrame> Signature<FromFrame, ToFrame>::Forget() const {
-  static_assert(is_same_template_v<LinearMap, OrthogonalMap> ||
-                is_same_template_v<LinearMap, Rotation>,
-                "Unable to forget signature");
-  Quaternion quaternion;
-  if (x_ == y_ && y_ == z_) {
-    quaternion = Quaternion(1);
-  } else {
-    // The signature is neither +++ nor ---, so dividing it by its determinant
-    // yields a 180° rotation around one of the axes (+--, -+-, or --+).
-    R3Element<double> const axis = (determinant_ * x_).is_positive()
-                                        ? R3Element<double>{1, 0, 0}
-                                        : (determinant_ * y_).is_positive()
-                                              ? R3Element<double>{0, 1, 0}
-                                              : R3Element<double>{0, 0, 1};
-    quaternion = Quaternion(0, axis);
-  }
-  return LinearMap<FromFrame, ToFrame>(quaternion);
+  return LinearMap<FromFrame, ToFrame>(MakeQuaternion());
 }
 
 template<typename FromFrame, typename ToFrame>
 template<template<typename, typename, typename> typename ConformalMap>
 ConformalMap<double, FromFrame, ToFrame>
 Signature<FromFrame, ToFrame>::Forget() const {
-  return this->Forget<OrthogonalMap>().template Forget<ConformalMap>();
+  return ConformalMap<double, FromFrame, ToFrame>(1, MakeQuaternion());
 }
 
 template<typename FromFrame, typename ToFrame>
@@ -187,6 +167,21 @@ constexpr Signature<FromFrame, ToFrame>::Signature(Sign const x,
                                                    Sign const y,
                                                    Sign const z)
     : x_(x), y_(y), z_(z) {}
+
+template<typename FromFrame, typename ToFrame>
+Quaternion Signature<FromFrame, ToFrame>::MakeQuaternion() const {
+  if (x_ == y_ && y_ == z_) {
+    return Quaternion(1);
+  } else {
+    // The signature is neither +++ nor ---, so dividing it by its determinant
+    // yields a 180° rotation around one of the axes (+--, -+-, or --+).
+    R3Element<double> const axis =
+        (determinant_ * x_).is_positive()   ? R3Element<double>{1, 0, 0}
+        : (determinant_ * y_).is_positive() ? R3Element<double>{0, 1, 0}
+                                            : R3Element<double>{0, 0, 1};
+    return Quaternion(0, axis);
+  }
+}
 
 template<typename FromFrame, typename ThroughFrame, typename ToFrame>
 Signature<FromFrame, ToFrame> operator*(

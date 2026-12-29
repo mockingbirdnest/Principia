@@ -2,7 +2,6 @@
 
 #include "geometry/conformal_map.hpp"
 
-#include "geometry/homothecy.hpp"
 #include "numerics/elementary_functions.hpp"
 #include "quantities/serialization.hpp"
 
@@ -11,7 +10,6 @@ namespace geometry {
 namespace _conformal_map {
 namespace internal {
 
-using namespace principia::geometry::_homothecy;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::quantities::_serialization;
 
@@ -65,7 +63,9 @@ ConformalMap<Scalar, FromFrame, ToFrame>::operator()(T const& t) const {
 template<convertible_to_quantity Scalar, typename FromFrame, typename ToFrame>
 OrthogonalMap<FromFrame, ToFrame>
 ConformalMap<Scalar, FromFrame, ToFrame>::orthogonal_map¹₁() const {
-  return OrthogonalMap<FromFrame, ToFrame>(quaternion_);
+  return OrthogonalMap<RotatedAndSignedFrame, ToFrame>::Identity() *
+         MakeRotation().Forget<OrthogonalMap>() *
+         MakeSignature().Forget<OrthogonalMap>();
 }
 
 template<convertible_to_quantity Scalar, typename FromFrame, typename ToFrame>

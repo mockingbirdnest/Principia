@@ -16,6 +16,8 @@
     <ClInclude Include="complexification_body.hpp" />
     <ClInclude Include="conformal_map.hpp" />
     <ClInclude Include="conformal_map_body.hpp" />
+    <ClInclude Include="diagonalization.hpp" />
+    <ClInclude Include="diagonalization_body.hpp" />
     <ClInclude Include="differential_geometry.hpp" />
     <ClInclude Include="direct_sum.hpp" />
     <ClInclude Include="direct_sum_body.hpp" />

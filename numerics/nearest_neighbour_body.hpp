@@ -11,6 +11,7 @@
 
 #include "absl/log/check.h"
 #include "geometry/barycentre_calculator.hpp"
+#include "geometry/diagonalization.hpp"
 #include "numerics/elementary_functions.hpp"
 #include "quantities/quantities.hpp"
 
@@ -20,6 +21,7 @@ namespace _nearest_neighbour {
 namespace internal {
 
 using namespace principia::geometry::_barycentre_calculator;
+using namespace principia::geometry::_diagonalization;
 using namespace principia::numerics::_elementary_functions;
 using namespace principia::quantities::_quantities;
 
@@ -157,7 +159,7 @@ PrincipalComponentPartitioningTree<Point_, Payload_>::BuildTree(
   // The separator plane is orthogonal to this axis, located midway through the
   // set of points.
   auto const form = ComputePrincipalComponentForm(begin, end);
-  auto const principal_axis = form.PrincipalAxis();
+  auto const principal_axis = PrincipalAxis(form);
 
   // Project the `vectors` on the principal axis.
   for (auto it = begin; it != end; ++it) {

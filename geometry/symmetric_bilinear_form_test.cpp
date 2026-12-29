@@ -3,6 +3,7 @@
 #include <random>
 
 #include "base/algebra.hpp"
+#include "geometry/diagonalization.hpp"
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/r3_element.hpp"
@@ -26,6 +27,7 @@ namespace geometry {
 
 using ::testing::Eq;
 using namespace principia::base::_algebra;
+using namespace principia::geometry::_diagonalization;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_r3_element;
@@ -242,16 +244,16 @@ TEST_F(SymmetricBilinearFormTest, AnticommutatorDiagonalization) {
     result[i] = 1;
     return Bivector<double, BivectorEigenframe>(result);
   };
-  auto const vector_eigensystem = f.Diagonalize<VectorEigenframe>();
+  auto const vector_eigensystem = Diagonalize<VectorEigenframe>(f);
   auto const bivector_eigensystem =
-      f.Anticommutator().Diagonalize<BivectorEigenframe>();
+      Diagonalize<BivectorEigenframe>(f.Anticommutator());
   EXPECT_THAT(vector_eigensystem.rotation(eigenvector(0)),
               Componentwise(1, 0, 0));
   EXPECT_THAT(vector_eigensystem.rotation(eigenvector(1)),
               Componentwise(0, VanishesBefore(1, 1), -1));
   EXPECT_THAT(vector_eigensystem.rotation(eigenvector(2)),
               Componentwise(0, 1, VanishesBefore(1, 1)));
-  EXPECT_THAT(f.PrincipalAxis(),
+  EXPECT_THAT(PrincipalAxis(f),
               Componentwise(0, 1, VanishesBefore(1, 1)));
 
   EXPECT_THAT(bivector_eigensystem.rotation(bieigenvector(0)),
@@ -260,7 +262,7 @@ TEST_F(SymmetricBilinearFormTest, AnticommutatorDiagonalization) {
               Componentwise(0, 0, 1));
   EXPECT_THAT(bivector_eigensystem.rotation(bieigenvector(2)),
               Componentwise(1, 0, 0));
-  EXPECT_THAT(f.Anticommutator().PrincipalAxis(),
+  EXPECT_THAT(PrincipalAxis(f.Anticommutator()),
               Componentwise(1, 0, 0));
 }
 
@@ -306,7 +308,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                        R3x3Matrix<double>({1,  0,  0},
                                           {0, -3,  0},
                                           {0,  0,  2}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     Vector<double, Eigenworld> const e₀({1, 0, 0});
     Vector<double, Eigenworld> const e₁({0, 1, 0});
@@ -344,7 +346,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                        R3x3Matrix<double>({1,  3, 2},
                                           {3, -5, 7},
                                           {2,  7, 0}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     Vector<double, Eigenworld> const e₀({1, 0, 0});
     Vector<double, Eigenworld> const e₁({0, 1, 0});
@@ -377,7 +379,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                 Componentwise(VanishesBefore(1, 0),
                               VanishesBefore(1, 0),
                               AlmostEquals(1, 0)));
-    EXPECT_THAT(f.PrincipalAxis(), AlmostEquals(w₂, 0));
+    EXPECT_THAT(PrincipalAxis(f), AlmostEquals(w₂, 0));
   }
 
   // A degenerate case.
@@ -386,7 +388,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
         {2, 0, 0},
         {0, 2, 0},
         {0, 0, 2}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     Vector<double, Eigenworld> const e₀({1, 0, 0});
     Vector<double, Eigenworld> const e₁({0, 1, 0});
@@ -419,7 +421,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
           R3x3Matrix<double>({i00, i01, i02},
                              {i01, i11, i12},
                              {i02, i12, i22}));
-      auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+      auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
       EXPECT_THAT(f_eigensystem.rotation.quaternion().Norm(),
                   AlmostEquals(1.0, 0, 5)) << f;
@@ -440,7 +442,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                             {+5.70775558185911450e+02,
                              +8.67180777241129135e+02,
                              +9.56737022360950050e+02}}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     EXPECT_THAT(f_eigensystem.rotation.quaternion().Norm(),
                 AlmostEquals(1.0, 0)) << f;
@@ -460,7 +462,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                             {+1.68316543009972008e-02,
                              +3.52669451554594282e-01,
                              +6.26937749903824937e+00}}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     EXPECT_THAT(f_eigensystem.rotation.quaternion().Norm(),
                 AlmostEquals(1.0, 0)) << f;
@@ -486,7 +488,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                 Componentwise(AlmostEquals(+0.04753874357012595212, 14),
                               AlmostEquals(+0.99606742882485799451, 1),
                               AlmostEquals(+0.07476459786563599011, 4)));
-    EXPECT_THAT(f.PrincipalAxis(),
+    EXPECT_THAT(PrincipalAxis(f),
                 Componentwise(AlmostEquals(+0.04753874357012595212, 14),
                               AlmostEquals(+0.99606742882485799451, 1),
                               AlmostEquals(+0.07476459786563599011, 4)));
@@ -505,7 +507,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                             {-3.74544524094010311734,
                              +0.18513433665111470179,
                              +7.98744150172682978089}}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     EXPECT_THAT(f_eigensystem.rotation.quaternion().Norm(),
                 AlmostEquals(1.0, 0)) << f;
@@ -531,14 +533,14 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
             AbsoluteErrorFrom(+0.37170808088366222608, IsNear(2.7e-3_(1))),
             AbsoluteErrorFrom(+0.82530575173550731715, IsNear(9.1e-4_(1)))));
     EXPECT_THAT(
-        f.PrincipalAxis(),
+        PrincipalAxis(f),
         Componentwise(
             AbsoluteErrorFrom(-0.42509236497268917818, IsNear(6.2e-4_(1))),
             AbsoluteErrorFrom(+0.37170808088366222608, IsNear(2.7e-3_(1))),
             AbsoluteErrorFrom(+0.82530575173550731715, IsNear(9.1e-4_(1)))));
     EXPECT_THAT(
-        f(_, f.PrincipalAxis()),
-        AlmostEquals(f_eigensystem.form.coordinates()(2, 2) * f.PrincipalAxis(),
+        f(_, PrincipalAxis(f)),
+        AlmostEquals(f_eigensystem.form.coordinates()(2, 2) * PrincipalAxis(f),
                      4));
   }
 
@@ -555,7 +557,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                             {+1.38777878078144568e-17,
                              +0.00000000000000000e+00,
                              +8.37592291645705700e-01}}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     EXPECT_THAT(f_eigensystem.rotation.quaternion().Norm(),
                 AlmostEquals(1.0, 0)) << f;
@@ -584,14 +586,14 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
             AbsoluteErrorFrom(+0.58834840541455209490, IsNear(0.47_(1))),
             AbsoluteErrorFrom(-0.39223227027636806515, IsNear(1.4_(1)))));
     EXPECT_THAT(
-        f.PrincipalAxis(),
+        PrincipalAxis(f),
         Componentwise(
             AbsoluteErrorFrom(-0.70710678118654752440, IsNear(0.88_(1))),
             AbsoluteErrorFrom(+0.58834840541455209490, IsNear(0.47_(1))),
             AbsoluteErrorFrom(-0.39223227027636806515, IsNear(1.4_(1)))));
     EXPECT_THAT(
-        f(_, f.PrincipalAxis()),
-        AlmostEquals(f_eigensystem.form.coordinates()(2, 2) * f.PrincipalAxis(),
+        f(_, PrincipalAxis(f)),
+        AlmostEquals(f_eigensystem.form.coordinates()(2, 2) * PrincipalAxis(f),
                      2));
   }
 
@@ -607,7 +609,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                             {+0.00000000000000000e+00,
                              +8.32667268468867405e-17,
                              +4.00000065565109519e+00}}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     EXPECT_THAT(f_eigensystem.rotation.quaternion().Norm(),
                 AlmostEquals(1.0, 0))
@@ -625,13 +627,13 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                 Componentwise(AlmostEquals(0, 0),
                               AlmostEquals(+0.70710678118654752440, 0),
                               AlmostEquals(+0.70710678118654752440, 1)));
-    EXPECT_THAT(f.PrincipalAxis(),
+    EXPECT_THAT(PrincipalAxis(f),
                 Componentwise(AlmostEquals(0, 0),
                               AlmostEquals(+0.70710678118654752440, 0),
                               AlmostEquals(+0.70710678118654752440, 1)));
     EXPECT_THAT(
-        f(_, f.PrincipalAxis()),
-        AlmostEquals(f_eigensystem.form.coordinates()(2, 2) * f.PrincipalAxis(),
+        f(_, PrincipalAxis(f)),
+        AlmostEquals(f_eigensystem.form.coordinates()(2, 2) * PrincipalAxis(f),
                      1));
   }
 
@@ -647,7 +649,7 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                             {+0.00000000000000000e+00,
                              +0.00000000000000000e+00,
                              +3.99999646469950676e+00}}));
-    auto const f_eigensystem = f.Diagonalize<Eigenworld>();
+    auto const f_eigensystem = Diagonalize<Eigenworld>(f);
 
     EXPECT_THAT(f_eigensystem.rotation.quaternion().Norm(),
                 AlmostEquals(1.0, 0))
@@ -661,11 +663,11 @@ TEST_F(SymmetricBilinearFormTest, Diagonalize) {
                 Componentwise(0, VanishesBefore(1, 1), -1));
     EXPECT_THAT(f_eigensystem.rotation(e₂),
                 Componentwise(0, 1, VanishesBefore(1, 1)));
-    EXPECT_THAT(f.PrincipalAxis(),
+    EXPECT_THAT(PrincipalAxis(f),
                 Componentwise(0, 1, VanishesBefore(1, 1)));
     EXPECT_THAT(
-        f(_, f.PrincipalAxis()),
-        AlmostEquals(f_eigensystem.form.coordinates()(2, 2) * f.PrincipalAxis(),
+        f(_, PrincipalAxis(f)),
+        AlmostEquals(f_eigensystem.form.coordinates()(2, 2) * PrincipalAxis(f),
                      1));
   }
 }
