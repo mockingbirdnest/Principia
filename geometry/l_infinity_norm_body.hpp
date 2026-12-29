@@ -1,10 +1,11 @@
 #pragma once
 
+#include "geometry/l_infinity_norm.hpp"
+
 #include <algorithm>
 #include <vector>
 
 #include "base/for_all_of.hpp"
-#include "geometry/l_infinity_norm.hpp"
 #include "numerics/elementary_functions.hpp"
 
 namespace principia {
