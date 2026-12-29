@@ -37,4 +37,4 @@ using internal::L∞Norm;
 }  // namespace geometry
 }  // namespace principia
 
-#include "geometry/l_infinity_norm_body.hpp"
+#include "geometry/l∞_norm_body.hpp"

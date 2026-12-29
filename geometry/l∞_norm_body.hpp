@@ -1,6 +1,6 @@
 #pragma once
 
-#include "geometry/l_infinity_norm.hpp"
+#include "geometry/l∞_norm.hpp"
 
 #include <algorithm>
 #include <vector>
