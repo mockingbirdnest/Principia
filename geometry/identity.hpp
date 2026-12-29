@@ -23,6 +23,7 @@ using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_linear_map;
 using namespace principia::geometry::_r3_element;
 using namespace principia::geometry::_sign;
+using namespace principia::geometry::_symmetric_bilinear_form;
 using namespace principia::quantities::_concepts;
 
 // The identity map.

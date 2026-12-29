@@ -7,7 +7,10 @@
 #include "geometry/grassmann.hpp"
 #include "geometry/linear_map.hpp"
 #include "geometry/quaternion.hpp"
+#include "geometry/rotation.hpp"
 #include "geometry/sign.hpp"
+#include "geometry/signature.hpp"
+#include "geometry/symmetric_bilinear_form.hpp"
 #include "quantities/concepts.hpp"
 #include "serialization/geometry.pb.h"
 
@@ -27,7 +30,10 @@ using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_linear_map;
 using namespace principia::geometry::_quaternion;
+using namespace principia::geometry::_rotation;
 using namespace principia::geometry::_sign;
+using namespace principia::geometry::_signature;
+using namespace principia::geometry::_symmetric_bilinear_form;
 using namespace principia::quantities::_concepts;
 
 // An orthogonal map between the inner product spaces `FromFrame` and

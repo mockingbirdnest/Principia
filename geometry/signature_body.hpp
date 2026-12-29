@@ -119,9 +119,6 @@ Signature<FromFrame, ToFrame>::operator()(
 template<typename FromFrame, typename ToFrame>
 template<template<typename, typename> typename LinearMap>
 LinearMap<FromFrame, ToFrame> Signature<FromFrame, ToFrame>::Forget() const {
-  static_assert(is_same_template_v<LinearMap, OrthogonalMap> ||
-                is_same_template_v<LinearMap, Rotation>,
-                "Unable to forget signature");
   Quaternion quaternion;
   if (x_ == y_ && y_ == z_) {
     quaternion = Quaternion(1);

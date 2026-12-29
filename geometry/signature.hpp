@@ -5,6 +5,7 @@
 #include "geometry/grassmann.hpp"
 #include "geometry/linear_map.hpp"
 #include "geometry/sign.hpp"
+#include "geometry/symmetric_bilinear_form.hpp"
 #include "quantities/concepts.hpp"
 #include "quantities/quantities.hpp"
 
@@ -18,6 +19,7 @@ using namespace principia::base::_not_null;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_linear_map;
 using namespace principia::geometry::_sign;
+using namespace principia::geometry::_symmetric_bilinear_form;
 using namespace principia::quantities::_concepts;
 using namespace principia::quantities::_quantities;
 
