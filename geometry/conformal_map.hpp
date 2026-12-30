@@ -99,7 +99,7 @@ class ConformalMap : public LinearMap<ConformalMap<Scalar, FromFrame, ToFrame>,
   template<convertible_to_quantity S, typename From, typename To>
   friend class _homothecy::Homothecy;
   template<typename From, typename To>
-  friend class OrthogonalMap;
+  friend class _orthogonal_map::OrthogonalMap;
   template<typename From, typename To>
   friend class _rotation::Rotation;
   template<typename From, typename To>
