@@ -16,7 +16,7 @@ import principia.astronomy.time_scales;
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.integrators.methods;
-import principia.integrators.integrators;
+import principia.integrators.symmetric_linear_multistep_integrator;
 import principia.mathematica.logger;
 import principia.mathematica.mathematica;
 import principia.physics.body_centred_non_rotating_reference_frame;

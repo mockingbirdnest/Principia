@@ -2,6 +2,7 @@ export module principia.integrators.explicit_linear_multistep_integrator;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/status/status.h";
 import "base/stoppable_thread.hpp";  // 🧙 For RETURN_IF_STOPPED.
 import "serialization/integrators.pb.h";

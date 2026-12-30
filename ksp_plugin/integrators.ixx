@@ -1,7 +1,7 @@
 export module principia.ksp_plugin.integrators;
 
 import principia.ksp_plugin.frames;
-import principia.physics.discrete_trajectory_segment;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.quantities.quantities;
 import principia.quantities.si;

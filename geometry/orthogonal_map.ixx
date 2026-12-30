@@ -114,11 +114,11 @@ class OrthogonalMap : public LinearMap<OrthogonalMap<FromFrame, ToFrame>,
   template<typename From, typename To>
   friend class OrthogonalMap;
   template<typename From, typename To>
-  friend class Permutation;
+  friend class _permutation::Permutation;
   template<typename From, typename To>
-  friend class Rotation;
+  friend class _rotation::Rotation;
   template<typename From, typename To>
-  friend class Signature;
+  friend class _signature::Signature;
 
   template<typename From, typename Through, typename To>
   friend OrthogonalMap<From, To> operator*(

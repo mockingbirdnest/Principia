@@ -2,6 +2,7 @@ export module principia.integrators.чебышёв_picard_integrator;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/log/log.h";
 import "absl/status/status.h";
 import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
@@ -268,8 +269,8 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
 }  // export
 }  // namespace internal
 
-template<principia::integrators::_methods::ЧебышёвPicardMethod Method,
-         typename ODE_>
+export template<principia::integrators::_methods::ЧебышёвPicardMethod Method,
+                typename ODE_>
 internal::ЧебышёвPicardIntegrator<Method, ODE_> const&
 ЧебышёвPicardIntegrator();
 export using internal::ЧебышёвPicardIterationParams;

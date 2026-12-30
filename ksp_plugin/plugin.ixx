@@ -32,7 +32,7 @@ import principia.numerics.elementary_functions;
 import principia.physics.apsides;
 import principia.physics.body;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_segment;
+import principia.physics.discrete_trajectory;
 import principia.physics.discrete_trajectory_view;
 import principia.physics.ephemeris;
 import principia.physics.frame_field;

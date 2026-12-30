@@ -46,7 +46,7 @@ import principia.ksp_plugin.identification;
 import principia.ksp_plugin.iterators;
 import principia.ksp_plugin.vessel;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_segment;
+import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 import principia.physics.frame_field;
 import principia.physics.massive_body;

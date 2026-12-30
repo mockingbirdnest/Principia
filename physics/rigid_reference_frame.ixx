@@ -2,6 +2,7 @@ export module principia.physics.rigid_reference_frame;
 
 import std;
 
+import "absl/log/check.h";
 import "serialization/geometry.pb.h";
 import "serialization/physics.pb.h";
 

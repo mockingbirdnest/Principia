@@ -2,6 +2,8 @@ export module principia.integrators.starter;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.not_null;
 import principia.integrators.integrators;
 

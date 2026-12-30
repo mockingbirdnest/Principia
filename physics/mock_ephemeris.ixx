@@ -17,6 +17,7 @@ import principia.physics.body;
 import principia.physics.continuous_trajectory;
 import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
+import principia.physics.massive_body;
 import principia.quantities.named_quantities;
 
 namespace principia {

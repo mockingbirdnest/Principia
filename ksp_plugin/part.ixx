@@ -20,8 +20,6 @@ import principia.ksp_plugin.identification;
 import principia.physics.degrees_of_freedom;
 import principia.physics.ephemeris;
 import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory;
-import principia.physics.discrete_trajectory_segment_iterator;
 import principia.physics.rigid_motion;
 import principia.physics.tensors;
 import principia.quantities.named_quantities;

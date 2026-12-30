@@ -3,6 +3,7 @@ export module principia.physics.discrete_trajectory:iterator;
 import std;
 
 import "absl/container/btree_map.h";
+import "absl/log/check.h";
 import "base/macros.hpp";  // 🧙 For forward declarations.
 
 import :segment_iterator;

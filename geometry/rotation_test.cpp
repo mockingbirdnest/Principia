@@ -24,8 +24,6 @@ import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace geometry {
-namespace _rotation {
-namespace internal {
 
 using ::testing::Eq;
 using ::testing::Gt;
@@ -46,6 +44,8 @@ using namespace principia::quantities::_si;
 using namespace principia::testing_utilities::_almost_equals;
 using namespace principia::testing_utilities::_componentwise;
 using namespace principia::testing_utilities::_vanishes_before;
+// TODO(#4814): Remove this reference to an internal function.
+auto const ToQuaternion = _rotation::internal::ToQuaternion;
 
 class RotationTest : public testing::Test {
  protected:
@@ -585,7 +585,5 @@ TEST_F(RotationTest, CardanoAngles) {
   }
 }
 
-}  // namespace internal
-}  // namespace _rotation
 }  // namespace geometry
 }  // namespace principia

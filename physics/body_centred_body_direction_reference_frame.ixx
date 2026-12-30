@@ -3,6 +3,7 @@ export module principia.physics.body_centred_body_direction_reference_frame;
 import std;
 
 import "absl/hash/hash.h";
+import "absl/log/check.h";
 
 import principia.base.not_null;
 import principia.geometry.grassmann;
