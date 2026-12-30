@@ -64,8 +64,8 @@ template<convertible_to_quantity Scalar, typename FromFrame, typename ToFrame>
 OrthogonalMap<FromFrame, ToFrame>
 ConformalMap<Scalar, FromFrame, ToFrame>::orthogonal_map¹₁() const {
   return OrthogonalMap<RotatedAndSignedFrame, ToFrame>::Identity() *
-         MakeRotation().Forget<OrthogonalMap>() *
-         MakeSignature().Forget<OrthogonalMap>();
+         MakeRotation().template Forget<OrthogonalMap>() *
+         MakeSignature().template Forget<OrthogonalMap>();
 }
 
 template<convertible_to_quantity Scalar, typename FromFrame, typename ToFrame>
