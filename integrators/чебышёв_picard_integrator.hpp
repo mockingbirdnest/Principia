@@ -35,7 +35,7 @@ using namespace principia::numerics::_unbounded_arrays;
 using namespace principia::quantities::_quantities;
 
 template<typename ODE>
-struct ЧебышёвPicardIterationParams {
+struct PicardIterationParams {
   // The maximum allowed number of Picard iterations per step. If iteration has
   // not stopped (according to the stopping criterion) by the final step, the
   // iteration will be considered to have diverged.
@@ -161,6 +161,21 @@ struct ЧебышёвPicardIterationState<
       ODE::DependentVariableDerivatives2& accelerations);
 };
 
+// An integrator that solves ordinary differential equations using Picard
+// iteration.
+template<typename ODE_>
+class PicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
+ public:
+  using ODE = ODE_;
+  using typename Integrator<ODE>::AppendState;
+
+  virtual not_null<std::unique_ptr<typename Integrator<ODE>::Instance>>
+  NewInstance(InitialValueProblem<ODE> const& problem,
+              AppendState const& append_state,
+              Time const& step,
+              PicardIterationParams<ODE> const& params) const;
+};
+
 // This class solves ordinary differential equations of the form x′ = f(x, t)
 // using Чебышёв-Picard iteration.
 //
@@ -183,7 +198,7 @@ struct ЧебышёвPicardIterationState<
 // This code uses the formulation from [Mac15].
 
 template<ЧебышёвPicardMethod Method, typename ODE_>
-class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
+class ЧебышёвPicardIntegrator : public PicardIntegrator<ODE_> {
  public:
   using ODE = ODE_;
   using AppendState = typename Integrator<ODE>::AppendState;
@@ -202,12 +217,12 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
              AppendState const& append_state,
              Time const& step,
              ЧебышёвPicardIntegrator const& integrator,
-             ЧебышёвPicardIterationParams<ODE> const& params);
+             PicardIterationParams<ODE> const& params);
 
     static constexpr std::int64_t M = Method::M;
 
     ЧебышёвPicardIntegrator const& integrator_;
-    ЧебышёвPicardIterationParams<ODE> params_;
+    PicardIterationParams<ODE> params_;
 
     // Working variables which are stored here so we don't need to reallocate
     // them on each Solve call.
@@ -244,7 +259,7 @@ class ЧебышёвPicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
       InitialValueProblem<ODE> const& problem,
       AppendState const& append_state,
       Time const& step,
-      ЧебышёвPicardIterationParams<ODE> const& params) const;
+      PicardIterationParams<ODE> const& params) const override;
 
   void WriteToMessage(
       not_null<serialization::FixedStepSizeIntegrator*> message) const override;
@@ -260,7 +275,8 @@ template<principia::integrators::_methods::ЧебышёвPicardMethod Method,
          typename ODE_>
 internal::ЧебышёвPicardIntegrator<Method, ODE_> const&
 ЧебышёвPicardIntegrator();
-using internal::ЧебышёвPicardIterationParams;
+using internal::PicardIntegrator;
+using internal::PicardIterationParams;
 
 }  // namespace _чебышёв_picard_integrator
 }  // namespace integrators

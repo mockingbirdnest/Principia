@@ -283,7 +283,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSteps) {
       problem.problem,
       append_state,
       step,
-      ЧебышёвPicardIterationParams<ODE>{
+      PicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) { return L∞Norm(Δ) < 1e-16 * Metre; },
@@ -322,7 +322,7 @@ TEST(ЧебышёвPicardIntegratorTest, MultipleSolves) {
       problem.problem,
       append_state,
       step,
-      ЧебышёвPicardIterationParams<ODE>{
+      PicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) { return L∞Norm(Δ) < 1e-16 * Metre; },
@@ -363,7 +363,7 @@ TEST(ЧебышёвPicardIntegratorTest, Backwards) {
       problem.problem,
       append_state,
       step,
-      ЧебышёвPicardIterationParams<ODE>{
+      PicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
@@ -402,7 +402,7 @@ TEST(ЧебышёвPicardIntegratorTest, Divergence) {
       integrator.NewInstance(problem.problem,
                              append_state,
                              step,
-                             ЧебышёвPicardIterationParams<ODE>{
+                             PicardIterationParams<ODE>{
                                  .max_iterations = 64,
                                  .stopping_criterion =
                                      [](auto const& Δ) {
@@ -457,7 +457,7 @@ TEST_F(ЧебышёвPicardIntegratorDeathTest, ForwardsWrongDirection) {
       problem.problem,
       [](ODE::State const&) {},
       step,
-      ЧебышёвPicardIterationParams<ODE>{
+      PicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
@@ -481,7 +481,7 @@ TEST_F(ЧебышёвPicardIntegratorDeathTest, BackwardsWrongDirection) {
       problem.problem,
       [](ODE::State const&) {},
       step,
-      ЧебышёвPicardIterationParams<ODE>{
+      PicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) { return L∞Norm(Δ) < 2e-16 * Metre; },
@@ -517,7 +517,7 @@ TYPED_TEST_P(ЧебышёвPicardIntegratorParameterizedTest, Convergence) {
       problem.problem,
       append_state,
       step,
-      ЧебышёвPicardIterationParams<ODE>{
+      PicardIterationParams<ODE>{
           .max_iterations = 64,
           .stopping_criterion =
               [](auto const& Δ) {
