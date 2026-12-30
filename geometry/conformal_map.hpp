@@ -97,13 +97,13 @@ class ConformalMap : public LinearMap<ConformalMap<Scalar, FromFrame, ToFrame>,
   template<convertible_to_quantity S, typename From, typename To>
   friend class ConformalMap;
   template<convertible_to_quantity S, typename From, typename To>
-  friend class _homothecy::internal::Homothecy;
+  friend class _homothecy::Homothecy;
   template<typename From, typename To>
   friend class OrthogonalMap;
   template<typename From, typename To>
-  friend class _rotation::internal::Rotation;
+  friend class _rotation::Rotation;
   template<typename From, typename To>
-  friend class _signature::internal::Signature;
+  friend class _signature::Signature;
 
   template<convertible_to_quantity L, convertible_to_quantity R,
            typename From, typename Through, typename To>
