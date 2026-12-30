@@ -1,5 +1,7 @@
 export module principia.geometry.signature;
 
+import "absl/log/check.h";
+
 import principia.base.concepts;
 import principia.base.not_null;
 import principia.base.traits;

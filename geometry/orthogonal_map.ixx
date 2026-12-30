@@ -1,5 +1,7 @@
 export module principia.geometry.orthogonal_map;
 
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.concepts;
@@ -13,6 +15,7 @@ import principia.geometry.quaternion;
 import principia.geometry.rotation;
 import principia.geometry.sign;
 import principia.geometry.signature;
+import principia.geometry.symmetric_bilinear_form;
 import principia.quantities.concepts;
 
 namespace principia {

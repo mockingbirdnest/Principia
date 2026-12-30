@@ -85,7 +85,8 @@
     <ClCompile Include="symmetric_bilinear_form.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="linear_map.primary.ixx" />
+    <ClCompile Include="diagonalization.ixx" />
+    <ClCompile Include="l∞_norm.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="affine_map_body.hpp">
@@ -166,6 +167,8 @@
     <ClInclude Include="symmetric_bilinear_form_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="diagonalization_body.hpp" />
+    <ClInclude Include="l∞_norm_body.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Header Files">

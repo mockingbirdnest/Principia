@@ -2,6 +2,8 @@ export module principia.geometry.diagonalization;
 
 import std;
 
+import "absl/log/log.h";
+
 import principia.geometry.frame;
 import principia.geometry.grassmann;
 import principia.geometry.r3x3_matrix;

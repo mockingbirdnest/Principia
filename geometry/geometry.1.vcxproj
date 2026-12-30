@@ -18,7 +18,6 @@
     <ClInclude Include="conformal_map_body.hpp" />
     <ClCompile Include="diagonalization.ixx" />
     <ClInclude Include="diagonalization_body.hpp" />
-    <ClCompile Include="differential_geometry.ixx" />
     <ClCompile Include="direct_sum.ixx" />
     <ClInclude Include="direct_sum_body.hpp" />
     <ClCompile Include="frame.ixx" />
