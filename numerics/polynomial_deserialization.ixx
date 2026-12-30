@@ -92,7 +92,7 @@ export using internal::PolynomialDeserializer;
 export using internal::ReadPolynomialFromMessage;
 export using internal::ReadPolynomialInMonomialBasisFromMessage;
 export using internal::ReadPolynomialInЧебышёвBasisFromMessage;
-namespace deserialization = _polynomial_deserialization;
+export namespace deserialization = _polynomial_deserialization;
 
 }  // namespace _polynomial_deserialization
 }  // namespace numerics

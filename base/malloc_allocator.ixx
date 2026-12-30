@@ -4,6 +4,10 @@ import std;
 
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
 
+#if PRINCIPIA_COMPILER_MSVC
+import <malloc.h>;
+#endif
+
 namespace principia {
 namespace base {
 namespace _malloc_allocator {

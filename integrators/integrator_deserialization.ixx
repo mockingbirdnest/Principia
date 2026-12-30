@@ -77,7 +77,7 @@ export using internal::ReadAdaptiveStepSizeIntegratorFromMessage;
 export using internal::ReadAdaptiveStepSizeIntegratorInstanceFromMessage;
 export using internal::ReadFixedStepSizeIntegratorFromMessage;
 export using internal::ReadFixedStepSizeIntegratorInstanceFromMessage;
-namespace deserialization = _integrator_deserialization;
+export namespace deserialization = _integrator_deserialization;
 
 }  // namespace _integrator_deserialization
 }  // namespace integrators

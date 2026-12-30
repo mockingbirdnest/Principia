@@ -2,6 +2,8 @@ export module principia.physics.oblate_body;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.astronomy.epoch;
 import principia.base.algebra;
 import principia.base.not_null;

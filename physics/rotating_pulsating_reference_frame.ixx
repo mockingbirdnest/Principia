@@ -2,6 +2,7 @@ export module principia.physics.rotating_pulsating_reference_frame;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/container/btree_set.h";
 import "absl/hash/hash.h";
 

@@ -2,6 +2,7 @@ export module principia.physics.reference_frame_deserialization;
 
 import std;
 
+import "absl/log/check.h";
 import "serialization/physics.pb.h";
 
 import principia.base.not_null;
@@ -117,7 +118,7 @@ export using internal::ReadReferenceFrameFromMessage;
 export using internal::ReadRigidReferenceFrameFromMessage;
 export using internal::ReadRotatingPulsatingReferenceFrameFromMessage;
 export using internal::ReferenceFrameDeserializer;
-namespace deserialization = _reference_frame_deserialization;
+export namespace deserialization = _reference_frame_deserialization;
 
 }  // namespace _reference_frame_deserialization
 }  // namespace physics

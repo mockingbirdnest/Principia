@@ -2,6 +2,7 @@ export module principia.physics.body_deserialization;
 
 import std;
 
+import "absl/log/check.h";
 import "absl/log/log.h";
 import "serialization/physics.pb.h";
 
@@ -70,7 +71,7 @@ export using internal::ReadMassiveBodyFromMessage;
 export using internal::ReadMasslessBodyFromMessage;
 export using internal::ReadOblateBodyFromMessage;
 export using internal::ReadRotatingBodyFromMessage;
-namespace deserialization = _body_deserialization;
+export namespace deserialization = _body_deserialization;
 
 }  // namespace _body_deserialization
 }  // namespace physics

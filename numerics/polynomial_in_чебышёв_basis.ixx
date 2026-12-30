@@ -3,6 +3,7 @@ export module principia.numerics.polynomial_in_чебышёв_basis;
 import std;
 
 import "absl/container/btree_set.h";
+import "absl/log/check.h";
 import "absl/log/log.h";
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_VECTORCALL.
 import "serialization/numerics.pb.h";

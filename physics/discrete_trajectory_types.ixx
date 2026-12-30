@@ -1,4 +1,4 @@
-export module principia.physics.discrete_trajectory_types;
+export module principia.physics.discrete_trajectory:types;
 
 import std;
 

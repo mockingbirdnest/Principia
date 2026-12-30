@@ -4,10 +4,17 @@ import std;
 
 import "absl/container/btree_map.h";
 import "absl/container/flat_hash_set.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
 import "absl/status/status.h";
 import "absl/strings/str_cat.h";
 import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
 import "serialization/physics.pb.h";
+
+export import :iterator;
+export import :segment;
+export import :segment_iterator;
+export import :types;
 
 import principia.base.concepts;
 import principia.base.not_null;
@@ -15,10 +22,6 @@ import principia.base.tags;
 import principia.geometry.instant;
 import principia.geometry.space;
 import principia.physics.degrees_of_freedom;
-import principia.physics.discrete_trajectory_iterator;
-import principia.physics.discrete_trajectory_segment;
-import principia.physics.discrete_trajectory_segment_iterator;
-import principia.physics.discrete_trajectory_types;
 import principia.physics.trajectory;
 import principia.quantities.quantities;
 

@@ -2,6 +2,8 @@ export module principia.physics.rotating_body;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.algebra;
 import principia.base.not_null;
 import principia.geometry.grassmann;
@@ -11,6 +13,7 @@ import principia.geometry.rotation;
 import principia.geometry.space;
 import principia.physics.massive_body;
 import principia.quantities.named_quantities;
+import principia.quantities.numbers;
 import principia.quantities.quantities;
 import principia.quantities.si;
 
