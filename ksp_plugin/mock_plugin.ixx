@@ -10,18 +10,18 @@ import principia.base.not_null;
 import principia.physics.frame_field;
 import principia.geometry.grassmann;
 import principia.geometry.instant;
-import principia.geometry.orthogonal_map;
 import principia.geometry.perspective;
+import principia.geometry.rotation;
 import principia.geometry.space;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.identification;
 import principia.ksp_plugin.planetarium;
-import principia.ksp_plugin.plugin;  // 🧙 For Plugin.
+import principia.ksp_plugin.plugin;
 import principia.ksp_plugin.renderer;
 import principia.ksp_plugin.vessel;
-import principia.physics.body;
 import principia.physics.degrees_of_freedom;
 import principia.physics.ephemeris;
+import principia.physics.massive_body;
 import principia.quantities.quantities;
 
 namespace principia {
@@ -39,6 +39,7 @@ using namespace principia::geometry::_space;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_identification;
 using namespace principia::ksp_plugin::_planetarium;
+using namespace principia::ksp_plugin::_plugin;
 using namespace principia::ksp_plugin::_renderer;
 using namespace principia::ksp_plugin::_vessel;
 using namespace principia::physics::_degrees_of_freedom;

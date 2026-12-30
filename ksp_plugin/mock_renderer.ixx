@@ -7,11 +7,12 @@ import "gmock/gmock.h";
 import principia.base.not_null;
 import principia.geometry.instant;
 import principia.geometry.orthogonal_map;
+import principia.geometry.rotation;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.mock_celestial;
-import principia.ksp_plugin.renderer;  // 🧙 For Renderer.
+import principia.ksp_plugin.renderer;
 import principia.physics.mock_rigid_reference_frame;
 import principia.physics.rigid_reference_frame;
 

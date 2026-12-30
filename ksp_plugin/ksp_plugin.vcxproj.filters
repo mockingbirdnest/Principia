@@ -32,9 +32,6 @@
     <ClInclude Include="manœuvre_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="interface_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClCompile Include="flight_plan.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>

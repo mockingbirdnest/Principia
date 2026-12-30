@@ -5,7 +5,7 @@ import "gmock/gmock.h";
 import principia.geometry.grassmann;
 import principia.geometry.orthogonal_map;
 import principia.geometry.space;
-import principia.ksp_plugin.manœuvre;  // 🧙 For Manœuvre.
+import principia.ksp_plugin.manœuvre;
 import principia.physics.reference_frame;
 import principia.quantities.quantities;
 
@@ -17,6 +17,7 @@ namespace internal {
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_orthogonal_map;
 using namespace principia::geometry::_space;
+using namespace principia::ksp_plugin::_manœuvre;
 using namespace principia::physics::_reference_frame;
 using namespace principia::quantities::_quantities;
 

@@ -5,6 +5,7 @@ import "absl/log/log.h";
 import "absl/status/status.h";
 import "base/macros.hpp";  // 🧙 For PRINCIPIA_DLL.
 
+import principia.astronomy.orbital_elements;
 import principia.astronomy.лидов;
 import principia.base.array;
 import principia.base.not_null;

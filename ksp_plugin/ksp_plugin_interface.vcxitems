@@ -29,5 +29,6 @@
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)interface.generated.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)interface.hpp" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)interface_body.hpp" />
   </ItemGroup>
 </Project>

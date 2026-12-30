@@ -46,6 +46,9 @@
     <ProjectReference Include="..\numerics\numerics.2.vcxproj">
       <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\physics\physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\quantities\quantities.2.vcxproj">
       <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
     </ProjectReference>

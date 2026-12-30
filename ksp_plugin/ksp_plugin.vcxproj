@@ -44,7 +44,6 @@
     <ClCompile Include="pile_up.ixx" />
     <ClCompile Include="flight_plan.ixx" />
     <ClCompile Include="frames.ixx" />
-    <ClInclude Include="interface_body.hpp" />
     <ClCompile Include="manœuvre.ixx" />
     <ClInclude Include="manœuvre_body.hpp" />
     <ClCompile Include="part.ixx" />

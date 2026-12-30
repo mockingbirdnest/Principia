@@ -6,7 +6,7 @@ import "gmock/gmock.h";
 
 import principia.geometry.instant;
 import principia.ksp_plugin.frames;
-import principia.ksp_plugin.flight_plan;  // 🧙 For FlightPlan.
+import principia.ksp_plugin.flight_plan;
 import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
 
@@ -16,6 +16,7 @@ namespace _mock_flight_plan {
 namespace internal {
 
 using namespace principia::geometry::_instant;
+using namespace principia::ksp_plugin::_flight_plan;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::physics::_discrete_trajectory_segment_iterator;
 using namespace principia::physics::_ephemeris;

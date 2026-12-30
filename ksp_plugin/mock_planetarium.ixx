@@ -11,7 +11,7 @@ import principia.geometry.perspective;
 import principia.geometry.space;
 import principia.geometry.space_transformations;
 import principia.ksp_plugin.frames;
-import principia.ksp_plugin.planetarium;  // 🧙 For Planetarium.
+import principia.ksp_plugin.planetarium;
 import principia.physics.ephemeris;
 import principia.quantities.si;
 import principia.testing_utilities.make_not_null;
@@ -29,6 +29,7 @@ using namespace principia::geometry::_signature;
 using namespace principia::geometry::_space;
 using namespace principia::geometry::_space_transformations;
 using namespace principia::ksp_plugin::_frames;
+using namespace principia::ksp_plugin::_planetarium;
 using namespace principia::physics::_ephemeris;
 using namespace principia::quantities::_si;
 using namespace principia::testing_utilities::_make_not_null;

@@ -4,10 +4,10 @@ import "gmock/gmock.h";
 
 import principia.geometry.instant;
 import principia.geometry.space;
-import principia.ksp_plugin.celestial;  // 🧙 For Celestial.
+import principia.ksp_plugin.celestial;
 import principia.ksp_plugin.frames;
-import principia.physics.body;
 import principia.physics.degrees_of_freedom;
+import principia.physics.rotating_body;
 import principia.testing_utilities.make_not_null;
 
 namespace principia {
@@ -17,6 +17,7 @@ namespace internal {
 
 using namespace principia::geometry::_instant;
 using namespace principia::geometry::_space;
+using namespace principia::ksp_plugin::_celestial;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::physics::_degrees_of_freedom;
 using namespace principia::physics::_rotating_body;

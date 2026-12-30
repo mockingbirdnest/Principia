@@ -1,5 +1,3 @@
-module principia.ksp_plugin.benchmark;
-
 import std;
 
 import "benchmark/benchmark.h";

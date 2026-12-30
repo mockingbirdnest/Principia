@@ -12,10 +12,10 @@ import principia.ksp_plugin.celestial;
 import principia.ksp_plugin.flight_plan;
 import principia.ksp_plugin.frames;
 import principia.ksp_plugin.pile_up;
-import principia.ksp_plugin.vessel;  // 🧙 For Vessel.
-import principia.physics.body;
+import principia.ksp_plugin.vessel;
 import principia.physics.discrete_trajectory;
 import principia.physics.ephemeris;
+import principia.physics.massless_body;
 import principia.quantities.quantities;
 
 namespace principia {
@@ -29,6 +29,7 @@ using namespace principia::ksp_plugin::_celestial;
 using namespace principia::ksp_plugin::_frames;
 using namespace principia::ksp_plugin::_flight_plan;
 using namespace principia::ksp_plugin::_pile_up;
+using namespace principia::ksp_plugin::_vessel;
 using namespace principia::physics::_discrete_trajectory_segment_iterator;
 using namespace principia::physics::_ephemeris;
 using namespace principia::physics::_massless_body;
