@@ -1,12 +1,4 @@
-#pragma once
-
-#include "numerics/piecewise_poisson_series.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <vector>
-
-#include "numerics/elementary_functions.hpp"
+// Body of link:numerics/piecewise_poisson_series.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,9 +1,11 @@
-#include "numerics/fma.hpp"
+// Test for link:numerics/fma.ixx
 
-#include "base/cpuid.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.cpuid;
+import principia.numerics.fma;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

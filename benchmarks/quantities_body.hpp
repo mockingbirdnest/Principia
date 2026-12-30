@@ -1,12 +1,4 @@
-#pragma once
-
-#include "benchmarks/quantities.hpp"
-
-#include <cmath>
-#include <vector>
-
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:benchmarks/quantities.ixx
 
 namespace principia {
 namespace benchmarks {

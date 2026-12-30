@@ -1,10 +1,12 @@
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "nanobenchmarks/dependencies.hpp"
-#include "nanobenchmarks/nanobenchmark.hpp"  // 🧙 For NANOBENCHMARK_*.
-#include "numerics/hermite3.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "quantities/si.hpp"
+module principia.nanobenchmarks.hermite3_nanobenchmark;
+
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.nanobenchmarks.dependencies;
+import principia.nanobenchmarks.nanobenchmark;  // 🧙 For NANOBENCHMARK_*.
+import principia.numerics.hermite3;
+import principia.physics.degrees_of_freedom;
+import principia.quantities.si;
 
 namespace principia {
 namespace nanobenchmarks {

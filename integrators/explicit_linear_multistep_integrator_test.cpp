@@ -1,30 +1,28 @@
-#include "integrators/explicit_linear_multistep_integrator.hpp"
+// Test for link:integrators/explicit_linear_multistep_integrator.ixx
 
-#include <cmath>
-#include <ostream>
-#include <string>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/integrators.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "mathematica/logger.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/statistics.hpp"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.geometry.instant;
+import principia.integrators.explicit_linear_multistep_integrator;
+import principia.integrators.integrators;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.mathematica.logger;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.statistics;
 
 namespace principia {
 namespace integrators {

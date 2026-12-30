@@ -1,12 +1,4 @@
-#pragma once
-
-#include "numerics/fast_fourier_transform.hpp"
-
-#include <map>
-#include <optional>
-
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/fast_fourier_transform.ixx
 
 namespace principia {
 namespace numerics {

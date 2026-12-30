@@ -1,27 +1,4 @@
-#pragma once
-
-#include "numerics/polynomial_in_monomial_basis.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <string>
-#include <tuple>
-#include <utility>
-#include <vector>
-
-#include "absl/strings/str_cat.h"
-#include "absl/strings/str_join.h"
-#include "base/concepts.hpp"
-#include "base/for_all_of.hpp"
-#include "base/not_constructible.hpp"
-#include "base/tags.hpp"
-#include "geometry/direct_sum.hpp"
-#include "geometry/serialization.hpp"
-#include "google/protobuf/util/message_differencer.h"
-#include "numerics/combinatorics.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/quadrature.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:numerics/polynomial_in_monomial_basis.ixx
 
 namespace principia {
 namespace numerics {

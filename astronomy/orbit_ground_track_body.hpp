@@ -1,17 +1,4 @@
-#pragma once
-
-#include "astronomy/orbit_ground_track.hpp"
-
-#include <limits>
-#include <vector>
-
-#include "geometry/grassmann.hpp"
-#include "geometry/space.hpp"
-#include "numerics/angle_reduction.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/apsides.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "quantities/si.hpp"
+// Body of link:astronomy/orbit_ground_track.ixx
 
 namespace principia {
 namespace astronomy {

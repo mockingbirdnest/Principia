@@ -1,17 +1,19 @@
-#include "astronomy/time_scales.hpp"
+// Test for link:astronomy/time_scales.ixx
 
-#include "astronomy/date_time.hpp"
-#include "astronomy/epoch.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.astronomy.date_time;
+import principia.astronomy.epoch;
+import principia.astronomy.time_scales;
+import principia.geometry.instant;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace astronomy {

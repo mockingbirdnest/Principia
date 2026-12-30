@@ -1,10 +1,4 @@
-#pragma once
-
-#include "integrators/starter.hpp"
-
-#include <algorithm>
-#include <list>
-#include <utility>
+// Body of link:integrators/starter.ixx
 
 namespace principia {
 namespace integrators {

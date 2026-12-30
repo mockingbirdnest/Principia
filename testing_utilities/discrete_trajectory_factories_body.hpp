@@ -1,10 +1,4 @@
-#pragma once
-
-#include "testing_utilities/discrete_trajectory_factories.hpp"
-
-#include "numerics/elementary_functions.hpp"
-#include "physics/discrete_trajectory_segment_iterator.hpp"
-#include "quantities/si.hpp"
+// Body of link:testing_utilities/discrete_trajectory_factories.ixx
 
 namespace principia {
 namespace testing_utilities {

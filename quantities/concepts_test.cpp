@@ -1,7 +1,9 @@
-#include "quantities/concepts.hpp"
+// Test for link:quantities/concepts.ixx
 
-#include "gtest/gtest.h"
-#include "quantities/named_quantities.hpp"
+import "gtest/gtest.h";
+
+import principia.quantities.concepts;
+import principia.quantities.named_quantities;
 
 namespace principia {
 namespace quantities {

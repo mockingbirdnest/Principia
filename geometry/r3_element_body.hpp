@@ -1,19 +1,4 @@
-#pragma once
-
-#include "geometry/r3_element.hpp"
-
-#include <immintrin.h>
-
-#include <string>
-#include <type_traits>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_USE_SSE3_INTRINSICS.
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fma.hpp"
-#include "quantities/serialization.hpp"
-#include "quantities/si.hpp"
+// Body of link:geometry/r3_element.ixx
 
 namespace principia {
 namespace geometry {

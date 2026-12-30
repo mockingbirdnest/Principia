@@ -1,11 +1,4 @@
-#pragma once
-
-#include "journal/player.hpp"
-
-#include <list>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
+// Body of link:journal/player.ixx
 
 namespace principia {
 namespace journal {

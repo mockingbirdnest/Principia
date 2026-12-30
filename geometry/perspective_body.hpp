@@ -1,17 +1,4 @@
-#pragma once
-
-#include "geometry/perspective.hpp"
-
-#include <algorithm>
-#include <limits>
-#include <utility>
-#include <vector>
-
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/r3_element.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/root_finders.hpp"
+// Body of link:geometry/perspective.ixx
 
 namespace principia {
 namespace geometry {

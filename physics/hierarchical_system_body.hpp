@@ -1,16 +1,4 @@
-#pragma once
-
-#include "physics/hierarchical_system.hpp"
-
-#include <algorithm>
-#include <iterator>
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "geometry/identity.hpp"
-#include "google/protobuf/repeated_field.h"
-#include "physics/jacobi_coordinates.hpp"
+// Body of link:physics/hierarchical_system.ixx
 
 namespace principia {
 namespace physics {

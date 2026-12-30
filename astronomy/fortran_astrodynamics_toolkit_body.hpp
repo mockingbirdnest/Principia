@@ -1,9 +1,4 @@
-#pragma once
-
-#include "astronomy/fortran_astrodynamics_toolkit.hpp"
-
-#include <algorithm>
-#include <cmath>
+// Body of link:astronomy/fortran_astrodynamics_toolkit.ixx
 
 namespace principia {
 namespace astronomy {

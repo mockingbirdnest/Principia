@@ -1,9 +1,4 @@
-#pragma once
-
-#include "numerics/log_b.hpp"
-
-#include <concepts>
-#include <limits>
+// Body of link:numerics/log_b.ixx
 
 namespace principia {
 namespace numerics {

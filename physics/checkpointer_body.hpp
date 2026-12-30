@@ -1,15 +1,4 @@
-#pragma once
-
-#include "physics/checkpointer.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "absl/container/btree_set.h"
-#include "base/flags.hpp"
-#include "base/thread_pool.hpp"
+// Body of link:physics/checkpointer.ixx
 
 namespace principia {
 namespace physics {

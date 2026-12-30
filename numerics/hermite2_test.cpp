@@ -1,14 +1,16 @@
-#include "numerics/hermite2.hpp"
+// Test for link:numerics/hermite2.ixx
 
-#include <utility>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.hermite2;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace numerics {

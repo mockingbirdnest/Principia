@@ -1,4 +1,6 @@
-#include "numerics/scale_b.hpp"
+// Test for link:numerics/scale_b.ixx
+
+import principia.numerics.scale_b;
 
 namespace principia {
 namespace numerics {

@@ -1,20 +1,22 @@
-#include "numerics/gradient_descent.hpp"
+// Test for link:numerics/gradient_descent.ixx
 
-#include "base/algebra.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For IsOkAndHolds.
-#include "testing_utilities/numerics_matchers.hpp"
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For IsOkAndHolds.
+
+import principia.base.algebra;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.gradient_descent;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace numerics {

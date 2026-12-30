@@ -1,11 +1,4 @@
-#pragma once
-
-#include "numerics/polynomial.hpp"
-
-#include <memory>
-#include <utility>
-
-#include "numerics/polynomial_evaluators.hpp"
+// Body of link:numerics/polynomial.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/frame.hpp"
-
-#include <string>
-#include <string_view>
-
-#include "base/fingerprint2011.hpp"
-#include "google/protobuf/descriptor.h"
+// Body of link:geometry/frame.ixx
 
 namespace principia {
 namespace geometry {

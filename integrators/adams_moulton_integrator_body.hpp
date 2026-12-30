@@ -1,4 +1,4 @@
-#include "integrators/adams_moulton_integrator.hpp"
+// Body of link:integrators/adams_moulton_integrator.ixx
 
 namespace principia {
 namespace integrators {

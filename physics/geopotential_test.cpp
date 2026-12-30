@@ -1,39 +1,37 @@
-#include "physics/geopotential.hpp"
+// Test for link:physics/geopotential.ixx
 
-#include <array>
-#include <memory>
-#include <optional>
-#include <random>
-#include <vector>
+import std;
 
-#include "astronomy/fortran_astrodynamics_toolkit.hpp"
-#include "astronomy/frames.hpp"
-#include "base/algebra.hpp"
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/legendre_normalization_factor.mathematica.h"
-#include "physics/harmonic_damping.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/oblate_body.hpp"
-#include "physics/rotating_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/parser.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.astronomy.fortran_astrodynamics_toolkit;
+import principia.astronomy.frames;
+import principia.base.algebra;
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.legendre_normalization_factor;
+import principia.physics.geopotential;
+import principia.physics.harmonic_damping;
+import principia.physics.massive_body;
+import principia.physics.oblate_body;
+import principia.physics.rotating_body;
+import principia.physics.solar_system;
+import principia.quantities.named_quantities;
+import principia.quantities.parser;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace physics {

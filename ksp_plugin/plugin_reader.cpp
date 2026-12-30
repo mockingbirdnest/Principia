@@ -1,14 +1,11 @@
-#include "ksp_plugin/plugin_reader.hpp"
+module principia.ksp_plugin.plugin_reader;
 
-#include <memory>
-#include <ranges>
-#include <span>
-#include <string>
-#include <utility>
+import std;
 
-#include "absl/log/log_sink_registry.h"
-#include "base/graveyard.hpp"
-#include "base/stoppable_thread.hpp"
+import "absl/log/log_sink_registry.h";
+import "base/stoppable_thread.hpp";
+
+import principia.base.graveyard;
 
 namespace principia {
 namespace ksp_plugin {

@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/interval.hpp"
-
-#include <algorithm>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/multiprecision.hpp"
+// Body of link:geometry/interval.ixx
 
 namespace principia {
 namespace geometry {

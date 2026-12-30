@@ -1,15 +1,4 @@
-#pragma once
-
-#include "physics/rotating_pulsating_reference_frame.hpp"
-
-#include <memory>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "geometry/homothecy.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/rotating_pulsating_reference_frame.ixx
 
 namespace principia {
 namespace physics {

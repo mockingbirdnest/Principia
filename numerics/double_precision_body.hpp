@@ -1,26 +1,4 @@
-#pragma once
-
-#include "numerics/double_precision.hpp"
-
-#include <array>
-#include <bit>
-#include <cmath>
-#include <concepts>
-#include <cstring>
-#include <limits>
-#include <string>
-#include <type_traits>
-
-#include "base/not_constructible.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/interval.hpp"
-#include "geometry/point.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/serialization.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/m128d.hpp"
-#include "quantities/concepts.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/double_precision.ixx
 
 namespace principia {
 namespace numerics {

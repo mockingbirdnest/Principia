@@ -1,10 +1,11 @@
-#include "astronomy/date_time.hpp"
+// Test for link:astronomy/date_time.ixx
 
-#include <sstream>
-#include <string>
+import std;
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.astronomy.date_time;
 
 namespace principia {
 namespace astronomy {

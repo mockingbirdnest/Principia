@@ -1,14 +1,4 @@
-#pragma once
-
-#include "testing_utilities/approximate_quantity.hpp"
-
-#include <optional>
-#include <string>
-#include <utility>
-
-#include "absl/strings/str_replace.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:testing_utilities/approximate_quantity.ixx
 
 namespace principia {
 namespace testing_utilities {

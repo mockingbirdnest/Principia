@@ -1,24 +1,21 @@
+import std;
+
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/strings/str_cat.h";
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_REPEAT.
+import "benchmark/benchmark.h";
+
+import principia.base.tags;
+import principia.benchmarks.metric;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fma;
+import principia.numerics.polynomial_evaluators;
+import principia.numerics.scale_b;
+import principia.quantities.numbers;  // 🧙 For π.
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=3 --benchmark_filter=BM_Experiment  // NOLINT(whitespace/line_length)
-
-#include <array>
-#include <cmath>
-#include <cstdint>
-#include <random>
-#include <utility>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/strings/str_cat.h"
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_REPEAT.
-#include "base/tags.hpp"
-#include "benchmark/benchmark.h"
-#include "benchmarks/metric.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fma.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "numerics/scale_b.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
 
 namespace principia {
 namespace functions {

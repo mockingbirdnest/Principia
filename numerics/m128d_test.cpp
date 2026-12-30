@@ -1,12 +1,14 @@
-#include "numerics/m128d.hpp"
+// Test for link:numerics/m128d.ixx
 
-#include <cstdint>
+import std;
 
-#include "base/algebra.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/fma.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.algebra;
+import principia.numerics.fma;
+import principia.numerics.m128d;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {

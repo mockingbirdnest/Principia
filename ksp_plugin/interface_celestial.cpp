@@ -1,12 +1,12 @@
-#include "ksp_plugin/interface.hpp"
+module principia.ksp_plugin.interface_celestial;
 
-#include <cstdint>
-#include <string>
-#include <vector>
+import std;
 
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/iterators.hpp"
+import "ksp_plugin/interface.hpp";
+
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.iterators;
 
 namespace principia {
 namespace interface {

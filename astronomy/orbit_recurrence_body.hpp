@@ -1,16 +1,4 @@
-#pragma once
-
-#include "astronomy/orbit_recurrence.hpp"
-
-#include <cmath>
-#include <limits>
-#include <numeric>
-
-#include "base/mod.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For RETURN_IF_ERROR.
-#include "geometry/sign.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:astronomy/orbit_recurrence.ixx
 
 namespace principia {
 namespace astronomy {

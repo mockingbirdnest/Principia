@@ -1,17 +1,4 @@
-#pragma once
-
-#include "numerics/fixed_arrays.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <type_traits>
-#include <utility>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/not_null.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:numerics/fixed_arrays.ixx
 
 namespace principia {
 namespace numerics {

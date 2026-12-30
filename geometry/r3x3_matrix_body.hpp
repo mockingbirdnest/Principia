@@ -1,14 +1,4 @@
-#pragma once
-
-#include "geometry/r3x3_matrix.hpp"
-
-#include <algorithm>
-#include <string>
-#include <utility>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/r3x3_matrix.ixx
 
 namespace principia {
 namespace geometry {

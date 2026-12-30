@@ -1,14 +1,11 @@
+import std;
+
+import "absl/synchronization/mutex.h";
+import "benchmark/benchmark.h";
+
+import principia.base.thread_pool;
+
 // .\Release\x64\benchmarks.exe --benchmark_repetitions=10 --benchmark_filter=ThreadPool  // NOLINT(whitespace/line_length)
-
-#include <cmath>
-#include <cstdint>
-#include <future>
-#include <random>
-#include <vector>
-
-#include "absl/synchronization/mutex.h"
-#include "base/thread_pool.hpp"
-#include "benchmark/benchmark.h"
 
 namespace principia {
 namespace base {

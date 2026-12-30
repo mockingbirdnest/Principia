@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
     <ProjectGuid>{5EEA5210-0FA9-4B44-8466-C40B22D24E8E}</ProjectGuid>
@@ -76,28 +76,28 @@
     <Text Include="trappist_preoptimization_initial_state_jd_2457000_000000000.proto.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="date_time.hpp" />
+    <ClCompile Include="date_time.ixx" />
     <ClInclude Include="date_time_body.hpp" />
-    <ClInclude Include="fortran_astrodynamics_toolkit.hpp" />
-    <ClInclude Include="orbital_elements.hpp" />
+    <ClCompile Include="fortran_astrodynamics_toolkit.ixx" />
+    <ClCompile Include="orbital_elements.ixx" />
     <ClInclude Include="orbital_elements_body.hpp" />
-    <ClInclude Include="orbit_ground_track.hpp" />
+    <ClCompile Include="orbit_ground_track.ixx" />
     <ClInclude Include="orbit_ground_track_body.hpp" />
-    <ClInclude Include="orbit_recurrence.hpp" />
+    <ClCompile Include="orbit_recurrence.ixx" />
     <ClInclude Include="orbit_recurrence_body.hpp" />
-    <ClInclude Include="solar_system_fingerprints.hpp" />
-    <ClInclude Include="standard_product_3.hpp" />
-    <ClInclude Include="stabilize_ksp.hpp" />
+    <ClCompile Include="solar_system_fingerprints.ixx" />
+    <ClCompile Include="standard_product_3.ixx" />
+    <ClCompile Include="stabilize_ksp.ixx" />
     <ClInclude Include="stabilize_ksp_body.hpp" />
-    <ClInclude Include="time_scales.hpp" />
+    <ClCompile Include="time_scales.ixx" />
     <ClInclude Include="time_scales_body.hpp" />
     <ClInclude Include="eop_c04.generated.h" />
-    <ClInclude Include="epoch.hpp" />
+    <ClCompile Include="epoch.ixx" />
     <ClInclude Include="experimental_eop_c02.generated.h" />
-    <ClInclude Include="frames.hpp" />
+    <ClCompile Include="frames.ixx" />
     <ClInclude Include="fortran_astrodynamics_toolkit_body.hpp" />
-    <ClInclude Include="mercury_orbiter.hpp" />
-    <ClInclude Include="лидов.hpp" />
+    <ClCompile Include="mercury_orbiter.ixx" />
+    <ClCompile Include="лидов.ixx" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="date_time_test.cpp" />

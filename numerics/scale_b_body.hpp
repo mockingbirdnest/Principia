@@ -1,9 +1,4 @@
-#pragma once
-
-#include "numerics/scale_b.hpp"
-
-#include <concepts>
-#include <limits>
+// Body of link:numerics/scale_b.ixx
 
 namespace principia {
 namespace numerics {

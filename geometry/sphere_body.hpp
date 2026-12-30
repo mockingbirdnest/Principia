@@ -1,6 +1,4 @@
-#pragma once
-
-#include "geometry/sphere.hpp"
+// Body of link:geometry/sphere.ixx
 
 namespace principia {
 namespace geometry {

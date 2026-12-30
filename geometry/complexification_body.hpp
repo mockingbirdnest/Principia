@@ -1,7 +1,4 @@
-#pragma once
-
-#include "geometry/complexification.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/complexification.ixx
 
 namespace principia {
 namespace geometry {

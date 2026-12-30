@@ -1,14 +1,14 @@
-#include "ksp_plugin/part_subset.hpp"
+module principia.ksp_plugin.part_subset;
 
-#include <list>
-#include <utility>
+import std;
 
-#include "absl/log/check.h"
-#include "base/not_null.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/part.hpp"
-#include "ksp_plugin/pile_up.hpp"
-#include "physics/ephemeris.hpp"
+import "absl/log/check.h";
+
+import principia.base.not_null;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.part;
+import principia.ksp_plugin.pile_up;
+import principia.physics.ephemeris;
 
 namespace principia {
 namespace base {

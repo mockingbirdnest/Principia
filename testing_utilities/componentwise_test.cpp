@@ -1,22 +1,24 @@
-#include "testing_utilities/componentwise.hpp"
+// Test for link:testing_utilities/componentwise.ixx
 
-#include <sstream>
+import std;
 
-#include "geometry/direct_sum.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/rp2_point.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.direct_sum;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.r3_element;
+import principia.geometry.rp2_point;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace testing_utilities {

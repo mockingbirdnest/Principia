@@ -1,19 +1,4 @@
-#pragma once
-
-#include "numerics/root_finders.hpp"
-
-#include <algorithm>
-#include <functional>
-#include <limits>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/sign.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/fma.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/root_finders.ixx
 
 namespace principia {
 namespace numerics {

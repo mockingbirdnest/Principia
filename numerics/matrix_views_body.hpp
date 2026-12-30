@@ -1,11 +1,4 @@
-#pragma once
-
-#include "numerics/matrix_views.hpp"
-
-#include <utility>
-
-#include "base/tags.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:numerics/matrix_views.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,6 +1,8 @@
-#include "geometry/sign.hpp"
+// Test for link:geometry/sign.ixx
 
-#include "gtest/gtest.h"
+import "gtest/gtest.h";
+
+import principia.geometry.sign;
 
 namespace principia {
 namespace geometry {

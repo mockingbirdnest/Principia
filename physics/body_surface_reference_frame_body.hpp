@@ -1,14 +1,4 @@
-#pragma once
-
-#include "physics/body_surface_reference_frame.hpp"
-
-#include <memory>
-#include <utility>
-
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space_transformations.hpp"
-#include "physics/degrees_of_freedom.hpp"
+// Body of link:physics/body_surface_reference_frame.ixx
 
 namespace principia {
 namespace physics {

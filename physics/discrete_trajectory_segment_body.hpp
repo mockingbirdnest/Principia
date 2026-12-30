@@ -1,20 +1,4 @@
-#pragma once
-
-#include "physics/discrete_trajectory_segment.hpp"
-
-#include <algorithm>
-#include <iterator>
-#include <list>
-#include <memory>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "absl/container/btree_set.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/zfp_compressor.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/discrete_trajectory_segment.ixx
 
 namespace principia {
 namespace physics {

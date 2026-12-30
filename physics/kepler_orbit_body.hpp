@@ -1,18 +1,4 @@
-#pragma once
-
-#include "physics/kepler_orbit.hpp"
-
-#include <string>
-
-#include "base/optional_serialization.hpp"  // 🧙 For optional serialization.
-#include "geometry/grassmann.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/space.hpp"
-#include "numerics/angle_reduction.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/root_finders.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/kepler_orbit.ixx
 
 namespace principia {
 namespace physics {

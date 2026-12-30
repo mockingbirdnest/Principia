@@ -1,10 +1,12 @@
-#include "geometry/instant.hpp"
+// Test for link:geometry/instant.ixx
 
-#include "astronomy/epoch.hpp"
-#include "astronomy/time_scales.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/si.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.astronomy.epoch;
+import principia.astronomy.time_scales;
+import principia.geometry.instant;
+import principia.quantities.si;
 
 namespace principia {
 namespace geometry {

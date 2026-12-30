@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -41,27 +41,27 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="performance_settings_controller.hpp">
+    <ClCompile Include="performance_settings_controller.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="microarchitectures.hpp">
+    </ClCompile>
+    <ClCompile Include="microarchitectures.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="latency_distribution_table.hpp">
+    </ClCompile>
+    <ClCompile Include="latency_distribution_table.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="flag_parsing.hpp">
+    </ClCompile>
+    <ClCompile Include="flag_parsing.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="nanobenchmark.hpp">
+    </ClCompile>
+    <ClCompile Include="nanobenchmark.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="nanobenchmark_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="dependencies.hpp">
+    <ClCompile Include="dependencies.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="dependencies_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>

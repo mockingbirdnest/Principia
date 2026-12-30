@@ -1,20 +1,4 @@
-#pragma once
-
-#include "numerics/approximation.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/tags.hpp"
-#include "geometry/barycentre_calculator.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/чебышёв_lobatto.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/approximation.ixx
 
 namespace principia {
 namespace numerics {

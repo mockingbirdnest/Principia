@@ -1,11 +1,4 @@
-#pragma once
-
-#include "testing_utilities/componentwise.hpp"
-
-#include <string>
-#include <utility>
-
-#include "gmock/gmock.h"
+// Body of link:testing_utilities/componentwise.ixx
 
 namespace principia {
 namespace testing_utilities {

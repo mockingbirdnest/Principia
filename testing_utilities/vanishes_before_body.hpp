@@ -1,17 +1,4 @@
-#pragma once
-
-#include "testing_utilities/vanishes_before.hpp"
-
-#include <algorithm>
-#include <cfloat>
-#include <cmath>
-#include <cstdint>
-#include <limits>
-#include <string>
-
-#include "gmock/gmock.h"
-#include "numerics/ulp_distance.hpp"
-#include "testing_utilities/numerics.hpp"
+// Body of link:testing_utilities/vanishes_before.ixx
 
 namespace principia {
 namespace testing_utilities {

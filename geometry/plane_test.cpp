@@ -1,13 +1,15 @@
-#include "geometry/plane.hpp"
+// Test for link:geometry/plane.ixx
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.plane;
+import principia.geometry.space;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace geometry {

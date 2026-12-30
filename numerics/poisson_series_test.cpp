@@ -1,26 +1,28 @@
-#include "numerics/poisson_series.hpp"
+// Test for link:numerics/poisson_series.ixx
 
-#include <memory>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/apodization.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/numerics.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/numerics.pb.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.apodization;
+import principia.numerics.elementary_functions;
+import principia.numerics.poisson_series;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace numerics {

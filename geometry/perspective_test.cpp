@@ -1,23 +1,24 @@
-#include "geometry/perspective.hpp"
+// Test for link:geometry/perspective.ixx
 
-#include <iostream>
-#include <limits>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "geometry/sphere.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.orthogonal_map;
+import principia.geometry.perspective;
+import principia.geometry.rotation;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.geometry.sphere;
+import principia.numerics.elementary_functions;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.vanishes_before;
 
 namespace principia {
 namespace geometry {

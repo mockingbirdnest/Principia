@@ -1,31 +1,31 @@
-#include <memory>
-#include <string_view>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "astronomy/frames.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/macros.hpp"  // 🧙 For NAMED.
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/sign.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/root_finders.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For NAMED.
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.frames;
+import principia.astronomy.time_scales;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.numerics.elementary_functions;
+import principia.numerics.root_finders;
+import principia.physics.ephemeris;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace astronomy {

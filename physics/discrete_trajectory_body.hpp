@@ -1,16 +1,4 @@
-#pragma once
-
-#include "physics/discrete_trajectory.hpp"
-
-#include <algorithm>
-#include <unordered_map>
-#include <utility>
-#include <vector>
-
-#include "absl/container/flat_hash_set.h"
-#include "absl/strings/str_cat.h"
-#include "base/status_utilities.hpp"  // 🧙 For RETURN_IF_ERROR.
-#include "quantities/quantities.hpp"
+// Body of link:physics/discrete_trajectory.ixx
 
 namespace principia {
 namespace physics {

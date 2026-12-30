@@ -1,17 +1,18 @@
-#include "numerics/quadrature.hpp"
+// Test for link:numerics/quadrature.ixx
 
-#include <limits>
-#include <optional>
+import std;
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.numerics.elementary_functions;
+import principia.numerics.quadrature;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace numerics {

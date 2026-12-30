@@ -1,8 +1,4 @@
-#pragma once
-
-#include "quantities/si.hpp"
-
-#include <string>
+// Body of link:quantities/si.ixx
 
 namespace principia {
 namespace quantities {

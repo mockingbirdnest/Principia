@@ -1,14 +1,4 @@
-#pragma once
-
-#include "testing_utilities/numerics.hpp"
-
-#include <cmath>
-#include <cstdint>
-#include <functional>
-#include <limits>
-
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:testing_utilities/numerics.ixx
 
 namespace principia {
 namespace testing_utilities {

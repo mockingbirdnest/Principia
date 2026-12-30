@@ -1,5 +1,4 @@
-#pragma once
-#include <type_traits>
+import std;
 
 #define PRINCIPIA_EXPAND(...) __VA_ARGS__
 

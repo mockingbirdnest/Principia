@@ -1,6 +1,4 @@
-#pragma once
-
-#include "geometry/linear_map.hpp"
+// Body of link:geometry/linear_map.ixx
 
 namespace principia {
 namespace geometry {

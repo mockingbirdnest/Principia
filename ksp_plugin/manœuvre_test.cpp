@@ -1,47 +1,47 @@
-#include "ksp_plugin/manœuvre.hpp"
+// Test for link:ksp_plugin/manœuvre.ixx
 
-#include <cmath>
-#include <memory>
-#include <utility>
+import std;
 
-#include "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_MSVC.
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "ksp_plugin/frames.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/continuous_trajectory.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/mock_ephemeris.hpp"
-#include "physics/mock_rigid_reference_frame.hpp"
-#include "physics/reference_frame.hpp"
-#include "physics/rigid_motion.hpp"
-#include "physics/rigid_reference_frame.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For e.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "quantities/uk.hpp"
-#include "serialization/geometry.pb.h"
-#include "serialization/ksp_plugin.pb.h"
-#include "serialization/physics.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/make_not_null.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+import "serialization/ksp_plugin.pb.h";
+import "serialization/physics.pb.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.orthogonal_map;
+import principia.geometry.r3_element;
+import principia.geometry.space;
+import principia.geometry.space_transformations;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.manœuvre;
+import principia.numerics.elementary_functions;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.massive_body;
+import principia.physics.mock_ephemeris;
+import principia.physics.mock_rigid_reference_frame;
+import principia.physics.reference_frame;
+import principia.physics.rigid_motion;
+import principia.physics.rigid_reference_frame;
+import principia.quantities.constants;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For e.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.quantities.uk;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.make_not_null;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace ksp_plugin {

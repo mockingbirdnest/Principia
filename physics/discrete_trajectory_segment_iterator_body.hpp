@@ -1,6 +1,4 @@
-#pragma once
-
-#include "physics/discrete_trajectory_segment_iterator.hpp"
+// Body of link:physics/discrete_trajectory_segment_iterator.ixx
 
 namespace principia {
 namespace physics {

@@ -1,9 +1,12 @@
-#pragma once
+import std;
 
-#include <string_view>
+import "absl/strings/ascii.h";
+import "base/macros.hpp";  // 🧙 For FILESYSTEM_STRING.
+import "gtest/gtest.h";
+import "lodepng/lodepng.h";
 
-#include "base/macros.hpp"  // 🧙 For FILESYSTEM_STRING.
-#include "graphics/graph.hpp"
+import principia.graphics.graph;
+import principia.numerics.fma;
 
 #define EXPECT_GOLDEN_GRAPH(graph, suffix)                            \
   (::principia::testing_utilities::_golden_graphs::ExpectGoldenGraph( \
@@ -34,7 +37,7 @@ void ExpectGoldenGraph(Test const& test,
 
 }  // namespace internal
 
-using internal::ExpectGoldenGraph;
+export using internal::ExpectGoldenGraph;
 
 }  // namespace _golden_graphs
 }  // namespace testing_utilities

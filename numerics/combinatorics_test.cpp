@@ -1,6 +1,8 @@
-#include "numerics/combinatorics.hpp"
+// Test for link:numerics/combinatorics.ixx
 
-#include "gtest/gtest.h"
+import "gtest/gtest.h";
+
+import principia.numerics.combinatorics;
 
 namespace principia {
 namespace numerics {

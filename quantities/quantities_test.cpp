@@ -1,21 +1,22 @@
-#include "quantities/quantities.hpp"
+// Test for link:quantities/quantities.ixx
 
-#include <functional>
-#include <string>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
-#include "quantities/uk.hpp"
-#include "serialization/quantities.pb.h"
-#include "testing_utilities/algebra.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/quantities.pb.h";
+
+import principia.numerics.elementary_functions;
+import principia.quantities.astronomy;
+import principia.quantities.constants;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.quantities.uk;
+import principia.testing_utilities.algebra;
 
 namespace principia {
 namespace quantities {

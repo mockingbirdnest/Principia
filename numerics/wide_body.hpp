@@ -1,9 +1,4 @@
-#pragma once
-
-#include "numerics/wide.hpp"
-
-#include "numerics/fma.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:numerics/wide.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,14 +1,4 @@
-#pragma once
-
-#include "geometry/rp2_point.hpp"
-
-#include <cmath>
-#include <string>
-
-#include "base/algebra.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/fma.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:geometry/rp2_point.ixx
 
 namespace principia {
 namespace geometry {

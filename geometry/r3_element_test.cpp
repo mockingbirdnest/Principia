@@ -1,25 +1,27 @@
-#include "geometry/r3_element.hpp"
+// Test for link:geometry/r3_element.ixx
 
-#include <functional>
+import std;
 
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/bipm.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For e.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "quantities/uk.hpp"
-#include "testing_utilities/algebra.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/componentwise.hpp"
-#include "testing_utilities/vanishes_before.hpp"
+import "gtest/gtest.h";
+
+import principia.geometry.r3_element;
+import principia.numerics.elementary_functions;
+import principia.quantities.astronomy;
+import principia.quantities.bipm;
+import principia.quantities.constants;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For e.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.quantities.uk;
+import principia.testing_utilities.algebra;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.componentwise;
+import principia.testing_utilities.vanishes_before;
 
 #define PRINCIPIA_USE_IACA 0
 #if PRINCIPIA_USE_IACA
-#include "intel/iacaMarks.h"
+import "intel/iacaMarks.h";
 #endif
 
 namespace principia {

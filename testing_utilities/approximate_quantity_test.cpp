@@ -1,11 +1,13 @@
-#include "testing_utilities/approximate_quantity.hpp"
+// Test for link:testing_utilities/approximate_quantity.ixx
 
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
 
 namespace principia {
 namespace testing_utilities {

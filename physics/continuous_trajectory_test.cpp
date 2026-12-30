@@ -1,37 +1,33 @@
-#include "physics/continuous_trajectory.hpp"
+// Test for link:physics/continuous_trajectory.ixx
 
-#include <algorithm>
-#include <functional>
-#include <limits>
-#include <memory>
-#include <optional>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/status/status.h"
-#include "absl/synchronization/mutex.h"
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/polynomial.hpp"
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "serialization/physics.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics.hpp"
+import "absl/status/status.h";
+import "absl/synchronization/mutex.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+import "serialization/physics.pb.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.numerics.elementary_functions;
+import principia.numerics.polynomial;
+import principia.numerics.polynomial_in_monomial_basis;
+import principia.physics.continuous_trajectory;
+import principia.physics.degrees_of_freedom;
+import principia.quantities.astronomy;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
 
 namespace principia {
 namespace physics {

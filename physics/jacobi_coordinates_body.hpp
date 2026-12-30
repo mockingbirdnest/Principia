@@ -1,10 +1,4 @@
-#pragma once
-
-#include "physics/jacobi_coordinates.hpp"
-
-#include <vector>
-
-#include "geometry/instant.hpp"
+// Body of link:physics/jacobi_coordinates.ixx
 
 namespace principia {
 namespace physics {

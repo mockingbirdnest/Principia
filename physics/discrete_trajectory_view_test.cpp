@@ -1,16 +1,18 @@
-#include "physics/discrete_trajectory_view.hpp"
+// Test for link:physics/discrete_trajectory_view.ixx
 
-#include <ranges>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/discrete_trajectory_factories.hpp"
-#include "testing_utilities/matchers.hpp"
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.discrete_trajectory_view;
+import principia.quantities.si;
+import principia.testing_utilities.discrete_trajectory_factories;
 
 namespace principia {
 namespace physics {

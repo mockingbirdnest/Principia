@@ -1,15 +1,17 @@
-#include "geometry/complexification.hpp"
+// Test for link:geometry/complexification.ixx
 
-#include <sstream>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.complexification;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.space;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace geometry {

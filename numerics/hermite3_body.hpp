@@ -1,16 +1,4 @@
-#pragma once
-
-#include "numerics/hermite3.hpp"
-
-#include <algorithm>
-#include <utility>
-#include <vector>
-
-#include "geometry/grassmann.hpp"
-#include "geometry/r3_element.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/root_finders.hpp"
-#include "quantities/concepts.hpp"
+// Body of link:numerics/hermite3.ixx
 
 namespace principia {
 namespace numerics {

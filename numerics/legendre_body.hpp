@@ -1,12 +1,4 @@
-#pragma once
-
-#include "numerics/legendre.hpp"
-
-#include <tuple>
-
-#include "geometry/direct_sum.hpp"
-#include "numerics/combinatorics.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:numerics/legendre.ixx
 
 namespace principia {
 namespace numerics {

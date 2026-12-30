@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/quaternion.hpp"
-
-#include <string>
-
-#include "geometry/sign.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:geometry/quaternion.ixx
 
 namespace principia {
 namespace geometry {

@@ -1,14 +1,16 @@
-#include "physics/checkpointer.hpp"
+// Test for link:physics/checkpointer.ixx
 
-#include "absl/status/status.h"
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "gmock/gmock.h"
-#include "google/protobuf/repeated_field.h"
-#include "gtest/gtest.h"
-#include "quantities/si.hpp"
-#include "serialization/testing_utilities.pb.h"
-#include "testing_utilities/matchers.hpp"
+import "absl/status/status.h";
+import "gmock/gmock.h";
+import "google/protobuf/repeated_field.h";
+import "gtest/gtest.h";
+import "serialization/testing_utilities.pb.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.physics.checkpointer;
+import principia.quantities.si;
 
 namespace principia {
 namespace physics {

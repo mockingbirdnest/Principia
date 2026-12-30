@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -14,72 +14,72 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="astronomy.hpp">
+    <ClCompile Include="astronomy.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="bipm.hpp">
+    </ClCompile>
+    <ClCompile Include="bipm.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="cgs.hpp">
+    </ClCompile>
+    <ClCompile Include="cgs.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="constants.hpp">
+    </ClCompile>
+    <ClCompile Include="constants.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="named_quantities.hpp">
+    </ClCompile>
+    <ClCompile Include="named_quantities.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="numbers.hpp">
+    </ClCompile>
+    <ClCompile Include="numbers.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="quantities.hpp">
+    </ClCompile>
+    <ClCompile Include="quantities.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="si.hpp">
+    </ClCompile>
+    <ClCompile Include="si.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="uk.hpp">
+    </ClCompile>
+    <ClCompile Include="uk.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="quantities_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="si_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="serialization.hpp">
+    <ClCompile Include="serialization.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="serialization_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="parser.hpp">
+    <ClCompile Include="parser.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="parser_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="dimensions.hpp">
+    <ClCompile Include="dimensions.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="dimensions_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="generators.hpp">
+    <ClCompile Include="generators.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="generators_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="tuples.hpp">
+    <ClCompile Include="tuples.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="tuples_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="concepts.hpp">
+    <ClCompile Include="concepts.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="quantities_test.cpp">

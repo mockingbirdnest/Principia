@@ -1,13 +1,4 @@
-#pragma once
-
-#include "geometry/symmetric_bilinear_form.hpp"
-
-#include <algorithm>
-#include <limits>
-#include <string>
-#include <utility>
-
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/symmetric_bilinear_form.ixx
 
 namespace principia {
 namespace geometry {

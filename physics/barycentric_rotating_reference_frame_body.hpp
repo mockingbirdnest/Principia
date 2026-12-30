@@ -1,19 +1,4 @@
-#pragma once
-
-#include "physics/barycentric_rotating_reference_frame.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <set>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/space_transformations.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/barycentric_rotating_reference_frame.ixx
 
 namespace principia {
 namespace physics {

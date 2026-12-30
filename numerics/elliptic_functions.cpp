@@ -1,14 +1,15 @@
-#include "numerics/elliptic_functions.hpp"
+module principia.numerics.elliptic_functions;
 
-#include <cmath>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/elliptic_integrals.hpp"
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.numerics.elementary_functions;
+import principia.numerics.elliptic_integrals;
+import principia.numerics.polynomial_in_monomial_basis;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.si;
 
 namespace principia {
 namespace numerics {

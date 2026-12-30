@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Header Files">
@@ -207,72 +207,72 @@
     </Text>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="frames.hpp">
+    <ClCompile Include="frames.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="epoch.hpp">
+    </ClCompile>
+    <ClCompile Include="epoch.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="eop_c04.generated.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="experimental_eop_c02.generated.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="time_scales.hpp">
+    <ClCompile Include="time_scales.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="time_scales_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="date_time_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="date_time.hpp">
+    <ClCompile Include="date_time.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="stabilize_ksp.hpp">
+    </ClCompile>
+    <ClCompile Include="stabilize_ksp.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="stabilize_ksp_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="solar_system_fingerprints.hpp">
+    <ClCompile Include="solar_system_fingerprints.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="fortran_astrodynamics_toolkit.hpp">
+    </ClCompile>
+    <ClCompile Include="fortran_astrodynamics_toolkit.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="fortran_astrodynamics_toolkit_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="standard_product_3.hpp">
+    <ClCompile Include="standard_product_3.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="orbit_recurrence.hpp">
+    </ClCompile>
+    <ClCompile Include="orbit_recurrence.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="orbit_recurrence_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="orbital_elements_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="orbital_elements.hpp">
+    <ClCompile Include="orbital_elements.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="orbit_ground_track.hpp">
+    </ClCompile>
+    <ClCompile Include="orbit_ground_track.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="orbit_ground_track_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="mercury_orbiter.hpp">
+    <ClCompile Include="mercury_orbiter.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="лидов.hpp">
+    </ClCompile>
+    <ClCompile Include="лидов.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="lunar_eclipse_test.cpp">

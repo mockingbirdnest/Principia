@@ -1,11 +1,13 @@
-#include "geometry/quaternion.hpp"
+// Test for link:geometry/quaternion.ixx
 
-#include <iostream>
+import std;
 
-#include "geometry/r3_element.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "testing_utilities/algebra.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.quaternion;
+import principia.geometry.r3_element;
+import principia.testing_utilities.algebra;
 
 namespace principia {
 namespace geometry {

@@ -1,19 +1,16 @@
-#include "journal/player.hpp"
+module principia.journal.player;
 
-#include <chrono>
-#include <filesystem>
-#include <ios>
-#include <memory>
-#include <string>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/strings/match.h"
-#include "base/array.hpp"
-#include "base/get_line.hpp"
-#include "base/hexadecimal.hpp"
-#include "base/version.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/strings/match.h";
+
+import principia.base.array;
+import principia.base.get_line;
+import principia.base.hexadecimal;
+import principia.base.version;
+import principia.journal.profiles;  // 🧙 For generated profiles.
 
 #define PRINCIPIA_PLAYER_ALLOW_PLATFORM_MISMATCH 0
 #define PRINCIPIA_PLAYER_ALLOW_VERSION_MISMATCH 0

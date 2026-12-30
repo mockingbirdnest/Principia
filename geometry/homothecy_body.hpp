@@ -1,9 +1,4 @@
-#pragma once
-
-#include "geometry/homothecy.hpp"
-
-#include "geometry/quaternion.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:geometry/homothecy.ixx
 
 namespace principia {
 namespace geometry {

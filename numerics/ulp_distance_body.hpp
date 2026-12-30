@@ -1,11 +1,4 @@
-#pragma once
-
-#include "numerics/ulp_distance.hpp"
-
-#include <cmath>
-#include <cstdint>
-#include <cstring>
-#include <limits>
+// Body of link:numerics/ulp_distance.ixx
 
 namespace principia {
 namespace numerics {

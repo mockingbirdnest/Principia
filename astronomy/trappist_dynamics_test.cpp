@@ -1,58 +1,44 @@
-#include <algorithm>
-#include <array>
-#include <chrono>
-#include <cmath>
-#include <functional>
-#include <iomanip>
-#include <iterator>
-#include <limits>
-#include <map>
-#include <memory>
-#include <optional>
-#include <random>
-#include <string>
-#include <thread>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "absl/strings/str_cat.h"
-#include "absl/synchronization/mutex.h"
-#include "absl/time/clock.h"
-#include "absl/time/time.h"
-#include "astronomy/frames.hpp"
-#include "astronomy/time_scales.hpp"
-#include "base/algebra.hpp"
-#include "base/bundle.hpp"
-#include "base/file.hpp"
-#include "base/graveyard.hpp"
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "mathematica/logger.hpp"
-#include "mathematica/mathematica.hpp"
-#include "numerics/angle_reduction.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/root_finders.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "absl/strings/str_cat.h";
+import "absl/synchronization/mutex.h";
+import "absl/time/clock.h";
+import "absl/time/time.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.frames;
+import principia.astronomy.time_scales;
+import principia.base.algebra;
+import principia.base.bundle;
+import principia.base.file;
+import principia.base.graveyard;
+import principia.base.not_null;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.geometry.space;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.mathematica.logger;
+import principia.mathematica.mathematica;
+import principia.numerics.angle_reduction;
+import principia.numerics.elementary_functions;
+import principia.numerics.root_finders;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.massive_body;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace astronomy {

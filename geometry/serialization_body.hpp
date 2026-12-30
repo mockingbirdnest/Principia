@@ -1,13 +1,4 @@
-#pragma once
-
-#include "geometry/serialization.hpp"
-
-#include "base/not_null.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/point.hpp"
-#include "quantities/concepts.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/serialization.hpp"
+// Body of link:geometry/serialization.ixx
 
 namespace principia {
 namespace geometry {

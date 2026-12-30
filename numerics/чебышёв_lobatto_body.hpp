@@ -1,15 +1,4 @@
-#pragma once
-
-#include "numerics/чебышёв_lobatto.hpp"
-
-#include <array>
-#include <cstdint>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "numerics/fma.hpp"
-#include "numerics/sin_cos.hpp"
-#include "quantities/si.hpp"
+// Body of link:numerics/чебышёв_lobatto.ixx
 
 namespace principia {
 namespace numerics {

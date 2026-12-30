@@ -1,11 +1,4 @@
-#pragma once
-
-#include "quantities/quantities.hpp"
-
-#include <cmath>
-#include <cstdio>
-#include <limits>
-#include <string>
+// Body of link:quantities/quantities.ixx
 
 namespace principia {
 namespace quantities {

@@ -1,18 +1,4 @@
-#pragma once
-
-#include "ksp_plugin/planetarium.hpp"
-
-#include <algorithm>
-
-#include "base/algebra.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/sign.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/hermite3.hpp"
-#include "numerics/quadrature.hpp"
-#include "physics/similar_motion.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/si.hpp"
+// Body of link:ksp_plugin/planetarium.ixx
 
 namespace principia {
 namespace ksp_plugin {

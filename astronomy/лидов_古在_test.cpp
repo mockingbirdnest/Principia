@@ -1,41 +1,42 @@
+import std;
+
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/golden_graphs.hpp";  // 🧙 For EXPECT_GOLDEN_GRAPH.
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.date_time;
+import principia.astronomy.frames;
+import principia.astronomy.mercury_orbiter;
+import principia.astronomy.orbital_elements;
+import principia.astronomy.time_scales;
+import principia.astronomy.лидов;
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.instant;
+import principia.geometry.interval;
+import principia.graphics.colours;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.numerics.elementary_functions;
+import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.massive_body;
+import principia.physics.massless_body;
+import principia.physics.solar_system;
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+
 #define PRINCIPIA_LOG_TO_MATHEMATICA 0
 
-#include <memory>
-
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "astronomy/date_time.hpp"
-#include "astronomy/frames.hpp"
-#include "astronomy/mercury_orbiter.hpp"
-#include "astronomy/orbital_elements.hpp"
-#include "astronomy/time_scales.hpp"
-#include "astronomy/лидов.hpp"
-#include "base/not_null.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/interval.hpp"
-#include "gmock/gmock.h"
-#include "graphics/colours.hpp"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/massless_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/golden_graphs.hpp"  // 🧙 For EXPECT_GOLDEN_GRAPH.
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-
 #if PRINCIPIA_LOG_TO_MATHEMATICA
-#include "mathematica/logger.hpp"
+import "mathematica/logger.hpp";
 #endif
 
 namespace principia {

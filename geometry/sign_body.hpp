@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/sign.hpp"
-
-#include <cmath>
-#include <concepts>
-#include <string>
-
-#include "quantities/si.hpp"
+// Body of link:geometry/sign.ixx
 
 namespace principia {
 namespace geometry {

@@ -1,20 +1,21 @@
-#include "testing_utilities/numerics.hpp"
+// Test for link:testing_utilities/numerics.ixx
 
-#include <cmath>
-#include <limits>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/point.hpp"
-#include "geometry/r3_element.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/ulp_distance.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.point;
+import principia.geometry.r3_element;
+import principia.numerics.elementary_functions;
+import principia.numerics.ulp_distance;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
 
 namespace principia {
 namespace testing_utilities {

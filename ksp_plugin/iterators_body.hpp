@@ -1,9 +1,4 @@
-#pragma once
-
-#include "ksp_plugin/iterators.hpp"
-
-#include <string>
-#include <utility>
+// Body of link:ksp_plugin/iterators.ixx
 
 namespace principia {
 namespace ksp_plugin {

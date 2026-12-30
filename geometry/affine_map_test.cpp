@@ -1,24 +1,23 @@
-#include "geometry/affine_map.hpp"
+// Test for link:geometry/affine_map.ixx
 
-#include <cstddef>
-#include <iostream>
-#include <limits>
-#include <vector>
+import std;
 
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/orthogonal_map.hpp"
-#include "geometry/permutation.hpp"
-#include "geometry/rotation.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/geometry.pb.h"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.affine_map;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.orthogonal_map;
+import principia.geometry.permutation;
+import principia.geometry.rotation;
+import principia.geometry.space;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.almost_equals;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace geometry {

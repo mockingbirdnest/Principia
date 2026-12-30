@@ -1,6 +1,4 @@
-#pragma once
-
-#include "geometry/plane.hpp"
+// Body of link:geometry/plane.ixx
 
 namespace principia {
 namespace geometry {

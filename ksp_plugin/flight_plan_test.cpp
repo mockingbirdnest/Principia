@@ -1,42 +1,39 @@
-#include "ksp_plugin/flight_plan.hpp"
+// Test for link:ksp_plugin/flight_plan.ixx
 
-#include <chrono>
-#include <limits>
-#include <memory>
-#include <utility>
-#include <vector>
-#include <thread>
+import std;
 
-#include "astronomy/epoch.hpp"
-#include "base/not_null.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/space.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "ksp_plugin/frames.hpp"
-#include "ksp_plugin/integrators.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "physics/body_centred_non_rotating_reference_frame.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/reference_frame.hpp"
-#include "physics/rotating_body.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/ksp_plugin.pb.h"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/ksp_plugin.pb.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.astronomy.epoch;
+import principia.base.not_null;
+import principia.geometry.instant;
+import principia.geometry.space;
+import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.methods;
+import principia.integrators.ordinary_differential_equations;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.ksp_plugin.flight_plan;
+import principia.ksp_plugin.frames;
+import principia.ksp_plugin.integrators;
+import principia.numerics.elementary_functions;
+import principia.physics.body_centred_non_rotating_reference_frame;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.physics.ephemeris;
+import principia.physics.massive_body;
+import principia.physics.reference_frame;
+import principia.physics.rotating_body;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace ksp_plugin {

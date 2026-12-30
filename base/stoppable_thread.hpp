@@ -1,10 +1,6 @@
-#pragma once
+import std;
 
-#include <functional>
-#include <stop_token>
-#include <thread>
-
-#include "absl/status/status.h"
+import "absl/status/status.h";
 
 namespace principia {
 namespace base {
@@ -37,8 +33,8 @@ class this_stoppable_thread {
 
 }  // namespace internal
 
-using internal::MakeStoppableThread;
-using internal::this_stoppable_thread;
+export using internal::MakeStoppableThread;
+export using internal::this_stoppable_thread;
 
 }  // namespace _stoppable_thread
 }  // namespace base

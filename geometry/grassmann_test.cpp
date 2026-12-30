@@ -1,26 +1,27 @@
-#include "geometry/grassmann.hpp"
+// Test for link:geometry/grassmann.ixx
 
-#include <functional>
-#include <utility>
+import std;
 
-#include "base/algebra.hpp"
-#include "base/cpuid.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/r3_element.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fma.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For e.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "quantities/uk.hpp"
-#include "testing_utilities/algebra.hpp"
-#include "testing_utilities/almost_equals.hpp"
-#include "testing_utilities/check_well_formedness.hpp"  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/check_well_formedness.hpp";  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
+
+import principia.base.algebra;
+import principia.base.cpuid;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.r3_element;
+import principia.numerics.elementary_functions;
+import principia.numerics.fma;
+import principia.quantities.astronomy;
+import principia.quantities.constants;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For e.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.quantities.uk;
+import principia.testing_utilities.algebra;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace geometry {

@@ -1,10 +1,4 @@
-#pragma once
-
-#include "physics/mechanical_system.hpp"
-
-#include "geometry/space.hpp"
-#include "geometry/space_transformations.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/mechanical_system.ixx
 
 namespace principia {
 namespace physics {

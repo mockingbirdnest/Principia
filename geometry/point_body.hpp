@@ -1,16 +1,4 @@
-#pragma once
-
-#include "geometry/point.hpp"
-
-#include <string>
-#include <utility>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/not_constructible.hpp"
-#include "geometry/grassmann.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/quantities.hpp"
+// Body of link:geometry/point.ixx
 
 namespace principia {
 namespace geometry {

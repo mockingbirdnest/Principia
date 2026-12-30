@@ -1,6 +1,8 @@
-#include "numerics/legendre.hpp"
+// Test for link:numerics/legendre.ixx
 
-#include "gtest/gtest.h"
+import "gtest/gtest.h";
+
+import principia.numerics.legendre;
 
 namespace principia {
 namespace numerics {

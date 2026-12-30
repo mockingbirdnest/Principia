@@ -1,7 +1,4 @@
-#pragma once
-
-#include <cstdlib>
-#include <string>
+import std;
 
 namespace principia {
 namespace base {

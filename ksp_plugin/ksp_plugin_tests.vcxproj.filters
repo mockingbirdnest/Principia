@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -178,35 +178,35 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_plugin.hpp">
+    <ClCompile Include="mock_plugin.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_flight_plan.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_flight_plan.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_manœuvre.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_manœuvre.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_renderer.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_renderer.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_celestial.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_celestial.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_planetarium.hpp">
+    </ClCompile>
+    <ClCompile Include="mock_planetarium.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="fake_plugin.hpp">
+    </ClCompile>
+    <ClCompile Include="fake_plugin.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="plugin_io.hpp">
+    </ClCompile>
+    <ClCompile Include="plugin_io.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_vessel.hpp">
+    <ClCompile Include="mock_vessel.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="simple_plugin.proto.bin">

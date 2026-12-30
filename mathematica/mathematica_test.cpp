@@ -1,41 +1,39 @@
-#include "mathematica/mathematica.hpp"
+// Test for link:mathematica/mathematica.ixx
 
-#include <list>
-#include <optional>
-#include <string>
-#include <tuple>
-#include <vector>
+import std;
 
-#include "absl/strings/str_replace.h"
-#include "astronomy/orbital_elements.hpp"
-#include "base/macros.hpp"  // 🧙 For CLANG_VERSION_LE.
-#include "base/multiprecision.hpp"
-#include "geometry/direct_sum.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/interval.hpp"
-#include "geometry/point.hpp"
-#include "geometry/quaternion.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "geometry/space.hpp"
-#include "geometry/symmetric_bilinear_form.hpp"
-#include "gtest/gtest.h"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/fixed_arrays.hpp"
-#include "numerics/piecewise_poisson_series.hpp"
-#include "numerics/poisson_series.hpp"
-#include "numerics/polynomial_in_monomial_basis.hpp"
-#include "numerics/polynomial_in_чебышёв_basis.hpp"
-#include "numerics/unbounded_arrays.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/discrete_trajectory.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
+import "absl/strings/str_replace.h";
+import "base/macros.hpp";  // 🧙 For CLANG_VERSION_LE.
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.orbital_elements;
+import principia.base.multiprecision;
+import principia.geometry.direct_sum;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.interval;
+import principia.geometry.point;
+import principia.geometry.quaternion;
+import principia.geometry.r3_element;
+import principia.geometry.r3x3_matrix;
+import principia.geometry.space;
+import principia.geometry.symmetric_bilinear_form;
+import principia.mathematica.mathematica;
+import principia.numerics.double_precision;
+import principia.numerics.elementary_functions;
+import principia.numerics.fixed_arrays;
+import principia.numerics.piecewise_poisson_series;
+import principia.numerics.poisson_series;
+import principia.numerics.polynomial_in_monomial_basis;
+import principia.numerics.polynomial_in_чебышёв_basis;
+import principia.numerics.unbounded_arrays;
+import principia.physics.degrees_of_freedom;
+import principia.physics.discrete_trajectory;
+import principia.quantities.named_quantities;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace mathematica {
