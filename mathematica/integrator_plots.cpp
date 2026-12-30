@@ -25,6 +25,7 @@
 #include "geometry/frame.hpp"
 #include "geometry/grassmann.hpp"
 #include "geometry/instant.hpp"
+#include "geometry/l∞_norm.hpp"
 #include "geometry/space.hpp"
 #include "integrators/embedded_explicit_runge_kutta_integrator.hpp"
 #include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
@@ -131,6 +132,23 @@
         u8## #name " BAB", {methods::name::order}, "SPRK",         \
         (methods::name::evaluations),                              \
   }
+#define ЧP_INTEGRATOR(name)                                        \
+  {                                                                \
+    static_cast<PicardIntegrator<FirstOrderODE> const*>(           \
+      &ЧебышёвPicardIntegrator<methods::name, FirstOrderODE>()),   \
+    u8## #name " (first-order)",                                   \
+    {},                                                            \
+    "ЧP1",                                                         \
+    std::nullopt,                                                  \
+  },                                                               \
+  {                                                                \
+    static_cast<PicardIntegrator<SecondOrderODE> const*>(          \
+      &ЧебышёвPicardIntegrator<methods::name, SecondOrderODE>()),  \
+    u8## #name " (second-order)",                                  \
+    {},                                                            \
+    "ЧP2",                                                         \
+    std::nullopt,                                                  \
+  }
 
 namespace principia {
 namespace mathematica {
@@ -146,6 +164,7 @@ using namespace principia::geometry::_direct_sum;
 using namespace principia::geometry::_frame;
 using namespace principia::geometry::_grassmann;
 using namespace principia::geometry::_instant;
+using namespace principia::geometry::_l∞_norm;
 using namespace principia::geometry::_space;
 using namespace principia::integrators::_embedded_explicit_runge_kutta_integrator;  // NOLINT
 using namespace principia::integrators::_embedded_explicit_runge_kutta_nyström_integrator;  // NOLINT
@@ -155,6 +174,7 @@ using namespace principia::integrators::_methods;
 using namespace principia::integrators::_ordinary_differential_equations;
 using namespace principia::integrators::_symmetric_linear_multistep_integrator;
 using namespace principia::integrators::_symplectic_runge_kutta_nyström_integrator;  // NOLINT
+using namespace principia::integrators::_чебышёв_picard_integrator;
 using namespace principia::mathematica::_mathematica;
 using namespace principia::numerics::_double_precision;
 using namespace principia::numerics::_elementary_functions;
@@ -183,9 +203,10 @@ namespace {
 struct PlottedIntegrator final {
   std::variant<FixedStepSizeIntegrator<SecondOrderODE> const*,
                AdaptiveStepSizeIntegrator<SecondOrderODE> const*,
+               PicardIntegrator<SecondOrderODE> const*,
                FixedStepSizeIntegrator<FirstOrderODE> const*,
-               AdaptiveStepSizeIntegrator<FirstOrderODE> const*> const
-      integrator;
+               AdaptiveStepSizeIntegrator<FirstOrderODE> const*,
+               PicardIntegrator<FirstOrderODE> const*> const integrator;
   std::string name;
   std::vector<int> orders;
   std::string method_type;
@@ -202,7 +223,8 @@ struct PlottedIntegrator final {
 //    d. Explicit Runge-Kutta methods,
 //    e. EERKs,
 //    f. EEGRKNs,
-//    g. EERKNs;
+//    g. EERKNs,
+//    h. Чебышёв-Picard integrators;
 // 3. increasing number of evaluations;
 // 4. date;
 // 5. author names;
@@ -258,7 +280,12 @@ std::vector<PlottedIntegrator> Methods() {
           // Order 12
           SLMS_INTEGRATOR(QuinlanTremaine1990Order12),
           // Order 14
-          SLMS_INTEGRATOR(QuinlanTremaine1990Order14)};
+          SLMS_INTEGRATOR(QuinlanTremaine1990Order14),
+          // Unknown order.
+          ЧP_INTEGRATOR(ЧебышёвPicard<8>),
+          ЧP_INTEGRATOR(ЧебышёвPicard<16>),
+          ЧP_INTEGRATOR(ЧебышёвPicard<32>),
+          ЧP_INTEGRATOR(ЧебышёвPicard<64>)};
 }
 
 }  // namespace
@@ -293,6 +320,7 @@ class WorkErrorGraphGenerator {
         tmax_(tmax),
         first_tolerance_(first_tolerance),
         problem_name_(std::move(problem_name)),
+        starting_picard_step_size_per_evaluation_(tmax_[0] - Instant()),
         step_reduction_(std::pow(
             starting_step_size_per_evaluation_ / min_step_per_evaluation,
             1.0 / integrations_per_integrator_)) {
@@ -495,8 +523,38 @@ class WorkErrorGraphGenerator {
         break;
       }
       case 2: {
-        FixedStepSizeIntegrator<FirstOrderODE> const& integrator =
+        PicardIntegrator<SecondOrderODE> const& integrator =
             *std::get<2>(method.integrator);
+        Time const Δt = starting_picard_step_size_per_evaluation_ /
+                        std::pow(picard_step_reduction_, time_step_index);
+        auto const instance = integrator.NewInstance(
+            problem,
+            append_state,
+            Δt,
+            PicardIterationParams<SecondOrderODE>{
+                .max_iterations = max_picard_iterations_,
+                .stopping_criterion =
+                    [this](SecondOrderODE::State::Error const& Δ) {
+                      return L∞Norm(Δ.position_error) < picard_tolerance_ &&
+                             L∞Norm(Δ.velocity_error) <
+                                 picard_tolerance_ / Second;
+                    },
+            });
+        SolveWithFixedStep(method_index,
+                           time_step_index,
+                           *instance,
+                           method,
+                           number_of_evaluations,
+                           max_q_error,
+                           max_v_error,
+                           max_e_error,
+                           t0,
+                           Δt);
+        break;
+      }
+      case 3: {
+        FixedStepSizeIntegrator<FirstOrderODE> const& integrator =
+            *std::get<3>(method.integrator);
         Time const Δt = *method.evaluations *
                         starting_step_size_per_evaluation_ /
                         std::pow(step_reduction_, time_step_index);
@@ -514,9 +572,9 @@ class WorkErrorGraphGenerator {
                            Δt);
         break;
       }
-      case 3: {
+      case 4: {
         AdaptiveStepSizeIntegrator<FirstOrderODE> const& integrator =
-            *std::get<3>(method.integrator);
+            *std::get<4>(method.integrator);
         Length const tolerance =
             std::exp2(-50.0 * time_step_index / integrations_per_integrator_) *
             first_tolerance_;
@@ -545,6 +603,35 @@ class WorkErrorGraphGenerator {
                               max_e_error);
         break;
       }
+      case 5: {
+        PicardIntegrator<FirstOrderODE> const& integrator =
+            *std::get<5>(method.integrator);
+        Time const Δt = starting_picard_step_size_per_evaluation_ /
+                        std::pow(picard_step_reduction_, time_step_index);
+        auto const instance = integrator.NewInstance(
+            first_order_problem,
+            append_first_order_state,
+            Δt,
+            PicardIterationParams<FirstOrderODE>{
+                .max_iterations = max_picard_iterations_,
+                .stopping_criterion =
+                    [this](FirstOrderODE::State::Error const& Δ) {
+                      return L∞Norm(get<0>(Δ)) < picard_tolerance_ &&
+                             L∞Norm(get<1>(Δ)) < picard_tolerance_ / Second;
+                    },
+            });
+        SolveWithFixedStep(method_index,
+                           time_step_index,
+                           *instance,
+                           method,
+                           number_of_evaluations,
+                           max_q_error,
+                           max_v_error,
+                           max_e_error,
+                           t0,
+                           Δt);
+        break;
+      }
       default:
         LOG(FATAL) << "Unexpected variant " << method.integrator.index();
     }
@@ -565,12 +652,25 @@ class WorkErrorGraphGenerator {
                           Time const& Δt) {
     for (std::int64_t i = 0; i < tmax_.size(); ++i) {
       auto const& tmax = tmax_[i];
-      CHECK_OK(instance.Solve(tmax));
+      absl::Status status = instance.Solve(tmax);
+      if ((method.integrator.index() == 2 || method.integrator.index() == 5) &&
+          !status.ok()) {
+        // It is expected that PicardIntegrators do not converge for very large
+        // step sizes.
+        continue;
+      }
+      CHECK_OK(status);
       // Log both the actual number of evaluations and a theoretical number
       // that ignores any startup costs; that theoretical number is the one
       // used for plotting.
+      //
+      // If the method does not have a theoretical number of evaluations, the
+      // actual number is used instead.
       int const amortized_evaluations =
-          *method.evaluations * static_cast<int>(std::floor((tmax - t0) / Δt));
+          method.evaluations.has_value()
+              ? *method.evaluations *
+                    static_cast<int>(std::floor((tmax - t0) / Δt))
+              : number_of_evaluations;
       LOG_EVERY_N(INFO, 50)
           << "[" << method_index << "," << time_step_index << "] "
           << problem_name_ << ": " << number_of_evaluations
@@ -630,8 +730,12 @@ class WorkErrorGraphGenerator {
   Length const first_tolerance_;
   std::string const problem_name_;
   Time const starting_step_size_per_evaluation_ = 1 * Second;
+  Time const starting_picard_step_size_per_evaluation_;
   int const integrations_per_integrator_ = 500;
   double const step_reduction_;
+  double const picard_step_reduction_ = 1.020;
+  std::int64_t max_picard_iterations_ = 64;
+  Length const picard_tolerance_ = 1e-14 * Metre;
 };
 
 
