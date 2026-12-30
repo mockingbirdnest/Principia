@@ -17,7 +17,7 @@ import principia.quantities.quantities;
 namespace principia {
 namespace physics {
 
-FORWARD_DECLARE(TEMPLATE(typename Frame) class,
+FORWARD_DECLARE(export TEMPLATE(typename Frame) class,
                 DiscreteTrajectorySegment,
                 FROM(discrete_trajectory_segment),
                 INTO(discrete_trajectory_types));

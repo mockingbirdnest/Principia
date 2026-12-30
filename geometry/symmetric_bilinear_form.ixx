@@ -2,6 +2,7 @@ export module principia.geometry.symmetric_bilinear_form;
 
 import std;
 
+import "absl/log/check.h";
 import "serialization/geometry.pb.h";
 
 import principia.base.algebra;

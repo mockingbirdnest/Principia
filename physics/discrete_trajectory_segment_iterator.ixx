@@ -12,22 +12,22 @@ import principia.base.not_null;
 namespace principia {
 
 namespace testing_utilities {
-FORWARD_DECLARE(TEMPLATE(typename Frame) class,
+FORWARD_DECLARE(export TEMPLATE(typename Frame) class,
                 DiscreteTrajectoryFactoriesFriend,
                 FROM(discrete_trajectory_factories));
 }  // namespace testing_utilities
 
 namespace physics {
 
-FORWARD_DECLARE(TEMPLATE(typename Frame) class,
+FORWARD_DECLARE(export TEMPLATE(typename Frame) class,
                 DiscreteTrajectory,
                 FROM(discrete_trajectory),
                 INTO(discrete_trajectory_segment_iterator));
-FORWARD_DECLARE(TEMPLATE(typename Frame) class,
+FORWARD_DECLARE(export TEMPLATE(typename Frame) class,
                 DiscreteTrajectoryIterator,
                 FROM(discrete_trajectory_iterator),
                 INTO(discrete_trajectory_segment_iterator));
-FORWARD_DECLARE(TEMPLATE(typename Frame) class,
+FORWARD_DECLARE(export TEMPLATE(typename Frame) class,
                 DiscreteTrajectorySegment,
                 FROM(discrete_trajectory_segment),
                 INTO(discrete_trajectory_segment_iterator));

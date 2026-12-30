@@ -27,14 +27,14 @@ import principia.quantities.si;
 namespace principia {
 
 namespace testing_utilities {
-FORWARD_DECLARE(TEMPLATE(typename Frame) class,
+FORWARD_DECLARE(export TEMPLATE(typename Frame) class,
                 DiscreteTrajectoryFactoriesFriend,
                 FROM(discrete_trajectory_factories));
 }  // namespace testing_utilities
 
 namespace physics {
 
-FORWARD_DECLARE(TEMPLATE(typename Frame) class,
+FORWARD_DECLARE(export TEMPLATE(typename Frame) class,
                 DiscreteTrajectory,
                 FROM(discrete_trajectory),
                 INTO(discrete_trajectory_segment));

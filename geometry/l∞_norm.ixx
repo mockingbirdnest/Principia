@@ -36,7 +36,7 @@ auto L∞Norm(std::vector<Scalar> const& v);
 }  // export
 }  // namespace internal
 
-using internal::L∞Norm;
+export using internal::L∞Norm;
 
 }  // namespace _l∞_norm
 }  // namespace geometry
