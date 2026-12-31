@@ -5,7 +5,6 @@ import std;
 import "absl/log/check.h";
 import "absl/log/globals.h";
 import "absl/log/log.h";
-import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
 import "benchmark/benchmark.h";
 import "gtest/gtest.h";
 import "serialization/journal.pb.h";
@@ -90,11 +89,7 @@ TEST_F(PlayerTest, PlayTiny) {
   while (player.Play(count)) {
     ++count;
   }
-#if PRINCIPIA_COMPILER_MSVC
-  EXPECT_EQ(2, count);
-#else
   EXPECT_EQ(3, count);
-#endif
 }
 
 TEST_F(PlayerTest, DISABLED_SECULAR_Benchmarks) {
