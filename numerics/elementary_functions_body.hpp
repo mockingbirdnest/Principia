@@ -12,9 +12,9 @@ using namespace principia::numerics::_next;
 using namespace principia::quantities::_si;
 
 // Pointers used for indirect calls, set by `ConfigureElementaryFunctions`.
-inline ElementaryFunctionPointer<double> cos = nullptr;
-inline ElementaryFunctionPointer<double> sin = nullptr;
-inline ElementaryFunctionPointer<SC<double>> sin_cos = nullptr;
+ElementaryFunctionPointer<double> cos = nullptr;
+ElementaryFunctionPointer<double> sin = nullptr;
+ElementaryFunctionPointer<SC<double>> sin_cos = nullptr;
 
 static nullptr_t static_initialization = [](){
   // By default, use the correctly-rounded implementation.  This can be
