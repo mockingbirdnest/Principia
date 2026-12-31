@@ -577,7 +577,7 @@ template<ЧебышёвPicardMethod Method, typename ODE_>
     AppendState const& append_state,
     Time const& step,
     ЧебышёвPicardIntegrator const& integrator,
-    ЧебышёвPicardIterationParams<ODE> const& params)
+    PicardIterationParams<ODE> const& params)
     : FixedStepSizeIntegrator<ODE>::Instance(problem, append_state, step),
       integrator_(integrator),
       params_(params),
@@ -599,7 +599,7 @@ not_null<std::unique_ptr<typename Integrator<ODE_>::Instance>>
     AppendState const& append_state,
     Time const& step) const {
   LOG(FATAL) << "Constructing a ЧебышёвPicardIntegrator without "
-                "ЧебышёвPicardIterationParams is not supported";
+                "PicardIterationParams is not supported";
   std::abort();
 }
 
@@ -609,7 +609,7 @@ not_null<std::unique_ptr<typename Integrator<ODE_>::Instance>>
     InitialValueProblem<ODE_> const& problem,
     AppendState const& append_state,
     Time const& step,
-    ЧебышёвPicardIterationParams<ODE> const& params) const {
+    PicardIterationParams<ODE> const& params) const {
   // Cannot use `make_not_null_unique` because the constructor of `Instance` is
   // private.
   return std::unique_ptr<Instance>(
