@@ -14,6 +14,9 @@
     <ProjectReference Include="..\numerics\numerics.1.vcxproj">
       <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
     <ProjectReference Include="graphics.vcxproj">
       <Project>{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}</Project>
     </ProjectReference>
