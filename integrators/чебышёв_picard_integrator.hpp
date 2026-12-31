@@ -173,7 +173,7 @@ class PicardIntegrator : public FixedStepSizeIntegrator<ODE_> {
   NewInstance(InitialValueProblem<ODE> const& problem,
               AppendState const& append_state,
               Time const& step,
-              PicardIterationParams<ODE> const& params) const;
+              PicardIterationParams<ODE> const& params) const = 0;
 };
 
 // This class solves ordinary differential equations of the form x′ = f(x, t)
