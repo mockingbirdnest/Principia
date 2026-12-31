@@ -2,7 +2,7 @@
 
 import std;
 
-import "base/macros.hpp"  // 🧙 For PRINCIPIA_COMPILER_MSVC.
+import "base/macros.hpp";  // 🧙 For PRINCIPIA_COMPILER_MSVC.
 import "gmock/gmock.h";
 import "gtest/gtest.h";
 
