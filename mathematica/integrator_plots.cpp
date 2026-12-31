@@ -35,6 +35,7 @@
 #include "integrators/ordinary_differential_equations.hpp"
 #include "integrators/symmetric_linear_multistep_integrator.hpp"
 #include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
+#include "integrators/чебышёв_picard_integrator.hpp"
 #include "mathematica/mathematica.hpp"
 #include "numerics/double_precision.hpp"
 #include "numerics/elementary_functions.hpp"
