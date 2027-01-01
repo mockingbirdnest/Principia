@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="cbrt.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="elementary_functions.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="fma.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="log_b.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="next.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="scale_b.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sin_cos.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="elementary_functions_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="fma_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="log_b_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="next_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scale_b_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{2622033f-5773-41d2-b146-6950394fa001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{51ce065d-8183-41e7-b143-6401ea8388aa}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

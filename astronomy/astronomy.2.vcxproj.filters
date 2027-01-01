@@ -9,9 +9,6 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Test Files">
-      <UniqueIdentifier>{31add3e9-2183-44db-8904-34f86f3aecad}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source Files">
       <UniqueIdentifier>{2f348d01-8c8d-4e0d-8ad2-c4e1d1a62595}</UniqueIdentifier>
     </Filter>
@@ -207,30 +204,6 @@
     </Text>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="frames.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="epoch.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClInclude Include="eop_c04.generated.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="experimental_eop_c02.generated.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClCompile Include="time_scales.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClInclude Include="time_scales_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="date_time_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClCompile Include="date_time.ixx">
-      <Filter>Header Files</Filter>
-    </ClCompile>
     <ClCompile Include="stabilize_ksp.ixx">
       <Filter>Header Files</Filter>
     </ClCompile>
@@ -275,59 +248,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="lunar_eclipse_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="mercury_perihelion_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="time_scales_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="date_time_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="solar_system_dynamics_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="молния_orbit_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ksp_resonance_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ksp_system_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ksp_fingerprint_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="trappist_dynamics_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="geodesy_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="lunar_orbit_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
     <ClCompile Include="standard_product_3.cpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="standard_product_3_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="orbit_recurrence_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="orbital_elements_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="orbit_analysis_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="лидов_古在_test.cpp">
-      <Filter>Test Files</Filter>
     </ClCompile>
     <ClCompile Include="лидов.cpp">
       <Filter>Source Files</Filter>

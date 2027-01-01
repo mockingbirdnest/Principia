@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="integrator_plots.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="local_error_analysis.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="retrobop_dynamical_stability.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="integrator_plots.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="retrobop_dynamical_stability.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="error_analysis_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="logger_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mathematica_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{5ce27ccb-09a7-44f7-bdf4-b00ea292984e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{d02a9141-d4ac-48fe-bf02-109687cd48a8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Test Files">
+      <UniqueIdentifier>{6823315a-9bf9-4514-abba-55f2f477d1c4}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="local_error_analysis_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

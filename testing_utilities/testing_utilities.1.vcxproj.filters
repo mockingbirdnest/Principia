@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="algebra.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="almost_equals.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="approximate_quantity.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="componentwise.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="is_near.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="make_not_null.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="numerics.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="numerics_matchers.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="optimization_test_functions.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="serialization.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="statistics.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="vanishes_before.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="optimization_test_functions.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="check_well_formedness.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="golden_graphs.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="matchers.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="algebra_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="almost_equals_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="approximate_quantity_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="componentwise_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="golden_graphs_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="integration_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="is_near_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="make_not_null_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="numerics_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="numerics_matchers_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="serialization_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="solar_system_factory_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="statistics_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="vanishes_before_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{09c0ffc8-3e7b-4b2d-aaf8-1e60c0d6e974}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4a7ded7c-1158-4697-9e1b-5cb50468046e}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

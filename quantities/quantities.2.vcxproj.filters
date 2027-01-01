@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="astronomy.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="bipm.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cgs.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="constants.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="parser.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="uk.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{e9c7bcea-295a-455a-86a4-1437cbc5a2a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{8a12245c-d05e-4d29-be95-13a0ea9d37a3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="parser_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

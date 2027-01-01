@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="fake_plugin.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_celestial.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_flight_plan.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_manœuvre.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_planetarium.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_plugin.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_renderer.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_vessel.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="plugin_io.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="benchmark.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="fake_plugin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="celestial_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="equator_relevance_threshold_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="flight_plan_optimizer_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="flight_plan_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="interface_flight_plan_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="interface_planetarium_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="interface_renderer_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="interface_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="manœuvre_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="orbit_analyser_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="part_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="pile_up_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="planetarium_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="plugin_compatibility_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="plugin_io.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="plugin_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="renderer_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="vessel_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="3 vessels.proto.bin">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="reanimation test.proto.b64">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="simple_plugin.proto.bin">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="simple_plugin.proto.hex">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{89443510-2a0c-4903-8c8c-405c8b98fe70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{fc34a90e-17ac-4220-91c1-f123bf8efebf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{5ecb9541-9e66-4272-968c-09a0408f8d18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Test Files">
+      <UniqueIdentifier>{85ed9f7d-5ac5-4e3c-b930-70a7dc1c43f0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
