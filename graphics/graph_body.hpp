@@ -179,6 +179,7 @@ std::vector<RGBA32> const& Graph<Abscissa, Ordinate>::pixels() const {
   if (anti_aliasing_.supersampling == 1) {
     return samples_;
   }
+  CHECK(pixels_.has_value());
   return *pixels_;
 }
 

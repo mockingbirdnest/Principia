@@ -2,6 +2,8 @@ export module principia.graphics.graph;
 
 import std;
 
+import "absl/log/check.h";
+
 import principia.base.algebra;
 import principia.geometry.interval;
 import principia.graphics.colours;

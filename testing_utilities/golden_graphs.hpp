@@ -37,7 +37,7 @@ void ExpectGoldenGraph(Test const& test,
 
 }  // namespace internal
 
-export using internal::ExpectGoldenGraph;
+using internal::ExpectGoldenGraph;
 
 }  // namespace _golden_graphs
 }  // namespace testing_utilities

@@ -248,6 +248,7 @@ Graph<double, double> ЛидовGraph(OrbitalElements const& elements,
               }),
       лидов_parameter_colour,
       {.joined = true});
+  graph.AntiAlias();
   return graph;
 }
 
