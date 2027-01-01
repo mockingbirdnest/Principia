@@ -64,7 +64,7 @@ PRINCIPIA_CHECK_WELL_FORMED_WITH_TYPES(
 using PointDeathTest = PointTest;
 
 TEST_F(PointTest, FMA) {
-  if (!CanEmitFMAInstructions || !CPUIDFeatureFlag::FMA.IsSet()) {
+  if (!CanEmitFMAInstructions || !cpuid_feature_flags::FMA.IsSet()) {
     GTEST_SKIP() << "Cannot test FMA on a machine without FMA";
   }
   EXPECT_THAT(FusedMultiplyAdd(3 * Litre, 5 * Second / Litre, mjd0),

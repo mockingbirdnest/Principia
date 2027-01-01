@@ -564,8 +564,8 @@ int __cdecl principia__GetBufferedLogging() {
 
 void __cdecl principia__GetCPUIDFeatureFlags(bool* const has_avx,
                                              bool* const has_fma) {
-  *has_avx = CPUIDFeatureFlag::AVX.IsSet();
-  *has_fma = CPUIDFeatureFlag::FMA.IsSet();
+  *has_avx = cpuid_feature_flags::AVX.IsSet();
+  *has_fma = cpuid_feature_flags::FMA.IsSet();
 }
 
 int __cdecl principia__GetStderrLogging() {

@@ -7,7 +7,7 @@ namespace internal {
 
 #if !PRINCIPIA_REQUIRES_FMA
 inline bool EarlyCanUseHardwareFMA() {
-  return CanEmitFMAInstructions && CPUIDFeatureFlag::FMA.IsSet();
+  return CanEmitFMAInstructions && cpuid_feature_flags::FMA.IsSet();
 }
 #endif
 
