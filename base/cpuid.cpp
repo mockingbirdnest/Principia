@@ -15,7 +15,6 @@ import <intrin.h>;
 import <cpuid.h>;
 #endif
 
-
 namespace principia {
 namespace base {
 namespace _cpuid {
@@ -49,8 +48,6 @@ std::string_view CPUIDFeatureFlag::name() const {
 bool CPUIDFeatureFlag::IsSet() const {
   return static_cast<bool>(CPUID(leaf_, sub_leaf_).*field_ & (1 << bit_));
 }
-
-
 
 static constexpr std::array cpuid_flags = {
     &cpuid_feature_flags::FPU,
