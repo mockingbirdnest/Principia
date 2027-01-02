@@ -1,4 +1,4 @@
-// Test for link:physics/harmonic_damping.ixx
+// Test for link:../physics/harmonic_damping.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

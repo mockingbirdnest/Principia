@@ -1,4 +1,4 @@
-// Test for link:ksp_plugin/planetarium.ixx
+// Test for link:../ksp_plugin/planetarium.ixx
 
 import std;
 

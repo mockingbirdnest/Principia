@@ -1,4 +1,4 @@
-// Body of link:numerics/transposed_view.ixx
+// Body of link:../numerics/transposed_view.ixx
 
 namespace principia {
 namespace numerics {

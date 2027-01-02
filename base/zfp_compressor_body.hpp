@@ -1,4 +1,4 @@
-// Body of link:base/zfp_compressor.ixx
+// Body of link:../base/zfp_compressor.ixx
 
 namespace principia {
 namespace base {

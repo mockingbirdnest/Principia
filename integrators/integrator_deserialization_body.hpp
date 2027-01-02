@@ -1,4 +1,4 @@
-// Body of link:integrators/integrator_deserialization.ixx
+// Body of link:../integrators/integrator_deserialization.ixx
 
 namespace principia {
 namespace integrators {

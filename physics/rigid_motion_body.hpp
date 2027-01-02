@@ -1,4 +1,4 @@
-// Body of link:physics/rigid_motion.ixx
+// Body of link:../physics/rigid_motion.ixx
 
 namespace principia {
 namespace physics {

@@ -1,4 +1,4 @@
-// Body of link:physics/apsides.ixx
+// Body of link:../physics/apsides.ixx
 
 namespace principia {
 namespace physics {

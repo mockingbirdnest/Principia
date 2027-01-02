@@ -1,4 +1,4 @@
-// Body of link:integrators/symmetric_linear_multistep_integrator.ixx
+// Body of link:../integrators/symmetric_linear_multistep_integrator.ixx
 
 namespace principia {
 namespace integrators {

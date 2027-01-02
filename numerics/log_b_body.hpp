@@ -1,4 +1,4 @@
-// Body of link:numerics/log_b.ixx
+// Body of link:../numerics/log_b.ixx
 
 namespace principia {
 namespace numerics {

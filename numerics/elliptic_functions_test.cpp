@@ -1,4 +1,4 @@
-// Test for link:numerics/elliptic_functions.ixx
+// Test for link:../numerics/elliptic_functions.ixx
 
 import std;
 

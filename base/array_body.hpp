@@ -1,4 +1,4 @@
-// Body of link:base/array.ixx
+// Body of link:../base/array.ixx
 
 namespace principia {
 namespace base {

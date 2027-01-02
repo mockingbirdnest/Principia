@@ -1,4 +1,4 @@
-// Body of link:geometry/quaternion.ixx
+// Body of link:../geometry/quaternion.ixx
 
 namespace principia {
 namespace geometry {

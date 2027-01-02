@@ -1,4 +1,4 @@
-// Body of link:numerics/lattices.ixx
+// Body of link:../numerics/lattices.ixx
 
 namespace principia {
 namespace numerics {

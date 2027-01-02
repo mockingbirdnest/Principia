@@ -1,4 +1,4 @@
-// Test for link:numerics/gradient_descent.ixx
+// Test for link:../numerics/gradient_descent.ixx
 
 import "gtest/gtest.h";
 import "testing_utilities/matchers.hpp";  // 🧙 For IsOkAndHolds.

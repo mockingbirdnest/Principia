@@ -1,4 +1,4 @@
-// Body of link:numerics/finite_difference.ixx
+// Body of link:../numerics/finite_difference.ixx
 
 namespace principia {
 namespace numerics {

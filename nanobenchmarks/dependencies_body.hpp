@@ -1,4 +1,4 @@
-// Body of link:nanobenchmarks/dependencies.ixx
+// Body of link:../nanobenchmarks/dependencies.ixx
 
 namespace principia {
 namespace nanobenchmarks {

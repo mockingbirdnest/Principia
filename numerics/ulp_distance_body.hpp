@@ -1,4 +1,4 @@
-// Body of link:numerics/ulp_distance.ixx
+// Body of link:../numerics/ulp_distance.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,4 +1,4 @@
-// Body of link:numerics/fast_fourier_transform.ixx
+// Body of link:../numerics/fast_fourier_transform.ixx
 
 namespace principia {
 namespace numerics {

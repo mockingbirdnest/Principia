@@ -1,4 +1,4 @@
-// Test for link:physics/barycentric_rotating_reference_frame.ixx
+// Test for link:../physics/barycentric_rotating_reference_frame.ixx
 
 import std;
 

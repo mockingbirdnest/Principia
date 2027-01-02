@@ -1,4 +1,4 @@
-// Test for link:geometry/barycentre_calculator.ixx
+// Test for link:../geometry/barycentre_calculator.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

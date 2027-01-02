@@ -1,4 +1,4 @@
-// Body of link:numerics/scale_b.ixx
+// Body of link:../numerics/scale_b.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,4 +1,4 @@
-// Body of link:physics/integration_parameters.ixx
+// Body of link:../physics/integration_parameters.ixx
 
 namespace principia {
 namespace physics {

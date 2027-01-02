@@ -1,4 +1,4 @@
-// Body of link:numerics/polynomial_in_monomial_basis.ixx
+// Body of link:../numerics/polynomial_in_monomial_basis.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,4 +1,4 @@
-// Test for link:physics/solar_system.ixx
+// Test for link:../physics/solar_system.ixx
 
 import std;
 

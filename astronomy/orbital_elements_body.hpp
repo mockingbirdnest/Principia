@@ -1,4 +1,4 @@
-// Body of link:astronomy/orbital_elements.ixx
+// Body of link:../astronomy/orbital_elements.ixx
 
 namespace principia {
 namespace astronomy {

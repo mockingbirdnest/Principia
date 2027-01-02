@@ -1,4 +1,4 @@
-// Test for link:numerics/quadrature.ixx
+// Test for link:../numerics/quadrature.ixx
 
 import std;
 

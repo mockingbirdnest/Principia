@@ -1,4 +1,4 @@
-// Test for link:numerics/cbrt.ixx
+// Test for link:../numerics/cbrt.ixx
 
 import std;
 

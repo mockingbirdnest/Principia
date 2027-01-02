@@ -1,4 +1,4 @@
-// Body of link:numerics/чебышёв_lobatto.ixx
+// Body of link:../numerics/чебышёв_lobatto.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,4 +1,4 @@
-// Body of link:numerics/next.ixx
+// Body of link:../numerics/next.ixx
 
 namespace principia {
 namespace numerics {

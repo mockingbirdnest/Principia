@@ -1,4 +1,4 @@
-// Body of link:base/sink_source.ixx
+// Body of link:../base/sink_source.ixx
 
 namespace principia {
 namespace base {

@@ -1,4 +1,4 @@
-// Test for link:numerics/poisson_series_basis.ixx
+// Test for link:../numerics/poisson_series_basis.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

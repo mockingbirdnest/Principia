@@ -1,4 +1,4 @@
-// Body of link:quantities/quantities.ixx
+// Body of link:../quantities/quantities.ixx
 
 namespace principia {
 namespace quantities {

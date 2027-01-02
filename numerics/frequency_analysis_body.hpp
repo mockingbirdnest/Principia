@@ -1,4 +1,4 @@
-// Body of link:numerics/frequency_analysis.ixx
+// Body of link:../numerics/frequency_analysis.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,4 +1,4 @@
-// Test for link:physics/trajectory_view.ixx
+// Test for link:../physics/trajectory_view.ixx
 
 import "gtest/gtest.h";
 import "testing_utilities/matchers.hpp";

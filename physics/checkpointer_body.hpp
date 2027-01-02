@@ -1,4 +1,4 @@
-// Body of link:physics/checkpointer.ixx
+// Body of link:../physics/checkpointer.ixx
 
 namespace principia {
 namespace physics {

@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/discrete_trajectory_factories.ixx
+// Test for link:../testing_utilities/discrete_trajectory_factories.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

@@ -1,4 +1,4 @@
-// Body of link:graphics/graph.ixx
+// Body of link:../graphics/graph.ixx
 
 namespace principia {
 namespace graphics {

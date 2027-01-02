@@ -1,4 +1,4 @@
-// Body of link:integrators/embedded_explicit_runge_kutta_nyström_integrator.ixx
+// Body of link:../integrators/embedded_explicit_runge_kutta_nyström_integrator.ixx
 
 namespace principia {
 namespace integrators {

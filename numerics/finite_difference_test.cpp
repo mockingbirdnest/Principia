@@ -1,4 +1,4 @@
-// Test for link:numerics/finite_difference.ixx
+// Test for link:../numerics/finite_difference.ixx
 
 import std;
 

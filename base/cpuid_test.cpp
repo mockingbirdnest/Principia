@@ -1,4 +1,4 @@
-// Test for link:base/cpuid.ixx
+// Test for link:../base/cpuid.ixx
 
 import "absl/log/check.h";
 import "absl/log/globals.h";

@@ -1,4 +1,4 @@
-// Body of link:geometry/l∞_norm.ixx
+// Body of link:../geometry/l∞_norm.ixx
 
 namespace principia {
 namespace geometry {

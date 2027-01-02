@@ -1,4 +1,4 @@
-// Body of link:physics/rotating_pulsating_reference_frame.ixx
+// Body of link:../physics/rotating_pulsating_reference_frame.ixx
 
 namespace principia {
 namespace physics {

@@ -1,4 +1,4 @@
-// Test for link:physics/protector.ixx
+// Test for link:../physics/protector.ixx
 
 import "absl/log/check.h";
 import "absl/log/log.h";

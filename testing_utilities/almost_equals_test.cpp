@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/almost_equals.ixx
+// Test for link:../testing_utilities/almost_equals.ixx
 
 import std;
 

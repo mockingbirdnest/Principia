@@ -1,4 +1,4 @@
-// Test for link:mathematica/mathematica.ixx
+// Test for link:../mathematica/mathematica.ixx
 
 import std;
 

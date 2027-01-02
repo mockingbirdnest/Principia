@@ -1,4 +1,4 @@
-// Test for link:physics/lagrange_equipotentials.ixx
+// Test for link:../physics/lagrange_equipotentials.ixx
 
 import std;
 

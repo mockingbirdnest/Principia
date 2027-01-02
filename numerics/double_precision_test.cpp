@@ -1,4 +1,4 @@
-// Test for link:numerics/double_precision.ixx
+// Test for link:../numerics/double_precision.ixx
 
 import std;
 

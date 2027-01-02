@@ -1,4 +1,4 @@
-// Test for link:quantities/quantities.ixx
+// Test for link:../quantities/quantities.ixx
 
 import std;
 

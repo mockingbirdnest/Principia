@@ -1,4 +1,4 @@
-// Body of link:base/base64.ixx
+// Body of link:../base/base64.ixx
 
 namespace principia {
 namespace base {

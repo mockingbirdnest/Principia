@@ -1,4 +1,4 @@
-// Test for link:numerics/polynomial_in_monomial_basis.ixx
+// Test for link:../numerics/polynomial_in_monomial_basis.ixx
 
 import std;
 

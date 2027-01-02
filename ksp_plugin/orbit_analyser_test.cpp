@@ -1,4 +1,4 @@
-// Test for link:ksp_plugin/orbit_analyser.ixx
+// Test for link:../ksp_plugin/orbit_analyser.ixx
 
 import std;
 

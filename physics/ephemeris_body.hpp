@@ -1,4 +1,4 @@
-// Body of link:physics/ephemeris.ixx
+// Body of link:../physics/ephemeris.ixx
 
 namespace principia {
 namespace physics {

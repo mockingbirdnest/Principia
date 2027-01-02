@@ -1,4 +1,4 @@
-// Body of link:ksp_plugin/interface.ixx
+// Body of link:../ksp_plugin/interface.ixx
 
 namespace principia {
 namespace interface {

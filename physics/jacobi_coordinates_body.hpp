@@ -1,4 +1,4 @@
-// Body of link:physics/jacobi_coordinates.ixx
+// Body of link:../physics/jacobi_coordinates.ixx
 
 namespace principia {
 namespace physics {

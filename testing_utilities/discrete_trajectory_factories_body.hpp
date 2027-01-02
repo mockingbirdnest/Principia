@@ -1,4 +1,4 @@
-// Body of link:testing_utilities/discrete_trajectory_factories.ixx
+// Body of link:../testing_utilities/discrete_trajectory_factories.ixx
 
 namespace principia {
 namespace testing_utilities {

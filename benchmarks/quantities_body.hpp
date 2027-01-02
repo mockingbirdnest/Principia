@@ -1,4 +1,4 @@
-// Body of link:benchmarks/quantities.ixx
+// Body of link:../benchmarks/quantities.ixx
 
 namespace principia {
 namespace benchmarks {

@@ -1,4 +1,4 @@
-// Body of link:testing_utilities/componentwise.ixx
+// Body of link:../testing_utilities/componentwise.ixx
 
 namespace principia {
 namespace testing_utilities {

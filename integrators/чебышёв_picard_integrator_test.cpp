@@ -1,4 +1,4 @@
-// Test for link:integrators/чебышёв_picard_integrator.ixx
+// Test for link:../integrators/чебышёв_picard_integrator.ixx
 
 import std;
 

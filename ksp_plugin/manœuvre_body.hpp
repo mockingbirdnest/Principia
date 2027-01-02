@@ -1,4 +1,4 @@
-// Body of link:ksp_plugin/manœuvre.ixx
+// Body of link:../ksp_plugin/manœuvre.ixx
 
 namespace principia {
 namespace ksp_plugin {

@@ -1,4 +1,4 @@
-// Test for link:numerics/combinatorics.ixx
+// Test for link:../numerics/combinatorics.ixx
 
 import "gtest/gtest.h";
 

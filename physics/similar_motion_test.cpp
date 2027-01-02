@@ -1,4 +1,4 @@
-// Test for link:physics/similar_motion.ixx
+// Test for link:../physics/similar_motion.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

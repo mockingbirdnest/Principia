@@ -1,4 +1,4 @@
-// Body of link:base/push_pull_callback.ixx
+// Body of link:../base/push_pull_callback.ixx
 
 namespace principia {
 namespace base {

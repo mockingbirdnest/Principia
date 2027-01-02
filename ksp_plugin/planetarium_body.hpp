@@ -1,4 +1,4 @@
-// Body of link:ksp_plugin/planetarium.ixx
+// Body of link:../ksp_plugin/planetarium.ixx
 
 namespace principia {
 namespace ksp_plugin {

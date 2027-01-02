@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/solar_system_factory.ixx
+// Test for link:../testing_utilities/solar_system_factory.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:numerics/fast_fourier_transform.ixx
+// Test for link:../numerics/fast_fourier_transform.ixx
 
 import std;
 

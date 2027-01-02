@@ -1,4 +1,4 @@
-// Body of link:base/pull_serializer.ixx
+// Body of link:../base/pull_serializer.ixx
 
 namespace principia {
 namespace base {

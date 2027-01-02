@@ -1,4 +1,4 @@
-// Body of link:numerics/nearest_neighbour.ixx
+// Body of link:../numerics/nearest_neighbour.ixx
 
 namespace principia {
 namespace numerics {

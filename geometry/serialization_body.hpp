@@ -1,4 +1,4 @@
-// Body of link:geometry/serialization.ixx
+// Body of link:../geometry/serialization.ixx
 
 namespace principia {
 namespace geometry {

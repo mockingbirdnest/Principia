@@ -1,4 +1,4 @@
-// Body of link:physics/discrete_trajectory.ixx
+// Body of link:../physics/discrete_trajectory.ixx
 
 namespace principia {
 namespace physics {

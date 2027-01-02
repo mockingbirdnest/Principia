@@ -1,4 +1,4 @@
-// Test for link:numerics/scale_b.ixx
+// Test for link:../numerics/scale_b.ixx
 
 import principia.numerics.scale_b;
 

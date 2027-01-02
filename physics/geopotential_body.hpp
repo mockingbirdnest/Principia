@@ -1,4 +1,4 @@
-// Body of link:physics/geopotential.ixx
+// Body of link:../physics/geopotential.ixx
 
 namespace principia {
 namespace physics {

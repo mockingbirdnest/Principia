@@ -1,4 +1,4 @@
-// Test for link:numerics/polynomial_in_чебышёв_basis.ixx
+// Test for link:../numerics/polynomial_in_чебышёв_basis.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

@@ -1,4 +1,4 @@
-// Test for link:astronomy/date_time.ixx
+// Test for link:../astronomy/date_time.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:base/push_deserializer.ixx
+// Test for link:../base/push_deserializer.ixx
 
 import std;
 

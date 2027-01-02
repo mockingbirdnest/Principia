@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/componentwise.ixx
+// Test for link:../testing_utilities/componentwise.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Body of link:nanobenchmarks/nanobenchmark.ixx
+// Body of link:../nanobenchmarks/nanobenchmark.ixx
 
 #if PRINCIPIA_COMPILER_MSVC
 #include <intrin.h>

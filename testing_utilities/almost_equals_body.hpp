@@ -1,4 +1,4 @@
-// Body of link:testing_utilities/almost_equals.ixx
+// Body of link:../testing_utilities/almost_equals.ixx
 
 namespace principia {
 namespace testing_utilities {

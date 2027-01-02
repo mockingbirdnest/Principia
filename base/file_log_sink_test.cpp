@@ -1,4 +1,4 @@
-// Test for link:base/file_log_sink.ixx
+// Test for link:../base/file_log_sink.ixx
 
 import std;
 

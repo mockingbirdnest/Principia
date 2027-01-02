@@ -1,4 +1,4 @@
-// Body of link:integrators/symplectic_partitioned_runge_kutta_integrator.ixx
+// Body of link:../integrators/symplectic_partitioned_runge_kutta_integrator.ixx
 
 namespace principia {
 namespace integrators {

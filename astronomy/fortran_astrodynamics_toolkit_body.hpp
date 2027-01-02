@@ -1,4 +1,4 @@
-// Body of link:astronomy/fortran_astrodynamics_toolkit.ixx
+// Body of link:../astronomy/fortran_astrodynamics_toolkit.ixx
 
 namespace principia {
 namespace astronomy {

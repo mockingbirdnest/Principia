@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/approximate_quantity.ixx
+// Test for link:../testing_utilities/approximate_quantity.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

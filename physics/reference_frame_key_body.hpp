@@ -1,4 +1,4 @@
-// Body of link:physics/reference_frame_key.ixx
+// Body of link:../physics/reference_frame_key.ixx
 
 namespace principia {
 namespace physics {

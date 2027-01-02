@@ -1,4 +1,4 @@
-// Test for link:physics/rigid_reference_frame.ixx
+// Test for link:../physics/rigid_reference_frame.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

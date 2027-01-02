@@ -1,4 +1,4 @@
-// Body of link:physics/mechanical_system.ixx
+// Body of link:../physics/mechanical_system.ixx
 
 namespace principia {
 namespace physics {

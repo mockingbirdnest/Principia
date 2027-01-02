@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/is_near.ixx
+// Test for link:../testing_utilities/is_near.ixx
 
 import std;
 

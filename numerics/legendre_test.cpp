@@ -1,4 +1,4 @@
-// Test for link:numerics/legendre.ixx
+// Test for link:../numerics/legendre.ixx
 
 import "gtest/gtest.h";
 

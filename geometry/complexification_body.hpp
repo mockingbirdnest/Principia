@@ -1,4 +1,4 @@
-// Body of link:geometry/complexification.ixx
+// Body of link:../geometry/complexification.ixx
 
 namespace principia {
 namespace geometry {

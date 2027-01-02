@@ -1,4 +1,4 @@
-// Test for link:geometry/affine_map.ixx
+// Test for link:../geometry/affine_map.ixx
 
 import std;
 

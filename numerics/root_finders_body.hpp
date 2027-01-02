@@ -1,4 +1,4 @@
-// Body of link:numerics/root_finders.ixx
+// Body of link:../numerics/root_finders.ixx
 
 namespace principia {
 namespace numerics {

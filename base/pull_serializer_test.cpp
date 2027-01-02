@@ -1,4 +1,4 @@
-// Test for link:base/pull_serializer.ixx
+// Test for link:../base/pull_serializer.ixx
 
 import std;
 

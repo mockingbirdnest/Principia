@@ -1,4 +1,4 @@
-// Test for link:numerics/m128d.ixx
+// Test for link:../numerics/m128d.ixx
 
 import std;
 

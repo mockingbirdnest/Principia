@@ -1,4 +1,4 @@
-// Body of link:base/push_deserializer.ixx
+// Body of link:../base/push_deserializer.ixx
 
 namespace principia {
 namespace base {

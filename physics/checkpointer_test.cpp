@@ -1,4 +1,4 @@
-// Test for link:physics/checkpointer.ixx
+// Test for link:../physics/checkpointer.ixx
 
 import "absl/status/status.h";
 import "gmock/gmock.h";

@@ -1,4 +1,4 @@
-// Body of link:astronomy/time_scales.ixx
+// Body of link:../astronomy/time_scales.ixx
 
 namespace principia {
 namespace astronomy {

@@ -1,4 +1,4 @@
-// Body of link:astronomy/orbit_ground_track.ixx
+// Body of link:../astronomy/orbit_ground_track.ixx
 
 namespace principia {
 namespace astronomy {

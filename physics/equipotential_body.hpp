@@ -1,4 +1,4 @@
-// Body of link:physics/equipotential.ixx
+// Body of link:../physics/equipotential.ixx
 
 namespace principia {
 namespace physics {

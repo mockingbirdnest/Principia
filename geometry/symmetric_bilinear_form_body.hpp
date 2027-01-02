@@ -1,4 +1,4 @@
-// Body of link:geometry/symmetric_bilinear_form.ixx
+// Body of link:../geometry/symmetric_bilinear_form.ixx
 
 namespace principia {
 namespace geometry {

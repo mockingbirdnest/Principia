@@ -1,4 +1,4 @@
-// Test for link:journal/recorder.ixx
+// Test for link:../journal/recorder.ixx
 
 import std;
 

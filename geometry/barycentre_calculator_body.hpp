@@ -1,4 +1,4 @@
-// Body of link:geometry/barycentre_calculator.ixx
+// Body of link:../geometry/barycentre_calculator.ixx
 
 namespace principia {
 namespace geometry {

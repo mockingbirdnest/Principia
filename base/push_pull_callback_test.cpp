@@ -1,4 +1,4 @@
-// Test for link:base/push_pull_callback.ixx
+// Test for link:../base/push_pull_callback.ixx
 
 import std;
 

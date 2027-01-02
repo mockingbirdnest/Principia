@@ -1,4 +1,4 @@
-// Test for link:base/recurring_thread.ixx
+// Test for link:../base/recurring_thread.ixx
 
 import std;
 

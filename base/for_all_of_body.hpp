@@ -1,4 +1,4 @@
-// Body of link:base/for_all_of.ixx
+// Body of link:../base/for_all_of.ixx
 
 namespace principia {
 namespace base {

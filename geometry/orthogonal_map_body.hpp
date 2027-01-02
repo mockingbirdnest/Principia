@@ -1,4 +1,4 @@
-// Body of link:geometry/orthogonal_map.ixx
+// Body of link:../geometry/orthogonal_map.ixx
 
 namespace principia {
 namespace geometry {

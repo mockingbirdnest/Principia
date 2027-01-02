@@ -1,4 +1,4 @@
-// Body of link:mathematica/logger.ixx
+// Body of link:../mathematica/logger.ixx
 
 namespace principia {
 namespace mathematica {

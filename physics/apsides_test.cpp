@@ -1,4 +1,4 @@
-// Test for link:physics/apsides.ixx
+// Test for link:../physics/apsides.ixx
 
 import std;
 

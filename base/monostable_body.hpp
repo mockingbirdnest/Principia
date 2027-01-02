@@ -1,4 +1,4 @@
-// Body of link:base/monostable.ixx
+// Body of link:../base/monostable.ixx
 
 namespace principia {
 namespace base {

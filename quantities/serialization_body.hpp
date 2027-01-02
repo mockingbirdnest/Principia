@@ -1,4 +1,4 @@
-// Body of link:quantities/serialization.ixx
+// Body of link:../quantities/serialization.ixx
 
 namespace principia {
 namespace quantities {

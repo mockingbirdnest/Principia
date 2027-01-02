@@ -1,4 +1,4 @@
-// Body of link:numerics/polynomial_deserialization.ixx
+// Body of link:../numerics/polynomial_deserialization.ixx
 
 namespace principia {
 namespace numerics {

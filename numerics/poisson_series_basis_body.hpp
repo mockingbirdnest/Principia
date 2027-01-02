@@ -1,4 +1,4 @@
-// Body of link:numerics/poisson_series_basis.ixx
+// Body of link:../numerics/poisson_series_basis.ixx
 
 namespace principia {
 namespace numerics {

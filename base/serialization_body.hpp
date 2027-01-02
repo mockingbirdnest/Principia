@@ -1,4 +1,4 @@
-// Body of link:base/serialization.ixx
+// Body of link:../base/serialization.ixx
 
 namespace principia {
 namespace base {

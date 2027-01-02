@@ -1,4 +1,4 @@
-// Test for link:ksp_plugin/plugin.ixx
+// Test for link:../ksp_plugin/plugin.ixx
 
 import std;
 

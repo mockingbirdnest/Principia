@@ -1,4 +1,4 @@
-// Test for link:numerics/sin_cos.ixx
+// Test for link:../numerics/sin_cos.ixx
 
 import std;
 

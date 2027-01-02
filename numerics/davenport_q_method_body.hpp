@@ -1,4 +1,4 @@
-// Body of link:numerics/davenport_q_method.ixx
+// Body of link:../numerics/davenport_q_method.ixx
 
 namespace principia {
 namespace numerics {

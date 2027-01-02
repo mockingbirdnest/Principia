@@ -1,4 +1,4 @@
-// Test for link:numerics/next.ixx
+// Test for link:../numerics/next.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Body of link:quantities/parser.ixx
+// Body of link:../quantities/parser.ixx
 
 namespace principia {
 namespace quantities {

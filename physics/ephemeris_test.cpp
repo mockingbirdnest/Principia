@@ -1,4 +1,4 @@
-// Test for link:physics/ephemeris.ixx
+// Test for link:../physics/ephemeris.ixx
 
 import std;
 

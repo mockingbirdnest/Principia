@@ -1,4 +1,4 @@
-// Body of link:testing_utilities/solar_system_factory.ixx
+// Body of link:../testing_utilities/solar_system_factory.ixx
 
 namespace principia {
 namespace testing_utilities {

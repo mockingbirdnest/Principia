@@ -1,4 +1,4 @@
-// Body of link:numerics/approximation.ixx
+// Body of link:../numerics/approximation.ixx
 
 namespace principia {
 namespace numerics {

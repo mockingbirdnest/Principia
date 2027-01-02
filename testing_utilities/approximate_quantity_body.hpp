@@ -1,4 +1,4 @@
-// Body of link:testing_utilities/approximate_quantity.ixx
+// Body of link:../testing_utilities/approximate_quantity.ixx
 
 namespace principia {
 namespace testing_utilities {

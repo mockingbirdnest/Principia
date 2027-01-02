@@ -1,4 +1,4 @@
-// Body of link:geometry/sphere.ixx
+// Body of link:../geometry/sphere.ixx
 
 namespace principia {
 namespace geometry {

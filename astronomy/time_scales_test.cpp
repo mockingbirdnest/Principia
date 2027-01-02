@@ -1,4 +1,4 @@
-// Test for link:astronomy/time_scales.ixx
+// Test for link:../astronomy/time_scales.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

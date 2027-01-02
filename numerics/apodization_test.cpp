@@ -1,4 +1,4 @@
-// Test for link:numerics/apodization.ixx
+// Test for link:../numerics/apodization.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

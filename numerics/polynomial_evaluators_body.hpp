@@ -1,4 +1,4 @@
-// Body of link:numerics/polynomial_evaluators.ixx
+// Body of link:../numerics/polynomial_evaluators.ixx
 
 namespace principia {
 namespace numerics {

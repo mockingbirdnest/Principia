@@ -1,4 +1,4 @@
-// Body of link:astronomy/date_time.ixx
+// Body of link:../astronomy/date_time.ixx
 
 namespace principia {
 namespace astronomy {

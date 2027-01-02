@@ -1,4 +1,4 @@
-// Body of link:numerics/polynomial.ixx
+// Body of link:../numerics/polynomial.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,4 +1,4 @@
-// Body of link:numerics/hermite3.ixx
+// Body of link:../numerics/hermite3.ixx
 
 namespace principia {
 namespace numerics {

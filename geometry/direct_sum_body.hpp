@@ -1,4 +1,4 @@
-// Body of link:geometry/direct_sum.ixx
+// Body of link:../geometry/direct_sum.ixx
 
 namespace principia {
 namespace geometry {

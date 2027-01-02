@@ -1,4 +1,4 @@
-// Test for link:physics/equipotential.ixx
+// Test for link:../physics/equipotential.ixx
 
 import std;
 

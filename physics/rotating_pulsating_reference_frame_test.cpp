@@ -1,4 +1,4 @@
-// Test for link:physics/rotating_pulsating_reference_frame.ixx
+// Test for link:../physics/rotating_pulsating_reference_frame.ixx
 
 import std;
 

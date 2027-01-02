@@ -1,4 +1,4 @@
-// Test for link:geometry/identity.ixx
+// Test for link:../geometry/identity.ixx
 
 import std;
 

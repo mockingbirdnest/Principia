@@ -1,4 +1,4 @@
-// Test for link:geometry/l∞_norm.ixx
+// Test for link:../geometry/l∞_norm.ixx
 
 import std;
 

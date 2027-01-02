@@ -1,4 +1,4 @@
-// Test for link:geometry/complexification.ixx
+// Test for link:../geometry/complexification.ixx
 
 import std;
 

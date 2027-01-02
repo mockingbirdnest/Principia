@@ -1,4 +1,4 @@
-// Body of link:geometry/hilbert.ixx
+// Body of link:../geometry/hilbert.ixx
 
 namespace principia {
 namespace geometry {

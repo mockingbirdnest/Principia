@@ -1,4 +1,4 @@
-// Test for link:geometry/sign.ixx
+// Test for link:../geometry/sign.ixx
 
 import "gtest/gtest.h";
 

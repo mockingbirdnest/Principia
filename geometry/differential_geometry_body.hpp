@@ -1,4 +1,4 @@
-// Body of link:geometry/differential_geometry.ixx
+// Body of link:../geometry/differential_geometry.ixx
 
 namespace principia {
 namespace geometry {

@@ -1,4 +1,4 @@
-// Body of link:testing_utilities/vanishes_before.ixx
+// Body of link:../testing_utilities/vanishes_before.ixx
 
 namespace principia {
 namespace testing_utilities {

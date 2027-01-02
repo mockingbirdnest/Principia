@@ -1,4 +1,4 @@
-// Body of link:integrators/чебышёв_picard_integrator.ixx
+// Body of link:../integrators/чебышёв_picard_integrator.ixx
 
 namespace principia {
 namespace integrators {

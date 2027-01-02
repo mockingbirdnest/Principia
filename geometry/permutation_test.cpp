@@ -1,4 +1,4 @@
-// Test for link:geometry/permutation.ixx
+// Test for link:../geometry/permutation.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:numerics/davenport_q_method.ixx
+// Test for link:../numerics/davenport_q_method.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:base/algebra.ixx
+// Test for link:../base/algebra.ixx
 
 import std;
 

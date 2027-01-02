@@ -1,4 +1,4 @@
-// Test for link:physics/degrees_of_freedom.ixx
+// Test for link:../physics/degrees_of_freedom.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

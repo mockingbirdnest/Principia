@@ -1,4 +1,4 @@
-// Test for link:numerics/fixed_arrays.ixx
+// Test for link:../numerics/fixed_arrays.ixx
 
 import std;
 

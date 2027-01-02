@@ -1,4 +1,4 @@
-// Test for link:geometry/symmetric_bilinear_form.ixx
+// Test for link:../geometry/symmetric_bilinear_form.ixx
 
 import std;
 

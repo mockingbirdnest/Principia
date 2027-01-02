@@ -1,4 +1,4 @@
-// Body of link:numerics/elementary_functions.ixx
+// Body of link:../numerics/elementary_functions.ixx
 
 namespace principia {
 namespace numerics {

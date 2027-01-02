@@ -1,4 +1,4 @@
-// Test for link:numerics/hermite2.ixx
+// Test for link:../numerics/hermite2.ixx
 
 import std;
 

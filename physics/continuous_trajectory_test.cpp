@@ -1,4 +1,4 @@
-// Test for link:physics/continuous_trajectory.ixx
+// Test for link:../physics/continuous_trajectory.ixx
 
 import std;
 

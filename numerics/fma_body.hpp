@@ -1,4 +1,4 @@
-// Body of link:numerics/fma.ixx
+// Body of link:../numerics/fma.ixx
 
 namespace principia {
 namespace numerics {

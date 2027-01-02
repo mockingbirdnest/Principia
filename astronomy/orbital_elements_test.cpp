@@ -1,4 +1,4 @@
-// Test for link:astronomy/orbital_elements.ixx
+// Test for link:../astronomy/orbital_elements.ixx
 
 import std;
 

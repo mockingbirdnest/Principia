@@ -1,4 +1,4 @@
-// Body of link:numerics/global_optimization.ixx
+// Body of link:../numerics/global_optimization.ixx
 
 namespace principia {
 namespace numerics {

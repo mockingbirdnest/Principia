@@ -1,4 +1,4 @@
-// Test for link:ksp_plugin/part.ixx
+// Test for link:../ksp_plugin/part.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

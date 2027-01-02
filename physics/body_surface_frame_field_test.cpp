@@ -1,4 +1,4 @@
-// Test for link:physics/body_surface_frame_field.ixx
+// Test for link:../physics/body_surface_frame_field.ixx
 
 import std;
 

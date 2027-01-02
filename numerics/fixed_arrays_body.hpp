@@ -1,4 +1,4 @@
-// Body of link:numerics/fixed_arrays.ixx
+// Body of link:../numerics/fixed_arrays.ixx
 
 namespace principia {
 namespace numerics {

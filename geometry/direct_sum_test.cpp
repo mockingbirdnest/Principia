@@ -1,4 +1,4 @@
-// Test for link:geometry/direct_sum.ixx
+// Test for link:../geometry/direct_sum.ixx
 
 import std;
 

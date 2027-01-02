@@ -1,4 +1,4 @@
-// Body of link:numerics/angle_reduction.ixx
+// Body of link:../numerics/angle_reduction.ixx
 
 namespace principia {
 namespace numerics {

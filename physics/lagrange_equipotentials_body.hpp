@@ -1,4 +1,4 @@
-// Body of link:physics/lagrange_equipotentials.ixx
+// Body of link:../physics/lagrange_equipotentials.ixx
 
 namespace principia {
 namespace physics {

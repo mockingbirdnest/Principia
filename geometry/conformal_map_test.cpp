@@ -1,4 +1,4 @@
-// Test for link:geometry/conformal_map.ixx
+// Test for link:../geometry/conformal_map.ixx
 
 import std;
 

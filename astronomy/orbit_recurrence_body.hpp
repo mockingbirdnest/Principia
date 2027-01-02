@@ -1,4 +1,4 @@
-// Body of link:astronomy/orbit_recurrence.ixx
+// Body of link:../astronomy/orbit_recurrence.ixx
 
 namespace principia {
 namespace astronomy {

@@ -1,4 +1,4 @@
-// Body of link:geometry/identity.ixx
+// Body of link:../geometry/identity.ixx
 
 namespace principia {
 namespace geometry {

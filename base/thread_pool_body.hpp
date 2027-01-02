@@ -1,4 +1,4 @@
-// Body of link:base/thread_pool.ixx
+// Body of link:../base/thread_pool.ixx
 
 namespace principia {
 namespace base {

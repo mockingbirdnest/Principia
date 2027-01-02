@@ -1,4 +1,4 @@
-// Test for link:physics/hierarchical_system.ixx
+// Test for link:../physics/hierarchical_system.ixx
 
 import std;
 

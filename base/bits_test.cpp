@@ -1,4 +1,4 @@
-// Test for link:base/bits.ixx
+// Test for link:../base/bits.ixx
 
 import "gtest/gtest.h";
 

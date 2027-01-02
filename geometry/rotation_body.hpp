@@ -1,4 +1,4 @@
-// Body of link:geometry/rotation.ixx
+// Body of link:../geometry/rotation.ixx
 
 namespace principia {
 namespace geometry {

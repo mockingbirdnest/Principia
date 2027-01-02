@@ -1,4 +1,4 @@
-// Test for link:functions/accurate_table_generator.ixx
+// Test for link:../functions/accurate_table_generator.ixx
 
 import std;
 

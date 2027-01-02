@@ -1,4 +1,4 @@
-// Test for link:astronomy/orbit_recurrence.ixx
+// Test for link:../astronomy/orbit_recurrence.ixx
 
 import std;
 

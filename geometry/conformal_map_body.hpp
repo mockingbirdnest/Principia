@@ -1,4 +1,4 @@
-// Body of link:geometry/conformal_map.ixx
+// Body of link:../geometry/conformal_map.ixx
 
 namespace principia {
 namespace geometry {

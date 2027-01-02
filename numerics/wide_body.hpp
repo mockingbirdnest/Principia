@@ -1,4 +1,4 @@
-// Body of link:numerics/wide.ixx
+// Body of link:../numerics/wide.ixx
 
 namespace principia {
 namespace numerics {

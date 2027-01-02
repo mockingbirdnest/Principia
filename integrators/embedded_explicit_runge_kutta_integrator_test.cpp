@@ -1,4 +1,4 @@
-// Test for link:integrators/embedded_explicit_runge_kutta_integrator.ixx
+// Test for link:../integrators/embedded_explicit_runge_kutta_integrator.ixx
 
 import std;
 

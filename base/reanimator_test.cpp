@@ -1,4 +1,4 @@
-// Test for link:base/reanimator.ixx
+// Test for link:../base/reanimator.ixx
 
 import std;
 

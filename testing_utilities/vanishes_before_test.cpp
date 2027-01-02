@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/vanishes_before.ixx
+// Test for link:../testing_utilities/vanishes_before.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:physics/kepler_orbit.ixx
+// Test for link:../physics/kepler_orbit.ixx
 
 import std;
 

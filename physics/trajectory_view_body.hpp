@@ -1,4 +1,4 @@
-// Body of link:physics/trajectory_view.ixx
+// Body of link:../physics/trajectory_view.ixx
 
 namespace principia {
 namespace physics {

@@ -1,4 +1,4 @@
-// Test for link:geometry/grassmann.ixx
+// Test for link:../geometry/grassmann.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:geometry/homothecy.ixx
+// Test for link:../geometry/homothecy.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

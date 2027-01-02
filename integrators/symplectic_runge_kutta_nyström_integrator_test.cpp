@@ -1,4 +1,4 @@
-// Test for link:integrators/symplectic_runge_kutta_nyström_integrator.ixx
+// Test for link:../integrators/symplectic_runge_kutta_nyström_integrator.ixx
 
 import std;
 

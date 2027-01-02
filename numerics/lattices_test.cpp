@@ -1,4 +1,4 @@
-// Test for link:numerics/lattices.ixx
+// Test for link:../numerics/lattices.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

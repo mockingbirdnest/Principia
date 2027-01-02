@@ -1,4 +1,4 @@
-// Body of link:base/algebra.ixx
+// Body of link:../base/algebra.ixx
 
 namespace principia {
 namespace base {

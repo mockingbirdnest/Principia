@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/optimization_test_functions.ixx
+// Test for link:../testing_utilities/optimization_test_functions.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

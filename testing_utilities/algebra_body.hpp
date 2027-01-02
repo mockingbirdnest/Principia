@@ -1,4 +1,4 @@
-// Body of link:testing_utilities/algebra.ixx
+// Body of link:../testing_utilities/algebra.ixx
 
 namespace principia {
 namespace testing_utilities {

@@ -1,4 +1,4 @@
-// Test for link:base/disjoint_sets.ixx
+// Test for link:../base/disjoint_sets.ixx
 
 import std;
 

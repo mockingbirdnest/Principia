@@ -1,4 +1,4 @@
-// Body of link:geometry/permutation.ixx
+// Body of link:../geometry/permutation.ixx
 
 namespace principia {
 namespace geometry {

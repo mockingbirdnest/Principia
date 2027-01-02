@@ -1,4 +1,4 @@
-// Test for link:physics/body_centred_body_direction_reference_frame.ixx
+// Test for link:../physics/body_centred_body_direction_reference_frame.ixx
 
 import std;
 

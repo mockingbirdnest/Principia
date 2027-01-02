@@ -1,4 +1,4 @@
-// Test for link:numerics/fma.ixx
+// Test for link:../numerics/fma.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

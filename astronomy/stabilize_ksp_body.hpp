@@ -1,4 +1,4 @@
-// Body of link:astronomy/stabilize_ksp.ixx
+// Body of link:../astronomy/stabilize_ksp.ixx
 
 namespace principia {
 namespace astronomy {

@@ -1,4 +1,4 @@
-// Body of link:geometry/rp2_point.ixx
+// Body of link:../geometry/rp2_point.ixx
 
 namespace principia {
 namespace geometry {

@@ -1,4 +1,4 @@
-// Body of link:base/recurring_thread.ixx
+// Body of link:../base/recurring_thread.ixx
 
 namespace principia {
 namespace base {

@@ -1,4 +1,4 @@
-// Body of link:base/function.ixx
+// Body of link:../base/function.ixx
 
 namespace principia {
 namespace base {

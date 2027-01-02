@@ -1,4 +1,4 @@
-// Test for link:integrators/explicit_linear_multistep_integrator.ixx
+// Test for link:../integrators/explicit_linear_multistep_integrator.ixx
 
 import std;
 

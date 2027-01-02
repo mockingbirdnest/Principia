@@ -1,4 +1,4 @@
-// Body of link:integrators/starter.ixx
+// Body of link:../integrators/starter.ixx
 
 namespace principia {
 namespace integrators {

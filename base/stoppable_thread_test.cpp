@@ -1,4 +1,4 @@
-// Test for link:base/stoppable_thread.ixx
+// Test for link:../base/stoppable_thread.ixx
 
 import std;
 

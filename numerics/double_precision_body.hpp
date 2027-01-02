@@ -1,4 +1,4 @@
-// Body of link:numerics/double_precision.ixx
+// Body of link:../numerics/double_precision.ixx
 
 namespace principia {
 namespace numerics {

@@ -1,4 +1,4 @@
-// Body of link:geometry/diagonalization.ixx
+// Body of link:../geometry/diagonalization.ixx
 
 namespace principia {
 namespace geometry {

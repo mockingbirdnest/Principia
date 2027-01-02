@@ -1,4 +1,4 @@
-// Test for link:base/for_all_of.ixx
+// Test for link:../base/for_all_of.ixx
 
 import std;
 

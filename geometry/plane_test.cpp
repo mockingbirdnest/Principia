@@ -1,4 +1,4 @@
-// Test for link:geometry/plane.ixx
+// Test for link:../geometry/plane.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

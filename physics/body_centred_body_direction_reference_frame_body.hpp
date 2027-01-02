@@ -1,4 +1,4 @@
-// Body of link:physics/body_centred_body_direction_reference_frame.ixx
+// Body of link:../physics/body_centred_body_direction_reference_frame.ixx
 
 namespace principia {
 namespace physics {

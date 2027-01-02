@@ -1,4 +1,4 @@
-// Body of link:journal/method.ixx
+// Body of link:../journal/method.ixx
 
 namespace principia {
 namespace journal {

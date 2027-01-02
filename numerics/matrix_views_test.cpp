@@ -1,4 +1,4 @@
-// Test for link:numerics/matrix_views.ixx
+// Test for link:../numerics/matrix_views.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

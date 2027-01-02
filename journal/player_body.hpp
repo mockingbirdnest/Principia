@@ -1,4 +1,4 @@
-// Body of link:journal/player.ixx
+// Body of link:../journal/player.ixx
 
 namespace principia {
 namespace journal {

@@ -1,4 +1,4 @@
-// Test for link:base/function.ixx
+// Test for link:../base/function.ixx
 
 import std;
 

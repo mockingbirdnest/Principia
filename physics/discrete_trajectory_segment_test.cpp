@@ -1,4 +1,4 @@
-// Test for link:physics/discrete_trajectory_segment.ixx
+// Test for link:../physics/discrete_trajectory_segment.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Body of link:geometry/r3x3_matrix.ixx
+// Body of link:../geometry/r3x3_matrix.ixx
 
 namespace principia {
 namespace geometry {

@@ -1,4 +1,4 @@
-// Test for link:numerics/unbounded_arrays.ixx
+// Test for link:../numerics/unbounded_arrays.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

@@ -1,4 +1,4 @@
-// Test for link:numerics/root_finders.ixx
+// Test for link:../numerics/root_finders.ixx
 
 import std;
 

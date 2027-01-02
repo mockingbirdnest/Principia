@@ -1,4 +1,4 @@
-// Body of link:numerics/quadrature.ixx
+// Body of link:../numerics/quadrature.ixx
 
 namespace principia {
 namespace numerics {

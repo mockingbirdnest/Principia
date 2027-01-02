@@ -1,4 +1,4 @@
-// Test for link:testing_utilities/check_well_formedness.ixx
+// Test for link:../testing_utilities/check_well_formedness.ixx
 
 import std;
 

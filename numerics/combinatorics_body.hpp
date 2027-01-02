@@ -1,4 +1,4 @@
-// Body of link:numerics/combinatorics.ixx
+// Body of link:../numerics/combinatorics.ixx
 
 namespace principia {
 namespace numerics {

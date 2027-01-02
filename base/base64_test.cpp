@@ -1,4 +1,4 @@
-// Test for link:base/base64.ixx
+// Test for link:../base/base64.ixx
 
 import std;
 

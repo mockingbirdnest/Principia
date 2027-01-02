@@ -1,4 +1,4 @@
-// Body of link:base/not_null.ixx
+// Body of link:../base/not_null.ixx
 
 namespace principia {
 namespace base {

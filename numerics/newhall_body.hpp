@@ -1,4 +1,4 @@
-// Body of link:numerics/newhall.ixx
+// Body of link:../numerics/newhall.ixx
 
 namespace principia {
 namespace numerics {

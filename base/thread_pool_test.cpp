@@ -1,4 +1,4 @@
-// Test for link:base/thread_pool.ixx
+// Test for link:../base/thread_pool.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:numerics/angle_reduction.ixx
+// Test for link:../numerics/angle_reduction.ixx
 
 import std;
 

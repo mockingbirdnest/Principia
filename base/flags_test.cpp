@@ -1,4 +1,4 @@
-// Test for link:base/flags.ixx
+// Test for link:../base/flags.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

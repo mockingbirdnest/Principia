@@ -1,4 +1,4 @@
-// Test for link:ksp_plugin/flight_plan_optimizer.ixx
+// Test for link:../ksp_plugin/flight_plan_optimizer.ixx
 
 import std;
 

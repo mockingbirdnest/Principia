@@ -1,4 +1,4 @@
-// Body of link:geometry/grassmann.ixx
+// Body of link:../geometry/grassmann.ixx
 
 namespace principia {
 namespace geometry {

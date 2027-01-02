@@ -1,4 +1,4 @@
-// Body of link:numerics/legendre.ixx
+// Body of link:../numerics/legendre.ixx
 
 namespace principia {
 namespace numerics {

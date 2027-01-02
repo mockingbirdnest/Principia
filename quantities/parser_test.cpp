@@ -1,4 +1,4 @@
-// Test for link:quantities/parser.ixx
+// Test for link:../quantities/parser.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

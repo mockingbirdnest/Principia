@@ -1,4 +1,4 @@
-// Test for link:numerics/elliptic_integrals.ixx
+// Test for link:../numerics/elliptic_integrals.ixx
 
 import std;
 

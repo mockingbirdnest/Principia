@@ -1,4 +1,4 @@
-// Test for link:base/traits.ixx
+// Test for link:../base/traits.ixx
 
 import principia.base.traits;
 

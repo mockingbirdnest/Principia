@@ -1,4 +1,4 @@
-// Body of link:physics/solar_system.ixx
+// Body of link:../physics/solar_system.ixx
 
 namespace principia {
 namespace physics {

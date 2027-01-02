@@ -1,4 +1,4 @@
-// Body of link:physics/discrete_trajectory_iterator.ixx
+// Body of link:../physics/discrete_trajectory_iterator.ixx
 
 namespace principia {
 namespace physics {

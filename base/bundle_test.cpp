@@ -1,4 +1,4 @@
-// Test for link:base/bundle.ixx
+// Test for link:../base/bundle.ixx
 
 import std;
 

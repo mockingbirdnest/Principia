@@ -1,4 +1,4 @@
-// Test for link:numerics/polynomial_evaluators.ixx
+// Test for link:../numerics/polynomial_evaluators.ixx
 
 import std;
 

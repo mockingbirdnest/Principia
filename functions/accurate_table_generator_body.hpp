@@ -1,4 +1,4 @@
-// Body of link:functions/accurate_table_generator.ixx
+// Body of link:../functions/accurate_table_generator.ixx
 
 #define PRINCIPIA_USE_MIDPOINT_POLYNOMIALS 1
 #define PRINCIPIA_USE_NGUYỄN_STEHLÉ_REDUCTION 1

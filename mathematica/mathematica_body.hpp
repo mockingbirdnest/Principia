@@ -1,4 +1,4 @@
-// Body of link:mathematica/mathematica.ixx
+// Body of link:../mathematica/mathematica.ixx
 
 namespace principia {
 namespace mathematica {

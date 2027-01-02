@@ -1,4 +1,4 @@
-// Test for link:ksp_plugin/equator_relevance_threshold.ixx
+// Test for link:../ksp_plugin/equator_relevance_threshold.ixx
 
 import std;
 

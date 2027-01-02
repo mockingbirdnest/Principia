@@ -1,4 +1,4 @@
-// Test for link:mathematica/logger.ixx
+// Test for link:../mathematica/logger.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

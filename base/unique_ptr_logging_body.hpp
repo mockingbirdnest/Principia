@@ -1,4 +1,4 @@
-// Body of link:base/unique_ptr_logging.ixx
+// Body of link:../base/unique_ptr_logging.ixx
 
 template<typename T, typename U>
 std::ostream& operator<<(std::ostream& out,

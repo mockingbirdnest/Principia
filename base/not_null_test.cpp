@@ -1,4 +1,4 @@
-// Test for link:base/not_null.ixx
+// Test for link:../base/not_null.ixx
 
 import std;
 

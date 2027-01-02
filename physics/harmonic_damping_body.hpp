@@ -1,4 +1,4 @@
-// Body of link:physics/harmonic_damping.ixx
+// Body of link:../physics/harmonic_damping.ixx
 
 namespace principia {
 namespace physics {

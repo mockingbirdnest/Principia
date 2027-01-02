@@ -1,4 +1,4 @@
-// Body of link:base/disjoint_sets.ixx
+// Body of link:../base/disjoint_sets.ixx
 
 namespace principia {
 namespace base {

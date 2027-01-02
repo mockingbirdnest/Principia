@@ -1,4 +1,4 @@
-// Test for link:numerics/elementary_functions.ixx
+// Test for link:../numerics/elementary_functions.ixx
 
 import std;
 

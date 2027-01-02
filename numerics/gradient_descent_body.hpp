@@ -1,4 +1,4 @@
-// Body of link:numerics/gradient_descent.ixx
+// Body of link:../numerics/gradient_descent.ixx
 
 namespace principia {
 namespace numerics {

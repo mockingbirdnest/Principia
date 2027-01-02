@@ -1,4 +1,4 @@
-// Test for link:geometry/orthogonal_map.ixx
+// Test for link:../geometry/orthogonal_map.ixx
 
 import std;
 

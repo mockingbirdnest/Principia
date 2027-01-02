@@ -1,4 +1,4 @@
-// Test for link:base/hexadecimal.ixx
+// Test for link:../base/hexadecimal.ixx
 
 import std;
 

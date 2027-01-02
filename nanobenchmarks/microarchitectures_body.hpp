@@ -1,4 +1,4 @@
-// Body of link:nanobenchmarks/microarchitectures.ixx
+// Body of link:../nanobenchmarks/microarchitectures.ixx
 
 namespace principia {
 namespace nanobenchmarks {

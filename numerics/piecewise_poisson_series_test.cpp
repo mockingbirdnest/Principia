@@ -1,4 +1,4 @@
-// Test for link:numerics/piecewise_poisson_series.ixx
+// Test for link:../numerics/piecewise_poisson_series.ixx
 
 import std;
 

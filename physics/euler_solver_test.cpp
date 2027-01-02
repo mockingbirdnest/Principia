@@ -1,4 +1,4 @@
-// Test for link:physics/euler_solver.ixx
+// Test for link:../physics/euler_solver.ixx
 
 import std;
 

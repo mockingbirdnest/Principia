@@ -1,4 +1,4 @@
-// Test for link:quantities/concepts.ixx
+// Test for link:../quantities/concepts.ixx
 
 import "gtest/gtest.h";
 

@@ -1,4 +1,4 @@
-// Test for link:base/malloc_allocator.ixx
+// Test for link:../base/malloc_allocator.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:geometry/quaternion.ixx
+// Test for link:../geometry/quaternion.ixx
 
 import std;
 

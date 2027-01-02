@@ -1,4 +1,4 @@
-// Body of link:mathematica/local_error_analysis.ixx
+// Body of link:../mathematica/local_error_analysis.ixx
 
 namespace principia {
 namespace mathematica {

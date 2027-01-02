@@ -1,4 +1,4 @@
-// Test for link:base/array.ixx
+// Test for link:../base/array.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Test for link:graphics/graph.ixx
+// Test for link:../graphics/graph.ixx
 
 import std;
 

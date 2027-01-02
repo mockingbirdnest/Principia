@@ -1,4 +1,4 @@
-// Body of link:base/graveyard.ixx
+// Body of link:../base/graveyard.ixx
 
 namespace principia {
 namespace base {

@@ -1,4 +1,4 @@
-// Test for link:ksp_plugin/celestial.ixx
+// Test for link:../ksp_plugin/celestial.ixx
 
 import std;
 

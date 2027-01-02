@@ -1,4 +1,4 @@
-// Test for link:numerics/nearest_neighbour.ixx
+// Test for link:../numerics/nearest_neighbour.ixx
 
 import std;
 

@@ -1,4 +1,4 @@
-// Body of link:geometry/homothecy.ixx
+// Body of link:../geometry/homothecy.ixx
 
 namespace principia {
 namespace geometry {

@@ -1,4 +1,4 @@
-// Body of link:physics/body_surface_frame_field.ixx
+// Body of link:../physics/body_surface_frame_field.ixx
 
 namespace principia {
 namespace physics {

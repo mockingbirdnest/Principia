@@ -1,4 +1,4 @@
-// Body of link:testing_utilities/is_near.ixx
+// Body of link:../testing_utilities/is_near.ixx
 
 import "absl/log/check.h";
 

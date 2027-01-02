@@ -1,4 +1,4 @@
-// Body of link:integrators/cohen_hubbard_oesterwinter.ixx
+// Body of link:../integrators/cohen_hubbard_oesterwinter.ixx
 
 namespace principia {
 namespace integrators {

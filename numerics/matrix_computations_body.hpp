@@ -1,4 +1,4 @@
-// Body of link:numerics/matrix_computations.ixx
+// Body of link:../numerics/matrix_computations.ixx
 
 namespace principia {
 namespace numerics {

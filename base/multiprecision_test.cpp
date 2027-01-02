@@ -1,4 +1,4 @@
-// Test for link:base/multiprecision.ixx
+// Test for link:../base/multiprecision.ixx
 
 import "gtest/gtest.h";
 

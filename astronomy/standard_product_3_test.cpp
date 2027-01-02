@@ -1,4 +1,4 @@
-// Test for link:astronomy/standard_product_3.ixx
+// Test for link:../astronomy/standard_product_3.ixx
 
 import std;
 

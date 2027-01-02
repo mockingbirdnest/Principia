@@ -1,4 +1,4 @@
-// Test for link:numerics/wide.ixx
+// Test for link:../numerics/wide.ixx
 
 import "gmock/gmock.h";
 import "gtest/gtest.h";

@@ -1,4 +1,4 @@
-// Test for link:physics/jacobi_coordinates.ixx
+// Test for link:../physics/jacobi_coordinates.ixx
 
 import std;
 

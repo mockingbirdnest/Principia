@@ -1,4 +1,4 @@
-// Test for link:numerics/global_optimization.ixx
+// Test for link:../numerics/global_optimization.ixx
 
 import std;
 

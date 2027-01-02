@@ -1,4 +1,4 @@
-// Body of link:integrators/ordinary_differential_equations.ixx
+// Body of link:../integrators/ordinary_differential_equations.ixx
 
 namespace principia {
 namespace integrators {

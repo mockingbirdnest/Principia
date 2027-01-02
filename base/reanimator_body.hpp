@@ -1,4 +1,4 @@
-// Body of link:base/reanimator.ixx
+// Body of link:../base/reanimator.ixx
 
 namespace principia {
 namespace base {

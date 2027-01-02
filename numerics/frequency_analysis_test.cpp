@@ -1,4 +1,4 @@
-// Test for link:numerics/frequency_analysis.ixx
+// Test for link:../numerics/frequency_analysis.ixx
 
 import std;
 

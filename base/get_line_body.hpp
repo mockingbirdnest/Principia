@@ -1,4 +1,4 @@
-// Body of link:base/get_line.ixx
+// Body of link:../base/get_line.ixx
 
 namespace principia {
 namespace base {
