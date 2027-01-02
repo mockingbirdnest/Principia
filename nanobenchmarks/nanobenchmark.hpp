@@ -4,7 +4,6 @@ import std;
 
 import "absl/container/btree_map.h";
 import "absl/container/flat_hash_map.h";
-import "absl/flags/declare.h";
 import "absl/flags/flag.h";
 import "absl/log/check.h";
 import "absl/log/log.h";
@@ -12,13 +11,8 @@ import "base/macros.hpp";  // 🧙 For PRINCIPIA_PRAGMA.
 
 import principia.mathematica.logger;
 import principia.nanobenchmarks.dependencies;
+import principia.nanobenchmarks.flags;
 import principia.nanobenchmarks.latency_distribution_table;
-
-ABSL_DECLARE_FLAG(std::size_t, loop_iterations);
-ABSL_DECLARE_FLAG(std::size_t, samples);
-ABSL_DECLARE_FLAG(std::string, benchmark_filter);
-ABSL_DECLARE_FLAG(std::string, log_to_mathematica);
-ABSL_DECLARE_FLAG(double, input);
 
 namespace principia {
 namespace nanobenchmarks {
