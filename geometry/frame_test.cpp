@@ -5,7 +5,7 @@ import std;
 import "google/protobuf/descriptor.h";
 import "gtest/gtest.h";
 import "serialization/geometry.pb.h";
-import "testing_utilities/check_well_formedness.hpp";  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.
+import "testing_utilities/check_well_formedness.hpp";  // 🧙 For PRINCIPIA_CHECK_ILL_FORMED.  // NOLINT
 
 import principia.base.concepts;
 import principia.geometry.frame;

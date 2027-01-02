@@ -124,7 +124,7 @@ bool operator!=(OrbitRecurrence const& left, OrbitRecurrence const& right);
 
 std::ostream& operator<<(std::ostream& out, OrbitRecurrence const& recurrence);
 
-// Do not expose outside of `internal`.
+// Do not expose outside of `internal`.  Exported for direct testing.
 inline absl::StatusOr<int> SafeNearbyInt(double const x);
 
 }  // export

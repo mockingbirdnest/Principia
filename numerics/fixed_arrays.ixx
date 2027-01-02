@@ -747,7 +747,6 @@ export using internal::FixedStrictlyLowerTriangularMatrix;
 export using internal::FixedStrictlyUpperTriangularMatrix;
 export using internal::FixedUpperTriangularMatrix;
 export using internal::FixedVector;
-export using internal::operator*;
 
 }  // namespace _fixed_arrays
 }  // namespace numerics

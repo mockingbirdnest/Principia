@@ -2,7 +2,7 @@ export module principia.ksp_plugin.identification;
 
 import std;
 
-import <cstdint>;
+import <cstdint>;  // 🧙 For UINT64_C.
 
 namespace principia {
 namespace ksp_plugin {

@@ -2,6 +2,7 @@ export module principia.base.cpuid;
 
 import std;
 
+import "absl/log/check.h";
 import "base/macros.hpp";  // 🧙 For CONSTEXPR_CHECK.
 
 namespace principia {
@@ -49,8 +50,8 @@ class CPUIDFeatureFlag {
         sub_leaf_(sub_leaf),
         field_(field),
         bit_(bit) {
-    // CONSTEXPR_CHECK(bit >= 0);
-    // CONSTEXPR_CHECK(bit < 32);
+     CONSTEXPR_CHECK(bit >= 0);
+     CONSTEXPR_CHECK(bit < 32);
   }
 
   std::string_view name_;
