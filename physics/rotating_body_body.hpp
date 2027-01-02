@@ -1,13 +1,4 @@
-#pragma once
-
-#include "physics/rotating_body.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <optional>
-#include <vector>
-
-#include "geometry/r3_element.hpp"
+// Body of link:../physics/rotating_body.ixx
 
 namespace principia {
 namespace physics {

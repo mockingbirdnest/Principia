@@ -1,4 +1,4 @@
-#include "functions/multiprecision.hpp"
+module principia.functions.multiprecision;
 
 namespace principia {
 namespace functions {

@@ -8,22 +8,23 @@
     <ClCompile />
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="accurate_table_generator.hpp" />
+    <ClCompile Include="accurate_table_generator.ixx" />
     <ClInclude Include="accurate_table_generator_body.hpp" />
-    <ClInclude Include="multiprecision.hpp" />
+    <ClCompile Include="multiprecision.ixx" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="accurate_table_generator_test.cpp" />
-    <ClCompile Include="core_math_accuracy_test.cpp" />
     <ClCompile Include="multiprecision.cpp" />
-    <ClCompile Include="std_accuracy_test.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="sin_cos_20.wl" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(SolutionDir)principia.props" />
-  <ImportGroup Label="Shared">
-    <Import Project="..\shared\base.vcxitems" Label="Shared" />
-    <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
-  </ImportGroup>
 </Project>

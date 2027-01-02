@@ -1,22 +1,4 @@
-#pragma once
-
-#include "integrators/integrator_deserialization.hpp"
-
-#include <memory>
-#include <string>
-
-#include "base/traits.hpp"
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-#include "integrators/embedded_explicit_runge_kutta_integrator.hpp"  // 🧙 For the integrator subclass.  // NOLINT
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/explicit_linear_multistep_integrator.hpp"  // 🧙 For the integrator subclass.  // NOLINT
-#include "integrators/methods.hpp"
-#include "integrators/ordinary_differential_equations.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "integrators/чебышёв_picard_integrator.hpp"  // 🧙 For the integrator subclass.  // NOLINT
-#include "quantities/quantities.hpp"
-#include "quantities/serialization.hpp"
+// Body of link:../integrators/integrator_deserialization.ixx
 
 namespace principia {
 namespace integrators {

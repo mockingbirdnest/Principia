@@ -1,9 +1,9 @@
-#include "numerics/apodization.hpp"
+module principia.numerics.apodization;
 
-#include "geometry/barycentre_calculator.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/si.hpp"
+import principia.geometry.barycentre_calculator;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.si;
 
 // The formulæ below differs from those in
 // https://en.wikipedia.org/wiki/Window_function because our functions have as

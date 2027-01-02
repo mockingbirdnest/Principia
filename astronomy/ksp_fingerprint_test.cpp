@@ -1,16 +1,16 @@
-#include <cstdint>
-#include <ios>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "astronomy/solar_system_fingerprints.hpp"
-#include "astronomy/stabilize_ksp.hpp"
-#include "geometry/frame.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "physics/solar_system.hpp"
-#include "serialization/geometry.pb.h"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.astronomy.solar_system_fingerprints;
+import principia.astronomy.stabilize_ksp;
+import principia.geometry.frame;
+import principia.physics.solar_system;
 
 namespace principia {
 namespace astronomy {

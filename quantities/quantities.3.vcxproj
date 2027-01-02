@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A5278D1A-D459-4623-8441-7FB5E8873BDA}</ProjectGuid>
+    <RootNamespace>quantities</RootNamespace>
+    <ProjectName>quantities.3</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="tuples.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="tuples_body.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

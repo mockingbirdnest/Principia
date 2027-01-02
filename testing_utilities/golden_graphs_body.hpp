@@ -1,19 +1,4 @@
-#pragma once
-
-#include "testing_utilities/golden_graphs.hpp"
-
-#include <cstdint>
-#include <filesystem>
-#include <fstream>
-#include <vector>
-#include <span>
-#include <string>
-#include <string_view>
-
-#include "absl/strings/ascii.h"
-#include "gtest/gtest.h"
-#include "lodepng/lodepng.h"
-#include "numerics/fma.hpp"
+// Body of link:../testing_utilities/golden_graphs.ixx
 
 namespace principia {
 namespace testing_utilities {

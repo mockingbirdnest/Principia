@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{48932796-66F9-4011-8253-524C453A6EF6}</ProjectGuid>
+    <RootNamespace>integrators</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="mock_integrators.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

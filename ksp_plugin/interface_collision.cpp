@@ -1,20 +1,17 @@
-#include "ksp_plugin/interface.hpp"
+import std;
 
-#include <functional>
-#include <memory>
-#include <optional>
-#include <utility>
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "ksp_plugin/interface.hpp";
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/push_pull_callback.hpp"
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/frames.hpp"
-#include "physics/apsides.hpp"
-#include "physics/discrete_trajectory_view.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import principia.base.push_pull_callback;
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.frames;
+import principia.physics.apsides;
+import principia.physics.discrete_trajectory_view;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace interface {

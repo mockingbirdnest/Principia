@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D2F8A61C-4BC4-4924-BD1F-25FE41DAFE32}</ProjectGuid>
+    <RootNamespace>numerics</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ImportGroup Label="Shared" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_AVX_FMA|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_LLVM|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_AVX_FMA|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="elementary_functions.ixx" />
+    <ClCompile Include="cbrt.ixx" />
+    <ClCompile Include="fma.ixx" />
+    <ClInclude Include="elementary_functions_body.hpp" />
+    <ClInclude Include="fma_body.hpp" />
+    <ClCompile Include="log_b.ixx" />
+    <ClCompile Include="next.ixx" />
+    <ClInclude Include="log_b_body.hpp" />
+    <ClInclude Include="next_body.hpp" />
+    <ClCompile Include="scale_b.ixx" />
+    <ClCompile Include="sin_cos.ixx" />
+    <ClInclude Include="scale_b_body.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

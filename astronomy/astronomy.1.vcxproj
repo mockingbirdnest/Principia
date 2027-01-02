@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{72D4086B-AF06-4AF2-BBC5-A015EF2C30C7}</ProjectGuid>
+    <RootNamespace>astronomy</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="date_time.ixx" />
+    <ClInclude Include="date_time_body.hpp" />
+    <ClCompile Include="epoch.ixx" />
+    <ClCompile Include="frames.ixx" />
+    <ClCompile Include="time_scales.ixx" />
+    <ClInclude Include="time_scales_body.hpp" />
+    <ClInclude Include="eop_c04.generated.h" />
+    <ClInclude Include="experimental_eop_c02.generated.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

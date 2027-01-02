@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{79E5059C-CA51-4838-AB27-4E0B851F0445}</ProjectGuid>
+    <RootNamespace>testing_utilities</RootNamespace>
+    <ProjectName>testing_utilities_tests</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="algebra_test.cpp" />
+    <ClCompile Include="almost_equals_test.cpp" />
+    <ClCompile Include="approximate_quantity_test.cpp" />
+    <ClCompile Include="check_well_formedness_test.cpp" />
+    <ClCompile Include="componentwise_test.cpp" />
+    <ClCompile Include="discrete_trajectory_factories_test.cpp" />
+    <ClCompile Include="is_near_test.cpp" />
+    <ClCompile Include="numerics_test.cpp" />
+    <ClCompile Include="optimization_test_functions.cpp" />
+    <ClCompile Include="optimization_test_functions_test.cpp" />
+    <ClCompile Include="solar_system_factory_test.cpp" />
+    <ClCompile Include="statistics_test.cpp" />
+    <ClCompile Include="vanishes_before_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.1.vcxproj">
+      <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="testing_utilities.1.vcxproj">
+      <Project>{02ca6271-57c8-4c94-a452-ab8c88dabf91}</Project>
+    </ProjectReference>
+    <ProjectReference Include="testing_utilities.2.vcxproj">
+      <Project>{c0a8ef7d-4048-44d1-8b44-61ee06405dda}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

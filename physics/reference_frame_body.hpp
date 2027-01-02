@@ -1,12 +1,4 @@
-#pragma once
-
-#include "physics/reference_frame.hpp"
-
-#include <memory>
-
-#include "geometry/r3x3_matrix.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "quantities/si.hpp"
+// Body of link:../physics/reference_frame.ixx
 
 namespace principia {
 namespace physics {

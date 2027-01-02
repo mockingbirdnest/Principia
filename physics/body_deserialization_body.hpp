@@ -1,16 +1,4 @@
-#pragma once
-
-#include "physics/body_deserialization.hpp"
-
-#include <memory>
-#include <utility>
-
-#include "absl/log/log.h"
-#include "geometry/frame.hpp"
-#include "geometry/instant.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+// Body of link:physics/body_deserialization.ixx
 
 namespace principia {
 namespace physics {

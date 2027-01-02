@@ -1,13 +1,4 @@
-#pragma once
-
-#include "integrators/integrators.hpp"
-
-#include <limits>
-#include <utility>
-#include <memory>
-
-#include "base/traits.hpp"
-#include "quantities/serialization.hpp"
+// Body of link:../integrators/integrators.ixx
 
 namespace principia {
 namespace integrators {

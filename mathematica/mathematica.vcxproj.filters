@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -12,52 +12,14 @@
     <Filter Include="Scripts">
       <UniqueIdentifier>{4e3369e9-9c33-43ea-8662-581a7f97470b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Test Files">
-      <UniqueIdentifier>{148dae9a-4f1b-44c1-892c-dd534b1cee4f}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="integrator_plots.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="retrobop_dynamical_stability.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="mathematica_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="error_analysis_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="logger_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="mathematica.hpp">
+    <ClCompile Include="logger.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mathematica_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="integrator_plots.hpp">
+    </ClCompile>
+    <ClCompile Include="mathematica.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="retrobop_dynamical_stability.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="local_error_analysis.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="local_error_analysis_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="logger.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="logger_body.hpp">
-      <Filter>Source Files</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="generate_graphs.wl">
@@ -108,5 +70,19 @@
     <None Include="sin_cos.wl">
       <Filter>Scripts</Filter>
     </None>
+    <None Include="payne_hanek.wl">
+      <Filter>Scripts</Filter>
+    </None>
+    <None Include="gauss_legendre.wl">
+      <Filter>Scripts</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="logger_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="mathematica_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

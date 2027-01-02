@@ -1,10 +1,12 @@
-#include "base/cpuid.hpp"
+// Test for link:../base/cpuid.ixx
 
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.cpuid;
 
 namespace principia {
 namespace base {
@@ -43,14 +45,14 @@ TEST_F(CPUIDTest, Brand) {
 
 TEST_F(CPUIDTest, CPUFeatureFlags) {
   // We require Prescott or later.
-  EXPECT_TRUE(CPUIDFeatureFlag::FPU.IsSet());
-  EXPECT_TRUE(CPUIDFeatureFlag::SSE.IsSet());
-  EXPECT_TRUE(CPUIDFeatureFlag::SSE2.IsSet());
-  EXPECT_TRUE(CPUIDFeatureFlag::SSE3.IsSet());
+  EXPECT_TRUE(cpuid_feature_flags::FPU.IsSet());
+  EXPECT_TRUE(cpuid_feature_flags::SSE.IsSet());
+  EXPECT_TRUE(cpuid_feature_flags::SSE2.IsSet());
+  EXPECT_TRUE(cpuid_feature_flags::SSE3.IsSet());
   // Check that we don’t always return true.
   // We are not running these tests on a Pentium III, so we do not have the
   // Processor Serial Number feature.
-  EXPECT_FALSE(CPUIDFeatureFlag::PSN.IsSet());
+  EXPECT_FALSE(cpuid_feature_flags::PSN.IsSet());
   EXPECT_THAT(
       CPUFeatures(),
       AllOf(HasSubstr("FPU"), HasSubstr("SSE2"), Not(HasSubstr("PSN"))));

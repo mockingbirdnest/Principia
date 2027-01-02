@@ -1,13 +1,4 @@
-#pragma once
-
-#include "physics/reference_frame_deserialization.hpp"
-
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "physics/massive_body.hpp"
-#include "physics/rotating_body.hpp"
+// Body of link:physics/reference_frame_deserialization.ixx
 
 namespace principia {
 namespace physics {

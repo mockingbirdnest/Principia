@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C0A8EF7D-4048-44D1-8B44-61EE06405DDA}</ProjectGuid>
+    <RootNamespace>testing_utilities</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClInclude Include="discrete_trajectory_actions.hpp" />
+    <ClCompile Include="discrete_trajectory_factories.ixx" />
+    <ClInclude Include="discrete_trajectory_factories_body.hpp" />
+    <ClCompile Include="integration.ixx" />
+    <ClInclude Include="integration_body.hpp" />
+    <ClCompile Include="solar_system_factory.ixx" />
+    <ClInclude Include="solar_system_factory_body.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\astronomy\astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.1.vcxproj">
+      <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.1.vcxproj">
+      <Project>{afb18669-4ad6-4dfb-84f3-3df93ef0b7f4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="testing_utilities.1.vcxproj">
+      <Project>{02ca6271-57c8-4c94-a452-ab8c88dabf91}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

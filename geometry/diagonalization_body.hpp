@@ -1,13 +1,4 @@
-#pragma once
-
-#include "geometry/diagonalization.hpp"
-
-#include <limits>
-#include <utility>
-
-#include "geometry/frame.hpp"
-#include "geometry/r3x3_matrix.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:../geometry/diagonalization.ixx
 
 namespace principia {
 namespace geometry {

@@ -1,9 +1,4 @@
-#pragma once
-
-#include "numerics/fma.hpp"
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
+// Body of link:../numerics/fma.ixx
 
 namespace principia {
 namespace numerics {
@@ -12,7 +7,7 @@ namespace internal {
 
 #if !PRINCIPIA_REQUIRES_FMA
 inline bool EarlyCanUseHardwareFMA() {
-  return CanEmitFMAInstructions && CPUIDFeatureFlag::FMA.IsSet();
+  return CanEmitFMAInstructions && cpuid_feature_flags::FMA.IsSet();
 }
 #endif
 

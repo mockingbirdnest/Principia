@@ -1,15 +1,14 @@
+import std;
+
+import "benchmark/benchmark.h";
+
+import principia.base.not_null;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.numerics.nearest_neighbour;
+import principia.quantities.quantities;
+
 // .\Release\x64\benchmarks.exe --benchmark_filter=PCP --benchmark_repetitions=1  // NOLINT(whitespace/line_length)
-
-#include <cstdint>
-#include <random>
-#include <vector>
-
-#include "base/not_null.hpp"
-#include "benchmark/benchmark.h"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "numerics/nearest_neighbour.hpp"
-#include "quantities/quantities.hpp"
 
 namespace principia {
 namespace numerics {

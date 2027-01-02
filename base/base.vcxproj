@@ -1,118 +1,98 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{7E7CC89A-FC65-409C-A975-9C3A6A50786B}</ProjectGuid>
+    <ProjectGuid>{B18389A0-BFBC-4561-929D-252399F2A4A4}</ProjectGuid>
     <RootNamespace>base</RootNamespace>
+    <ProjectName>base</ProjectName>
   </PropertyGroup>
-  <Import Project="..\shared\numerics.vcxitems" Label="Shared" />
   <Import Project="$(SolutionDir)principia.props" />
   <ItemGroup>
-    <ClInclude Include="algebra.hpp" />
+    <ClCompile Include="algebra.ixx" />
     <ClInclude Include="algebra_body.hpp" />
-    <ClInclude Include="array.hpp" />
+    <ClCompile Include="array.ixx" />
     <ClInclude Include="array_body.hpp" />
-    <ClInclude Include="base32768.hpp" />
+    <ClCompile Include="base32768.ixx" />
     <ClInclude Include="base32768_body.hpp" />
-    <ClInclude Include="base64.hpp" />
+    <ClCompile Include="base64.ixx" />
     <ClInclude Include="base64_body.hpp" />
-    <ClInclude Include="bits.hpp" />
+    <ClCompile Include="bits.ixx" />
     <ClInclude Include="bits_body.hpp" />
-    <ClInclude Include="bundle.hpp" />
-    <ClInclude Include="concepts.hpp" />
-    <ClInclude Include="constant_function.hpp" />
-    <ClInclude Include="cpuid.hpp" />
-    <ClInclude Include="disjoint_sets.hpp" />
+    <ClCompile Include="bundle.ixx" />
+    <ClCompile Include="concepts.ixx" />
+    <ClCompile Include="constant_function.ixx" />
+    <ClCompile Include="cpuid.ixx" />
+    <ClCompile Include="disjoint_sets.ixx" />
     <ClInclude Include="disjoint_sets_body.hpp" />
-    <ClInclude Include="encoder.hpp" />
-    <ClInclude Include="file.hpp" />
+    <ClCompile Include="encoder.ixx" />
+    <ClCompile Include="file.ixx" />
     <ClInclude Include="file_body.hpp" />
-    <ClInclude Include="file_log_sink.hpp" />
-    <ClInclude Include="fingerprint2011.hpp" />
-    <ClInclude Include="flags.hpp" />
-    <ClInclude Include="for_all_of.hpp" />
+    <ClCompile Include="file_log_sink.ixx" />
+    <ClCompile Include="fingerprint2011.ixx" />
+    <ClCompile Include="flags.ixx" />
+    <ClCompile Include="for_all_of.ixx" />
     <ClInclude Include="for_all_of_body.hpp" />
-    <ClInclude Include="function.hpp" />
+    <ClCompile Include="function.ixx" />
     <ClInclude Include="function_body.hpp" />
-    <ClInclude Include="get_line.hpp" />
+    <ClCompile Include="get_line.ixx" />
     <ClInclude Include="get_line_body.hpp" />
-    <ClInclude Include="graveyard.hpp" />
+    <ClCompile Include="graveyard.ixx" />
     <ClInclude Include="graveyard_body.hpp" />
-    <ClInclude Include="hexadecimal.hpp" />
+    <ClCompile Include="hexadecimal.ixx" />
     <ClInclude Include="hexadecimal_body.hpp" />
-    <ClInclude Include="macos_allocator_replacement.hpp" />
+    <ClCompile Include="macos_allocator_replacement.ixx" />
     <ClInclude Include="macros.hpp" />
-    <ClInclude Include="malloc_allocator.hpp" />
-    <ClInclude Include="mappable.hpp" />
-    <ClInclude Include="map_util.hpp" />
-    <ClInclude Include="mod.hpp" />
-    <ClInclude Include="monostable.hpp" />
+    <ClCompile Include="malloc_allocator.ixx" />
+    <ClCompile Include="mappable.ixx" />
+    <ClCompile Include="map_util.ixx" />
+    <ClCompile Include="mod.ixx" />
+    <ClCompile Include="monostable.ixx" />
     <ClInclude Include="monostable_body.hpp" />
-    <ClInclude Include="multiprecision.hpp" />
-    <ClInclude Include="not_null.hpp" />
+    <ClCompile Include="multiprecision.ixx" />
+    <ClCompile Include="not_null.ixx" />
     <ClInclude Include="not_null_body.hpp" />
+    <ClCompile Include="pull_serializer.ixx" />
     <ClInclude Include="optional_serialization.hpp" />
-    <ClInclude Include="pull_serializer.hpp" />
     <ClInclude Include="pull_serializer_body.hpp" />
-    <ClInclude Include="push_deserializer.hpp" />
+    <ClCompile Include="push_deserializer.ixx" />
     <ClInclude Include="push_deserializer_body.hpp" />
-    <ClInclude Include="push_pull_callback.hpp" />
+    <ClCompile Include="push_pull_callback.ixx" />
     <ClInclude Include="push_pull_callback_body.hpp" />
-    <ClInclude Include="ranges.hpp" />
+    <ClCompile Include="ranges.ixx" />
     <ClInclude Include="ranges_body.hpp" />
-    <ClInclude Include="reanimator.hpp" />
+    <ClCompile Include="reanimator.ixx" />
     <ClInclude Include="reanimator_body.hpp" />
-    <ClInclude Include="recurring_thread.hpp" />
+    <ClCompile Include="recurring_thread.ixx" />
     <ClInclude Include="recurring_thread_body.hpp" />
-    <ClInclude Include="serialization.hpp" />
+    <ClCompile Include="serialization.ixx">
+      <AssemblerListingLocation>$(IntDir)base\</AssemblerListingLocation>
+      <ModuleOutputFile>$(IntDir)base\</ModuleOutputFile>
+      <ModuleDependenciesFile>$(IntDir)base\</ModuleDependenciesFile>
+      <ObjectFileName>$(IntDir)base\</ObjectFileName>
+    </ClCompile>
     <ClInclude Include="serialization_body.hpp" />
-    <ClInclude Include="sink_source.hpp" />
+    <ClCompile Include="sink_source.ixx" />
     <ClInclude Include="sink_source_body.hpp" />
-    <ClInclude Include="not_constructible.hpp" />
+    <ClCompile Include="not_constructible.ixx" />
     <ClInclude Include="status_utilities.hpp" />
     <ClInclude Include="stoppable_thread.hpp" />
     <ClInclude Include="stoppable_thread_body.hpp" />
-    <ClInclude Include="string_log_sink.hpp" />
-    <ClInclude Include="tags.hpp" />
-    <ClInclude Include="thread_pool.hpp" />
+    <ClCompile Include="string_log_sink.ixx" />
+    <ClCompile Include="tags.ixx" />
+    <ClCompile Include="thread_pool.ixx" />
     <ClInclude Include="thread_pool_body.hpp" />
-    <ClInclude Include="traits.hpp" />
-    <ClInclude Include="unique_ptr_logging.hpp" />
+    <ClCompile Include="traits.ixx" />
+    <ClCompile Include="unique_ptr_logging.ixx" />
     <ClInclude Include="unique_ptr_logging_body.hpp" />
-    <ClInclude Include="version.hpp" />
-    <ClInclude Include="zfp_compressor.hpp" />
+    <ClCompile Include="version.ixx" />
+    <ClCompile Include="zfp_compressor.ixx" />
     <ClInclude Include="zfp_compressor_body.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="algebra_test.cpp" />
-    <ClCompile Include="array_test.cpp" />
-    <ClCompile Include="base32768_test.cpp" />
-    <ClCompile Include="base64_test.cpp" />
-    <ClCompile Include="bits_test.cpp" />
     <ClCompile Include="bundle.cpp" />
-    <ClCompile Include="bundle_test.cpp" />
     <ClCompile Include="cpuid.cpp" />
-    <ClCompile Include="cpuid_test.cpp" />
-    <ClCompile Include="disjoint_sets_test.cpp" />
     <ClCompile Include="file_log_sink.cpp" />
-    <ClCompile Include="file_log_sink_test.cpp" />
     <ClCompile Include="flags.cpp" />
-    <ClCompile Include="flags_test.cpp" />
-    <ClCompile Include="for_all_of_test.cpp" />
-    <ClCompile Include="function_test.cpp" />
-    <ClCompile Include="hexadecimal_test.cpp" />
-    <ClCompile Include="macos_allocator_replacement_test.cpp" />
-    <ClCompile Include="malloc_allocator_test.cpp" />
-    <ClCompile Include="multiprecision_test.cpp" />
-    <ClCompile Include="not_null_test.cpp" />
-    <ClCompile Include="pull_serializer_test.cpp" />
-    <ClCompile Include="push_deserializer_test.cpp" />
-    <ClCompile Include="push_pull_callback_test.cpp" />
-    <ClCompile Include="reanimator_test.cpp" />
-    <ClCompile Include="recurring_thread_test.cpp" />
-    <ClCompile Include="stoppable_thread_test.cpp" />
     <ClCompile Include="string_log_sink.cpp" />
-    <ClCompile Include="thread_pool_test.cpp" />
-    <ClCompile Include="traits_test.cpp" />
     <ClCompile Include="version.generated.cc" />
     <ClCompile Include="zfp_compressor.cpp" />
   </ItemGroup>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F5E9BF4F-DCFD-4A07-9F8F-6B25F268675E}</ProjectGuid>
+    <RootNamespace>physics</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="apsides.ixx" />
+    <ClInclude Include="apsides_body.hpp" />
+    <ClInclude Include="barycentric_rotating_reference_frame_body.hpp" />
+    <ClCompile Include="barycentric_rotating_reference_frame.ixx" />
+    <ClCompile Include="body.ixx" />
+    <ClInclude Include="body_body.hpp" />
+    <ClInclude Include="body_centred_body_direction_reference_frame_body.hpp" />
+    <ClInclude Include="body_centred_non_rotating_reference_frame_body.hpp" />
+    <ClCompile Include="body_centred_body_direction_reference_frame.ixx" />
+    <ClCompile Include="body_centred_non_rotating_reference_frame.ixx" />
+    <ClCompile Include="body_deserialization.ixx" />
+    <ClCompile Include="body_surface_frame_field.ixx" />
+    <ClInclude Include="body_surface_frame_field_body.hpp" />
+    <ClInclude Include="body_surface_reference_frame_body.hpp" />
+    <ClCompile Include="body_surface_reference_frame.ixx" />
+    <ClCompile Include="checkpointer.ixx" />
+    <ClInclude Include="checkpointer_body.hpp" />
+    <ClCompile Include="discrete_trajectory.ixx" />
+    <ClInclude Include="discrete_trajectory_body.hpp" />
+    <ClInclude Include="discrete_trajectory_iterator_body.hpp" />
+    <ClInclude Include="discrete_trajectory_segment_body.hpp" />
+    <ClInclude Include="discrete_trajectory_segment_iterator_body.hpp" />
+    <ClInclude Include="discrete_trajectory_types_body.hpp" />
+    <ClCompile Include="discrete_trajectory_iterator.ixx" />
+    <ClCompile Include="discrete_trajectory_segment.ixx" />
+    <ClCompile Include="discrete_trajectory_segment_iterator.ixx" />
+    <ClCompile Include="discrete_trajectory_types.ixx" />
+    <ClCompile Include="discrete_trajectory_view.ixx" />
+    <ClInclude Include="discrete_trajectory_view_body.hpp" />
+    <ClCompile Include="equipotential.ixx" />
+    <ClInclude Include="equipotential_body.hpp" />
+    <ClCompile Include="harmonic_damping.ixx" />
+    <ClInclude Include="harmonic_damping_body.hpp" />
+    <ClCompile Include="integration_parameters.ixx" />
+    <ClInclude Include="integration_parameters_body.hpp" />
+    <ClCompile Include="lagrange_equipotentials.ixx" />
+    <ClInclude Include="lagrange_equipotentials_body.hpp" />
+    <ClCompile Include="massive_body.ixx" />
+    <ClCompile Include="massless_body.ixx" />
+    <ClCompile Include="mechanical_system.ixx" />
+    <ClInclude Include="mechanical_system_body.hpp" />
+    <ClInclude Include="continuous_trajectory_body.hpp" />
+    <ClCompile Include="continuous_trajectory.ixx" />
+    <ClCompile Include="oblate_body.ixx" />
+    <ClCompile Include="reference_frame.ixx" />
+    <ClInclude Include="reference_frame_body.hpp" />
+    <ClCompile Include="reference_frame_deserialization.ixx" />
+    <ClCompile Include="reference_frame_key.ixx" />
+    <ClInclude Include="reference_frame_key_body.hpp" />
+    <ClCompile Include="euler_solver.ixx" />
+    <ClInclude Include="euler_solver_body.hpp" />
+    <ClCompile Include="geopotential.ixx" />
+    <ClInclude Include="geopotential_body.hpp" />
+    <ClCompile Include="protector.ixx" />
+    <ClCompile Include="hierarchical_system.ixx" />
+    <ClInclude Include="hierarchical_system_body.hpp" />
+    <ClCompile Include="jacobi_coordinates.ixx" />
+    <ClInclude Include="jacobi_coordinates_body.hpp" />
+    <ClCompile Include="kepler_orbit.ixx" />
+    <ClInclude Include="kepler_orbit_body.hpp" />
+    <ClCompile Include="rigid_motion.ixx" />
+    <ClInclude Include="rigid_motion_body.hpp" />
+    <ClCompile Include="ephemeris.ixx" />
+    <ClInclude Include="ephemeris_body.hpp" />
+    <ClCompile Include="frame_field.ixx" />
+    <ClInclude Include="frame_field_body.hpp" />
+    <ClInclude Include="massive_body_body.hpp" />
+    <ClInclude Include="massless_body_body.hpp" />
+    <ClInclude Include="oblate_body_body.hpp" />
+    <ClInclude Include="rigid_reference_frame_body.hpp" />
+    <ClInclude Include="rotating_body_body.hpp" />
+    <ClInclude Include="rotating_pulsating_reference_frame_body.hpp" />
+    <ClCompile Include="rigid_reference_frame.ixx" />
+    <ClCompile Include="rotating_body.ixx" />
+    <ClCompile Include="rotating_pulsating_reference_frame.ixx" />
+    <ClCompile Include="similar_motion.ixx" />
+    <ClInclude Include="similar_motion_body.hpp" />
+    <ClCompile Include="solar_system.ixx" />
+    <ClInclude Include="solar_system_body.hpp" />
+    <ClCompile Include="tensors.ixx" />
+    <ClCompile Include="trajectory.ixx" />
+    <ClCompile Include="trajectory_view.ixx" />
+    <ClInclude Include="trajectory_view_body.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="protector.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\astronomy\astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\integrators\integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.3.vcxproj">
+      <Project>{63c09956-2ddf-4118-8c01-5323119bfe64}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="physics.1.vcxproj">
+      <Project>{afb18669-4ad6-4dfb-84f3-3df93ef0b7f4}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

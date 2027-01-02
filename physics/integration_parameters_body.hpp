@@ -1,10 +1,4 @@
-#pragma once
-
-#include "physics/integration_parameters.hpp"
-
-#include <type_traits>
-
-#include "integrators/integrator_deserialization.hpp"
+// Body of link:../physics/integration_parameters.ixx
 
 namespace principia {
 namespace physics {

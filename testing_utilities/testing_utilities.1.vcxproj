@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{02CA6271-57C8-4C94-A452-AB8C88DABF91}</ProjectGuid>
+    <RootNamespace>testing_utilities</RootNamespace>
+    <ProjectName>testing_utilities.1</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="algebra.ixx" />
+    <ClInclude Include="algebra_body.hpp" />
+    <ClCompile Include="almost_equals.ixx" />
+    <ClInclude Include="almost_equals_body.hpp" />
+    <ClCompile Include="approximate_quantity.ixx" />
+    <ClInclude Include="approximate_quantity_body.hpp" />
+    <ClInclude Include="check_well_formedness.hpp" />
+    <ClCompile Include="componentwise.ixx" />
+    <ClInclude Include="componentwise_body.hpp" />
+    <ClInclude Include="golden_graphs.hpp" />
+    <ClInclude Include="golden_graphs_body.hpp" />
+    <ClCompile Include="numerics_matchers.ixx" />
+    <ClInclude Include="numerics_matchers_body.hpp" />
+    <ClInclude Include="integration_body.hpp" />
+    <ClCompile Include="is_near.ixx" />
+    <ClInclude Include="is_near_body.hpp" />
+    <ClCompile Include="make_not_null.ixx" />
+    <ClInclude Include="make_not_null_body.hpp" />
+    <ClInclude Include="matchers.hpp" />
+    <ClCompile Include="numerics.ixx" />
+    <ClInclude Include="numerics_body.hpp" />
+    <ClCompile Include="optimization_test_functions.ixx" />
+    <ClCompile Include="serialization.ixx" />
+    <ClInclude Include="serialization_body.hpp" />
+    <ClInclude Include="solar_system_factory_body.hpp" />
+    <ClCompile Include="statistics.ixx" />
+    <ClInclude Include="statistics_body.hpp" />
+    <ClCompile Include="vanishes_before.ixx" />
+    <ClInclude Include="vanishes_before_body.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="optimization_test_functions.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.2.vcxproj">
+      <Project>{c8822054-8570-4756-aa1a-33fd33cc81bb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.1.vcxproj">
+      <Project>{afb18669-4ad6-4dfb-84f3-3df93ef0b7f4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

@@ -1,225 +1,120 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
-    </Filter>
-    <Filter Include="Test Files">
-      <UniqueIdentifier>{0faba8e9-2063-4801-98f0-1f32c1e084ec}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{77614383-550c-4819-b2d2-11e2505ec337}</UniqueIdentifier>
-    </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="plugin_test.cpp">
-      <Filter>Test Files</Filter>
+    <ClCompile Include="fake_plugin.ixx">
+      <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\plugin.cpp">
+    <ClCompile Include="mock_celestial.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_flight_plan.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_manœuvre.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_planetarium.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_plugin.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_renderer.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mock_vessel.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="plugin_io.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="benchmark.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="interface_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface.cpp">
+    <ClCompile Include="fake_plugin.cpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="vessel_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="part_test.cpp">
-      <Filter>Test Files</Filter>
     </ClCompile>
     <ClCompile Include="celestial_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\flight_plan.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="equator_relevance_threshold_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="flight_plan_optimizer_test.cpp">
+      <Filter>Test Files</Filter>
     </ClCompile>
     <ClCompile Include="flight_plan_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_flight_plan.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_iterator.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_vessel.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\vessel.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\pile_up.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="pile_up_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\part.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\identification.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\celestial.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\integrators.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="interface_flight_plan_test.cpp">
       <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="interface_renderer_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="renderer_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="interface_renderer_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="interface_flight_plan_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="renderer_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\renderer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="planetarium_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\planetarium.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="interface_planetarium_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_planetarium.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="interface_renderer_test.cpp">
+      <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_future.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_monitor.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="benchmark.cpp">
+    <ClCompile Include="interface_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
     <ClCompile Include="manœuvre_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="fake_plugin.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="equator_relevance_threshold_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\equator_relevance_threshold.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="orbit_analyser_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\orbit_analyser.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="part_test.cpp">
+      <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_part.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="pile_up_test.cpp">
+      <Filter>Test Files</Filter>
+    </ClCompile>
+    <ClCompile Include="planetarium_test.cpp">
+      <Filter>Test Files</Filter>
     </ClCompile>
     <ClCompile Include="plugin_compatibility_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
     <ClCompile Include="plugin_io.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\geometric_potential_plotter.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="flight_plan_optimizer_test.cpp">
       <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\flight_plan_optimizer.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="plugin_test.cpp">
+      <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\flight_plan_optimization_driver.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="renderer_test.cpp">
+      <Filter>Test Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_collision.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\plugin_reader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\interface_celestial.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\ksp_plugin\part_subset.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="vessel_test.cpp">
+      <Filter>Test Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="mock_plugin.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_flight_plan.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_manœuvre.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_renderer.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_celestial.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mock_planetarium.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="fake_plugin.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="plugin_io.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="mock_vessel.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="simple_plugin.proto.bin">
-      <Filter>Resource Files</Filter>
-    </None>
-    <None Include="simple_plugin.proto.hex">
-      <Filter>Resource Files</Filter>
-    </None>
     <None Include="3 vessels.proto.bin">
       <Filter>Resource Files</Filter>
     </None>
     <None Include="reanimation test.proto.b64">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="simple_plugin.proto.bin">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="simple_plugin.proto.hex">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{89443510-2a0c-4903-8c8c-405c8b98fe70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{fc34a90e-17ac-4220-91c1-f123bf8efebf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{5ecb9541-9e66-4272-968c-09a0408f8d18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Test Files">
+      <UniqueIdentifier>{85ed9f7d-5ac5-4e3c-b930-70a7dc1c43f0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
 </Project>

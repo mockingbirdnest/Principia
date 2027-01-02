@@ -104,15 +104,14 @@ fornbergNumeratorMatrix[n_]:=fornbergNumeratorMatrix[n]=fornbergDenominator[n]fo
 
 SetDirectory[ParentDirectory[NotebookDirectory[]]];
 Export[
-"numerics\\finite_difference_coefficients.mathematica.h",
+"numerics\\finite_difference_coefficients.mathematica.ixx",
 With[
 {\[ScriptCapitalN]=9},
-"#pragma once
+"export module principia.numerics.finite_difference_coefficients;
 
-#include <array>
-#include <tuple>
+import std;
 
-#include \"numerics/fixed_arrays.hpp\"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -120,6 +119,8 @@ namespace _finite_difference_coefficients {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 constexpr auto Numerators = std::make_tuple(\n    "<>
 StringRiffle[
@@ -154,10 +155,11 @@ With[
    {n,1,\[ScriptCapitalN]}]]]<>
 "};
 
+}  // export
 }  // namespace internal
 
-using internal::Denominators;
-using internal::Numerators;
+export using internal::Denominators;
+export using internal::Numerators;
 
 }  // namespace _finite_difference_coefficients
 }  // namespace numerics

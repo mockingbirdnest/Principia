@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5EEA5210-0FA9-4B44-8466-C40B22D24E8E}</ProjectGuid>
+    <RootNamespace>astronomy</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="date_time_test.cpp" />
+    <ClCompile Include="ksp_fingerprint_test.cpp" />
+    <ClCompile Include="ksp_resonance_test.cpp" />
+    <ClCompile Include="ksp_system_test.cpp" />
+    <ClCompile Include="geodesy_test.cpp" />
+    <ClCompile Include="lunar_orbit_test.cpp" />
+    <ClCompile Include="orbital_elements_test.cpp" />
+    <ClCompile Include="orbit_analysis_test.cpp" />
+    <ClCompile Include="orbit_recurrence_test.cpp" />
+    <ClCompile Include="solar_system_dynamics_test.cpp" />
+    <ClCompile Include="standard_product_3_test.cpp" />
+    <ClCompile Include="time_scales_test.cpp" />
+    <ClCompile Include="lunar_eclipse_test.cpp" />
+    <ClCompile Include="mercury_perihelion_test.cpp" />
+    <ClCompile Include="trappist_dynamics_test.cpp" />
+    <ClCompile Include="лидов_古在_test.cpp" />
+    <ClCompile Include="молния_orbit_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\integrators\integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mathematica\mathematica.vcxproj">
+      <Project>{83a31da7-3f62-464d-9f6b-09cce07a865a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\serialization\serialization.vcxproj">
+      <Project>{5c482c18-bbae-484d-a211-a25c86370061}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.1.vcxproj">
+      <Project>{02ca6271-57c8-4c94-a452-ab8c88dabf91}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.2.vcxproj">
+      <Project>{c0a8ef7d-4048-44d1-8b44-61ee06405dda}</Project>
+    </ProjectReference>
+    <ProjectReference Include="astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="astronomy.2.vcxproj">
+      <Project>{83d2d2b6-bcc3-45c5-b8e4-52f8c66e5957}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

@@ -1,18 +1,4 @@
-#pragma once
-
-#include "numerics/elementary_functions.hpp"
-
-#include <immintrin.h>
-
-#include <cmath>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/traits.hpp"
-#include "numerics/cbrt.hpp"
-#include "numerics/fma.hpp"
-#include "numerics/next.hpp"
-#include "quantities/si.hpp"
+// Body of link:../numerics/elementary_functions.ixx
 
 namespace principia {
 namespace numerics {
@@ -26,11 +12,11 @@ using namespace principia::numerics::_next;
 using namespace principia::quantities::_si;
 
 // Pointers used for indirect calls, set by `ConfigureElementaryFunctions`.
-inline ElementaryFunctionPointer<double> cos = nullptr;
-inline ElementaryFunctionPointer<double> sin = nullptr;
-inline ElementaryFunctionPointer<SC<double>> sin_cos = nullptr;
+ElementaryFunctionPointer<double> cos = nullptr;
+ElementaryFunctionPointer<double> sin = nullptr;
+ElementaryFunctionPointer<SC<double>> sin_cos = nullptr;
 
-inline nullptr_t static_initialization = [](){
+static nullptr_t static_initialization = [](){
   // By default, use the correctly-rounded implementation.  This can be
   // overridden based on the save.
   ConfigureElementaryFunctions(/*uses_correct_sin_cos=*/true);

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{5792B304-F492-47AF-9729-76D213521D3E}</ProjectGuid>
+    <RootNamespace>geometry</RootNamespace>
+    <ProjectName>geometry.1</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="affine_map.ixx" />
+    <ClCompile Include="conformal_map.ixx" />
+    <ClCompile Include="symmetric_bilinear_form.ixx" />
+    <ClInclude Include="affine_map_body.hpp" />
+    <ClCompile Include="barycentre_calculator.ixx" />
+    <ClInclude Include="barycentre_calculator_body.hpp" />
+    <ClCompile Include="complexification.ixx" />
+    <ClInclude Include="complexification_body.hpp" />
+    <ClInclude Include="conformal_map_body.hpp" />
+    <ClCompile Include="diagonalization.ixx" />
+    <ClInclude Include="diagonalization_body.hpp" />
+    <ClCompile Include="direct_sum.ixx" />
+    <ClInclude Include="direct_sum_body.hpp" />
+    <ClCompile Include="frame.ixx" />
+    <ClInclude Include="frame_body.hpp" />
+    <ClCompile Include="hilbert.ixx" />
+    <ClInclude Include="hilbert_body.hpp" />
+    <ClCompile Include="homothecy.ixx" />
+    <ClCompile Include="identity.ixx" />
+    <ClInclude Include="identity_body.hpp" />
+    <ClCompile Include="instant.ixx" />
+    <ClCompile Include="interval.ixx" />
+    <ClInclude Include="interval_body.hpp" />
+    <ClInclude Include="linear_map_body.hpp" />
+    <ClCompile Include="l∞_norm.ixx" />
+    <ClInclude Include="l∞_norm_body.hpp" />
+    <ClCompile Include="plane.ixx" />
+    <ClInclude Include="plane_body.hpp" />
+    <ClCompile Include="point.ixx" />
+    <ClInclude Include="point_body.hpp" />
+    <ClInclude Include="grassmann_body.hpp" />
+    <ClCompile Include="grassmann.ixx" />
+    <ClCompile Include="linear_map.ixx" />
+    <ClInclude Include="orthogonal_map_body.hpp" />
+    <ClCompile Include="orthogonal_map.ixx" />
+    <ClInclude Include="permutation_body.hpp" />
+    <ClCompile Include="permutation.ixx" />
+    <ClInclude Include="quaternion_body.hpp" />
+    <ClCompile Include="quaternion.ixx" />
+    <ClCompile Include="r3x3_matrix.ixx" />
+    <ClInclude Include="r3x3_matrix_body.hpp" />
+    <ClInclude Include="r3_element_body.hpp" />
+    <ClCompile Include="r3_element.ixx" />
+    <ClInclude Include="space_body.hpp" />
+    <ClCompile Include="rotation.ixx" />
+    <ClCompile Include="signature.ixx" />
+    <ClCompile Include="space_transformations.ixx" />
+    <ClInclude Include="rotation_body.hpp" />
+    <ClCompile Include="serialization.ixx" />
+    <ClInclude Include="serialization_body.hpp" />
+    <ClInclude Include="signature_body.hpp" />
+    <ClInclude Include="sign_body.hpp" />
+    <ClCompile Include="sign.ixx" />
+    <ClCompile Include="space.ixx" />
+    <ClCompile Include="sphere.ixx" />
+    <ClInclude Include="sphere_body.hpp" />
+    <ClInclude Include="symmetric_bilinear_form_body.hpp" />
+    <ClInclude Include="homothecy_body.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.1.vcxproj">
+      <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

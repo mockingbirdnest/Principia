@@ -1,16 +1,4 @@
-#pragma once
-
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-
-#include <memory>
-#include <utility>
-#include <vector>
-
-#include "base/stoppable_thread.hpp"  // 🧙 For RETURN_IF_STOPPED.
-#include "geometry/sign.hpp"
-#include "numerics/double_precision.hpp"
-#include "numerics/elementary_functions.hpp"
-#include "numerics/ulp_distance.hpp"
+// Body of link:../integrators/symplectic_runge_kutta_nyström_integrator.ixx
 
 namespace principia {
 namespace integrators {

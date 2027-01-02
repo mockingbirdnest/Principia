@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <ItemsProjectGuid>{a25a46cd-fc83-4528-9bdd-1df6459e794e}</ItemsProjectGuid>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectCapability Include="SourceItemsFromImports" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_celestial.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_collision.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_flight_plan.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_future.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_iterator.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_monitor.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_part.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_planetarium.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_renderer.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)interface_vessel.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(MSBuildThisFileDirectory)interface.generated.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)interface.hpp" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)interface_body.hpp" />
+  </ItemGroup>
+</Project>

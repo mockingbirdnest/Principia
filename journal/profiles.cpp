@@ -1,12 +1,9 @@
-#include "journal/profiles.hpp"
+module principia.journal.profiles;
 
-#include <cstdint>
-#include <cstring>
-#include <string>
-#include <type_traits>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
+import "absl/log/check.h";
+import "absl/log/log.h";
 
 namespace principia {
 namespace journal {

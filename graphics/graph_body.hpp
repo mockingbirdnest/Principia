@@ -1,14 +1,4 @@
-#pragma once
-
-#include "graphics/graph.hpp"
-
-#include <algorithm>
-#include <optional>
-#include <string>
-#include <utility>
-#include <vector>
-
-#include "numerics/elementary_functions.hpp"
+// Body of link:../graphics/graph.ixx
 
 namespace principia {
 namespace graphics {
@@ -189,6 +179,7 @@ std::vector<RGBA32> const& Graph<Abscissa, Ordinate>::pixels() const {
   if (anti_aliasing_.supersampling == 1) {
     return samples_;
   }
+  CHECK(pixels_.has_value());
   return *pixels_;
 }
 

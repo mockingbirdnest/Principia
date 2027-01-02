@@ -1,35 +1,25 @@
-#include "ksp_plugin/vessel.hpp"
+module principia.ksp_plugin.vessel;
 
-#include <algorithm>
-#include <chrono>
-#include <cstdint>
-#include <functional>
-#include <iterator>
-#include <memory>
-#include <optional>
-#include <ranges>
-#include <string>
-#include <thread>
-#include <utility>
-#include <variant>
-#include <vector>
+import std;
 
-#include "absl/container/btree_set.h"
-#include "absl/container/flat_hash_set.h"
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/status/status.h"
-#include "absl/status/statusor.h"
-#include "absl/synchronization/mutex.h"
-#include "base/concepts.hpp"
-#include "base/graveyard.hpp"
-#include "base/macros.hpp"  // 🧙 For NAMED.
-#include "base/map_util.hpp"
-#include "base/status_utilities.hpp"  // 🧙 For CHECK_OK.
-#include "geometry/barycentre_calculator.hpp"
-#include "ksp_plugin/integrators.hpp"
-#include "quantities/named_quantities.hpp"
-#include "testing_utilities/make_not_null.hpp"
+import "absl/container/btree_set.h";
+import "absl/container/flat_hash_set.h";
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/status/status.h";
+import "absl/status/statusor.h";
+import "absl/synchronization/mutex.h";
+import "base/macros.hpp";  // 🧙 For NAMED.
+import "base/status_utilities.hpp";  // 🧙 For RETURN_IF_ERROR.
+
+import principia.base.concepts;
+import principia.base.graveyard;
+import principia.base.map_util;
+import principia.geometry.barycentre_calculator;
+import principia.ksp_plugin.integrators;
+import principia.ksp_plugin.pile_up;
+import principia.quantities.named_quantities;
+import principia.testing_utilities.make_not_null;
 
 namespace principia {
 namespace ksp_plugin {

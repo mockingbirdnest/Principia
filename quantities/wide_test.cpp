@@ -1,8 +1,9 @@
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/matchers.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";
+
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace quantities {

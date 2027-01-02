@@ -1,10 +1,6 @@
-#pragma once
+import std;
 
-#include <functional>
-#include <stop_token>
-#include <thread>
-
-#include "absl/status/status.h"
+import "absl/status/status.h";
 
 namespace principia {
 namespace base {
@@ -13,7 +9,7 @@ namespace internal {
 
 // `f` *does not* take a stop_token as its first parameter.
 template<typename Function, typename... Args>
-static std::jthread MakeStoppableThread(Function&& f, Args&&... args);
+std::jthread MakeStoppableThread(Function&& f, Args&&... args);
 
 class this_stoppable_thread {
  public:

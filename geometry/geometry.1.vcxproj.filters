@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="affine_map.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="barycentre_calculator.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="complexification.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="conformal_map.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="direct_sum.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frame.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="grassmann.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="hilbert.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="homothecy.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="identity.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="instant.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="interval.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="linear_map.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="orthogonal_map.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="permutation.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="plane.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="point.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="quaternion.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="r3_element.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="r3x3_matrix.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rotation.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="serialization.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sign.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="signature.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="space.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="space_transformations.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sphere.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="symmetric_bilinear_form.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="diagonalization.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="l∞_norm.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="affine_map_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="barycentre_calculator_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="complexification_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="conformal_map_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="direct_sum_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="frame_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="grassmann_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="hilbert_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="homothecy_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="identity_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="interval_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="linear_map_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="orthogonal_map_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="permutation_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="plane_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="point_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="quaternion_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="r3_element_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="r3x3_matrix_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="rotation_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="serialization_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sign_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="signature_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="space_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sphere_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="symmetric_bilinear_form_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="diagonalization_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="l∞_norm_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{987364dd-b4d7-4ed6-8073-bfd9fb2f267e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{69d80bb9-7256-4931-8d7d-78b302691322}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

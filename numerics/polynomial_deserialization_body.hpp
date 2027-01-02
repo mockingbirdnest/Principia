@@ -1,13 +1,4 @@
-#pragma once
-
-#include "numerics/polynomial_deserialization.hpp"
-
-#include <memory>
-
-#include "base/for_all_of.hpp"
-#include "base/traits.hpp"
-#include "geometry/serialization.hpp"
-#include "numerics/polynomial_evaluators.hpp"
+// Body of link:../numerics/polynomial_deserialization.ixx
 
 namespace principia {
 namespace numerics {

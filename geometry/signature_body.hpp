@@ -1,10 +1,4 @@
-#pragma once
-
-#include "geometry/signature.hpp"
-
-#include "base/traits.hpp"
-#include "geometry/r3_element.hpp"
-#include "geometry/rotation.hpp"
+// Body of link:../geometry/signature.ixx
 
 namespace principia {
 namespace geometry {

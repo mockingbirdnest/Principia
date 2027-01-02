@@ -1,16 +1,14 @@
-#pragma once
+import std;
 
-#include <immintrin.h>
+import <immintrin.h>;
+import "absl/status/status.h";
+import "absl/status/statusor.h";
+import "gmock/gmock.h";
+import "google/protobuf/message.h";
+import "google/protobuf/util/message_differencer.h";
+import "serialization/ksp_plugin.pb.h";
 
-#include <string>
-
-#include "absl/status/status.h"
-#include "absl/status/statusor.h"
-#include "gmock/gmock.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/util/message_differencer.h"
-#include "quantities/quantities.hpp"  // 🧙 For the clients.
-#include "serialization/ksp_plugin.pb.h"
+import principia.quantities.quantities;  // 🧙 For the clients.
 
 namespace principia {
 namespace testing_utilities {
@@ -113,13 +111,13 @@ MATCHER_P(SSELowHalfIs,
 
 }  // namespace internal
 
-using internal::EqualsProto;
-using internal::IntervalMatches;
-using internal::IsOk;
-using internal::IsOkAndHolds;
-using internal::SSEHighHalfIs;
-using internal::SSELowHalfIs;
-using internal::StatusIs;
+export using internal::EqualsProto;
+export using internal::IntervalMatches;
+export using internal::IsOk;
+export using internal::IsOkAndHolds;
+export using internal::SSEHighHalfIs;
+export using internal::SSELowHalfIs;
+export using internal::StatusIs;
 
 }  // namespace _matchers
 }  // namespace testing_utilities

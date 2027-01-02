@@ -1,32 +1,25 @@
-#include "tools/generate_configuration.hpp"
+module principia.tools.generate_configuration;
 
-#include <filesystem>
-#include <fstream>
-#include <iomanip>
-#include <ios>
-#include <limits>
-#include <optional>
-#include <sstream>
-#include <string>
-#include <string_view>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "astronomy/frames.hpp"
-#include "base/fingerprint2011.hpp"
-#include "base/serialization.hpp"
-#include "google/protobuf/io/zero_copy_stream.h"
-#include "google/protobuf/text_format.h"
-#include "numerics/elementary_functions.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/constants.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/parser.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "serialization/astronomy.pb.h"
-#include "serialization/integrators.pb.h"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "google/protobuf/io/zero_copy_stream_impl.h";
+import "google/protobuf/text_format.h";
+import "serialization/astronomy.pb.h";
+import "serialization/integrators.pb.h";
+
+import principia.astronomy.frames;
+import principia.base.fingerprint2011;
+import principia.base.serialization;
+import principia.numerics.elementary_functions;
+import principia.physics.degrees_of_freedom;
+import principia.physics.solar_system;
+import principia.quantities.constants;
+import principia.quantities.named_quantities;
+import principia.quantities.parser;
+import principia.quantities.quantities;
+import principia.quantities.si;
 
 namespace principia {
 namespace tools {

@@ -1,28 +1,28 @@
 #if PRINCIPIA_CONTINUOUS_TRAJECTORY_SUPPORTS_PIECEWISE_POISSON_SERIES
 
-#include <algorithm>
-#include <ctime>
-#include <memory>
-#include <string>
-#include <vector>
+import <algorithm>;
+import <ctime>;
+import <memory>;
+import <string>;
+import <vector>;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "absl/strings/str_cat.h"
-#include "astronomy/frames.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/interval.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "numerics/fast_fourier_transform.hpp"
-#include "numerics/poisson_series.hpp"
-#include "numerics/polynomial_evaluators.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+import "absl/strings/str_cat.h";
+import "astronomy/frames.hpp";
+import "geometry/instant.hpp";
+import "geometry/interval.hpp";
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+import "integrators/methods.hpp";
+import "integrators/symmetric_linear_multistep_integrator.hpp";
+import "numerics/fast_fourier_transform.hpp";
+import "numerics/poisson_series.hpp";
+import "numerics/polynomial_evaluators.hpp";
+import "quantities/astronomy.hpp";
+import "quantities/named_quantities.hpp";
+import "quantities/quantities.hpp";
+import "quantities/si.hpp";
 
 namespace principia {
 namespace physics {

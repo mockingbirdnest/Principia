@@ -1,9 +1,11 @@
-#include "numerics/fma.hpp"
+// Test for link:../numerics/fma.ixx
 
-#include "base/cpuid.hpp"
-#include "gmock/gmock.h"
-#include "gtest/gtest.h"
-#include "testing_utilities/almost_equals.hpp"
+import "gmock/gmock.h";
+import "gtest/gtest.h";
+
+import principia.base.cpuid;
+import principia.numerics.fma;
+import principia.testing_utilities.almost_equals;
 
 namespace principia {
 namespace numerics {
@@ -16,7 +18,7 @@ class FMATest : public testing::Test {
  protected:
   void SetUp() override {
     // Note that we test even if `UseHardwareFMA` is false, i.e., even in debug.
-    if (!CanEmitFMAInstructions || !CPUIDFeatureFlag::FMA.IsSet()) {
+    if (!CanEmitFMAInstructions || !cpuid_feature_flags::FMA.IsSet()) {
       GTEST_SKIP() << "Cannot test FMA on a machine without FMA";
     }
   }

@@ -1,12 +1,4 @@
-#pragma once
-
-#include "geometry/l∞_norm.hpp"
-
-#include <algorithm>
-#include <vector>
-
-#include "base/for_all_of.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:../geometry/l∞_norm.ixx
 
 namespace principia {
 namespace geometry {

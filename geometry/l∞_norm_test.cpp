@@ -1,12 +1,15 @@
-#include "geometry/l∞_norm.hpp"
+// Test for link:../geometry/l∞_norm.ixx
 
-#include <vector>
+import std;
 
-#include "geometry/direct_sum.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "quantities/si.hpp"
+import "gtest/gtest.h";
+import "serialization/geometry.pb.h";
+
+import principia.geometry.direct_sum;
+import principia.geometry.frame;
+import principia.geometry.l∞_norm;
+import principia.geometry.space;
+import principia.quantities.si;
 
 namespace principia {
 namespace geometry {

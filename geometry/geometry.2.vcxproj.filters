@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="differential_geometry.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="perspective.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rp2_point.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="instant.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="differential_geometry_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="perspective_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="rp2_point_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{69458212-b5c8-4f49-a902-67f3bb0705d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{115bb459-153f-4122-a0ed-4de588d136d4}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

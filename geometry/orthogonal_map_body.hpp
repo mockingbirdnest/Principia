@@ -1,6 +1,4 @@
-#pragma once
-
-#include "geometry/orthogonal_map.hpp"
+// Body of link:../geometry/orthogonal_map.ixx
 
 namespace principia {
 namespace geometry {

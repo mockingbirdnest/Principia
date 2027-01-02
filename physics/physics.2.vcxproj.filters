@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="body.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="massive_body_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="massless_body_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="oblate_body_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="body_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="frame_field.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="frame_field_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="continuous_trajectory.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="continuous_trajectory_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="ephemeris.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="ephemeris_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="rotating_body_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="solar_system.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="solar_system_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="rigid_motion.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="rigid_motion_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="kepler_orbit.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="kepler_orbit_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="jacobi_coordinates.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="jacobi_coordinates_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="hierarchical_system.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="hierarchical_system_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="body_surface_frame_field.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="body_surface_frame_field_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="trajectory.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="apsides.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="apsides_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="geopotential.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="geopotential_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="checkpointer.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="checkpointer_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="protector.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="euler_solver.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="euler_solver_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="mechanical_system.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="mechanical_system_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="discrete_trajectory_segment_iterator_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="discrete_trajectory_iterator_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="discrete_trajectory_segment_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="discrete_trajectory_types_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="discrete_trajectory.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="discrete_trajectory_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="equipotential.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="equipotential_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="harmonic_damping.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="harmonic_damping_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="integration_parameters.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="integration_parameters_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="similar_motion.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="similar_motion_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="barycentric_rotating_reference_frame_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="body_centred_body_direction_reference_frame_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="body_centred_non_rotating_reference_frame_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="body_surface_reference_frame_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="rigid_reference_frame_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="reference_frame.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="reference_frame_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="rotating_pulsating_reference_frame_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="tensors.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="lagrange_equipotentials.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="lagrange_equipotentials_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="reference_frame_key.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="reference_frame_key_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="discrete_trajectory_view.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="discrete_trajectory_view_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="trajectory_view.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClInclude Include="trajectory_view_body.hpp">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClCompile Include="discrete_trajectory_iterator.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="discrete_trajectory_segment.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="discrete_trajectory_segment_iterator.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="discrete_trajectory_types.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="body_centred_body_direction_reference_frame.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="body_centred_non_rotating_reference_frame.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="body_deserialization.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="body_surface_reference_frame.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="massive_body.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="massless_body.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="oblate_body.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rotating_body.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="barycentric_rotating_reference_frame.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="reference_frame_deserialization.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rigid_reference_frame.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rotating_pulsating_reference_frame.ixx">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="protector.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

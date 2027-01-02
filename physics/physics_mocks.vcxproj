@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{0650D9F4-0975-4942-9AB8-6A1FFF51135D}</ProjectGuid>
+    <RootNamespace>physics</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <ClCompile Include="mock_continuous_trajectory.ixx" />
+    <ClCompile Include="mock_ephemeris.ixx" />
+    <ClCompile Include="mock_rigid_reference_frame.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\integrators\integrators_mocks.vcxproj">
+      <Project>{48932796-66f9-4011-8253-524c453a6ef6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

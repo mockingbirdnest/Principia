@@ -1,42 +1,40 @@
-#include <algorithm>
-#include <memory>
-#include <string>
-#include <vector>
+import std;
 
-#include "absl/container/node_hash_map.h"
-#include "absl/log/check.h"
-#include "absl/log/globals.h"
-#include "absl/log/log.h"
-#include "astronomy/stabilize_ksp.hpp"
-#include "base/macros.hpp"  // 🧙 For MSVC_ONLY_TEST.
-#include "base/not_null.hpp"
-#include "geometry/barycentre_calculator.hpp"
-#include "geometry/frame.hpp"
-#include "geometry/grassmann.hpp"
-#include "geometry/instant.hpp"
-#include "geometry/sign.hpp"
-#include "geometry/space.hpp"
-#include "gtest/gtest.h"
-#include "integrators/methods.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
-#include "mathematica/logger.hpp"
-#include "mathematica/mathematica.hpp"
-#include "numerics/root_finders.hpp"
-#include "physics/degrees_of_freedom.hpp"
-#include "physics/ephemeris.hpp"
-#include "physics/kepler_orbit.hpp"
-#include "physics/massive_body.hpp"
-#include "physics/solar_system.hpp"
-#include "quantities/astronomy.hpp"
-#include "quantities/named_quantities.hpp"
-#include "quantities/numbers.hpp"  // 🧙 For π.
-#include "quantities/quantities.hpp"
-#include "quantities/si.hpp"
-#include "testing_utilities/approximate_quantity.hpp"
-#include "testing_utilities/is_near.hpp"
-#include "testing_utilities/matchers.hpp"  // 🧙 For EXPECT_OK.
-#include "testing_utilities/numerics.hpp"
-#include "testing_utilities/numerics_matchers.hpp"
+import "absl/container/node_hash_map.h";
+import "absl/log/check.h";
+import "absl/log/globals.h";
+import "absl/log/log.h";
+import "base/macros.hpp";  // 🧙 For MSVC_ONLY_TEST.
+import "gtest/gtest.h";
+import "testing_utilities/matchers.hpp";  // 🧙 For EXPECT_OK.
+
+import principia.astronomy.stabilize_ksp;
+import principia.base.not_null;
+import principia.geometry.barycentre_calculator;
+import principia.geometry.frame;
+import principia.geometry.grassmann;
+import principia.geometry.instant;
+import principia.geometry.sign;
+import principia.geometry.space;
+import principia.integrators.methods;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
+import principia.mathematica.logger;
+import principia.mathematica.mathematica;
+import principia.numerics.root_finders;
+import principia.physics.degrees_of_freedom;
+import principia.physics.ephemeris;
+import principia.physics.kepler_orbit;
+import principia.physics.massive_body;
+import principia.physics.solar_system;
+import principia.quantities.astronomy;
+import principia.quantities.named_quantities;
+import principia.quantities.numbers;  // 🧙 For π.
+import principia.quantities.quantities;
+import principia.quantities.si;
+import principia.testing_utilities.approximate_quantity;
+import principia.testing_utilities.is_near;
+import principia.testing_utilities.numerics;
+import principia.testing_utilities.numerics_matchers;
 
 namespace principia {
 namespace astronomy {

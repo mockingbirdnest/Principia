@@ -1,12 +1,11 @@
-#include "ksp_plugin/interface.hpp"
+import std;
 
-#include <cstdint>
-#include <string>
-#include <vector>
+import "absl/log/check.h";
+import "ksp_plugin/interface.hpp";
 
-#include "journal/method.hpp"
-#include "journal/profiles.hpp"  // 🧙 For generated profiles.
-#include "ksp_plugin/iterators.hpp"
+import principia.journal.method;
+import principia.journal.profiles;  // 🧙 For generated profiles.
+import principia.ksp_plugin.iterators;
 
 namespace principia {
 namespace interface {

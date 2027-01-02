@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{9E0AE155-47B1-4090-AF00-038AF87A876D}</ProjectGuid>
+    <RootNamespace>numerics</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ImportGroup Label="Shared" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_AVX_FMA|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_LLVM|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_AVX_FMA|x64'">
+    <ClCompile>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="angle_reduction_test.cpp" />
+    <ClCompile Include="apodization_test.cpp" />
+    <ClCompile Include="approximation_test.cpp" />
+    <ClCompile Include="cbrt_test.cpp" />
+    <ClCompile Include="combinatorics_test.cpp" />
+    <ClCompile Include="davenport_q_method_test.cpp" />
+    <ClCompile Include="double_precision_test.cpp" />
+    <ClCompile Include="elementary_functions_test.cpp" />
+    <ClCompile Include="elliptic_integrals_test.cpp" />
+    <ClCompile Include="elliptic_functions_test.cpp" />
+    <ClCompile Include="fast_fourier_transform_test.cpp" />
+    <ClCompile Include="finite_difference_test.cpp" />
+    <ClCompile Include="fixed_arrays_test.cpp" />
+    <ClCompile Include="fma_test.cpp" />
+    <ClCompile Include="frequency_analysis_test.cpp" />
+    <ClCompile Include="global_optimization_test.cpp" />
+    <ClCompile Include="gradient_descent_test.cpp" />
+    <ClCompile Include="hermite2_test.cpp" />
+    <ClCompile Include="hermite3_test.cpp" />
+    <ClCompile Include="lattices_test.cpp" />
+    <ClCompile Include="legendre_test.cpp" />
+    <ClCompile Include="m128d_test.cpp" />
+    <ClCompile Include="matrix_computations_test.cpp" />
+    <ClCompile Include="matrix_views_test.cpp" />
+    <ClCompile Include="max_abs_normalized_associated_legendre_functions_test.cpp" />
+    <ClCompile Include="nearest_neighbour_test.cpp" />
+    <ClCompile Include="newhall_test.cpp" />
+    <ClCompile Include="next_test.cpp" />
+    <ClCompile Include="piecewise_poisson_series_test.cpp" />
+    <ClCompile Include="poisson_series_basis_test.cpp" />
+    <ClCompile Include="poisson_series_test.cpp" />
+    <ClCompile Include="polynomial_evaluators_test.cpp" />
+    <ClCompile Include="polynomial_in_monomial_basis_test.cpp" />
+    <ClCompile Include="polynomial_in_чебышёв_basis_test.cpp" />
+    <ClCompile Include="quadrature_test.cpp" />
+    <ClCompile Include="root_finders_test.cpp" />
+    <ClCompile Include="scale_b_test.cpp" />
+    <ClCompile Include="sin_cos_test.cpp" />
+    <ClCompile Include="unbounded_arrays_test.cpp" />
+    <ClCompile Include="wide_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\astronomy\astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\functions\functions.vcxproj">
+      <Project>{7cca653c-2e8f-4ffd-9e9f-bee590f3efab}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.1.vcxproj">
+      <Project>{d735fced-d081-4c4f-b03d-799009f0fc8c}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\quantities\quantities.2.vcxproj">
+      <Project>{b3aa9ea8-6f1d-4e29-8d57-d2b402fe642a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\testing_utilities\testing_utilities.1.vcxproj">
+      <Project>{02ca6271-57c8-4c94-a452-ab8c88dabf91}</Project>
+    </ProjectReference>
+    <ProjectReference Include="numerics.1.vcxproj">
+      <Project>{d2f8a61c-4bc4-4924-bd1f-25fe41dafe32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="numerics.3.vcxproj">
+      <Project>{63c09956-2ddf-4118-8c01-5323119bfe64}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

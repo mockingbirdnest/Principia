@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -13,31 +13,19 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Test Files">
-      <UniqueIdentifier>{7ef375b5-b260-4510-8a68-57b7bdd185db}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="multiprecision.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="std_accuracy_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="accurate_table_generator_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
-    <ClCompile Include="core_math_accuracy_test.cpp">
-      <Filter>Test Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="multiprecision.hpp">
+    <ClCompile Include="multiprecision.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="accurate_table_generator.hpp">
+    </ClCompile>
+    <ClCompile Include="accurate_table_generator.ixx">
       <Filter>Header Files</Filter>
-    </ClInclude>
+    </ClCompile>
     <ClInclude Include="accurate_table_generator_body.hpp">
       <Filter>Source Files</Filter>
     </ClInclude>

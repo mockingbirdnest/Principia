@@ -1,17 +1,4 @@
-#pragma once
-
-#include "numerics/fixed_arrays.hpp"
-
-#include <algorithm>
-#include <memory>
-#include <type_traits>
-#include <utility>
-#include <vector>
-
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "base/not_null.hpp"
-#include "numerics/elementary_functions.hpp"
+// Body of link:../numerics/fixed_arrays.ixx
 
 namespace principia {
 namespace numerics {
@@ -44,7 +31,8 @@ struct Construction<std::array<Scalar, size>> {
 #if PRINCIPIA_COMPILER_MSVC && \
     (_MSC_FULL_VER == 195'236'725 || \
      _MSC_FULL_VER == 195'236'815 || \
-     _MSC_FULL_VER == 195'336'930)
+     _MSC_FULL_VER == 195'336'930 || \
+     _MSC_FULL_VER == 195'337'101)
 template<typename Array>
 struct Construction<std::unique_ptr<Array>> {
 #else
@@ -1418,9 +1406,9 @@ constexpr FixedMatrix<Quotient<LScalar, RScalar>, rows, columns, uh> operator/(
   return result;
 }
 
-template<typename LScalar, affine RScalar, std::int64_t size, bool ruh>
+template<affine LScalar, affine RScalar, std::int64_t size, bool ruh>
 constexpr Product<LScalar, RScalar> operator*(
-    LScalar* const left,
+    LScalar const* const left,
     FixedVector<RScalar, size, ruh> const& right) {
   return DotProduct<std::remove_cvref_t<LScalar>,
                     RScalar,

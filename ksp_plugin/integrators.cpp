@@ -1,13 +1,12 @@
-#include "ksp_plugin/integrators.hpp"
+module principia.ksp_plugin.integrators;
 
-#include <cstdint>
-#include <limits>
+import std;
 
-#include "integrators/embedded_explicit_generalized_runge_kutta_nyström_integrator.hpp"
-#include "integrators/embedded_explicit_runge_kutta_nyström_integrator.hpp"
-#include "integrators/methods.hpp"
-#include "integrators/symmetric_linear_multistep_integrator.hpp"
-#include "integrators/symplectic_runge_kutta_nyström_integrator.hpp"
+import principia.integrators.embedded_explicit_generalized_runge_kutta_nyström_integrator;
+import principia.integrators.embedded_explicit_runge_kutta_nyström_integrator;
+import principia.integrators.methods;
+import principia.integrators.symmetric_linear_multistep_integrator;
+import principia.integrators.symplectic_runge_kutta_nyström_integrator;
 
 namespace principia {
 namespace ksp_plugin {

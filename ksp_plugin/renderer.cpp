@@ -1,16 +1,14 @@
-#include "ksp_plugin/renderer.hpp"
+module principia.ksp_plugin.renderer;
 
-#include <memory>
-#include <optional>
-#include <utility>
-#include <vector>
+import std;
 
-#include "absl/log/check.h"
-#include "absl/log/log.h"
-#include "geometry/grassmann.hpp"
-#include "geometry/permutation.hpp"
-#include "physics/body_centred_body_direction_reference_frame.hpp"
-#include "physics/reference_frame_deserialization.hpp"
+import "absl/log/check.h";
+import "absl/log/log.h";
+
+import principia.geometry.grassmann;
+import principia.geometry.permutation;
+import principia.physics.body_centred_body_direction_reference_frame;
+import principia.physics.reference_frame_deserialization;
 
 namespace principia {
 namespace ksp_plugin {
@@ -282,7 +280,7 @@ not_null<std::unique_ptr<Renderer>> Renderer::ReadFromMessage(
     not_null<Ephemeris<Barycentric> const*> const ephemeris) {
   return make_not_null_unique<Renderer>(
       sun,
-      ReferenceFrameDeserializer<NavigationFrame>::ReadFromMessage(
+      ReferenceFrameDeserializer<PlottingFrame>::ReadFromMessage(
           message.plotting_frame(), ephemeris));
 }
 

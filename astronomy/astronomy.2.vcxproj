@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{83D2D2B6-BCC3-45C5-B8E4-52F8C66E5957}</ProjectGuid>
+    <RootNamespace>astronomy</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)principia.props" />
+  <ItemGroup>
+    <None Include="eop_c04.awk" />
+    <None Include="experimental_eop_c02.awk" />
+    <None Include="generate_eop_headers.sh" />
+    <None Include="generate_initial_state.awk" />
+    <None Include="generate_initial_state.sh" />
+    <None Include="query.f" />
+    <None Include="sol_gravity_model.cfg" />
+    <None Include="sol_initial_state_jd_2433282_500000000.cfg" />
+    <None Include="sol_numerics_blueprint.cfg" />
+    <None Include="standard_product_3\asi.orb.etalon2.171209.v70.sp3" />
+    <None Include="standard_product_3\COD0MGXFIN_20181260000_01D_05M_ORB.SP3" />
+    <None Include="standard_product_3\COD0MGXFIN_20183640000_01D_05M_ORB.SP3" />
+    <None Include="standard_product_3\esa11802.eph" />
+    <None Include="standard_product_3\grgja203.b08243.e08247.D_S.sp3" />
+    <None Include="standard_product_3\grgtop03.b97344.e97348.D_S.sp3" />
+    <None Include="standard_product_3\ilrsa.orb.lageos2.160319.v35.sp3" />
+    <None Include="standard_product_3\ilrsa.orb.lageos2.180804.v70.sp3" />
+    <None Include="standard_product_3\ilrsb.orb.lageos2.160319.v35.sp3" />
+    <None Include="standard_product_3\mcc14000.sp3" />
+    <None Include="standard_product_3\nga20342.eph" />
+    <None Include="standard_product_3\README.md" />
+    <None Include="standard_product_3\ssaja102.b03007.e03017.DGS.sp3" />
+    <None Include="standard_product_3\ssas3a20.b18358.e19003.DG_.sp3" />
+    <None Include="standard_product_3\ssasp501.b10170.e10181.D__.sp3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20190270000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20190970000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20190980000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20190990000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20191000000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20191010000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20191020000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20191030000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20191040000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20191050000_01D_15M_ORB.SP3" />
+    <None Include="standard_product_3\WUM0MGXFIN_20191060000_01D_15M_ORB.SP3" />
+    <None Include="trappist_gravity_model.cfg" />
+    <None Include="trappist_gravity_model_slippist1.cfg" />
+    <None Include="trappist_initial_state_jd_2457000_000000000.cfg" />
+    <None Include="trappist_numerics_blueprint.cfg" />
+    <None Include="trappist_rss_time_formatter.cfg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="kerbol_gravity_model.proto.txt" />
+    <Text Include="kerbol_initial_state_0_0.proto.txt" />
+    <Text Include="sol_gravity_model.proto.txt" />
+    <Text Include="sol_initial_state_jd_2433282_500000000.proto.txt" />
+    <Text Include="sol_initial_state_jd_2433292_500000000.proto.txt" />
+    <Text Include="sol_initial_state_jd_2433374_257884090.proto.txt" />
+    <Text Include="sol_initial_state_jd_2433374_470754460.proto.txt" />
+    <Text Include="sol_initial_state_jd_2436116_311504629.proto.txt" />
+    <Text Include="sol_initial_state_jd_2436145_604166667.proto.txt" />
+    <Text Include="sol_initial_state_jd_2451545_000000000.proto.txt" />
+    <Text Include="sol_initial_state_jd_2451564_587154910.proto.txt" />
+    <Text Include="sol_initial_state_jd_2451564_808127140.proto.txt" />
+    <Text Include="sol_initial_state_jd_2455200_500000000.proto.txt" />
+    <Text Include="sol_numerics_blueprint.proto.txt" />
+    <Text Include="test_gravity_model_two_bodies.proto.txt" />
+    <Text Include="test_initial_state_two_bodies_circular.proto.txt" />
+    <Text Include="test_initial_state_two_bodies_elliptical.proto.txt" />
+    <Text Include="trappist_gravity_model.proto.txt" />
+    <Text Include="trappist_initial_state_jd_2457000_000000000.proto.txt" />
+    <Text Include="trappist_numerics_blueprint.proto.txt" />
+    <Text Include="trappist_preoptimization_initial_state_jd_2457000_000000000.proto.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="fortran_astrodynamics_toolkit.ixx" />
+    <ClCompile Include="orbital_elements.ixx" />
+    <ClInclude Include="orbital_elements_body.hpp" />
+    <ClCompile Include="orbit_ground_track.ixx" />
+    <ClInclude Include="orbit_ground_track_body.hpp" />
+    <ClCompile Include="orbit_recurrence.ixx" />
+    <ClInclude Include="orbit_recurrence_body.hpp" />
+    <ClCompile Include="solar_system_fingerprints.ixx" />
+    <ClCompile Include="standard_product_3.ixx" />
+    <ClCompile Include="stabilize_ksp.ixx" />
+    <ClInclude Include="stabilize_ksp_body.hpp" />
+    <ClInclude Include="fortran_astrodynamics_toolkit_body.hpp" />
+    <ClCompile Include="mercury_orbiter.ixx" />
+    <ClCompile Include="лидов.ixx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="standard_product_3.cpp" />
+    <ClCompile Include="лидов.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\base\base.vcxproj">
+      <Project>{b18389a0-bfbc-4561-929d-252399f2a4a4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\geometry\geometry.1.vcxproj">
+      <Project>{5792b304-f492-47af-9729-76d213521d3e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\graphics\graphics.vcxproj">
+      <Project>{20c9d292-5155-4e8a-9c6c-ffb761ea2c5d}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\integrators\integrators.vcxproj">
+      <Project>{68c90b81-6f60-4733-bb13-cb43e5e05af5}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\numerics\numerics.2.vcxproj">
+      <Project>{5ced9be0-ac35-4c51-bc42-56fb5a0d113a}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.1.vcxproj">
+      <Project>{afb18669-4ad6-4dfb-84f3-3df93ef0b7f4}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\physics\physics.2.vcxproj">
+      <Project>{f5e9bf4f-dcfd-4a07-9f8f-6b25f268675e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="astronomy.1.vcxproj">
+      <Project>{72d4086b-af06-4af2-bbc5-a015ef2c30c7}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

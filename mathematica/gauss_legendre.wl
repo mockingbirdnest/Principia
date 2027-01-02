@@ -58,11 +58,10 @@ SetDirectory[NotebookDirectory[]]
 
 
 Export[
-"..\\numerics\\legendre_roots.mathematica.h",
-"
-#pragma once
+"..\\numerics\\legendre_roots.mathematica.ixx",
+"export module principia.numerics.legendre_roots;
 
-#include \"numerics/fixed_arrays.hpp\"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -70,6 +69,8 @@ namespace _legendre_roots {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 // Roots of the Legendre polynomials of degree up to 50.
 constexpr FixedStrictlyLowerTriangularMatrix<double, "<>ToString[51]<>">
@@ -80,9 +81,10 @@ With[
  "    /*"<>If[k==0,"n="<>StringPadLeft[ToString[n],2]<>", ","      "]<>"k="<>StringPadLeft[ToString[k],2]<>"*/"<>decimalFloatLiteral[z,1,True]<>",\n"]&,
 nodes,{2}]<>"}}};
 
+}  // export
 }  // namespace internal
 
-using internal::LegendreRoots;
+export using internal::LegendreRoots;
 
 }  // namespace _legendre_roots
 }  // namespace numerics
@@ -92,11 +94,10 @@ using internal::LegendreRoots;
 
 
 Export[
-"..\\numerics\\gauss_legendre_weights.mathematica.h",
-"
-#pragma once
+"..\\numerics\\gauss_legendre_weights.mathematica.ixx",
+"export module principia.numerics.gauss_legendre_weights;
 
-#include \"numerics/fixed_arrays.hpp\"
+import principia.numerics.fixed_arrays;
 
 namespace principia {
 namespace numerics {
@@ -104,6 +105,8 @@ namespace _gauss_legendre_weights {
 namespace internal {
 
 using namespace principia::numerics::_fixed_arrays;
+
+export {
 
 // Weights for Gauss-Legendre quadrature with up to 50 points.
 constexpr FixedStrictlyLowerTriangularMatrix<double, "<>ToString[51]<>">
@@ -114,9 +117,10 @@ With[
  "    /*"<>If[k==0,"n="<>StringPadLeft[ToString[n],2]<>", ","      "]<>"k="<>StringPadLeft[ToString[k],2]<>"*/"<>decimalFloatLiteral[z,1,False]<>",\n"]&,
 weights,{2}]<>"}}};
 
+}  // export
 }  // namespace internal
 
-using internal::GaussLegendreWeights;
+export using internal::GaussLegendreWeights;
 
 }  // namespace _gauss_legendre_weights
 }  // namespace numerics
